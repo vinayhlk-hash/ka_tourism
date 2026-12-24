@@ -14,7 +14,10 @@ const districts = [
         attractions: ["Badami Sandstone Cave Temples", "Pattadakal UNESCO Group of Monuments", "Aihole Archaeological Complex", "Agastya Tirtha Lake"],
         reach: "Nearest Airport: Hubballi Airport (~105 km). Rail: Badami Railway Station.",
         food: "Jolada Rotti, Shenga Chutney, Badanekayi Yennegai, and Badami Pedha.",
-        map: "https://maps.google.com/?q=Badami+Cave+Temples"
+        map: "https://maps.google.com/?q=Badami+Cave+Temples",
+        highlights: ["Badami Cave Temples", "Pattadakal Group of Monuments (UNESCO)", "Aihole Temple Complex"],
+        bestTime: "Oct – Mar",
+        howToReach: "Nearest airport: Hubballi (~105 km) · Rail: Badami"
     },
     {
         id: "ballari",
@@ -31,7 +34,10 @@ const districts = [
         attractions: ["Ballari Fort Citadel", "Sandur Kumaraswamy Temple", "Mincheri Hill Viewpoint"],
         reach: "Nearest Airport: Jindal Vijaynagar Airport (~40 km). Rail: Ballari Junction.",
         food: "Jowar Rotti Meals, Uggani with Spicy Mirchi Bajji.",
-        map: "https://maps.google.com/?q=Ballari+Fort"
+        map: "https://maps.google.com/?q=Ballari+Fort",
+        highlights: ["Ballari Fort", "Kumaraswamy Temple, Sandur", "Daroji Sloth Bear Sanctuary"],
+        bestTime: "Oct – Feb",
+        howToReach: "Nearest airport: Jindal Vijaynagar (~40 km) · Rail: Ballari Junction"
     },
     {
         id: "belagavi",
@@ -48,7 +54,10 @@ const districts = [
         attractions: ["Gokak Falls & Suspension Bridge", "Belagavi Fort & Kamal Basti", "Kittur Fort"],
         reach: "Airport: Belagavi Airport. Rail: Belagavi Railway Station.",
         food: "Belagavi Kunda, Mandige, Sol Kadi, and Butter Dosa.",
-        map: "https://maps.google.com/?q=Gokak+Falls"
+        map: "https://maps.google.com/?q=Gokak+Falls",
+        highlights: ["Gokak Falls", "Belagavi Fort & Kamal Basti", "Kittur Fort"],
+        bestTime: "Jul – Jan",
+        howToReach: "Airport: Belagavi · Rail: Belagavi"
     },
     {
         id: "bengaluru-rural",
@@ -65,7 +74,10 @@ const districts = [
         attractions: ["Ghati Subramanya Temple", "Devanahalli Fort", "Makalidurga Fort Trek"],
         reach: "Airport: Kempegowda International Airport. Rail: Doddaballapura Station.",
         food: "Ragi Mudde with Avarekalu Saaru, Akki Roti.",
-        map: "https://maps.google.com/?q=Ghati+Subramanya+Temple"
+        map: "https://maps.google.com/?q=Ghati+Subramanya+Temple",
+        highlights: ["Ghati Subramanya Temple", "Devanahalli Fort", "Makalidurga Trek"],
+        bestTime: "Sep – Mar",
+        howToReach: "Nearest airport: Bengaluru (KIA) · Rail: Doddaballapura"
     },
     {
         id: "bengaluru-urban",
@@ -82,7 +94,10 @@ const districts = [
         attractions: ["Bengaluru Palace", "Lalbagh Botanical Garden", "Vidhana Soudha", "Cubbon Park", "ISKCON Temple"],
         reach: "Airport: Kempegowda Int'l Airport. Metro: Namma Metro.",
         food: "Crispy Benne Masala Dosa, Filter Coffee, Mysore Pak.",
-        map: "https://maps.google.com/?q=Bangalore+Palace"
+        map: "https://maps.google.com/?q=Bangalore+Palace",
+        highlights: ["Bengaluru Palace", "Lalbagh Botanical Garden", "Vidhana Soudha"],
+        bestTime: "Oct – Feb",
+        howToReach: "Airport: Kempegowda International · Rail/Metro: Bengaluru city"
     },
     {
         id: "bidar",
@@ -99,7 +114,10 @@ const districts = [
         attractions: ["Bidar Fort Complex", "Mahmud Gawan Madrasa", "Gurudwara Nanak Jhira Sahib"],
         reach: "Airport: Bidar Airport / Kalaburagi Airport. Rail: Bidar Railway Station.",
         food: "Naan Qalia, Bidri Mutton Biryani, Tahari.",
-        map: "https://maps.google.com/?q=Bidar+Fort"
+        map: "https://maps.google.com/?q=Bidar+Fort",
+        highlights: ["Bidar Fort", "Mahmud Gawan Madrasa", "Gurudwara Nanak Jhira Sahib"],
+        bestTime: "Oct – Mar",
+        howToReach: "Nearest airport: Bidar · Rail: Bidar"
     },
     {
         id: "chamarajanagar",
@@ -116,7 +134,10 @@ const districts = [
         attractions: ["Bandipur Tiger Reserve", "BR Hills Sanctuary", "Male Mahadeshwara Betta"],
         reach: "Airport: Mysore Airport (~70 km). Road: Mysuru-Ooty Highway.",
         food: "Banana Leaf Thali, Naati Koli Saaru, Wild Forest Honey.",
-        map: "https://maps.google.com/?q=Bandipur+National+Park"
+        map: "https://maps.google.com/?q=Bandipur+National+Park",
+        highlights: ["Bandipur National Park", "BR Hills (Biligirirangana Hills)", "Male Mahadeshwara Hills"],
+        bestTime: "Oct – May",
+        howToReach: "Nearest airport: Mysuru (~70 km) · Rail: Chamarajanagar"
     },
     {
         id: "chikkaballapura",
@@ -133,7 +154,10 @@ const districts = [
         attractions: ["Nandi Hills Viewpoint", "Bhoga Nandeeshwara Temple", "Skandagiri Night Trek"],
         reach: "Airport: Kempegowda Int'l Airport (35 km).",
         food: "Fresh Grape Juices, Crispy Masala Dosa, Filter Coffee.",
-        map: "https://maps.google.com/?q=Nandi+Hills"
+        map: "https://maps.google.com/?q=Nandi+Hills",
+        highlights: ["Nandi Hills", "Bhoga Nandeeshwara Temple", "Skandagiri"],
+        bestTime: "Sep – Mar",
+        howToReach: "Nearest airport: Bengaluru (KIA) · Rail: Chikkaballapur"
     },
     {
         id: "chikkamagaluru",
@@ -150,7 +174,10 @@ const districts = [
         attractions: ["Mullayanagiri Peak", "Baba Budangiri", "Hebbe Falls", "Kudremukh National Park"],
         reach: "Airport: Mangaluru Airport (150 km). Road: Direct buses from Bengaluru.",
         food: "Malnad Thali, Akki Roti with Bamboo Shoot Curry, Filter Coffee.",
-        map: "https://maps.google.com/?q=Mullayanagiri"
+        map: "https://maps.google.com/?q=Mullayanagiri",
+        highlights: ["Mullayanagiri Peak", "Baba Budangiri", "Hebbe Falls"],
+        bestTime: "Sep – Mar",
+        howToReach: "Nearest airport: Mangaluru (~150 km) · Rail: Kadur"
     },
     {
         id: "chitradurga",
@@ -167,7 +194,10 @@ const districts = [
         attractions: ["Chitradurga Fort", "Obavana Kindi Crevice", "Hidimbeshwara Temple", "Chandravalli Caves"],
         reach: "Rail: Chitradurga Station. Highway: Located on NH-48.",
         food: "Davanagere-style Benne Dosa, Groundnut Chutney, Jolada Rotti.",
-        map: "https://maps.google.com/?q=Chitradurga+Fort"
+        map: "https://maps.google.com/?q=Chitradurga+Fort",
+        highlights: ["Chitradurga Fort", "Obavana Kindi", "Chandravalli Caves"],
+        bestTime: "Oct – Mar",
+        howToReach: "Nearest airport: Bengaluru (~200 km) · Rail: Chitradurga"
     },
     {
         id: "dakshina-kannada",
@@ -184,7 +214,10 @@ const districts = [
         attractions: ["Panambur Beach", "Kadri Temple", "Kukke Subramanya", "Dharmasthala Temple"],
         reach: "Airport: Mangaluru Int'l Airport. Rail: Mangaluru Central.",
         food: "Mangalorean Fish Curry, Kori Rotti, Neer Dosa.",
-        map: "https://maps.google.com/?q=Panambur+Beach"
+        map: "https://maps.google.com/?q=Panambur+Beach",
+        highlights: ["Panambur Beach", "Dharmasthala Manjunatha Temple", "Kukke Subramanya Temple"],
+        bestTime: "Oct – Mar",
+        howToReach: "Airport: Mangaluru International · Rail: Mangaluru Central"
     },
     {
         id: "davanagere",
@@ -201,7 +234,10 @@ const districts = [
         attractions: ["Harihareshwara Temple", "Kunduvada Kere Lake", "Bathi Gudda Viewpoint"],
         reach: "Rail: Davanagere Station. Highway: NH-48.",
         food: "Davanagere Benne Masala Dosa, Nargis Mandakki.",
-        map: "https://maps.google.com/?q=Harihareshwara+Temple+Harihar"
+        map: "https://maps.google.com/?q=Harihareshwara+Temple+Harihar",
+        highlights: ["Harihareshwara Temple, Harihar", "Kunduvada Lake", "Bathi Gudda"],
+        bestTime: "Oct – Mar",
+        howToReach: "Nearest airport: Hubballi (~145 km) · Rail: Davanagere"
     },
     {
         id: "dharwad",
@@ -218,7 +254,10 @@ const districts = [
         attractions: ["Chandramouleshwara Temple", "Unkal Lake", "Nrupatunga Betta"],
         reach: "Airport: Hubballi Airport. Rail: Hubballi Junction.",
         food: "Dharwad Pedha, Jolada Rotti Meals, Girmit.",
-        map: "https://maps.google.com/?q=Unkal+Lake+Hubli"
+        map: "https://maps.google.com/?q=Unkal+Lake+Hubli",
+        highlights: ["Chandramouleshwara Temple, Hubballi", "Unkal Lake", "Nrupatunga Betta"],
+        bestTime: "Oct – Mar",
+        howToReach: "Nearest airport: Hubballi · Rail: Hubballi Junction / Dharwad"
     },
     {
         id: "gadag",
@@ -235,7 +274,10 @@ const districts = [
         attractions: ["Trikuteshwara Temple", "Lakkundi Stepwells", "Magadi Bird Sanctuary"],
         reach: "Rail: Gadag Junction. Highway: NH-67.",
         food: "Jowar Rotti, Badanekayi Yennegai, Girmit.",
-        map: "https://maps.google.com/?q=Lakkundi+Gadag"
+        map: "https://maps.google.com/?q=Lakkundi+Gadag",
+        highlights: ["Trikuteshwara Temple, Gadag", "Lakkundi Temples & Stepwells", "Magadi Bird Sanctuary"],
+        bestTime: "Oct – Mar",
+        howToReach: "Nearest airport: Hubballi (~60 km) · Rail: Gadag Junction"
     },
     {
         id: "hassan",
@@ -252,7 +294,10 @@ const districts = [
         attractions: ["Belur Chennakeshava Temple", "Halebeedu Hoysaleswara Temple", "Shravanabelagola Gommateshwara"],
         reach: "Rail: Hassan Junction. Highway: NH-75.",
         food: "Ragi Mudde with Soppu Saaru, Akki Roti.",
-        map: "https://maps.google.com/?q=Belur+Temple"
+        map: "https://maps.google.com/?q=Belur+Temple",
+        highlights: ["Belur Chennakeshava Temple", "Halebeedu Hoysaleswara Temple", "Shravanabelagola Gommateshwara"],
+        bestTime: "Oct – Mar",
+        howToReach: "Nearest airport: Bengaluru (~185 km) · Rail: Hassan Junction"
     },
     {
         id: "haveri",
@@ -269,7 +314,10 @@ const districts = [
         attractions: ["Siddhesvara Temple", "Bankapura Peacock Sanctuary", "Kaginele Kanaka Guru Peetha"],
         reach: "Rail: Haveri Station. Highway: NH-48.",
         food: "Jolada Rotti, Byadgi Chilli Curries.",
-        map: "https://maps.google.com/?q=Siddhesvara+Temple+Haveri"
+        map: "https://maps.google.com/?q=Siddhesvara+Temple+Haveri",
+        highlights: ["Siddhesvara Temple, Haveri", "Bankapura Peacock Sanctuary", "Kaginele Kanaka Guru Peetha"],
+        bestTime: "Oct – Mar",
+        howToReach: "Nearest airport: Hubballi (~80 km) · Rail: Haveri"
     },
     {
         id: "kalaburagi",
@@ -286,7 +334,10 @@ const districts = [
         attractions: ["Gulbarga Fort & Jama Masjid", "Khwaja Bande Nawaz Dargah", "Buddha Vihar"],
         reach: "Airport: Kalaburagi Airport. Rail: Kalaburagi Junction.",
         food: "Kalaburagi Tahari, Jolada Rotti, Malpuri Sweets.",
-        map: "https://maps.google.com/?q=Gulbarga+Fort"
+        map: "https://maps.google.com/?q=Gulbarga+Fort",
+        highlights: ["Gulbarga Fort & Jama Masjid", "Khwaja Bande Nawaz Dargah", "Buddha Vihar"],
+        bestTime: "Oct – Mar",
+        howToReach: "Airport: Kalaburagi · Rail: Kalaburagi Junction"
     },
     {
         id: "kodagu",
@@ -303,7 +354,10 @@ const districts = [
         attractions: ["Abbey Falls", "Raja's Seat Viewpoint", "Dubare Elephant Camp", "Bylakuppe Golden Temple"],
         reach: "Airport: Kannur Airport / Mangaluru Airport. Road: Mysuru Highway.",
         food: "Pandi Curry, Akki Oti, Kadambuttu.",
-        map: "https://maps.google.com/?q=Madikeri+Coorg"
+        map: "https://maps.google.com/?q=Madikeri+Coorg",
+        highlights: ["Abbey Falls", "Raja's Seat, Madikeri", "Dubare Elephant Camp"],
+        bestTime: "Oct – Mar",
+        howToReach: "Nearest airport: Kannur (~95 km) · Rail: Mysuru, then road to Madikeri"
     },
     {
         id: "kolar",
@@ -320,7 +374,10 @@ const districts = [
         attractions: ["Kotilingeshwara Temple", "Kolaramma Temple", "KGF Gold Fields Ruins"],
         reach: "Airport: Kempegowda Int'l Airport (75 km). Highway: NH-75.",
         food: "Crispy Masala Dosa, Filter Coffee, Mysore Pak.",
-        map: "https://maps.google.com/?q=Kotilingeshwara+Temple"
+        map: "https://maps.google.com/?q=Kotilingeshwara+Temple",
+        highlights: ["Kotilingeshwara Temple", "Kolaramma Temple", "Kolar Gold Fields (KGF)"],
+        bestTime: "Sep – Mar",
+        howToReach: "Nearest airport: Bengaluru (KIA) (~75 km) · Rail: Kolar"
     },
     {
         id: "koppal",
@@ -337,7 +394,10 @@ const districts = [
         attractions: ["Anegundi Village & Fort", "Anjanadri Hill (Hanuman Birthplace)", "Mahadeva Temple Itagi"],
         reach: "Rail: Koppal Station. Road: NH-67.",
         food: "Jolada Rotti, Sajje Rotti, Shenga Chutney.",
-        map: "https://maps.google.com/?q=Anegundi+Karnataka"
+        map: "https://maps.google.com/?q=Anegundi+Karnataka",
+        highlights: ["Anegundi", "Anjanadri Hill", "Mahadeva Temple, Itagi"],
+        bestTime: "Oct – Mar",
+        howToReach: "Nearest airport: Jindal Vijaynagar (~85 km) · Rail: Koppal"
     },
     {
         id: "mandya",
@@ -354,7 +414,10 @@ const districts = [
         attractions: ["Ranganathittu Bird Sanctuary", "Srirangapatna Fort", "Brindavan Gardens KRS", "Shivanasamudra Falls"],
         reach: "Rail: Mandya Station. Highway: Bengaluru-Mysuru Expressway.",
         food: "Maddur Vada, Ragi Mudde with Naati Koli Curry.",
-        map: "https://maps.google.com/?q=Ranganathittu+Bird+Sanctuary"
+        map: "https://maps.google.com/?q=Ranganathittu+Bird+Sanctuary",
+        highlights: ["Ranganathittu Bird Sanctuary", "Srirangapatna Fort & Temples", "Brindavan Gardens (KRS Dam)"],
+        bestTime: "Sep – Mar",
+        howToReach: "Nearest airport: Mysuru (~35 km) · Rail: Mandya"
     },
     {
         id: "mysuru",
@@ -371,7 +434,10 @@ const districts = [
         attractions: ["Mysore Palace", "Chamundeshwari Temple", "Mysore Zoo", "St. Philomena's Cathedral"],
         reach: "Airport: Mysore Airport. Rail: Mysuru Junction.",
         food: "Mysore Pak, Mysore Masala Dosa, Filter Coffee.",
-        map: "https://maps.google.com/?q=Mysore+Palace"
+        map: "https://maps.google.com/?q=Mysore+Palace",
+        highlights: ["Mysore Palace", "Chamundeshwari Temple, Chamundi Hill", "Mysore Zoo"],
+        bestTime: "Oct – Mar",
+        howToReach: "Airport: Mysuru · Rail: Mysuru Junction"
     },
     {
         id: "raichur",
@@ -388,7 +454,10 @@ const districts = [
         attractions: ["Raichur Fort", "Deosugur Sugureshwara Temple", "Jaladurga Fort"],
         reach: "Rail: Raichur Junction.",
         food: "Jolada Rotti Meals, Shenga Pudi, Mirchi Bajji.",
-        map: "https://maps.google.com/?q=Raichur+Fort"
+        map: "https://maps.google.com/?q=Raichur+Fort",
+        highlights: ["Raichur Fort", "Jaladurga Fort", "Deosugur Sugureshwara Temple"],
+        bestTime: "Oct – Mar",
+        howToReach: "Nearest airport: Hyderabad (~190 km) · Rail: Raichur Junction"
     },
     {
         id: "ramanagara",
@@ -405,7 +474,10 @@ const districts = [
         attractions: ["Ramadevara Betta Vulture Sanctuary", "Janapada Loka Folk Museum", "Savandurga Monolith"],
         reach: "Airport: Bengaluru (75 km). Highway: Bengaluru-Mysuru Expressway.",
         food: "Maddur Vada, Thatte Idli, Ragi Mudde.",
-        map: "https://maps.google.com/?q=Ramadevara+Betta"
+        map: "https://maps.google.com/?q=Ramadevara+Betta",
+        highlights: ["Ramadevara Betta Vulture Sanctuary", "Janapada Loka Folk Museum", "Savandurga"],
+        bestTime: "Sep – Mar",
+        howToReach: "Nearest airport: Bengaluru (~55 km) · Rail: Ramanagara"
     },
     {
         id: "shivamogga",
@@ -422,7 +494,10 @@ const districts = [
         attractions: ["Jog Waterfalls", "Agumbe Rainforest", "Sakrebyle Elephant Camp"],
         reach: "Airport: Shivamogga Airport. Rail: Shivamogga Town Station.",
         food: "Malanadu Thali, Midigayi Pickles, Jackfruit Chips.",
-        map: "https://maps.google.com/?q=Jog+Falls"
+        map: "https://maps.google.com/?q=Jog+Falls",
+        highlights: ["Jog Falls", "Agumbe Rainforest", "Sakrebyle Elephant Camp"],
+        bestTime: "Jul – Dec",
+        howToReach: "Airport: Shivamogga · Rail: Shivamogga Town"
     },
     {
         id: "tumakuru",
@@ -439,7 +514,10 @@ const districts = [
         attractions: ["Devarayanadurga Hill Temples", "Shivagange Hill Peak", "Siddaganga Matha"],
         reach: "Airport: Kempegowda Int'l Airport. Highway: NH-48.",
         food: "Tumakuru Thatte Idli, Benne Dosa.",
-        map: "https://maps.google.com/?q=Devarayanadurga"
+        map: "https://maps.google.com/?q=Devarayanadurga",
+        highlights: ["Devarayanadurga", "Shivagange", "Siddaganga Matha"],
+        bestTime: "Oct – Mar",
+        howToReach: "Nearest airport: Bengaluru (KIA) (~90 km) · Rail: Tumakuru"
     },
     {
         id: "udupi",
@@ -456,7 +534,10 @@ const districts = [
         attractions: ["St. Mary's Island", "Malpe Sea Walk", "Sri Krishna Matha", "Kapu Lighthouse"],
         reach: "Airport: Mangaluru Airport (60 km). Rail: Udupi Station.",
         food: "Udupi Masala Dosa, Neer Dosa, Gadbad Ice Cream.",
-        map: "https://maps.google.com/?q=St+Marys+Island+Udupi"
+        map: "https://maps.google.com/?q=St+Marys+Island+Udupi",
+        highlights: ["Sri Krishna Matha", "Malpe Beach", "St. Mary's Island"],
+        bestTime: "Oct – Mar",
+        howToReach: "Nearest airport: Mangaluru (~60 km) · Rail: Udupi"
     },
     {
         id: "uttara-kannada",
@@ -473,7 +554,10 @@ const districts = [
         attractions: ["Gokarna Om Beach", "Murudeshwar Shiva Statue", "Dandeli River Rafting", "Yana Caves"],
         reach: "Airport: Goa Dabolim. Rail: Gokarna Road / Murdeshwar.",
         food: "Karwar Fish Curry, Banana Pancakes.",
-        map: "https://maps.google.com/?q=Om+Beach+Gokarna"
+        map: "https://maps.google.com/?q=Om+Beach+Gokarna",
+        highlights: ["Gokarna & Om Beach", "Murudeshwar Shiva Statue", "Dandeli River Rafting"],
+        bestTime: "Oct – Mar",
+        howToReach: "Nearest airport: Goa Dabolim (~150 km) · Rail: Gokarna Road"
     },
     {
         id: "vijayanagara",
@@ -490,7 +574,10 @@ const districts = [
         attractions: ["Vittala Temple Stone Chariot", "Virupaksha Temple", "Lotus Mahal", "Elephant Stables"],
         reach: "Rail: Hospet Junction (13 km). Airport: Jindal Vijaynagar.",
         food: "South Indian Thali, Fresh Coconut Water.",
-        map: "https://maps.google.com/?q=Hampi+Karnataka"
+        map: "https://maps.google.com/?q=Hampi+Karnataka",
+        highlights: ["Vittala Temple & Stone Chariot, Hampi", "Virupaksha Temple, Hampi", "Elephant Stables, Hampi"],
+        bestTime: "Nov – Feb",
+        howToReach: "Nearest airport: Jindal Vijaynagar (~35 km) · Rail: Hosapete Junction (13 km from Hampi)"
     },
     {
         id: "vijayapura",
@@ -507,7 +594,10 @@ const districts = [
         attractions: ["Gol Gumbaz", "Ibrahim Rauza", "Jama Masjid", "Bara Kaman"],
         reach: "Airport: Kalaburagi Airport. Rail: Vijayapura Station.",
         food: "Jolada Rotti Oota, Shenga Chutney, Badanekayi Yennegai.",
-        map: "https://maps.google.com/?q=Gol+Gumbaz+Bijapur"
+        map: "https://maps.google.com/?q=Gol+Gumbaz+Bijapur",
+        highlights: ["Gol Gumbaz", "Ibrahim Rauza", "Jama Masjid, Vijayapura"],
+        bestTime: "Oct – Mar",
+        howToReach: "Nearest airport: Kalaburagi (~200 km) · Rail: Vijayapura"
     },
     {
         id: "yadgir",
@@ -524,6 +614,9 @@ const districts = [
         attractions: ["Yadgir Hill Fort", "Sleeping Buddha Hill Shahapur", "Shorapur Fort"],
         reach: "Rail: Yadgir Station. Road: State Highways.",
         food: "Jolada Rotti, Shenga Pudi, Badanekayi Curry.",
-        map: "https://maps.google.com/?q=Yadgir+Fort"
+        map: "https://maps.google.com/?q=Yadgir+Fort",
+        highlights: ["Yadgir Fort", "Sleeping Buddha Hill, Shahapur", "Shorapur Fort"],
+        bestTime: "Oct – Mar",
+        howToReach: "Nearest airport: Kalaburagi (~85 km) · Rail: Yadgir"
     }
 ];

@@ -76,6 +76,14 @@
             box-shadow: var(--shadow);
             display: flex;
             flex-direction: column;
+            cursor: pointer;
+        }
+
+        footer {
+            text-align: center;
+            color: var(--gray);
+            font-size: 0.9rem;
+            padding: 1.5rem 1rem 2rem;
         }
 
         .card-img { height: 180px; width: 100%; object-fit: cover; }
@@ -173,6 +181,8 @@
         <div class="grid" id="districtGrid"></div>
     </div>
 
+    <footer>Karnataka Tourism Directory · One State, Many Worlds</footer>
+
     <div class="modal" id="detailsModal">
         <div class="modal-content">
             <button class="close-btn" onclick="closeModal()">&times;</button>
@@ -207,7 +217,7 @@
             });
 
             grid.innerHTML = filtered.map(item => `
-                <div class="card">
+                <div class="card" onclick="openModal('${item.id}')">
                     <img src="${item.image}" alt="${item.spot}" class="card-img">
                     <div class="card-body">
                         <div class="card-title">${item.spot}</div>
@@ -234,13 +244,13 @@
             document.getElementById('modalSubtitle').textContent = `${item.name} District • ${item.category}`;
             document.getElementById('modalImg').src = item.image;
             document.getElementById('modalDesc').textContent = item.overview;
-            document.getElementById('modalSeason').textContent = item.season;
+            document.getElementById('modalSeason').textContent = item.bestTime || item.season;
             document.getElementById('modalTimings').textContent = item.timings;
             document.getElementById('modalFee').textContent = item.fee;
-            document.getElementById('modalAttractions').innerHTML = item.attractions.map(attraction =>
+            document.getElementById('modalAttractions').innerHTML = (item.highlights || item.attractions).map(attraction =>
                 `<li>${attraction}</li>`
             ).join('');
-            document.getElementById('modalReach').textContent = item.reach;
+            document.getElementById('modalReach').textContent = item.howToReach || item.reach;
             document.getElementById('modalFood').textContent = item.food;
             document.getElementById('modalMapLink').href = item.map;
 
