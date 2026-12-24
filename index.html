@@ -113,6 +113,36 @@
         }
 
         .close-btn { float: right; font-size: 1.5rem; border: none; background: none; cursor: pointer; }
+
+        .detail-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 0.75rem;
+            margin: 1rem 0;
+        }
+
+        .detail-item {
+            background: var(--primary-light);
+            border-radius: 8px;
+            padding: 0.75rem;
+        }
+
+        .detail-item strong {
+            display: block;
+            color: var(--primary-dark);
+            margin-bottom: 0.15rem;
+        }
+
+        .attraction-list {
+            margin: 0.5rem 0 1rem 1.25rem;
+        }
+
+        .empty-state {
+            grid-column: 1 / -1;
+            text-align: center;
+            color: var(--gray);
+            padding: 2rem;
+        }
     </style>
     <!-- Load content dataset file -->
     <script src="data.js"></script>
@@ -136,6 +166,8 @@
             <button class="filter-btn" onclick="setFilter('Heritage', this)">Heritage</button>
             <button class="filter-btn" onclick="setFilter('Nature', this)">Nature</button>
             <button class="filter-btn" onclick="setFilter('Beach', this)">Beach</button>
+            <button class="filter-btn" onclick="setFilter('Wildlife', this)">Wildlife</button>
+            <button class="filter-btn" onclick="setFilter('Pilgrimage', this)">Pilgrimage</button>
         </div>
 
         <div class="grid" id="districtGrid"></div>
@@ -148,6 +180,14 @@
             <p id="modalSubtitle" style="color: var(--gray);"></p>
             <img id="modalImg" style="width: 100%; height: 250px; object-fit: cover; border-radius: 8px; margin: 1rem 0;">
             <p id="modalDesc"></p>
+            <div class="detail-grid">
+                <div class="detail-item"><strong>Best season</strong><span id="modalSeason"></span></div>
+                <div class="detail-item"><strong>Timings</strong><span id="modalTimings"></span></div>
+                <div class="detail-item"><strong>Entry fee</strong><span id="modalFee"></span></div>
+            </div>
+            <strong>Top attractions</strong>
+            <ul class="attraction-list" id="modalAttractions"></ul>
+            <p><strong>How to reach:</strong> <span id="modalReach"></span></p>
             <p style="margin-top: 1rem;"><strong>Food:</strong> <span id="modalFood"></span></p>
             <a id="modalMapLink" href="#" target="_blank" style="display: inline-block; margin-top: 1rem; color: var(--primary); font-weight: bold;">View on Google Maps</a>
         </div>
@@ -176,7 +216,7 @@
                         <button class="card-btn" onclick="openModal('${item.id}')">Explore</button>
                     </div>
                 </div>
-            `).join('');
+            `).join('') || '<p class="empty-state">No destinations match your search.</p>';
         }
 
         function setFilter(category, btn) {
@@ -194,6 +234,13 @@
             document.getElementById('modalSubtitle').textContent = `${item.name} District • ${item.category}`;
             document.getElementById('modalImg').src = item.image;
             document.getElementById('modalDesc').textContent = item.overview;
+            document.getElementById('modalSeason').textContent = item.season;
+            document.getElementById('modalTimings').textContent = item.timings;
+            document.getElementById('modalFee').textContent = item.fee;
+            document.getElementById('modalAttractions').innerHTML = item.attractions.map(attraction =>
+                `<li>${attraction}</li>`
+            ).join('');
+            document.getElementById('modalReach').textContent = item.reach;
             document.getElementById('modalFood').textContent = item.food;
             document.getElementById('modalMapLink').href = item.map;
 
