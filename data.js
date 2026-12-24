@@ -226,7 +226,7 @@ const districts = [
         spot: "Trikuteshwara Temple & Lakkundi Stepwells",
         region: "North Interior",
         category: "Heritage",
-        image: "https://images.unsplash.com/photo-1621252179027-94459d278660?auto=format&fit=crop&w=800&q=80",
+        image: "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/Trikuteshwara_temple_complex_at_Gadag.JPG/960px-Trikuteshwara_temple_complex_at_Gadag.JPG",
         shortDesc: "An architectural landmark showcasing Kalyani Chalukya stone temples, ornate stepwells, and wind farms.",
         overview: "Gadag houses Trikuteshwara Temple and nearby Lakkundi, which features over 50 stone temples and stepwells.",
         season: "October to March",
