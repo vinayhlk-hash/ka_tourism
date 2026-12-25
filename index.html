@@ -967,6 +967,11 @@
             .attraction-list { grid-template-columns: 1fr; gap: .3rem; }
         }
 
+        .district-route-link { display:inline-flex; align-items:center; gap:.4rem; margin:.7rem 0 0 .8rem; padding:.65rem .9rem; border-radius:999px; background:#176b45; color:#fff !important; text-decoration:none; font-size:.8rem; font-weight:750; }
+        .district-route-link:hover { background:#105536; }
+        @media(max-width:600px) { .district-route-link { margin:.65rem 0 0; width:100%; justify-content:center; box-sizing:border-box; } }
+        .hampi-map-error { padding:1.2rem; color:#65382d; text-align:center; line-height:1.6; }
+        .hampi-map-error button { display:inline-block; margin:.5rem 0; border:1px solid #8a3d32; border-radius:8px; padding:.45rem .8rem; background:#fff; color:#8a3d32; font:inherit; font-weight:700; cursor:pointer; }
         /* ---- Trip planner ---- */
         .planner-content { width: min(100%, 760px); }
         .planner-kicker { color: var(--accent-dark); font-size: .75rem; font-weight: 800; letter-spacing: .14em; margin: .25rem 0 .4rem; }
@@ -1507,7 +1512,7 @@
                     };
                     sourcesEl.innerHTML = 'Sources: ' + item.sources.map(s => {
                         const key = s.replace(/^https?:\/\//, '').replace(/\/$/, '');
-                        const label = Object.entries(sourceLabels).find(([path]) => key.startsWith(path))?.[1] || new URL(s).hostname.replace(/^www\./, '');
+                        const label = Object.entries(sourceLabels).find(([path]) => key.startsWith(path))?.[1] || (key.includes('karnatakatourism.org/en/destinations/') ? 'Karnataka Tourism — Official destination guide' : new URL(s).hostname.replace(/^www\./, ''));
                         return `<a href="${s}" target="_blank" rel="noopener">${label}</a>`;
                     }).join(' · ');
                 } else {
