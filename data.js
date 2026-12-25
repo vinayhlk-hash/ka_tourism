@@ -227,7 +227,17 @@ const districts = [
         map: "https://maps.google.com/?q=Nandi+Hills",
         highlights: ["Nandi Hills", "Bhoga Nandeeshwara Temple", "Skandagiri"],
         bestTime: "Sep – Mar",
-        howToReach: "Nearest airport: Bengaluru (KIA) · Rail: Chikkaballapur"
+        howToReach: "Nearest airport: Bengaluru (KIA) · Rail: Chikkaballapur",
+        about: "Chikkaballapura is Bengaluru's sunrise district, famous for Nandi Hills and the dawn sea of clouds that forms below its summit. At the hill's foot stands the Bhoga Nandeeshwara Temple, among Karnataka's oldest temples, with inscriptions going back to about 806–810 CE and additions by five successive dynasties — Nolamba, Ganga, Chola, Hoysala and Vijayanagara. Unusually, its shrines map Shiva's whole life: childhood and youth in the village temples, his marriage in the wedding hall, and renunciation in the quiet hilltop shrine.",
+        sources: ["https://www.vedicbharat.org/2016/02/bhoga-nandeeshwara-temple.html", "https://www.karnataka.com/nandi-hills/bhoga-nandeeshwara-temple-nandi/"],
+        gallery: [
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Cloud_over_Skandagiri_hills.jpg?width=960", caption: "Skandagiri" },
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Skandagiri.jpg?width=960", caption: "Skandagiri" },
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Skandagiri_Trek_Forest_Reception_Counter_3.jpg?width=960", caption: "Skandagiri" },
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Clear_sky_Mountain.jpg?width=960", caption: "Nandi Hills" },
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/At_nandihills_pond.jpg?width=960", caption: "Nandi Hills" },
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Ancient_writings_on_the_walls_of_a_cave,_Nandi_Hills,_Chikkaballapur,_Karnataka_(2014).jpg?width=960", caption: "Nandi Hills" }
+        ]
     },
     {
         id: "chikkamagaluru",
@@ -247,7 +257,17 @@ const districts = [
         map: "https://maps.google.com/?q=Mullayanagiri",
         highlights: ["Mullayanagiri Peak", "Baba Budangiri", "Hebbe Falls"],
         bestTime: "Sep – Mar",
-        howToReach: "Nearest airport: Mangaluru (~150 km) · Rail: Kadur"
+        howToReach: "Nearest airport: Mangaluru (~150 km) · Rail: Kadur",
+        about: "Chikkamagaluru is Karnataka's coffee country, a green highland crowned by Mullayanagiri, the state's highest peak, and laced with estates and waterfalls like Hebbe Falls. Local legend says coffee first came to India when the Sufi saint Baba Budan smuggled seven raw beans from Yemen in the 17th century and planted them on these very slopes — the range is still called Baba Budangiri after him. Whether or not the tale is exact, this district is where Indian coffee truly began.",
+        sources: ["https://en.wikipedia.org/wiki/Baba_Budan", "https://chikkamagaluru.nic.in/en/about-district/"],
+        gallery: [
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/A_scenery_from_bababudan_hill.jpg?width=960", caption: "Baba Budangiri" },
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Baba_Budangiri_(Galikere).jpg?width=960", caption: "Baba Budangiri" },
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Datta_Peeta_-_Babudan_cave_-_panoramio.jpg?width=960", caption: "Baba Budangiri" },
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Mountains_of_Western_Ghats_04.jpg?width=960", caption: "Baba Budangiri" },
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Hebbe_Falls.JPG?width=960", caption: "Hebbe Falls" },
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Hebbe_Falls.jpg?width=960", caption: "Hebbe Falls" }
+        ]
     },
     {
         id: "chitradurga",
@@ -267,7 +287,17 @@ const districts = [
         map: "https://maps.google.com/?q=Chitradurga+Fort",
         highlights: ["Chitradurga Fort", "Obavana Kindi", "Chandravalli Caves"],
         bestTime: "Oct – Mar",
-        howToReach: "Nearest airport: Bengaluru (~200 km) · Rail: Chitradurga"
+        howToReach: "Nearest airport: Bengaluru (~200 km) · Rail: Chitradurga",
+        about: "Chitradurga is built around Kallina Kote, the 'stone fort', a maze of granite boulders wrapped in seven concentric rings of wall. Successive rulers added to it over centuries, but the Nayaka chieftains expanded it most between the 15th and 18th centuries, until Hyder Ali captured it in 1779. Local legend tells of Onake Obavva, a soldier's wife who, armed only with a wooden pestle, silently felled enemy soldiers one by one as they squeezed through a crack in the rock — the crevice still bears her name.",
+        sources: ["https://wiki-gateway.eudic.net/wikipedia_en/Chitradurga_fort.html", "https://explorekarnataka.in/chitradurga-fort-guide/"],
+        gallery: [
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/1_of_7_concentric_walled_layers_of_Chitradurga_fort.jpg?width=960", caption: "Chitradurga Fort" },
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Chitradurga_Fort,_Karnataka.jpg?width=960", caption: "Chitradurga Fort" },
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Chitradurga_Fort_Siddeshwara_Temple.jpg?width=960", caption: "Chitradurga Fort" },
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Chitradurga_fort_complex.jpg?width=960", caption: "Chitradurga Fort" },
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/GALIMANTAPA.jpg?width=960", caption: "Chitradurga Fort" },
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Onake_Obavva_kindi.JPG?width=960", caption: "Onake Obavva Kindi, Chitradurga Fort" }
+        ]
     },
     {
         id: "dakshina-kannada",
@@ -287,7 +317,17 @@ const districts = [
         map: "https://maps.google.com/?q=Panambur+Beach",
         highlights: ["Panambur Beach", "Dharmasthala Manjunatha Temple", "Kukke Subramanya Temple"],
         bestTime: "Oct – Mar",
-        howToReach: "Airport: Mangaluru International · Rail: Mangaluru Central"
+        howToReach: "Airport: Mangaluru International · Rail: Mangaluru Central",
+        about: "Dakshina Kannada, headquartered at Mangaluru, is Tulunadu's coastal heartland of beaches, seafood and great pilgrimage towns like Dharmasthala and Kukke Subramanya. Dharmasthala's Manjunatha temple runs on an arrangement found almost nowhere else: the deity is Shiva, the priests are Vaishnava Brahmins, and hereditary administration rests with the Jain Heggade family, as it has for centuries. Temple tradition traces its founding to a Jain chieftain about 800 years ago, and its kitchen still feeds every pilgrim who arrives, free of charge.",
+        sources: ["https://www.edgepedia.org/dharmasthala-temple", "https://www.devalayam.org/temple/dharmasthala-manjunatha/"],
+        gallery: [
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/PanamburRocks.jpg?width=960", caption: "Panambur Beach" },
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Panambur_Beach_(4530444301).jpg?width=960", caption: "Panambur Beach" },
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Dharmasthala_Temple.jpg?width=960", caption: "Dharmasthala Manjunatha Temple" },
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Gate_way_of_Dharmasthala_(2025)_13.jpg?width=960", caption: "Dharmasthala" },
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Kukke_Subramanya_Swami.jpg?width=960", caption: "Kukke Subramanya Temple" },
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Subramanya_temple.jpg?width=960", caption: "Kukke Subramanya Temple" }
+        ]
     },
     {
         id: "davanagere",
@@ -307,7 +347,16 @@ const districts = [
         map: "https://maps.google.com/?q=Harihareshwara+Temple+Harihar",
         highlights: ["Harihareshwara Temple, Harihar", "Kunduvada Lake", "Bathi Gudda"],
         bestTime: "Oct – Mar",
-        howToReach: "Nearest airport: Hubballi (~145 km) · Rail: Davanagere"
+        howToReach: "Nearest airport: Hubballi (~145 km) · Rail: Davanagere",
+        about: "Davanagere, in the heart of Karnataka, is famed across the state for benne dosa — crisp dosas flooded with white butter, a speciality local accounts trace back to 1928. Its heritage anchor stands 14 km away at Harihar, where the Harihareshwara Temple was built around 1223–24 CE by Polalva, a commander of the Hoysala king Vira Narasimha II. The temple's god is himself a merger: Harihara, one body that is half Vishnu and half Shiva, carved to settle which of the two was greater.",
+        sources: ["https://en.wikipedia.org/wiki/Harihareshwara_Temple", "https://explorekarnataka.in/places-to-visit-in-davanagere/"],
+        gallery: [
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/HBPA_N_1107_Davanagere_Glass_House.jpg?width=960", caption: "Davanagere Glass House" },
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Large_open_mantapa_with_lathe_turned_pillars_in_the_Harihareshwara_Temple_at_Harihar.jpg?width=960", caption: "Harihareshwara Temple, Harihar" },
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Large_open_mantapa_with_staggered_square_plan_in_the_Harihareshwara_temple_at_Harihar.JPG?width=960", caption: "Harihareshwara Temple, Harihar" },
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/View_of_Shanthi_Sagar_(Soole_Kere)_%E0%B2%B8%E0%B3%82%E0%B2%B3%E0%B3%86_%E0%B2%95%E0%B3%86%E0%B2%B0%E0%B3%86_near_channagiri,davengere_karnataka.JPG?width=960", caption: "Shanti Sagara" },
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Bheemeshwara_Temple,_Neelagunda_(Davangere).jpg?width=960", caption: "Bheemeshwara Temple, Neelagunda" }
+        ]
     },
     {
         id: "dharwad",
@@ -327,7 +376,16 @@ const districts = [
         map: "https://maps.google.com/?q=Unkal+Lake+Hubli",
         highlights: ["Chandramouleshwara Temple, Hubballi", "Unkal Lake", "Nrupatunga Betta"],
         bestTime: "Oct – Mar",
-        howToReach: "Nearest airport: Hubballi · Rail: Hubballi Junction / Dharwad"
+        howToReach: "Nearest airport: Hubballi · Rail: Hubballi Junction / Dharwad",
+        about: "Dharwad, twin city of Hubballi, is North Karnataka's cultural capital of music, letters and one very famous sweet. Its oldest monument is the Chandramouleshwara Temple at Unkal, a Chalukya-era Shiva temple some 900 years old, built around the 1080s with entrances on all four cardinal sides and a rare four-faced linga. The temple was never actually finished — yet its carved black-stone pillars still rank among Karnataka's finest. Afterwards, do what every local insists on: a GI-tagged Dharwad pedha from Line Bazaar.",
+        sources: ["https://en.wikipedia.org/wiki/Chandramauleshwara_Temple,_Unkal", "https://dharwad.nic.in/en/tourist-place/chandramouleshwara-temple/", "https://karnatakatourism.org/en/attractions/chandramouleshwara-temple-unkal/"],
+        gallery: [
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Hubli_unkal_sv.JPG?width=960", caption: "Unkal Lake" },
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Unkal1.jpg?width=960", caption: "Unkal Lake" },
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Unkal_lake.jpg?width=960", caption: "Unkal Lake" },
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/CSI_Hebich_Memorial_Church_Dharwad.jpg?width=960", caption: "Hebich Memorial Church, Dharwad" },
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/HDMC_Dharwad.jpg?width=960", caption: "HDMC Building, Dharwad" }
+        ]
     },
     {
         id: "gadag",
@@ -347,7 +405,17 @@ const districts = [
         map: "https://maps.google.com/?q=Lakkundi+Gadag",
         highlights: ["Trikuteshwara Temple, Gadag", "Lakkundi Temples & Stepwells", "Magadi Bird Sanctuary"],
         bestTime: "Oct – Mar",
-        howToReach: "Nearest airport: Hubballi (~60 km) · Rail: Gadag Junction"
+        howToReach: "Nearest airport: Hubballi (~60 km) · Rail: Gadag Junction",
+        about: "Gadag is an open-air museum of the Western Chalukyas, whose architects developed a whole new temple style here between the 10th and 12th centuries — polished, lathe-turned pillars and carved stone screens that later inspired the Hoysalas. In Gadag town, the Trikuteshwara complex honours three gods in one shrine, while the poet Kumaravyasa is said to have composed his celebrated Kannada Mahabharata in this district. Nearby Lakkundi packs more than fifty ancient temples and dozens of ornate stepwells into a single small village.",
+        sources: ["https://karnatakatourism.org/en/destinations/gadag/", "https://www.hiddenroutes.in/ka/gadag"],
+        gallery: [
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Gadag_Trikuteshwara_temple_complex_3.JPG?width=960", caption: "Trikuteshwara Temple, Gadag" },
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Ornate_pillars_in_the_Saraswati_temple_at_Gadag.jpg?width=960", caption: "Saraswati Temple, Gadag" },
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/11th_12th_century_Kumbhareshwara_temple,_Lakkundi,_Karnataka_India_-_01.jpg?width=960", caption: "Kumbhareshwara Temple, Lakkundi" },
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/11th_century_Brahma_Jinalaya_temple,_Lakkundi,_Karnataka_India_-_01.jpg?width=960", caption: "Brahma Jinalaya, Lakkundi" },
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/11th_12th_century_Manikeshwara_temple,_Lakkundi,_Karnataka_India_-_01.jpg?width=960", caption: "Manikeshwara Temple, Lakkundi" },
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Gadag_Trikuteshwara_temple_complex_4.JPG?width=960", caption: "Trikuteshwara Temple, Gadag" }
+        ]
     },
     {
         id: "hassan",
