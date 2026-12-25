@@ -843,6 +843,13 @@ const districts = [
         weatherPlace: "Hampi",
         weatherLatitude: 15.3350,
         weatherLongitude: 76.4600,
+        weatherAttractions: [
+            { id: "virupaksha", name: "Virupaksha Temple", latitude: 15.335376, longitude: 76.460001 },
+            { id: "vittala", name: "Vijaya Vittala Temple & Stone Chariot", latitude: 15.342488, longitude: 76.475469 },
+            { id: "lotus", name: "Lotus Mahal", latitude: 15.320280, longitude: 76.471400 },
+            { id: "elephant", name: "Elephant Stables", latitude: 15.320779, longitude: 76.472193 },
+            { id: "matanga", name: "Matanga Hill", latitude: 15.317000, longitude: 76.467000 }
+        ],
         region: "North Interior",
         category: "Heritage",
         image: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/76/Galigopuram_of_Virupaksha_Temple%2C_Hampi_%2803%29.jpg/960px-Galigopuram_of_Virupaksha_Temple%2C_Hampi_%2803%29.jpg",
