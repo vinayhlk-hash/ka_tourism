@@ -281,14 +281,14 @@ const districts = [
         "shortDesc": "A historic fortress city anchored by a massive granite monolith hill fort and the lush, mineral-rich Sandur valley.",
         "overview": "Ballari district is distinguished by the majestic Ballari Fort, constructed atop the 'Ballari Gudda'—a sprawling single-rock monolith.",
         "season": "October to February",
-        "timings": "Opening hours vary by site. Confirm current timings with the official temple, monument or site operator before visiting.",
-        "fee": "Entry fees vary by attraction and visitor category. Confirm current charges with the official ticketing authority before visiting.",
+        "timings": "Bellary Fort: open daily 6:00 AM–6:00 PM. The Upper Fort climb involves roughly 400 stone steps; start early or late in the day to avoid intense heat.",
+        "fee": "Bellary Fort: free entry for visitors, according to Karnataka Tourism. Carry water and wear shoes with grip; no separate ticket is listed.",
         "attractions": [
             "Ballari Fort Citadel",
             "Sandur Kumaraswamy Temple",
             "Mincheri Hill Viewpoint"
         ],
-        "reach": "Nearest Airport: Jindal Vijaynagar Airport (~40 km). Rail: Ballari Junction.",
+        "reach": "Ballari is about 310 km from Bengaluru and about 60 km from Hosapete. Ballari Junction has regular train connections from Bengaluru, Hyderabad and Hubballi. Jindal Vijayanagar Airport at Toranagallu is about 35 km away. The fort is within Ballari city; use a local auto or taxi for the entrance.",
         "food": "Jowar Rotti Meals, Uggani with Spicy Mirchi Bajji.",
         "map": "https://maps.google.com/?q=Ballari+Fort",
         "highlights": [
@@ -300,10 +300,11 @@ const districts = [
             "Kampli Fort — ~30 km from Ballari · buses & autos to Kampli"
         ],
         "bestTime": "Oct – Feb",
-        "howToReach": "Confirm current train schedules with Indian Railways, bus services with KSRTC, and airport routes with the relevant airport operator. Check the road route and last-mile transport for each attraction before departure.",
+        "howToReach": "Ballari is about 310 km from Bengaluru and about 60 km from Hosapete. Ballari Junction has regular train connections from Bengaluru, Hyderabad and Hubballi. Jindal Vijayanagar Airport at Toranagallu is about 35 km away. The fort is within Ballari city; use a local auto or taxi for the entrance.",
         "about": "Ballari is dominated by its fort, stacked in two tiers on Ballari Gudda, a sheer granite monolith rising out of the plains. The Upper Fort was built in the 16th century by Hanumappa Nayaka, a chieftain of the Vijayanagara Empire, and Hyder Ali added the Lower Fort in the late 18th century with the help of a French engineer. Local legend says Hyder Ali had that engineer hanged when he realised a neighbouring hill overlooked the new fort — a grave dated 1769 still stands at the east gate.",
         "sources": [
-            "https://karnatakatourism.org/en/destinations/ballari/"
+            "https://karnatakatourism.org/en/attractions/bellary-fort/",
+            "https://karnatakatourism.org/en/destinations/ballari-2/"
         ],
         "gallery": [
             {
@@ -538,7 +539,8 @@ const districts = [
                 "https://karnatakatourism.org/en/destinations/ballari/",
                 "https://karnatakatourism.org/en/destinations/"
             ]
-        }
+        },
+        "checkedOn": "2026-12-25"
     },
     {
         "id": "belagavi",
@@ -1371,14 +1373,14 @@ const districts = [
         "shortDesc": "Karnataka's northern crown, packed with medieval Islamic architecture, Bahmani forts, and Bidriware metal craft.",
         "overview": "Bidar served as the capital of the Bahmani Kingdom. The massive Bidar Fort complex features Rangeen Mahal and Solah Khamba Mosque.",
         "season": "October to March",
-        "timings": "Opening hours vary by site. Confirm current timings with the official temple, monument or site operator before visiting.",
-        "fee": "Entry fees vary by attraction and visitor category. Confirm current charges with the official ticketing authority before visiting.",
+        "timings": "Bidar Fort: 9:00 AM–6:00 PM; restoration or restricted-area closures may affect access. Plan the fort visit in daylight and check any on-site notices.",
+        "fee": "The current Karnataka Tourism Bidar Fort page does not publish an entry price. Confirm whether any ticket or guide charge applies at the fort entrance before visiting.",
         "attractions": [
             "Bidar Fort Complex",
             "Mahmud Gawan Madrasa",
             "Gurudwara Nanak Jhira Sahib"
         ],
-        "reach": "Airport: Bidar Airport / Kalaburagi Airport. Rail: Bidar Railway Station.",
+        "reach": "Bidar is about 690 km from Bengaluru by road and is connected by rail to Hyderabad, Bengaluru and Solapur. Hyderabad International Airport is about 120 km away. Bidar Railway Station is the local railhead; taxis and autos connect the fort, madrasa and Gurudwara within the city.",
         "food": "Naan Qalia, Bidri Mutton Biryani, Tahari.",
         "map": "https://maps.google.com/?q=Bidar+Fort",
         "highlights": [
@@ -1391,9 +1393,10 @@ const districts = [
             "Basavakalyan Fort — ~75 km from Bidar · KSRTC buses to Basavakalyan"
         ],
         "bestTime": "Oct – Mar",
-        "howToReach": "Confirm current train schedules with Indian Railways, bus services with KSRTC, and airport routes with the relevant airport operator. Check the road route and last-mile transport for each attraction before departure.",
+        "howToReach": "Bidar is about 690 km from Bengaluru by road and is connected by rail to Hyderabad, Bengaluru and Solapur. Hyderabad International Airport is about 120 km away. Bidar Railway Station is the local railhead; taxis and autos connect the fort, madrasa and Gurudwara within the city.",
         "about": "Bidar, on Karnataka's northern edge, became the capital of the Bahmani Sultanate in 1425, when Ahmad Shah I moved his court here from Gulbarga and rebuilt the great fort in laterite and basalt. Inside its triple moat stand palaces, the sixteen-pillared Solah Khamba Mosque and royal tombs, while the Persian-style Madrasa of Mahmud Gawan, founded in 1472, once held a library of some 3,000 manuscripts. Bidar also gave its name to Bidriware, the blackened metal craft inlaid with silver that carries a GI tag.",
         "sources": [
+            "https://karnatakatourism.org/en/attractions/bidar-fort/",
             "https://karnatakatourism.org/en/destinations/bidar/"
         ],
         "gallery": [
@@ -1635,7 +1638,8 @@ const districts = [
                 "https://karnatakatourism.org/en/destinations/bidar/",
                 "https://karnatakatourism.org/en/destinations/"
             ]
-        }
+        },
+        "checkedOn": "2026-12-25"
     },
     {
         "id": "chamarajanagar",
@@ -6359,14 +6363,14 @@ const districts = [
         "shortDesc": "The Silk City, surrounded by granite monoliths, vulture conservation sanctuaries, and folk art museums.",
         "overview": "Ramanagara is famous for silk markets, Ramadevara Betta Vulture Sanctuary, and as the filming site of 'Sholay'.",
         "season": "September to March",
-        "timings": "Opening hours vary by site. Confirm current timings with the official temple, monument or site operator before visiting.",
-        "fee": "Entry fees vary by attraction and visitor category. Confirm current charges with the official ticketing authority before visiting.",
+        "timings": "Ramadevara Betta / vulture sanctuary: sunrise to sunset. Access and trekking may be restricted for conservation or safety reasons; follow forest-department instructions and do not approach nesting cliffs.",
+        "fee": "The current Karnataka Tourism Ramadevara Betta pages do not state a fixed entry fee. Check at the forest checkpost for any visitor, parking or guide charge before starting the climb.",
         "attractions": [
             "Ramadevara Betta Vulture Sanctuary",
             "Janapada Loka Folk Museum",
             "Savandurga Monolith"
         ],
-        "reach": "Airport: Bengaluru (75 km). Highway: Bengaluru-Mysuru Expressway.",
+        "reach": "Ramadevara Betta is about 50–70 km from Bengaluru and about 10 km from Ramanagara town. Ramanagara Railway Station is the nearest practical railhead; NH275 connects the area with Bengaluru. Local autos and taxis can take visitors from town to the hill entrance.",
         "food": "Maddur Vada, Thatte Idli, Ragi Mudde.",
         "map": "https://maps.google.com/?q=Ramadevara+Betta",
         "highlights": [
@@ -6379,10 +6383,11 @@ const districts = [
             "Mekedatu & Sangama — ~55 km from Ramanagara · KSRTC buses via Kanakapura"
         ],
         "bestTime": "Sep – Mar",
-        "howToReach": "Confirm current train schedules with Indian Railways, bus services with KSRTC, and airport routes with the relevant airport operator. Check the road route and last-mile transport for each attraction before departure.",
+        "howToReach": "Ramadevara Betta is about 50–70 km from Bengaluru and about 10 km from Ramanagara town. Ramanagara Railway Station is the nearest practical railhead; NH275 connects the area with Bengaluru. Local autos and taxis can take visitors from town to the hill entrance.",
         "about": "Ramanagara is Bengaluru's adventure backyard — a landscape of giant granite boulders, silk farms and vulture cliffs at Ramadevara Betta. In 2012 the betta was declared a dedicated vulture sanctuary, India's only one, to protect the critically endangered long-billed vulture nesting on its ledges. Film lovers know these rocks better than anyone: Ramanagara's boulder fields played the bandit country of 'Ramgarh' in the 1975 classic Sholay. Nearby Savandurga, rising 1,226 metres, is counted among the largest monolith hills in Asia.",
         "sources": [
-            "https://karnatakatourism.org/en/destinations/ramanagara/"
+            "https://karnatakatourism.org/en/attractions/ramdevara-betta/",
+            "https://karnatakatourism.org/en/experiences/sri-ramadevarabetta-vulture-sanctuary/"
         ],
         "gallery": [
             {
@@ -6623,7 +6628,8 @@ const districts = [
                 "https://karnatakatourism.org/en/destinations/ramanagara/",
                 "https://karnatakatourism.org/en/destinations/"
             ]
-        }
+        },
+        "checkedOn": "2026-12-25"
     },
     {
         "id": "shivamogga",
@@ -6921,14 +6927,14 @@ const districts = [
         "shortDesc": "An industrial and educational city surrounded by sacred hill ranges, natural springs, and temples.",
         "overview": "Tumakuru is surrounded by Devarayanadurga hill station and Shivagange conical hill peak.",
         "season": "October to March",
-        "timings": "Opening hours vary by site. Confirm current timings with the official temple, monument or site operator before visiting.",
-        "fee": "Entry fees vary by attraction and visitor category. Confirm current charges with the official ticketing authority before visiting.",
+        "timings": "Devarayanadurga hill temples have separate darshan and ritual timings; the current Karnataka Tourism district page does not publish a single daily schedule. Visit in daylight, and confirm temple darshan hours locally before setting out.",
+        "fee": "The current Karnataka Tourism Devarayanadurga and Tumakuru pages do not publish a confirmed entry price for the hill-temple circuit. Check for any parking or local activity charge at the site; do not assume guided trekking is included.",
         "attractions": [
             "Devarayanadurga Hill Temples",
             "Shivagange Hill Peak",
             "Siddaganga Matha"
         ],
-        "reach": "Airport: Kempegowda Int'l Airport. Highway: NH-48.",
+        "reach": "Devarayanadurga is about 73 km from Bengaluru and 17–20 km from Tumakuru. Tumakuru Railway Station and bus stand are the practical public-transport hubs; regular buses and taxis serve Tumakuru, with a local taxi useful for the final hill section. Bengaluru Airport is about 83–90 km away.",
         "food": "Tumakuru Thatte Idli, Benne Dosa.",
         "map": "https://maps.google.com/?q=Devarayanadurga",
         "highlights": [
@@ -6941,10 +6947,12 @@ const districts = [
             "Pavagada Fort — ~85 km from Tumakuru · KSRTC buses to Pavagada"
         ],
         "bestTime": "Oct – Mar",
-        "howToReach": "Confirm current train schedules with Indian Railways, bus services with KSRTC, and airport routes with the relevant airport operator. Check the road route and last-mile transport for each attraction before departure.",
+        "howToReach": "Devarayanadurga is about 73 km from Bengaluru and 17–20 km from Tumakuru. Tumakuru Railway Station and bus stand are the practical public-transport hubs; regular buses and taxis serve Tumakuru, with a local taxi useful for the final hill section. Bengaluru Airport is about 83–90 km away.",
         "about": "Tumakuru is a pilgrim's district of sacred granite hills, anchored by Shivagange and the twin Narasimha temples of Devarayanadurga. Devarayanadurga — 'fort of the god' — got its present name after the Mysore ruler Chikka Devaraja Wodeyar captured the hill, and its summit temple still draws climbers up through the forest. Shivagange, a 1,368-metre peak revered as Dakshina Kashi, plays a trick of perspective: seen from the east it resembles a bull, from the west Ganesha, from the north a cobra and from the south a linga.",
         "sources": [
-            "https://karnatakatourism.org/en/destinations/tumakuru/"
+            "https://karnatakatourism.org/en/destinations/tumakuru/",
+            "https://karnatakatourism.org/en/destinations/devarayanadurga/",
+            "https://karnatakatourism.org/en/attractions/devarayanadurga-trek/"
         ],
         "gallery": [
             {
@@ -7185,7 +7193,8 @@ const districts = [
                 "https://karnatakatourism.org/en/destinations/tumakuru/",
                 "https://karnatakatourism.org/en/destinations/"
             ]
-        }
+        },
+        "checkedOn": "2026-12-25"
     },
     {
         "id": "udupi",
@@ -8174,15 +8183,15 @@ const districts = [
         "shortDesc": "The Deccan Sultanate capital famous for the world's second-largest dome and its acoustic Whispering Gallery.",
         "overview": "Vijayapura features Gol Gumbaz with its unsupported 44m dome and Whispering Gallery.",
         "season": "October to March",
-        "timings": "Opening hours vary by site. Confirm current timings with the official temple, monument or site operator before visiting.",
-        "fee": "Entry fees vary by attraction and visitor category. Confirm current charges with the official ticketing authority before visiting.",
+        "timings": "Gol Gumbaz and the main protected monuments generally close by 6:00 PM; an older Karnataka Tourism brochure lists Gol Gumbaz as 6:00 AM–5:30 PM. Confirm current ASI opening hours and last entry before visiting.",
+        "fee": "The current Karnataka Tourism Vijayapura destination page does not publish a confirmed Gol Gumbaz ticket price. Older Karnataka Tourism material lists ₹25 for Indian visitors and ₹300 for foreign visitors, but this is not current-verified; check the ASI ticket counter for today's price.",
         "attractions": [
             "Gol Gumbaz",
             "Ibrahim Rauza",
             "Jama Masjid",
             "Bara Kaman"
         ],
-        "reach": "Airport: Kalaburagi Airport. Rail: Vijayapura Station.",
+        "reach": "Vijayapura is about 530 km from Bengaluru by road via NH50/NH52. Vijayapura Railway Station connects with routes toward Mumbai and Hyderabad. Belagavi Airport is about 100 km away and Hubballi Airport about 220 km. Gol Gumbaz and Ibrahim Rauza are within the city; local autos and taxis are practical for the monument circuit.",
         "food": "Jolada Rotti Oota, Shenga Chutney, Badanekayi Yennegai.",
         "map": "https://maps.google.com/?q=Gol+Gumbaz+Bijapur",
         "highlights": [
@@ -8196,10 +8205,12 @@ const districts = [
             "Almatti Dam — ~50 km from Vijayapura · KSRTC buses to Almatti"
         ],
         "bestTime": "Oct – Mar",
-        "howToReach": "Confirm current train schedules with Indian Railways, bus services with KSRTC, and airport routes with the relevant airport operator. Check the road route and last-mile transport for each attraction before departure.",
+        "howToReach": "Vijayapura is about 530 km from Bengaluru by road via NH50/NH52. Vijayapura Railway Station connects with routes toward Mumbai and Hyderabad. Belagavi Airport is about 100 km away and Hubballi Airport about 220 km. Gol Gumbaz and Ibrahim Rauza are within the city; local autos and taxis are practical for the monument circuit.",
         "about": "Vijayapura, the old Bijapur, was a capital of the Adil Shahi sultanate and is crowned by the Gol Gumbaz, the tomb of Mohammed Adil Shah, completed in 1656. Its great dome spans about 44 metres across with no pillars beneath it — among the largest domes of the medieval world — carried on a ring of intersecting arches. Around its base runs the famous Whispering Gallery: whisper against the wall, and a friend at the far side hears you clearly across forty metres of air.",
         "sources": [
-            "https://karnatakatourism.org/en/destinations/vijayapura/"
+            "https://karnatakatourism.org/en/destinations/vijayapura/",
+            "https://karnatakatourism.org/en/blogs/places-to-see-in-vijayapura/",
+            "https://karnatakatourism.org/wp-content/uploads/2017/08/Karnataka.pdf"
         ],
         "gallery": [
             {
@@ -8446,7 +8457,8 @@ const districts = [
                 "https://karnatakatourism.org/en/destinations/vijayapura/",
                 "https://karnatakatourism.org/en/destinations/"
             ]
-        }
+        },
+        "checkedOn": "2026-12-25"
     },
     {
         "id": "yadgir",
