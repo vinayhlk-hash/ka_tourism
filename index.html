@@ -558,6 +558,21 @@
             margin: 0.5rem 0 1rem 1.25rem;
         }
 
+        .attraction-list a {
+            color: var(--accent-dark);
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .attraction-list a:hover { text-decoration: underline; }
+
+        .search-hint {
+            text-align: center;
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 0.85rem;
+            margin-top: 0.6rem;
+        }
+
         .empty-state {
             grid-column: 1 / -1;
             text-align: center;
@@ -606,6 +621,7 @@
         <div class="search-box">
             <input type="text" id="searchInput" placeholder="Search by district or spot..." oninput="renderCards()">
         </div>
+        <p class="search-hint">Try a place name too — e.g. Jog Falls</p>
     </div>
 
     <div class="container">
@@ -670,7 +686,8 @@
 
             const filtered = districts.filter(d => {
                 const matchesCat = activeCategory === 'all' || d.category === activeCategory;
-                const matchesSearch = d.name.toLowerCase().includes(query) || d.spot.toLowerCase().includes(query);
+                const matchesSearch = d.name.toLowerCase().includes(query) || d.spot.toLowerCase().includes(query) ||
+                    (d.highlights || d.attractions || []).some(h => h.split(' — ')[0].toLowerCase().includes(query));
                 return matchesCat && matchesSearch;
             });
 
@@ -745,9 +762,13 @@
             document.getElementById('modalSeason').textContent = item.bestTime || item.season;
             document.getElementById('modalTimings').textContent = item.timings;
             document.getElementById('modalFee').textContent = item.fee;
-            document.getElementById('modalAttractions').innerHTML = (item.highlights || item.attractions).map(attraction =>
-                `<li>${attraction}</li>`
-            ).join('');
+            const districtName = item.name.replace(/\s*\(.*?\)\s*/g, '').trim();
+            document.getElementById('modalAttractions').innerHTML = (item.highlights || item.attractions).map(attraction => {
+                const placeName = attraction.split(' — ')[0].trim();
+                const rest = attraction.slice(placeName.length);
+                const mapsUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(`${placeName}, ${districtName}, Karnataka`);
+                return `<li><a href="${mapsUrl}" target="_blank" rel="noopener">${placeName}</a>${rest}</li>`;
+            }).join('');
             document.getElementById('modalReach').textContent = item.howToReach || item.reach;
             document.getElementById('modalFood').textContent = item.food;
             document.getElementById('modalMapLink').href = item.map;
