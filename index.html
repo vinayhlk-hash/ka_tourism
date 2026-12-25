@@ -1761,8 +1761,7 @@
             '<a href="https://www.irctc.co.in/" target="_blank" rel="noopener noreferrer">Train availability and booking · IRCTC ↗</a>',
             '<a href="https://ksrtc.in/" target="_blank" rel="noopener noreferrer">Karnataka bus search and booking · KSRTC ↗</a>'
         ];
-        const districtLabel = (window.districts || []).find(item => item.howToReach === raw || item.reach === raw);
-        if (districtLabel && /bengaluru|bangalore/i.test((districtLabel.name || '') + ' ' + (districtLabel.spot || ''))) {
+        if (/bengaluru|bangalore/i.test(raw)) {
             providerLinks.push('<a href="https://mybmtc.karnataka.gov.in/" target="_blank" rel="noopener noreferrer">Bengaluru city buses · BMTC ↗</a>');
         }
         target.innerHTML = '<div class="destination-reach-options">' + reachCards + '</div>' +
