@@ -51,7 +51,7 @@ const districts = [
         bestTime: "Oct – Feb",
         howToReach: "✈️ Air: Jindal Vidyanagar Airport ~40 km\n🚆 Rail: Ballari Junction, in the city itself\n🚌 Bus: Frequent KSRTC buses from Bengaluru and Hosapete\n🚗 Road: ~310 km from Bengaluru (~7 hrs) via Chitradurga on the NH-48 corridor",
         about: "Ballari is dominated by its fort, stacked in two tiers on Ballari Gudda, a sheer granite monolith rising out of the plains. The Upper Fort was built in the 16th century by Hanumappa Nayaka, a chieftain of the Vijayanagara Empire, and Hyder Ali added the Lower Fort in the late 18th century with the help of a French engineer. Local legend says Hyder Ali had that engineer hanged when he realised a neighbouring hill overlooked the new fort — a grave dated 1769 still stands at the east gate.",
-        sources: ["https://karnatakatourism.org/en/destinations/ballari-2/","https://en.wikipedia.org/wiki/Bellary_Fort"],
+        sources: ["https://karnatakatourism.org/en/destinations/ballari-2/"],
         gallery: [
             { url: "https://commons.wikimedia.org/wiki/Special:FilePath/BELLARY_FORT_2.jpg?width=960", caption: "Ballari Fort" },
             { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Ballari-Fort-01.JPG?width=960", caption: "Ballari Fort" },
@@ -83,7 +83,7 @@ const districts = [
         bestTime: "Jul – Jan",
         howToReach: "✈️ Air: Belagavi Airport, ~10 km from the city\n🚆 Rail: Belagavi station, in the city itself\n🚌 Bus: NWKRTC/KSRTC buses from Bengaluru, Hubballi, Pune and Goa side\n🚗 Road: ~505 km from Bengaluru (~9–10 hrs) on NH-48; also ~5 hrs from Pune",
         about: "Belagavi, Karnataka's second capital, mixes Western Ghats greenery with the horseshoe-shaped Gokak Falls, where the Ghataprabha River pours over a sandstone cliff. The district's proudest chapter is Kittur, whose queen Rani Chennamma took up arms against the East India Company in 1824 after it refused to recognise her adopted heir. Her forces won the first battle and killed the Company's political agent — one of India's earliest armed revolts against the British, more than three decades before 1857.",
-        sources: ["https://karnatakatourism.org/en/destinations/belagavi/","https://kaunkab.com/en/lekh/kittur-rani-chennamma/","https://swaadhigam.com/upsc/personalities/rani-chennamma"],
+        sources: ["https://karnatakatourism.org/en/destinations/belagavi/"],
         gallery: [
             { url: "https://commons.wikimedia.org/wiki/Special:FilePath/A_scenic_view_of_Gokak_Falls.jpg?width=960", caption: "Gokak Falls" },
             { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Gokak_Falls.jpg?width=960", caption: "Gokak Falls" },
@@ -115,7 +115,7 @@ const districts = [
         bestTime: "Sep – Mar",
         howToReach: "✈️ Air: Kempegowda International Airport sits in this district at Devanahalli; ~40 km from Doddaballapura\n🚆 Rail: Doddaballapura and Devanahalli stations\n🚌 Bus: Frequent KSRTC buses from Bengaluru city\n🚗 Road: ~40 km from central Bengaluru (~1 hr) via NH-44 (airport road)",
         about: "Bengaluru Rural wraps around the capital with hill shrines, treks and one very storied fort at Devanahalli. The fort began as a mud stronghold raised in 1501 by the chieftain Malla Baire Gowda and was later rebuilt in stone under Hyder Ali of Mysore. Just outside its walls stands a small pillared memorial marking the birthplace of Tipu Sultan, the 'Tiger of Mysore', born here in 1751. Pilgrims, meanwhile, head to Ghati Subramanya, one of the region's most visited temples.",
-        sources: ["https://karnatakatourism.org/en/destinations/bengaluru-rural/","https://en.wikipedia.org/wiki/Devanahalli_Fort","https://bangalorerural.nic.in/en/tourist-place/devanahalli-fort-tippus-birth-place/"],
+        sources: ["https://karnatakatourism.org/en/destinations/bengaluru-rural/","https://bangalorerural.nic.in/en/tourist-place/devanahalli-fort-tippus-birth-place/"],
         gallery: [
             { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Devanahalli_Fort_11.jpg?width=960", caption: "Devanahalli Fort" },
             { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Devanahalli_Fort_Venugopalaswamy_temple_6849.jpg?width=960", caption: "Venugopalaswamy Temple, Devanahalli" },
@@ -147,7 +147,7 @@ const districts = [
         bestTime: "Oct – Feb",
         howToReach: "✈️ Air: Kempegowda International Airport ~35 km from the city centre (~1 hr; airport buses and cabs)\n🚆 Rail: KSR Bengaluru, Yesvantpur and other city stations; Namma Metro covers the city\n🚌 Bus: BMTC city buses plus KSRTC intercity buses from Majestic and satellite stands\n🚗 Road: NH-44, NH-48 and NH-75 all meet here; expect city traffic — the Metro is often faster across town",
         about: "Bengaluru, India's tech capital, began as a planned market town founded in 1537 by Kempe Gowda I, a chieftain of the Vijayanagara Empire, who ringed it with a mud fort and watchtowers. Layers of Mysore, British cantonment and IT-era history sit between green anchors like Lalbagh and Cubbon Park. Its grandest civic monument, the granite Vidhana Soudha, was completed in 1956 as the seat of the state legislature. Kempe Gowda's four watchtowers, built to mark the city's limits, now stand deep inside the sprawling metropolis.",
-        sources: ["https://karnatakatourism.org/en/destinations/bengaluru/","https://en.wikipedia.org/wiki/History_of_Bengaluru","https://www.incredibleindia.gov.in/content/incredible-india/en/destinations/karnataka/bengaluru.html"],
+        sources: ["https://karnatakatourism.org/en/destinations/bengaluru/","https://www.incredibleindia.gov.in/content/incredible-india/en/destinations/karnataka/bengaluru.html"],
         gallery: [
             { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Architecture_Bangalore_Palace_Building_Travel_(48186394957).jpg?width=960", caption: "Bengaluru Palace" },
             { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Bangalore_Mysore_Maharaja_Palace.jpg?width=960", caption: "Bengaluru Palace" },
@@ -179,7 +179,7 @@ const districts = [
         bestTime: "Oct – Mar",
         howToReach: "✈️ Air: Bidar Airport has only limited services — Hyderabad Airport (~150 km) is the reliable option\n🚆 Rail: Bidar station, in the town itself, with trains to Hyderabad and Bengaluru\n🚌 Bus: KSRTC buses from Hyderabad, Kalaburagi and Bengaluru\n🚗 Road: ~145 km from Hyderabad (~3 hrs); ~700 km from Bengaluru, so train or bus overnight is easier",
         about: "Bidar, on Karnataka's northern edge, became the capital of the Bahmani Sultanate in 1425, when Ahmad Shah I moved his court here from Gulbarga and rebuilt the great fort in laterite and basalt. Inside its triple moat stand palaces, the sixteen-pillared Solah Khamba Mosque and royal tombs, while the Persian-style Madrasa of Mahmud Gawan, founded in 1472, once held a library of some 3,000 manuscripts. Bidar also gave its name to Bidriware, the blackened metal craft inlaid with silver that carries a GI tag.",
-        sources: ["https://karnatakatourism.org/en/destinations/bidar/","https://en.wikipedia.org/wiki/Bahmani_Sultanate","https://iaspoint.com/bidar/"],
+        sources: ["https://karnatakatourism.org/en/destinations/bidar/"],
         gallery: [
             { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Bidar_Fort_Karnataka.jpg?width=960", caption: "Bidar Fort" },
             { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Bidar_-_Fort_(4278998017).jpg?width=960", caption: "Bidar Fort" },
@@ -211,7 +211,7 @@ const districts = [
         bestTime: "Oct – May",
         howToReach: "✈️ Air: Mysuru Airport ~70 km; Bengaluru (KIA) ~185 km\n🚆 Rail: Chamarajanagar station (terminus of the Mysuru line)\n🚌 Bus: Regular KSRTC buses from Mysuru and Bengaluru\n🚗 Road: ~175 km from Bengaluru (~4–5 hrs) via NH-948 through Kanakapura, or via Mysuru",
         about: "Chamarajanagar is Karnataka's wild southern frontier, where Bandipur's dry forests roll into the Nilgiri hills alongside the BR Hills and Male Mahadeshwara Hills. Bandipur began in 1931 as the Maharaja of Mysore's Venugopala Wildlife Park, a private hunting reserve, before becoming one of the first nine reserves chosen for Project Tiger in 1973. Today it forms part of the Nilgiri Biosphere Reserve, India's first, and shelters one of the largest wild populations of Asian elephants in South Asia.",
-        sources: ["https://karnatakatourism.org/en/destinations/chamarajanagar/","https://en.wikipedia.org/wiki/Bandipur_National_Park","https://bandipurtr.in/about"],
+        sources: ["https://karnatakatourism.org/en/destinations/chamarajanagar/"],
         gallery: [
             { url: "https://commons.wikimedia.org/wiki/Special:FilePath/2012-bandipur-moyar.jpg?width=960", caption: "Bandipur National Park" },
             { url: "https://commons.wikimedia.org/wiki/Special:FilePath/5W7A1077_(2).jpg?width=960", caption: "Bandipur National Park" },
@@ -243,7 +243,7 @@ const districts = [
         bestTime: "Sep – Mar",
         howToReach: "✈️ Air: Kempegowda International Airport ~40 km from Nandi Hills\n🚆 Rail: Chikkaballapur station; Nandi Hills is a short drive from there\n🚌 Bus: Frequent KSRTC buses from Bengaluru\n🚗 Road: ~60 km from Bengaluru (~1.5 hrs) via NH-44 — start early for Nandi Hills sunrise, parking fills fast",
         about: "Chikkaballapura is Bengaluru's sunrise district, famous for Nandi Hills and the dawn sea of clouds that forms below its summit. At the hill's foot stands the Bhoga Nandeeshwara Temple, among Karnataka's oldest temples, with inscriptions going back to about 806–810 CE and additions by five successive dynasties — Nolamba, Ganga, Chola, Hoysala and Vijayanagara. Unusually, its shrines map Shiva's whole life: childhood and youth in the village temples, his marriage in the wedding hall, and renunciation in the quiet hilltop shrine.",
-        sources: ["https://karnatakatourism.org/en/destinations/chikkaballapur/","https://www.vedicbharat.org/2016/02/bhoga-nandeeshwara-temple.html","https://www.karnataka.com/nandi-hills/bhoga-nandeeshwara-temple-nandi/"],
+        sources: ["https://karnatakatourism.org/en/destinations/chikkaballapur/"],
         gallery: [
             { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Cloud_over_Skandagiri_hills.jpg?width=960", caption: "Skandagiri" },
             { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Skandagiri.jpg?width=960", caption: "Skandagiri" },
@@ -275,7 +275,7 @@ const districts = [
         bestTime: "Sep – Mar",
         howToReach: "✈️ Air: Mangaluru Airport ~150 km; Bengaluru (KIA) ~280 km\n🚆 Rail: No station in town — Kadur (~40 km) and Birur are the nearest railheads\n🚌 Bus: Regular KSRTC buses from Bengaluru, Hassan and Mangaluru\n🚗 Road: ~245 km from Bengaluru (~5–6 hrs) via NH-75 through Hassan; ghat roads near the estates are slow and winding",
         about: "Chikkamagaluru is Karnataka's coffee country, a green highland crowned by Mullayanagiri, the state's highest peak, and laced with estates and waterfalls like Hebbe Falls. Local legend says coffee first came to India when the Sufi saint Baba Budan smuggled seven raw beans from Yemen in the 17th century and planted them on these very slopes — the range is still called Baba Budangiri after him. Whether or not the tale is exact, this district is where Indian coffee truly began.",
-        sources: ["https://karnatakatourism.org/en/destinations/chikkamagalur/","https://en.wikipedia.org/wiki/Baba_Budan","https://chikkamagaluru.nic.in/en/about-district/"],
+        sources: ["https://karnatakatourism.org/en/destinations/chikkamagalur/","https://chikkamagaluru.nic.in/en/about-district/"],
         gallery: [
             { url: "https://commons.wikimedia.org/wiki/Special:FilePath/A_scenery_from_bababudan_hill.jpg?width=960", caption: "Baba Budangiri" },
             { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Baba_Budangiri_(Galikere).jpg?width=960", caption: "Baba Budangiri" },
@@ -307,7 +307,7 @@ const districts = [
         bestTime: "Oct – Mar",
         howToReach: "✈️ Air: No airport nearby — Bengaluru (KIA) ~200 km\n🚆 Rail: Chitradurga station, in the town itself\n🚌 Bus: KSRTC buses on the Bengaluru–Hubballi route stop here frequently\n🚗 Road: ~200 km from Bengaluru (~4 hrs) on NH-48",
         about: "Chitradurga is built around Kallina Kote, the 'stone fort', a maze of granite boulders wrapped in seven concentric rings of wall. Successive rulers added to it over centuries, but the Nayaka chieftains expanded it most between the 15th and 18th centuries, until Hyder Ali captured it in 1779. Local legend tells of Onake Obavva, a soldier's wife who, armed only with a wooden pestle, silently felled enemy soldiers one by one as they squeezed through a crack in the rock — the crevice still bears her name.",
-        sources: ["https://karnatakatourism.org/en/destinations/chitradurga/","https://wiki-gateway.eudic.net/wikipedia_en/Chitradurga_fort.html","https://explorekarnataka.in/chitradurga-fort-guide/"],
+        sources: ["https://karnatakatourism.org/en/destinations/chitradurga/"],
         gallery: [
             { url: "https://commons.wikimedia.org/wiki/Special:FilePath/1_of_7_concentric_walled_layers_of_Chitradurga_fort.jpg?width=960", caption: "Chitradurga Fort" },
             { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Chitradurga_Fort,_Karnataka.jpg?width=960", caption: "Chitradurga Fort" },
@@ -339,7 +339,7 @@ const districts = [
         bestTime: "Oct – Mar",
         howToReach: "✈️ Air: Mangaluru International Airport, ~13 km from the city centre\n🚆 Rail: Mangaluru Central and Mangaluru Junction\n🚌 Bus: KSRTC and private buses from Bengaluru, plus local city buses\n🚗 Road: ~350 km from Bengaluru (~7–8 hrs) via NH-75 over the Shiradi Ghat; NH-66 runs along the coast",
         about: "Dakshina Kannada, headquartered at Mangaluru, is Tulunadu's coastal heartland of beaches, seafood and great pilgrimage towns like Dharmasthala and Kukke Subramanya. Dharmasthala's Manjunatha temple runs on an arrangement found almost nowhere else: the deity is Shiva, the priests are Vaishnava Brahmins, and hereditary administration rests with the Jain Heggade family, as it has for centuries. Temple tradition traces its founding to a Jain chieftain about 800 years ago, and its kitchen still feeds every pilgrim who arrives, free of charge.",
-        sources: ["https://karnatakatourism.org/en/destinations/dakshina-kannada/","https://www.edgepedia.org/dharmasthala-temple","https://www.devalayam.org/temple/dharmasthala-manjunatha/"],
+        sources: ["https://karnatakatourism.org/en/destinations/dakshina-kannada/"],
         gallery: [
             { url: "https://commons.wikimedia.org/wiki/Special:FilePath/PanamburRocks.jpg?width=960", caption: "Panambur Beach" },
             { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Panambur_Beach_(4530444301).jpg?width=960", caption: "Panambur Beach" },
@@ -371,7 +371,7 @@ const districts = [
         bestTime: "Oct – Mar",
         howToReach: "✈️ Air: Hubballi Airport ~145 km; Bengaluru (KIA) ~300 km\n🚆 Rail: Davanagere station, in the city itself\n🚌 Bus: Frequent KSRTC buses from Bengaluru and Hubballi\n🚗 Road: ~260 km from Bengaluru (~5 hrs) on NH-48",
         about: "Davanagere, in the heart of Karnataka, is famed across the state for benne dosa — crisp dosas flooded with white butter, a speciality local accounts trace back to 1928. Its heritage anchor stands 14 km away at Harihar, where the Harihareshwara Temple was built around 1223–24 CE by Polalva, a commander of the Hoysala king Vira Narasimha II. The temple's god is himself a merger: Harihara, one body that is half Vishnu and half Shiva, carved to settle which of the two was greater.",
-        sources: ["https://karnatakatourism.org/en/destinations/davanagere/","https://en.wikipedia.org/wiki/Harihareshwara_Temple","https://explorekarnataka.in/places-to-visit-in-davanagere/"],
+        sources: ["https://karnatakatourism.org/en/destinations/davanagere/"],
         gallery: [
             { url: "https://commons.wikimedia.org/wiki/Special:FilePath/HBPA_N_1107_Davanagere_Glass_House.jpg?width=960", caption: "Davanagere Glass House" },
             { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Large_open_mantapa_with_lathe_turned_pillars_in_the_Harihareshwara_Temple_at_Harihar.jpg?width=960", caption: "Harihareshwara Temple, Harihar" },
@@ -402,7 +402,7 @@ const districts = [
         bestTime: "Oct – Mar",
         howToReach: "✈️ Air: Hubballi Airport ~20 km from Dharwad\n🚆 Rail: Dharwad station in the city; Hubballi Junction (~20 km) has more trains\n🚌 Bus: Constant city and intercity buses between Hubballi and Dharwad\n🚗 Road: ~430 km from Bengaluru (~8 hrs) on NH-48",
         about: "Dharwad, twin city of Hubballi, is North Karnataka's cultural capital of music, letters and one very famous sweet. Its oldest monument is the Chandramouleshwara Temple at Unkal, a Chalukya-era Shiva temple some 900 years old, built around the 1080s with entrances on all four cardinal sides and a rare four-faced linga. The temple was never actually finished — yet its carved black-stone pillars still rank among Karnataka's finest. Afterwards, do what every local insists on: a GI-tagged Dharwad pedha from Line Bazaar.",
-        sources: ["https://karnatakatourism.org/en/destinations/dharwad/","https://en.wikipedia.org/wiki/Chandramauleshwara_Temple,_Unkal","https://dharwad.nic.in/en/tourist-place/chandramouleshwara-temple/","https://karnatakatourism.org/en/attractions/chandramouleshwara-temple-unkal/"],
+        sources: ["https://karnatakatourism.org/en/destinations/dharwad/","https://dharwad.nic.in/en/tourist-place/chandramouleshwara-temple/","https://karnatakatourism.org/en/attractions/chandramouleshwara-temple-unkal/"],
         gallery: [
             { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Hubli_unkal_sv.JPG?width=960", caption: "Unkal Lake" },
             { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Unkal1.jpg?width=960", caption: "Unkal Lake" },
@@ -433,7 +433,7 @@ const districts = [
         bestTime: "Oct – Mar",
         howToReach: "✈️ Air: Hubballi Airport ~60 km\n🚆 Rail: Gadag Junction, in the town itself\n🚌 Bus: NWKRTC buses from Hubballi and Bengaluru\n🚗 Road: ~380 km from Bengaluru (~7–8 hrs) via NH-48 to Hubballi, then towards Gadag",
         about: "Gadag is an open-air museum of the Western Chalukyas, whose architects developed a whole new temple style here between the 10th and 12th centuries — polished, lathe-turned pillars and carved stone screens that later inspired the Hoysalas. In Gadag town, the Trikuteshwara complex honours three gods in one shrine, while the poet Kumaravyasa is said to have composed his celebrated Kannada Mahabharata in this district. Nearby Lakkundi packs more than fifty ancient temples and dozens of ornate stepwells into a single small village.",
-        sources: ["https://karnatakatourism.org/en/destinations/gadag/", "https://www.hiddenroutes.in/ka/gadag"],
+        sources: ["https://karnatakatourism.org/en/destinations/gadag/"],
         gallery: [
             { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Gadag_Trikuteshwara_temple_complex_3.JPG?width=960", caption: "Trikuteshwara Temple, Gadag" },
             { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Ornate_pillars_in_the_Saraswati_temple_at_Gadag.jpg?width=960", caption: "Saraswati Temple, Gadag" },
@@ -465,7 +465,7 @@ const districts = [
         bestTime: "Oct – Mar",
         howToReach: "✈️ Air: No airport nearby — Bengaluru (KIA) ~185 km; Mangaluru ~170 km\n🚆 Rail: Hassan Junction, in the town itself\n🚌 Bus: Frequent KSRTC buses from Bengaluru, Mysuru and Mangaluru\n🚗 Road: ~185 km from Bengaluru (~4 hrs) via NH-75; Belur and Halebeedu are ~40 km onward",
         about: "Hassan is the heartland of the Hoysalas, whose soapstone temples reached a level of carving detail rarely matched anywhere in India. King Vishnuvardhana commissioned the Chennakeshava Temple at Belur in 1117 CE, and together with Halebeedu it was inscribed in 2023 as a UNESCO World Heritage Site, the 'Sacred Ensembles of the Hoysalas'. The district also holds Shravanabelagola, where the 57-foot Gommateshwara statue — carved from a single block of granite around 981 CE — is ritually bathed in milk and saffron once every twelve years.",
-        sources: ["https://karnatakatourism.org/en/destinations/hassan/","https://en.wikipedia.org/wiki/Chennakeshava_Temple,_Belur","https://en.wikipedia.org/wiki/Gommateshwara_statue"],
+        sources: ["https://karnatakatourism.org/en/destinations/hassan/"],
         gallery: [
             { url: "https://commons.wikimedia.org/wiki/Special:FilePath/BelurChennakeshavaTempel.jpg?width=960", caption: "Chennakeshava Temple, Belur" },
             { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Belur_Panorama.JPG?width=960", caption: "Chennakeshava Temple, Belur" },
@@ -497,7 +497,7 @@ const districts = [
         bestTime: "Oct – Mar",
         howToReach: "✈️ Air: Hubballi Airport ~80 km\n🚆 Rail: Haveri station, in the town itself\n🚌 Bus: KSRTC buses on the Bengaluru–Hubballi route\n🚗 Road: ~335 km from Bengaluru (~6–7 hrs) on NH-48",
         about: "Haveri is a quiet temple district on the Bengaluru–Hubballi highway, known for Western Chalukya shrines, peacocks at Bankapura and the fiery Byadgi chilli. Its finest monument, the Siddhesvara Temple, was first consecrated in the late 11th century — inscriptions at the site are dated 1087 and 1108 CE — and is built of carved soapstone in the ornate Chalukya style. Look closely: unlike almost every other temple of its era, this one faces west, away from the rising sun, and nobody knows exactly why.",
-        sources: ["https://karnatakatourism.org/en/destinations/haveri/","https://en.wikipedia.org/wiki/Siddhesvara_Temple","https://www.devalayam.org/temple/siddhesvara-haveri/"],
+        sources: ["https://karnatakatourism.org/en/destinations/haveri/"],
         gallery: [
             { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Ornate_porch_entrance_in_Nagaresvara_Temple_at_Bankapura.jpg?width=960", caption: "Nagaresvara Temple, Bankapura" },
             { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Open_mantapa_facing_sanctum_in_the_Siddhesvara_temple_at_Haveri.jpg?width=960", caption: "Siddhesvara Temple, Haveri" },
@@ -529,7 +529,7 @@ const districts = [
         bestTime: "Oct – Mar",
         howToReach: "✈️ Air: Kalaburagi Airport, ~12 km from the city (limited flights)\n🚆 Rail: Kalaburagi Junction, in the city itself, on the Mumbai–Chennai line\n🚌 Bus: KSRTC buses from Bengaluru, Hyderabad and Solapur\n🚗 Road: ~575 km from Bengaluru (~11 hrs); Hyderabad ~230 km — most visitors come by train",
         about: "Kalaburagi, the old Gulbarga, was the first capital of the Bahmani Sultanate, founded here in 1347 when Ala-ud-Din Bahman Shah broke away from Delhi to create the Deccan's first independent Muslim kingdom. Inside the great moated fort stands the Jama Masjid of 1367, modelled on the mosque of Córdoba and unlike almost any other in India — it has no open courtyard at all, its prayer hall roofed over by dozens of small domes. The city later became a Sufi centre around the dargah of Bande Nawaz.",
-        sources: ["https://karnatakatourism.org/en/destinations/kalaburagi/","https://dakhni.org/cities/gulbarga/","https://www.karnatakatouristplaces.com/destinations/gulbarga-kalaburagi"],
+        sources: ["https://karnatakatourism.org/en/destinations/kalaburagi/"],
         gallery: [
             { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Arches%40Jama_Masjid.jpg?width=960", caption: "Jama Masjid, Gulbarga Fort" },
             { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Balahisar_bastion_for_cannon_located_center_of_the_fort.jpg?width=960", caption: "Gulbarga Fort" },
@@ -560,7 +560,7 @@ const districts = [
         bestTime: "Oct – Mar",
         howToReach: "✈️ Air: No airport in the district — Kannur ~110 km or Mysuru ~120 km from Madikeri\n🚆 Rail: No rail in Kodagu — Mysuru is the practical railhead, then road up the ghats\n🚌 Bus: KSRTC buses from Bengaluru and Mysuru to Madikeri and Kushalnagar\n🚗 Road: ~265 km from Bengaluru (~6–7 hrs) via NH-275 through Mysuru and Kushalnagar; estate roads are narrow",
         about: "Kodagu, better known as Coorg, is a misty Western Ghats district of coffee estates, waterfalls and the proud Kodava culture, ruled for over two centuries by the Haleri dynasty. At Talakaveri, high on the Brahmagiri hills at 1,276 metres, a small sacred tank marks the traditional source of the river Kaveri, one of South India's holiest rivers. In Madikeri, the garden called Raja's Seat earned its name honestly — Coorg's kings came here simply to sit and watch the sun go down over the valleys.",
-        sources: ["https://karnatakatourism.org/en/destinations/coorg/","https://en.wikipedia.org/wiki/Talakaveri","https://karnatakatourism.org/en/destinations/tala-kaveri/"],
+        sources: ["https://karnatakatourism.org/en/destinations/coorg/","https://karnatakatourism.org/en/destinations/tala-kaveri/"],
         gallery: [
             { url: "https://commons.wikimedia.org/wiki/Special:FilePath/A_hanging_bridge_constructed_to_enjoy_the_view_of_Abbey_Falls,_Madikeri_(Panorama).jpg?width=960", caption: "Abbey Falls" },
             { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Raja%27s_Seat_View_Point.jpg?width=960", caption: "Raja's Seat, Madikeri" },
@@ -592,7 +592,7 @@ const districts = [
         bestTime: "Sep – Mar",
         howToReach: "✈️ Air: Bengaluru (KIA) ~85 km from Kolar town\n🚆 Rail: Kolar station, in the town itself\n🚌 Bus: Frequent KSRTC buses from Bengaluru\n🚗 Road: ~70 km from Bengaluru (~1.5–2 hrs) via NH-75 (Chennai highway)",
         about: "Kolar is the 'Land of Gold', home to the Kolar Gold Fields, which produced some 800 tonnes of gold between 1880 and 2001 and in some years accounted for almost all of India's output. The Champion Reef mine was worked to more than 3.2 kilometres below the surface — among the deepest mine workings on Earth — before closing in 2001. Above ground, the district turns devotional: at Kotilingeshwara, devotees have installed millions of Shiva lingas in a single temple courtyard, and the count keeps rising.",
-        sources: ["https://karnatakatourism.org/en/destinations/kolar/","https://www.edgepedia.org/kolar-gold-fields","https://korhogominerals.com/kolar-gold-fields-india-gold/"],
+        sources: ["https://karnatakatourism.org/en/destinations/kolar/"],
         gallery: [
             { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Kotilingeshwara.JPG?width=960", caption: "Kotilingeshwara Temple" },
             { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Kalyana_Mantapa_(hall)_in_Someshvara_temple_at_Kolar.JPG?width=960", caption: "Someshwara Temple, Kolar" },
@@ -624,7 +624,7 @@ const districts = [
         bestTime: "Oct – Mar",
         howToReach: "✈️ Air: Jindal Vidyanagar Airport ~85 km; Hubballi ~130 km\n🚆 Rail: Koppal station, in the town itself; Hosapete Junction is ~35 km\n🚌 Bus: KSRTC buses from Hosapete, Hubballi and Bengaluru\n🚗 Road: ~380 km from Bengaluru (~8 hrs) via NH-48 and the Hosapete road (NH-67 side)",
         about: "Koppal, across the Tungabhadra from Hampi, guards the older, quieter half of the Vijayanagara story. At Itagi stands the Mahadeva Temple, built in 1112 CE under the Western Chalukya emperor Vikramaditya VI — an inscription in the temple itself proudly calls it the 'Emperor among Temples', and its mirror-polished pillars justify the boast. Down by the river, Anegundi is identified in the Ramayana tradition as part of Kishkindha, the monkey kingdom, and Anjanadri Hill is revered as the birthplace of Hanuman.",
-        sources: ["https://karnatakatourism.org/en/destinations/koppal/","https://structurae.net/en/structures/mahadeva-temple","https://www.hiddenroutes.in/ka/koppal"],
+        sources: ["https://karnatakatourism.org/en/destinations/koppal/"],
         gallery: [
             { url: "https://commons.wikimedia.org/wiki/Special:FilePath/A_temple_to_the_West_of_Pampa_Sarovar.jpg?width=960", caption: "Pampa Sarovar, Anegundi" },
             { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Gagan_Mahal_palace,_Anegundi.jpg?width=960", caption: "Gagan Mahal, Anegundi" },
@@ -656,7 +656,7 @@ const districts = [
         bestTime: "Sep – Mar",
         howToReach: "✈️ Air: Mysuru Airport ~50 km\n🚆 Rail: Mandya station, on the Bengaluru–Mysuru line\n🚌 Bus: Very frequent KSRTC buses from Bengaluru and Mysuru\n🚗 Road: ~100 km from Bengaluru (~2.5 hrs) via the NH-275 Bengaluru–Mysuru expressway",
         about: "Mandya, Karnataka's sugar country, holds one of history's most dramatic island fortresses: Srirangapatna, ringed by the Kaveri river. It was the capital from which Tipu Sultan, the 'Tiger of Mysore', defied the British, and here he was killed on 4 May 1799 when the fort fell in the Fourth Anglo-Mysore War — a turning point in India's colonial history. The same district softens the story with the terraced Brindavan Gardens below the KRS dam and the pelican-filled islets of Ranganathittu Bird Sanctuary.",
-        sources: ["https://karnatakatourism.org/en/destinations/mandya/","https://en.wikipedia.org/wiki/Tippu_Sultan","https://en.wikipedia.org/wiki/Battle_of_Seringapatam"],
+        sources: ["https://karnatakatourism.org/en/destinations/mandya/"],
         gallery: [
             { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Boats_Pelicans_Islands_Kaveri_Ranganathittu_Jan24_A7C_09122.jpg?width=960", caption: "Ranganathittu Bird Sanctuary" },
             { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Crocodile_Gaping.jpg?width=960", caption: "Ranganathittu Bird Sanctuary" },
@@ -688,7 +688,7 @@ const districts = [
         bestTime: "Oct – Mar",
         howToReach: "✈️ Air: Mysuru Airport, ~12 km from the city (limited flights); Bengaluru (KIA) ~185 km\n🚆 Rail: Mysuru Junction, in the city itself\n🚌 Bus: Very frequent KSRTC buses from Bengaluru\n🚗 Road: ~145 km from Bengaluru (~3 hrs) via the NH-275 expressway",
         about: "Mysuru is Karnataka's cultural capital, the royal city of the Wodeyar dynasty, whose seat is the glittering Amba Vilas — the Mysore Palace. The present palace was commissioned in 1897 after a fire destroyed the old wooden palace during a royal wedding, and British architect Henry Irwin's Indo-Saracenic masterpiece of domes, arches and stained glass was completed in 1912. Every Sunday evening and through the Dasara festival, the palace is outlined by nearly 100,000 light bulbs — a sight travellers plan whole trips around.",
-        sources: ["https://karnatakatourism.org/en/destinations/mysuru/","https://en.wikipedia.org/wiki/Mysore_Palace","https://karnatakatourism.org/en/attractions/mysuru-palace/"],
+        sources: ["https://karnatakatourism.org/en/destinations/mysuru/","https://karnatakatourism.org/en/attractions/mysuru-palace/"],
         gallery: [
             { url: "https://commons.wikimedia.org/wiki/Special:FilePath/A_Courtyard_of_Amba_Vilas_Palace_(Mysuru_Palace),_during_day.jpg?width=960", caption: "Mysore Palace" },
             { url: "https://commons.wikimedia.org/wiki/Special:FilePath/A_very_well_lit_Durbar_Hall_(ceremonial_meeting_hall_of_the_royal_court)_of_Amba_Vilas_Palace_(Mysuru_Palace),_during_day.jpg?width=960", caption: "Mysore Palace" },
@@ -720,7 +720,7 @@ const districts = [
         bestTime: "Oct – Mar",
         howToReach: "✈️ Air: No airport nearby — Hyderabad Airport ~190 km; Kalaburagi ~165 km\n🚆 Rail: Raichur Junction, in the city itself, on the Mumbai–Chennai line\n🚌 Bus: KSRTC buses from Bengaluru, Hyderabad and Kalaburagi\n🚗 Road: ~410 km from Bengaluru (~9 hrs) via NH-44 towards Hyderabad, then to Raichur",
         about: "Raichur sits in the doab, the fertile wedge between the Krishna and Tungabhadra rivers, and empires fought over it for centuries. An inscription records that its granite fort was built in 1294, in the Kakatiya era, and control of the fortress swung repeatedly between Vijayanagara and the Bahmani Sultanate and its successors. Its most famous day came in 1520, when the Vijayanagara emperor Krishnadevaraya defeated Ismail Adil Shah of Bijapur in the great Battle of Raichur, fought on the plains below the walls.",
-        sources: ["https://karnatakatourism.org/en/destinations/raichur/","https://dakhni.org/cities/raichur/","https://En.Wikisource.org/wiki/Historic_Landmarks_of_the_Deccan/Chapter_6"],
+        sources: ["https://karnatakatourism.org/en/destinations/raichur/"],
         gallery: [
             { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Lake_Aam_Talab,_Raichur.jpg?width=960", caption: "Aam Talab, Raichur" },
             { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Mudgal_fort_2.jpg?width=960", caption: "Mudgal Fort" },
@@ -752,7 +752,7 @@ const districts = [
         bestTime: "Sep – Mar",
         howToReach: "✈️ Air: Bengaluru (KIA) ~95 km (across the city)\n🚆 Rail: Ramanagara station, on the Bengaluru–Mysuru line\n🚌 Bus: Frequent KSRTC buses from Bengaluru and Mysuru\n🚗 Road: ~50 km from Bengaluru (~1.5 hrs) via NH-275 (Mysuru road)",
         about: "Ramanagara is Bengaluru's adventure backyard — a landscape of giant granite boulders, silk farms and vulture cliffs at Ramadevara Betta. In 2012 the betta was declared a dedicated vulture sanctuary, India's only one, to protect the critically endangered long-billed vulture nesting on its ledges. Film lovers know these rocks better than anyone: Ramanagara's boulder fields played the bandit country of 'Ramgarh' in the 1975 classic Sholay. Nearby Savandurga, rising 1,226 metres, is counted among the largest monolith hills in Asia.",
-        sources: ["https://karnatakatourism.org/en/destinations/ramanagara/","https://www.hiddenroutes.in/ka/ramanagara","https://www.karnatakatouristplaces.com/destinations/savandurga-trek"],
+        sources: ["https://karnatakatourism.org/en/destinations/ramanagara/"],
         gallery: [
             { url: "https://commons.wikimedia.org/wiki/Special:FilePath/A_stone_sculpture_of_god_Vishnu_in_reclining_posture_on_display_in_Janapada_Loka_(Folk_art_museum).jpg?width=960", caption: "Janapada Loka" },
             { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Amphitheater_in_the_Janapada_Loka_(Folk_art_museum).jpg?width=960", caption: "Janapada Loka" },
@@ -784,7 +784,7 @@ const districts = [
         bestTime: "Jul – Dec",
         howToReach: "✈️ Air: Shivamogga Airport (limited flights); Mangaluru ~200 km and Hubballi ~190 km are alternatives\n🚆 Rail: Shivamogga Town station, in the city itself\n🚌 Bus: Frequent KSRTC buses from Bengaluru and Mangaluru\n🚗 Road: ~275 km from Bengaluru (~6 hrs) via NH-69 through Tumakuru and Arsikere; Jog Falls is ~100 km onward",
         about: "Shivamogga is the gateway to the Malnad, Karnataka's rain-drenched hill country, and home to its most spectacular waterfall. At Jog Falls, the Sharavati River throws itself 253 metres off a cliff in a single unbroken drop — among the tallest plunge waterfalls in India — splitting into four named cascades: Raja, Rani, Roarer and Rocket. The district's other extreme is Agumbe, a rainforest village famous for some of the heaviest monsoon rainfall in the country and for its sunset views over the Ghats.",
-        sources: ["https://karnatakatourism.org/en/destinations/shivamogga/","https://en.wikipedia.org/wiki/Jog_Falls","https://www.edgepedia.org/jog-falls"],
+        sources: ["https://karnatakatourism.org/en/destinations/shivamogga/"],
         gallery: [
             { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Jog_Falls_05092016.jpg?width=960", caption: "Jog Falls" },
             { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Jog_Roarer.JPG?width=960", caption: "Jog Falls" },
@@ -816,7 +816,7 @@ const districts = [
         bestTime: "Oct – Mar",
         howToReach: "✈️ Air: Bengaluru (KIA) ~95 km\n🚆 Rail: Tumakuru station, in the city itself\n🚌 Bus: Very frequent KSRTC buses from Bengaluru\n🚗 Road: ~70 km from Bengaluru (~1.5–2 hrs) on NH-48",
         about: "Tumakuru is a pilgrim's district of sacred granite hills, anchored by Shivagange and the twin Narasimha temples of Devarayanadurga. Devarayanadurga — 'fort of the god' — got its present name after the Mysore ruler Chikka Devaraja Wodeyar captured the hill, and its summit temple still draws climbers up through the forest. Shivagange, a 1,368-metre peak revered as Dakshina Kashi, plays a trick of perspective: seen from the east it resembles a bull, from the west Ganesha, from the north a cobra and from the south a linga.",
-        sources: ["https://karnatakatourism.org/en/destinations/tumakuru/","https://en.wikipedia.org/wiki/Shivagange","https://karnatakatourism.org/en/attractions/devarayanadurga-trek/"],
+        sources: ["https://karnatakatourism.org/en/destinations/tumakuru/","https://karnatakatourism.org/en/attractions/devarayanadurga-trek/"],
         gallery: [
             { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Yoga_Narasimha_Temple_Devarayanadurga.JPG?width=960", caption: "Yoga Narasimha Temple, Devarayanadurga" },
             { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Shivaganga.JPG?width=960", caption: "Shivagange" },
@@ -848,7 +848,7 @@ const districts = [
         bestTime: "Oct – Mar",
         howToReach: "✈️ Air: Mangaluru Airport ~60 km\n🚆 Rail: Udupi station (Konkan Railway), in the town itself\n🚌 Bus: Frequent buses from Mangaluru and Bengaluru, plus local coastal buses\n🚗 Road: ~405 km from Bengaluru (~8–9 hrs) via NH-75 and NH-66; NH-66 runs the length of the coast",
         about: "Udupi is a temple-and-beach town built around the centuries-old Sri Krishna Matha, with the beaches of Malpe and Kapu on its doorstep. A short boat ride out lies its strangest sight: St Mary's Islands, where the rock itself froze into neat hexagonal columns. Geologists say this columnar lava formed around 88 million years ago, when Madagascar tore away from India — and in 1498 Vasco da Gama is recorded to have landed here, planting a cross and naming the island for St Mary on his way to Calicut.",
-        sources: ["https://karnatakatourism.org/en/destinations/udupi/","https://en.wikipedia.org/wiki/St._Mary%27s_Islands"],
+        sources: ["https://karnatakatourism.org/en/destinations/udupi/"],
         gallery: [
             { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Decorated_chariot,_Udupi,_India.jpg?width=960", caption: "Sri Krishna Matha, Udupi" },
             { url: "https://commons.wikimedia.org/wiki/Special:FilePath/KANAKANA_KINDI(_WINDOW).JPG?width=960", caption: "Kanakana Kindi, Sri Krishna Matha" },
@@ -880,7 +880,7 @@ const districts = [
         bestTime: "Oct – Mar",
         howToReach: "✈️ Air: Goa Dabolim ~110 km from Karwar; Hubballi ~75 km from Dandeli — this district is spread out\n🚆 Rail: Konkan Railway stations at Karwar, Gokarna Road, Kumta and Bhatkal (for Murudeshwar)\n🚌 Bus: NWKRTC/KSRTC buses along the coast and from Hubballi\n🚗 Road: NH-66 runs along the coast; Karwar is ~520 km from Bengaluru (~10–11 hrs) via Hubballi",
         about: "Uttara Kannada is Karnataka's long green coastline, running from the temple beaches of Gokarna to the river forests of Dandeli. At Murudeshwar, a temple town wrapped on three sides by the Arabian Sea, a seated Shiva rises 123 feet above Kanduka Hill beside a twenty-storey gopuram — among the tallest Shiva statues in the world, positioned to catch the first and last light of the day. Inland, the mood flips to white water: the Kali River at Dandeli is South India's best-known rafting run.",
-        sources: ["https://karnatakatourism.org/en/destinations/uttara-kannada/","https://en.m.wikipedia.org/wiki/Murdeshwar","https://indiago.app/en/murudeshwar/history/"],
+        sources: ["https://karnatakatourism.org/en/destinations/uttara-kannada/"],
         gallery: [
             { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Om_Beach_Gokarna_(233946249).jpeg?width=960", caption: "Om Beach, Gokarna" },
             { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Gokarna.JPG?width=960", caption: "Gokarna" },
@@ -912,7 +912,7 @@ const districts = [
         bestTime: "October to March (Karnataka Tourism).",
         howToReach: "🚆 Rail: Hosapete Junction is the nearest major railway gateway, around 13 km from Hampi according to Karnataka Tourism. Confirm train schedules with Indian Railways.\n🚌 Bus / road: Continue from Hosapete by bus, taxi or auto-rickshaw; check current KSRTC services and local availability.\n✈️ Air: Check current airport routes and operations before booking; do not assume a flight is operating.",
         about: "Hampi preserves the remains of the Vijayanagara capital, developed from the 14th to 16th centuries beside the Tungabhadra River. The archaeological landscape includes sacred and royal precincts, temples, gateways, water structures and defensive works. UNESCO recognises the Group of Monuments at Hampi as a World Heritage property. Treat the site as a spread-out landscape and follow protected-area access rules.",
-        sources: ["https://karnatakatourism.org/en/destinations/vijayanagara/","https://karnatakatourism.org/en/destinations/hampi/","https://karnatakatourism.org/en/attractions/virupaksha-temple/","https://karnatakatourism.org/en/attractions/stone-chariot/","https://karnatakatourism.org/en/attractions/lotus-mahal/","https://asi.gov.in/pages/WorldHeritageHampi","https://whc.unesco.org/en/list/241/","https://swr.indianrailways.gov.in/","https://karnatakatourism.org/en/destinations/anegundi/"],
+        sources: ["https://karnatakatourism.org/en/destinations/vijayanagara/","https://karnatakatourism.org/en/destinations/hampi/","https://karnatakatourism.org/en/attractions/virupaksha-temple/","https://karnatakatourism.org/en/attractions/stone-chariot/","https://karnatakatourism.org/en/attractions/lotus-mahal/","https://asi.gov.in/pages/WorldHeritageHampi","https://whc.unesco.org/en/list/241/","https://karnatakatourism.org/en/destinations/anegundi/"],
         travelGuide: {
             intro: "Hampi is a large archaeological landscape, not a compact monument cluster. Plan by zone rather than trying to cross the site repeatedly. Three days gives most visitors time for the sacred centre, royal centre and Vittala riverside landscape; add time for Anegundi and the wider region.",
             zones: [
@@ -924,7 +924,8 @@ const districts = [
             itinerary: [
                 { day: "Day 1", title: "Sacred Centre & boulder viewpoints", duration: "Full day · walking-focused", stops: ["Virupaksha Temple and Hampi Bazaar", "Hemakuta Hill and Sasivekalu Ganesha", "Kadalekalu Ganesha", "Lakshmi Narasimha and Badavilinga", "Achyutaraya Temple / Courtesan’s Street", "Matanga Hill or Hemakuta for sunset"], note: "Start early. Temple worship hours differ from monument hours. Matanga Hill involves a steep, uneven climb; choose Hemakuta for a gentler viewpoint." },
                 { day: "Day 2", title: "Royal Centre & Kamalapura", duration: "Full day · short vehicle hops plus walking", stops: ["Queen’s Bath", "Royal Enclosure and Mahanavami Dibba", "Stepped Tank and public water structures", "Hazara Rama Temple", "Lotus Mahal", "Elephant Stables"], note: "Group the royal compounds together. Respect barriers and do not climb or touch fragile structures. Check the museum’s current opening day and hours before including it." },
-                { day: "Day 3", title: "Vittala Temple & Tungabhadra landscape", duration: "Full day · allow extra time for access and walking", stops: ["Vijaya Vittala Temple complex", "Stone Chariot and Kalyana Mandapa", "King’s Balance and riverside remains", "Optional Anegundi / Anjanadri Hill"], note: "Use the official visitor access and follow on-site instructions for the last-mile approach. If visiting Anegundi, verify the river crossing or use the road route; do not assume a boat is operating." }
+                { day: "Day 3", title: "Vittala Temple & Tungabhadra landscape", duration: "Full day · allow extra time for access and walking", stops: ["Vijaya Vittala Temple complex", "Stone Chariot and Kalyana Mandapa", "King’s Balance and riverside remains", "Optional Anegundi / Anjanadri Hill"], note: "Use the official visitor access and follow on-site instructions for the last-mile approach. If visiting Anegundi, verify the river crossing or use the road route; do not assume a boat is operating." },
+                { day: "Day 4", title: "Anegundi and the north-bank landscape", duration: "Full day · verify crossing and road access", stops: ["Anegundi village", "Anjanadri Hill", "Pampa Sarovar", "Gagan Mahal"], note: "Check river crossing availability locally before setting out; use the road route as a fallback. Anjanadri Hill has a substantial stair climb." }
             ],
             practical: [
                 { title: "Getting there", detail: "Hosapete (Hospet) Junction is the main rail gateway, around 13 km from Hampi village. From Hosapete, continue by KSRTC/local bus, taxi or auto. The nearest commercial flight options and road journey times should be checked against your origin before booking." },
@@ -973,7 +974,7 @@ const districts = [
         bestTime: "Oct – Mar",
         howToReach: "✈️ Air: No airport nearby — Kalaburagi and Hubballi are both ~200 km\n🚆 Rail: Vijayapura station, in the city itself, with overnight trains from Bengaluru\n🚌 Bus: KSRTC buses from Bengaluru, Hubballi and Solapur\n🚗 Road: ~530 km from Bengaluru (~10–11 hrs) via NH-48 to Hubballi, then NH-52; most visitors take the overnight train",
         about: "Vijayapura, the old Bijapur, was a capital of the Adil Shahi sultanate and is crowned by the Gol Gumbaz, the tomb of Mohammed Adil Shah, completed in 1656. Its great dome spans about 44 metres across with no pillars beneath it — among the largest domes of the medieval world — carried on a ring of intersecting arches. Around its base runs the famous Whispering Gallery: whisper against the wall, and a friend at the far side hears you clearly across forty metres of air.",
-        sources: ["https://karnatakatourism.org/en/destinations/vijayapura/","https://en.wikipedia.org/wiki/Gol_Gumbaz"],
+        sources: ["https://karnatakatourism.org/en/destinations/vijayapura/"],
         gallery: [
             { url: "https://commons.wikimedia.org/wiki/Special:FilePath/A_partial_view_of_the_huge_Gol_Gumbaz_and_one_of_the_four_dome-capped_octagonal_tower_seven_stories_high_with_a_staircase_inside._Vijayapura_(Bijapur),_Karnataka.jpg?width=960", caption: "Gol Gumbaz" },
             { url: "https://commons.wikimedia.org/wiki/Special:FilePath/A_view_of_Gol_Gumbaz_from_Entry_gate.jpg?width=960", caption: "Gol Gumbaz" },
@@ -1005,7 +1006,7 @@ const districts = [
         bestTime: "Oct – Mar",
         howToReach: "✈️ Air: Kalaburagi Airport ~80 km; Hyderabad ~200 km\n🚆 Rail: Yadgir station, in the town itself, on the Mumbai–Chennai line\n🚌 Bus: KSRTC buses from Kalaburagi, Raichur and Bengaluru\n🚗 Road: ~490 km from Bengaluru (~10 hrs) via NH-44 side; Hyderabad ~185 km — train is the easiest option",
         about: "Yadgir, one of Karnataka's youngest districts, is old in everything that matters: its fort is believed to have been founded under the Western Chalukyas and was later held by the Yadavas, the Bahmanis, the Adil Shahis and the Nizams in turn. The fortress crowns a single 100-metre granite monolith, and inscriptions inside it reach back to the 10th–11th centuries. Near Shahapur, four low hills line up so precisely that, seen from the highway, they form the unmistakable silhouette of a sleeping Buddha.",
-        sources: ["https://karnatakatourism.org/en/destinations/yadgiri/","https://en.wikipedia.org/wiki/Yadgir_Fort","https://censusindia.gov.in/nada/index.php/catalog/641/download/2212/DH_2011_2926_PART_B_DCHB_YADGIR.pdf"],
+        sources: ["https://karnatakatourism.org/en/destinations/yadgiri/","https://censusindia.gov.in/nada/index.php/catalog/641/download/2212/DH_2011_2926_PART_B_DCHB_YADGIR.pdf"],
         gallery: [
             { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Sri_Chaya_Bhagavathi_Temple.jpg?width=960", caption: "Chaya Bhagavathi Temple, Yadgir" },
             { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Taylor-Manzil-Yadgir.jpg?width=960", caption: "Taylor Manzil, Yadgir" },
