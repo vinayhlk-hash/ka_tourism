@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
     <title>Karnataka — One State, Many Worlds</title>
     <meta name="description" content="Karnataka Tourism Directory — explore all 31 districts of Karnataka: places to visit, top attractions, best time to visit and how to reach, with real photos and sourced history. One State. Many Worlds.">
     <meta name="keywords" content="Karnataka tourism, Karnataka districts, places to visit in Karnataka, Karnataka travel guide, Hampi, Mysore Palace, Coorg, best time to visit Karnataka, how to reach Karnataka">
@@ -911,6 +912,20 @@
         }
         #modalAbout { line-height: 1.8; color: #51483f; }
         .travel-info-notice { border-radius: 0 12px 12px 0; margin: 1.1rem 0; }
+        .hampi-map-section { margin:1.5rem 0; padding:1rem; border:1px solid #e8ddce; border-radius:18px; background:#fffdf9; }
+        .hampi-map-intro { color:#6d6258; font-size:.9rem; line-height:1.6; }
+        .hampi-map-filters { display:flex; flex-wrap:wrap; gap:.45rem; margin:.8rem 0; }
+        .hampi-map-filter { border:1px solid #d9c8b3; border-radius:999px; padding:.45rem .75rem; background:#fff; color:#65402d; font-size:.78rem; font-weight:700; cursor:pointer; }
+        .hampi-map-filter.active { color:#fff; background:#65382b; border-color:#65382b; }
+        .hampi-attractions-map { width:100%; height:390px; border-radius:14px; overflow:hidden; background:#eee8dc; z-index:0; }
+        .hampi-map-legend { display:flex; flex-wrap:wrap; gap:.5rem 1rem; margin-top:.8rem; font-size:.78rem; color:#62564c; }
+        .hampi-map-credit { margin:.6rem 0 0; color:#82786e; font-size:.7rem; line-height:1.5; }
+        .hampi-map-pin { width:30px; height:30px; border:2px solid white; border-radius:50% 50% 50% 0; transform:rotate(-45deg); box-shadow:0 2px 6px #0005; display:grid; place-items:center; color:white; font-size:12px; font-weight:800; }
+        .hampi-map-pin span { transform:rotate(45deg); }
+        .leaflet-popup-content { min-width:175px; }
+        .hampi-popup-title { font-weight:800; color:#51291f; margin-bottom:5px; }
+        .hampi-popup-link { display:inline-block; margin-top:6px; color:#6b3d19; font-weight:750; }
+        @media(max-width:600px) { .hampi-attractions-map { height:330px; } .hampi-map-section { padding:.75rem; } }
         .destination-guide { margin:1.2rem 0; color:#51483f; }
         .guide-intro { padding:1rem 1.1rem; border-radius:15px; background:#f7f0e5; border:1px solid #eadbc5; line-height:1.75; }
         .guide-section-title { margin:1.35rem 0 .7rem; color:#4b1f1b; font:700 1.35rem Georgia,serif; }
@@ -1280,6 +1295,14 @@
             </div>
             <strong>Top attractions</strong>
             <ul class="attraction-list" id="modalAttractions"></ul>
+            <section id="hampiMapSection" class="hampi-map-section" style="display:none" aria-label="Interactive Hampi attractions map">
+                <h3 class="guide-section-title">Explore Hampi on the map</h3>
+                <p class="hampi-map-intro">Choose a zone to focus the map, then tap a pin for details and Google Maps directions.</p>
+                <div id="hampiMapFilters" class="hampi-map-filters" aria-label="Filter map by Hampi zone"></div>
+                <div id="hampiAttractionsMap" class="hampi-attractions-map"></div>
+                <div id="hampiMapLegend" class="hampi-map-legend"></div>
+                <p class="hampi-map-credit">Map data © OpenStreetMap contributors. Pin locations are visitor reference points; follow on-site signs and access rules.</p>
+            </section>
             <p><strong>How to reach:</strong> <span id="modalReach" style="white-space: pre-line;"></span></p>
             <p style="margin-top: 1rem;"><strong>Food:</strong> <span id="modalFood"></span></p>
             <a id="modalMapLink" href="#" target="_blank" style="display: inline-block; margin-top: 1rem; color: var(--accent-dark); font-weight: bold;">View on Google Maps</a>
@@ -1567,6 +1590,9 @@
                 guideEl.style.display = 'block';
             } else { guideEl.innerHTML = ''; guideEl.style.display = 'none'; }
 
+            const hampiMap = document.getElementById('hampiMapSection');
+            if (item.id === 'vijayanagara') initHampiMap();
+            else if (hampiMap) hampiMap.style.display = 'none';
             const aboutWrap = document.getElementById('modalAboutWrap');
             if (item.about) {
                 document.getElementById('modalAbout').textContent = item.about;
@@ -1824,6 +1850,50 @@
         showcase.addEventListener('pointerdown', stopCarousel);
 
         renderCards();
+    </script>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+    <script>
+    const HAMPI_MAP_POINTS = [
+      {name:"Virupaksha Temple",lat:15.335376,lng:76.460001,zone:"Sacred Centre",note:"Active temple and Hampi Bazaar area."},
+      {name:"Hemakuta Hill & Sasivekalu Ganesha",lat:15.331677,lng:76.459946,zone:"Sacred Centre",note:"Hilltop temples and boulder viewpoints."},
+      {name:"Ugra Narasimha & Badavilinga",lat:15.329309,lng:76.458991,zone:"Sacred Centre",note:"Monolithic Narasimha and nearby Shiva lingam."},
+      {name:"Matanga Hill",lat:15.317,lng:76.467,zone:"Sacred Centre",note:"Steep rocky climb; use caution."},
+      {name:"Vijaya Vittala Temple & Stone Chariot",lat:15.342488,lng:76.475469,zone:"Vittala Riverside",note:"Allow time for the protected temple precinct and visitor approach."},
+      {name:"Royal Enclosure & Mahanavami Dibba",lat:15.3179,lng:76.4688,zone:"Royal Centre",note:"Ceremonial heart of the royal complex."},
+      {name:"Hazara Rama Temple",lat:15.318041,lng:76.468852,zone:"Royal Centre",note:"Carved Ramayana panels and royal precinct."},
+      {name:"Lotus Mahal",lat:15.32028,lng:76.4714,zone:"Royal Centre",note:"Located in the Zenana Enclosure."},
+      {name:"Elephant Stables",lat:15.320779,lng:76.472193,zone:"Royal Centre",note:"Monumental arched stable complex."},
+      {name:"Anegundi & Anjanadri Hill",lat:15.3554,lng:76.4685,zone:"Anegundi",note:"North-bank area; verify river crossing or road access."},
+      {name:"Tungabhadra Dam",lat:15.267,lng:76.333,zone:"Beyond Hampi",note:"Near Hosapete; a separate excursion from the core heritage zones."}
+    ];
+    let hampiMapInstance=null, hampiMapMarkers=[];
+    function initHampiMap(){
+      const section=document.getElementById('hampiMapSection');
+      if(!section || typeof L==='undefined') return;
+      section.style.display='block';
+      if(!hampiMapInstance){
+        hampiMapInstance=L.map('hampiAttractionsMap').setView([15.331,76.466],13);
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'}).addTo(hampiMapInstance);
+      }
+      renderHampiMap('All');
+      setTimeout(()=>hampiMapInstance.invalidateSize(),180);
+    }
+    function renderHampiMap(zone){
+      if(!hampiMapInstance)return;
+      hampiMapMarkers.forEach(m=>hampiMapInstance.removeLayer(m)); hampiMapMarkers=[];
+      const colors={"Sacred Centre":"#8a3d32","Royal Centre":"#b27a2d","Vittala Riverside":"#397b74","Anegundi":"#647b42","Beyond Hampi":"#687080"};
+      const points=HAMPI_MAP_POINTS.filter(p=>zone==='All'||p.zone===zone);
+      points.forEach((p,index)=>{
+        const icon=L.divIcon({className:'',html:`<div class="hampi-map-pin" style="background:${colors[p.zone]}"><span>${index+1}</span></div>`,iconSize:[30,30],iconAnchor:[15,30],popupAnchor:[0,-28]});
+        const url='https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(p.name+', Hampi, Karnataka, India')+'&travelmode=driving';
+        const marker=L.marker([p.lat,p.lng],{icon}).addTo(hampiMapInstance).bindPopup(`<div class="hampi-popup-title">${p.name}</div><div>${p.note}</div><a class="hampi-popup-link" href="${url}" target="_blank" rel="noopener">Directions in Google Maps ↗</a>`);
+        hampiMapMarkers.push(marker);
+      });
+      document.getElementById('hampiMapFilters').innerHTML=['All','Sacred Centre','Royal Centre','Vittala Riverside','Anegundi','Beyond Hampi'].map(z=>`<button type="button" class="hampi-map-filter ${zone===z?'active':''}" onclick="renderHampiMap('${z}')">${z}</button>`).join('');
+      document.getElementById('hampiMapLegend').innerHTML=Object.entries(colors).map(([name,color])=>`<span><i style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${color};margin-right:5px"></i>${name}</span>`).join('');
+      if(points.length)hampiMapInstance.fitBounds(L.latLngBounds(points.map(p=>[p.lat,p.lng])).pad(.15),{maxZoom:14});
+    }
     </script>
 </body>
 </html>
