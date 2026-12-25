@@ -830,14 +830,14 @@ const districts = [
         "shortDesc": "A serene getaway surrounding the state capital, offering trekking peaks, silk production hubs, and ancient shrines.",
         "overview": "Encircling the capital city, Bengaluru Rural blends rural landscapes with rich historic heritage like Devanahalli Fort and Ghati Subramanya.",
         "season": "September to March",
-        "timings": "Opening hours vary by site. Confirm current timings with the official temple, monument or site operator before visiting.",
-        "fee": "Entry fees vary by attraction and visitor category. Confirm current charges with the official ticketing authority before visiting.",
+        "timings": "Makalidurga Fort Trek requires an official trek slot; the Karnataka Tourism district page does not publish a fixed walk-in timetable. Ghati Subramanya Temple and Devanahalli Fort have separate visitor arrangements; confirm darshan/fort access locally before travelling.",
+        "fee": "The current Karnataka Tourism Bengaluru Rural guide does not publish a fixed entry fee for Devanahalli Fort or Ghati Subramanya Temple. Makalidurga trekking uses an official slot-booking system; check the current portal for the permit charge before booking.",
         "attractions": [
             "Ghati Subramanya Temple",
             "Devanahalli Fort",
             "Makalidurga Fort Trek"
         ],
-        "reach": "Airport: Kempegowda International Airport. Rail: Doddaballapura Station.",
+        "reach": "Devanahalli is about 35 km north of central Bengaluru via NH44 and is beside Kempegowda International Airport. Doddaballapur is the practical base for Ghati Subramanya (about 10 km from town) and Makalidurga; Makalidurga Railway Halt serves the trek base. Taxis and buses run from Bengaluru and Doddaballapur.",
         "food": "Ragi Mudde with Avarekalu Saaru, Akki Roti.",
         "map": "https://maps.google.com/?q=Ghati+Subramanya+Temple",
         "highlights": [
@@ -848,10 +848,11 @@ const districts = [
             "Nallur Tamarind Grove — ~35 km from Doddaballapura · taxis via Devanahalli, a centuries-old heritage grove"
         ],
         "bestTime": "Sep – Mar",
-        "howToReach": "Confirm current train schedules with Indian Railways, bus services with KSRTC, and airport routes with the relevant airport operator. Check the road route and last-mile transport for each attraction before departure.",
+        "howToReach": "Devanahalli is about 35 km north of central Bengaluru via NH44 and is beside Kempegowda International Airport. Doddaballapur is the practical base for Ghati Subramanya (about 10 km from town) and Makalidurga; Makalidurga Railway Halt serves the trek base. Taxis and buses run from Bengaluru and Doddaballapur.",
         "about": "Bengaluru Rural wraps around the capital with hill shrines, treks and one very storied fort at Devanahalli. The fort began as a mud stronghold raised in 1501 by the chieftain Malla Baire Gowda and was later rebuilt in stone under Hyder Ali of Mysore. Just outside its walls stands a small pillared memorial marking the birthplace of Tipu Sultan, the 'Tiger of Mysore', born here in 1751. Pilgrims, meanwhile, head to Ghati Subramanya, one of the region's most visited temples.",
         "sources": [
-            "https://karnatakatourism.org/en/destinations/bengaluru-rural/"
+            "https://karnatakatourism.org/en/destinations/bengaluru-rural/",
+            "https://karnatakatourism.org/en/attractions/ghati-subramanya-temple/"
         ],
         "gallery": [
             {
@@ -1080,7 +1081,8 @@ const districts = [
                 "https://karnatakatourism.org/en/destinations/bengaluru-rural/",
                 "https://karnatakatourism.org/en/destinations/"
             ]
-        }
+        },
+        "checkedOn": "2026-12-25"
     },
     {
         "id": "bengaluru-urban",
@@ -3047,14 +3049,14 @@ const districts = [
         "shortDesc": "The butter dosa capital of Karnataka, combining Hoysala temple heritage with serene lakes.",
         "overview": "Davanagere features the 12th-century Hoysala Harihareshwara Temple and is famous across India for Benne Dosa.",
         "season": "October to March",
-        "timings": "Opening hours vary by site. Confirm current timings with the official temple, monument or site operator before visiting.",
-        "fee": "Entry fees vary by attraction and visitor category. Confirm current charges with the official ticketing authority before visiting.",
+        "timings": "The current Karnataka Tourism Davanagere guide does not publish confirmed daily visitor hours for Harihareshwara Temple or Kunduvada Kere. Treat the lake as a daylight/evening stop and confirm temple darshan hours with the temple before travelling.",
+        "fee": "The current Karnataka Tourism Davanagere guide does not list a fixed entry ticket for Harihareshwara Temple or Kunduvada Kere. Confirm any special-event, parking or activity charges locally.",
         "attractions": [
             "Harihareshwara Temple",
             "Kunduvada Kere Lake",
             "Bathi Gudda Viewpoint"
         ],
-        "reach": "Rail: Davanagere Station. Highway: NH-48.",
+        "reach": "Davanagere is connected by rail and NH48. Harihar, home of Harihareshwara Temple, is about 14 km from Davanagere; local buses and taxis connect the two towns. Kunduvada Kere is on the outskirts of Davanagere and is easiest to reach by local auto or taxi. Bengaluru is roughly 260 km away by road.",
         "food": "Davanagere Benne Masala Dosa, Nargis Mandakki.",
         "map": "https://maps.google.com/?q=Harihareshwara+Temple+Harihar",
         "highlights": [
@@ -3066,10 +3068,11 @@ const districts = [
             "Kondajji Lake & Basappa Temple — ~25 km from Davanagere · buses & taxis via the Harihar side"
         ],
         "bestTime": "Oct – Mar",
-        "howToReach": "Confirm current train schedules with Indian Railways, bus services with KSRTC, and airport routes with the relevant airport operator. Check the road route and last-mile transport for each attraction before departure.",
+        "howToReach": "Davanagere is connected by rail and NH48. Harihar, home of Harihareshwara Temple, is about 14 km from Davanagere; local buses and taxis connect the two towns. Kunduvada Kere is on the outskirts of Davanagere and is easiest to reach by local auto or taxi. Bengaluru is roughly 260 km away by road.",
         "about": "Davanagere, in the heart of Karnataka, is famed across the state for benne dosa — crisp dosas flooded with white butter, a speciality local accounts trace back to 1928. Its heritage anchor stands 14 km away at Harihar, where the Harihareshwara Temple was built around 1223–24 CE by Polalva, a commander of the Hoysala king Vira Narasimha II. The temple's god is himself a merger: Harihara, one body that is half Vishnu and half Shiva, carved to settle which of the two was greater.",
         "sources": [
-            "https://karnatakatourism.org/en/destinations/davanagere/"
+            "https://karnatakatourism.org/en/destinations/davanagere/",
+            "https://karnatakatourism.org/en/destinations/harihara/"
         ],
         "gallery": [
             {
@@ -3300,7 +3303,8 @@ const districts = [
                 "https://karnatakatourism.org/en/destinations/davanagere/",
                 "https://karnatakatourism.org/en/destinations/"
             ]
-        }
+        },
+        "checkedOn": "2026-12-25"
     },
     {
         "id": "dharwad",
@@ -3312,14 +3316,14 @@ const districts = [
         "shortDesc": "The cultural hub of North Karnataka, famous for Badami Chalukyan stone temples and Dharwad Pedha.",
         "overview": "Dharwad and Hubballi feature the 900-year-old Chandramouleshwara Temple and Unkal Lake.",
         "season": "October to March",
-        "timings": "Opening hours vary by site. Confirm current timings with the official temple, monument or site operator before visiting.",
-        "fee": "Entry fees vary by attraction and visitor category. Confirm current charges with the official ticketing authority before visiting.",
+        "timings": "Chandramouleshwara Temple, Unkal: 6:00 AM–11:00 AM and 5:00 PM–7:30 PM daily. Unkal Lake: 8:00 AM–8:00 PM; boating operates mainly on weekends and during the tourist season.",
+        "fee": "Chandramouleshwara Temple: free entry. Unkal Lake: ₹20 adult / ₹10 child; boating is charged separately at the lake counter. Confirm current boating rates before boarding.",
         "attractions": [
             "Chandramouleshwara Temple",
             "Unkal Lake",
             "Nrupatunga Betta"
         ],
-        "reach": "Airport: Hubballi Airport. Rail: Hubballi Junction.",
+        "reach": "Chandramouleshwara Temple is about 5 km from Hubballi Junction; Unkal Lake is about 6–8 km from Hubballi Railway Station and about 1.2 km from the temple. Hubballi Airport is about 10 km from the temple. Autos, cabs and local buses connect the twin cities and lake.",
         "food": "Dharwad Pedha, Jolada Rotti Meals, Girmit.",
         "map": "https://maps.google.com/?q=Unkal+Lake+Hubli",
         "highlights": [
@@ -3332,10 +3336,12 @@ const districts = [
             "Siddharoodha Matha, Hubballi — ~20 km from Dharwad · autos in Hubballi"
         ],
         "bestTime": "Oct – Mar",
-        "howToReach": "Confirm current train schedules with Indian Railways, bus services with KSRTC, and airport routes with the relevant airport operator. Check the road route and last-mile transport for each attraction before departure.",
+        "howToReach": "Chandramouleshwara Temple is about 5 km from Hubballi Junction; Unkal Lake is about 6–8 km from Hubballi Railway Station and about 1.2 km from the temple. Hubballi Airport is about 10 km from the temple. Autos, cabs and local buses connect the twin cities and lake.",
         "about": "Dharwad, twin city of Hubballi, is North Karnataka's cultural capital of music, letters and one very famous sweet. Its oldest monument is the Chandramouleshwara Temple at Unkal, a Chalukya-era Shiva temple some 900 years old, built around the 1080s with entrances on all four cardinal sides and a rare four-faced linga. The temple was never actually finished — yet its carved black-stone pillars still rank among Karnataka's finest. Afterwards, do what every local insists on: a GI-tagged Dharwad pedha from Line Bazaar.",
         "sources": [
-            "https://karnatakatourism.org/en/destinations/dharwad/"
+            "https://karnatakatourism.org/en/attractions/chandramouleshwara-temple-unkal/",
+            "https://karnatakatourism.org/en/attractions/unkal-lake-hubli/",
+            "https://karnatakatourism.org/en/destinations/hubballi/"
         ],
         "gallery": [
             {
@@ -3572,7 +3578,8 @@ const districts = [
                 "https://karnatakatourism.org/en/destinations/dharwad/",
                 "https://karnatakatourism.org/en/destinations/"
             ]
-        }
+        },
+        "checkedOn": "2026-12-25"
     },
     {
         "id": "gadag",
@@ -3584,14 +3591,14 @@ const districts = [
         "shortDesc": "An architectural landmark showcasing Kalyani Chalukya stone temples, ornate stepwells, and wind farms.",
         "overview": "Gadag houses Trikuteshwara Temple and nearby Lakkundi, which features over 50 stone temples and stepwells.",
         "season": "October to March",
-        "timings": "Opening hours vary by site. Confirm current timings with the official temple, monument or site operator before visiting.",
-        "fee": "Entry fees vary by attraction and visitor category. Confirm current charges with the official ticketing authority before visiting.",
+        "timings": "Gajendragad Fort: 9:00 AM–3:00 PM according to Karnataka Tourism. Lakkundi and the Trikuteshwara Temple complex have separate access and worship arrangements; confirm local timings before travelling.",
+        "fee": "The current Karnataka Tourism pages for Gajendragad Fort and the Lakkundi heritage circuit do not publish a fixed entry ticket. Confirm any local guide, museum or parking charges at the site.",
         "attractions": [
             "Trikuteshwara Temple",
             "Lakkundi Stepwells",
             "Magadi Bird Sanctuary"
         ],
-        "reach": "Rail: Gadag Junction. Highway: NH-67.",
+        "reach": "Gadag Junction is the district's main rail hub, with direct trains to Bengaluru, Mumbai, Hyderabad and Vijayapura. Hubballi Airport is about 60 km away. Lakkundi is about 12 km from Gadag; Gajendragad is reachable by road from Gadag and Hubballi using local buses or taxis. Bengaluru is about 400 km away.",
         "food": "Jowar Rotti, Badanekayi Yennegai, Girmit.",
         "map": "https://maps.google.com/?q=Lakkundi+Gadag",
         "highlights": [
@@ -3604,10 +3611,12 @@ const districts = [
             "Gajendragad Fort — ~55 km from Gadag · KSRTC buses to Gajendragad"
         ],
         "bestTime": "Oct – Mar",
-        "howToReach": "Confirm current train schedules with Indian Railways, bus services with KSRTC, and airport routes with the relevant airport operator. Check the road route and last-mile transport for each attraction before departure.",
+        "howToReach": "Gadag Junction is the district's main rail hub, with direct trains to Bengaluru, Mumbai, Hyderabad and Vijayapura. Hubballi Airport is about 60 km away. Lakkundi is about 12 km from Gadag; Gajendragad is reachable by road from Gadag and Hubballi using local buses or taxis. Bengaluru is about 400 km away.",
         "about": "Gadag is an open-air museum of the Western Chalukyas, whose architects developed a whole new temple style here between the 10th and 12th centuries — polished, lathe-turned pillars and carved stone screens that later inspired the Hoysalas. In Gadag town, the Trikuteshwara complex honours three gods in one shrine, while the poet Kumaravyasa is said to have composed his celebrated Kannada Mahabharata in this district. Nearby Lakkundi packs more than fifty ancient temples and dozens of ornate stepwells into a single small village.",
         "sources": [
-            "https://karnatakatourism.org/en/destinations/gadag/"
+            "https://karnatakatourism.org/en/destinations/gadag/",
+            "https://karnatakatourism.org/en/attractions/gajendragad-fort/",
+            "https://karnatakatourism.org/wp-content/uploads/2020/05/SYA-Heritage-Brochure-English-1.pdf"
         ],
         "gallery": [
             {
@@ -3848,7 +3857,8 @@ const districts = [
                 "https://karnatakatourism.org/en/destinations/gadag/",
                 "https://karnatakatourism.org/en/destinations/"
             ]
-        }
+        },
+        "checkedOn": "2026-12-25"
     },
     {
         "id": "hassan",
@@ -4139,14 +4149,14 @@ const districts = [
         "shortDesc": "Land of saints, Western Chalukya temples, world-famous red chillies, and peacock sanctuaries.",
         "overview": "Haveri features the 11th-century Siddhesvara Chalukya temple and Bankapura Peacock Sanctuary.",
         "season": "October to March",
-        "timings": "Opening hours vary by site. Confirm current timings with the official temple, monument or site operator before visiting.",
-        "fee": "Entry fees vary by attraction and visitor category. Confirm current charges with the official ticketing authority before visiting.",
+        "timings": "Bankapura Peacock Sanctuary: 6:00 AM–6:00 PM. Birdwatching is best in the cooler morning or late-afternoon hours; follow forest staff instructions and stay on permitted paths.",
+        "fee": "The current Karnataka Tourism Bankapura Peacock Sanctuary page does not publish an entry ticket price. Confirm any forest, vehicle or guide charge at the entrance before visiting.",
         "attractions": [
             "Siddhesvara Temple",
             "Bankapura Peacock Sanctuary",
             "Kaginele Kanaka Guru Peetha"
         ],
-        "reach": "Rail: Haveri Station. Highway: NH-48.",
+        "reach": "Bankapura Peacock Sanctuary is about 2 km from Bankapura town, about 28 km from Haveri Railway Station and about 70 km from Hubballi Airport. It lies off NH48 between Haveri and Hubballi; local taxis or autos cover the last stretch.",
         "food": "Jolada Rotti, Byadgi Chilli Curries.",
         "map": "https://maps.google.com/?q=Siddhesvara+Temple+Haveri",
         "highlights": [
@@ -4158,9 +4168,10 @@ const districts = [
             "Chaudayyadanapura Mukteshwara Temple — ~40 km from Haveri · buses & taxis via Ranebennur"
         ],
         "bestTime": "Oct – Mar",
-        "howToReach": "Confirm current train schedules with Indian Railways, bus services with KSRTC, and airport routes with the relevant airport operator. Check the road route and last-mile transport for each attraction before departure.",
+        "howToReach": "Bankapura Peacock Sanctuary is about 2 km from Bankapura town, about 28 km from Haveri Railway Station and about 70 km from Hubballi Airport. It lies off NH48 between Haveri and Hubballi; local taxis or autos cover the last stretch.",
         "about": "Haveri is a quiet temple district on the Bengaluru–Hubballi highway, known for Western Chalukya shrines, peacocks at Bankapura and the fiery Byadgi chilli. Its finest monument, the Siddhesvara Temple, was first consecrated in the late 11th century — inscriptions at the site are dated 1087 and 1108 CE — and is built of carved soapstone in the ornate Chalukya style. Look closely: unlike almost every other temple of its era, this one faces west, away from the rising sun, and nobody knows exactly why.",
         "sources": [
+            "https://karnatakatourism.org/en/experiences/bankapura-peacock-sanctuary/",
             "https://karnatakatourism.org/en/destinations/haveri/"
         ],
         "gallery": [
@@ -4396,7 +4407,8 @@ const districts = [
                 "https://karnatakatourism.org/en/destinations/haveri/",
                 "https://karnatakatourism.org/en/destinations/"
             ]
-        }
+        },
+        "checkedOn": "2026-12-25"
     },
     {
         "id": "kalaburagi",
