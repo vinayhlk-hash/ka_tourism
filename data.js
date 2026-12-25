@@ -435,7 +435,17 @@ const districts = [
         map: "https://maps.google.com/?q=Belur+Temple",
         highlights: ["Belur Chennakeshava Temple", "Halebeedu Hoysaleswara Temple", "Shravanabelagola Gommateshwara"],
         bestTime: "Oct – Mar",
-        howToReach: "Nearest airport: Bengaluru (~185 km) · Rail: Hassan Junction"
+        howToReach: "Nearest airport: Bengaluru (~185 km) · Rail: Hassan Junction",
+        about: "Hassan is the heartland of the Hoysalas, whose soapstone temples reached a level of carving detail rarely matched anywhere in India. King Vishnuvardhana commissioned the Chennakeshava Temple at Belur in 1117 CE, and together with Halebeedu it was inscribed in 2023 as a UNESCO World Heritage Site, the 'Sacred Ensembles of the Hoysalas'. The district also holds Shravanabelagola, where the 57-foot Gommateshwara statue — carved from a single block of granite around 981 CE — is ritually bathed in milk and saffron once every twelve years.",
+        sources: ["https://en.wikipedia.org/wiki/Chennakeshava_Temple,_Belur", "https://en.wikipedia.org/wiki/Gommateshwara_statue"],
+        gallery: [
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/BelurChennakeshavaTempel.jpg?width=960", caption: "Chennakeshava Temple, Belur" },
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Belur_Panorama.JPG?width=960", caption: "Chennakeshava Temple, Belur" },
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/12th-century_sculpture_at_Belur_Hindu_temple_inner_mandala,_woman_tending_her_hair_2.jpg?width=960", caption: "Chennakeshava Temple, Belur" },
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/1150_CE_Hoysaleswara_temple_Halebidu_Karnataka,_Dancing_Saraswati.jpg?width=960", caption: "Hoysaleswara Temple, Halebeedu" },
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Mahamastakabhisheka_-_Gommateshwara_statue_(1)-01.jpg?width=960", caption: "Gommateshwara Statue, Shravanabelagola" },
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Shravanabelagola_Hillview.jpg?width=960", caption: "Shravanabelagola" }
+        ]
     },
     {
         id: "haveri",
@@ -455,7 +465,17 @@ const districts = [
         map: "https://maps.google.com/?q=Siddhesvara+Temple+Haveri",
         highlights: ["Siddhesvara Temple, Haveri", "Bankapura Peacock Sanctuary", "Kaginele Kanaka Guru Peetha"],
         bestTime: "Oct – Mar",
-        howToReach: "Nearest airport: Hubballi (~80 km) · Rail: Haveri"
+        howToReach: "Nearest airport: Hubballi (~80 km) · Rail: Haveri",
+        about: "Haveri is a quiet temple district on the Bengaluru–Hubballi highway, known for Western Chalukya shrines, peacocks at Bankapura and the fiery Byadgi chilli. Its finest monument, the Siddhesvara Temple, was first consecrated in the late 11th century — inscriptions at the site are dated 1087 and 1108 CE — and is built of carved soapstone in the ornate Chalukya style. Look closely: unlike almost every other temple of its era, this one faces west, away from the rising sun, and nobody knows exactly why.",
+        sources: ["https://en.wikipedia.org/wiki/Siddhesvara_Temple", "https://www.devalayam.org/temple/siddhesvara-haveri/"],
+        gallery: [
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Ornate_porch_entrance_in_Nagaresvara_Temple_at_Bankapura.jpg?width=960", caption: "Nagaresvara Temple, Bankapura" },
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Open_mantapa_facing_sanctum_in_the_Siddhesvara_temple_at_Haveri.jpg?width=960", caption: "Siddhesvara Temple, Haveri" },
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Outerwall_decorative_relief_in_the_Siddhesvara_temple_at_Haveri.JPG?width=960", caption: "Siddhesvara Temple, Haveri" },
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Large_domical_ceiling_in_the_open_mantapa_facing_sanctum_of_the_Tarakeshwara_temple_at_Hangal.JPG?width=960", caption: "Tarakeshwara Temple, Hangal" },
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Decorative_relief_in_the_center_of_the_domical_ceiling_in_the_open_mantapa_of_the_Tarakeshwara_temple_at_Hangal.JPG?width=960", caption: "Tarakeshwara Temple, Hangal" },
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Ganesha_temple_with_Nagara_type_shikara_(tower)_in_the_Tarakeshwara_temple_complex_at_Hangal.jpg?width=960", caption: "Tarakeshwara Temple, Hangal" }
+        ]
     },
     {
         id: "kalaburagi",
@@ -475,7 +495,16 @@ const districts = [
         map: "https://maps.google.com/?q=Gulbarga+Fort",
         highlights: ["Gulbarga Fort & Jama Masjid", "Khwaja Bande Nawaz Dargah", "Buddha Vihar"],
         bestTime: "Oct – Mar",
-        howToReach: "Airport: Kalaburagi · Rail: Kalaburagi Junction"
+        howToReach: "Airport: Kalaburagi · Rail: Kalaburagi Junction",
+        about: "Kalaburagi, the old Gulbarga, was the first capital of the Bahmani Sultanate, founded here in 1347 when Ala-ud-Din Bahman Shah broke away from Delhi to create the Deccan's first independent Muslim kingdom. Inside the great moated fort stands the Jama Masjid of 1367, modelled on the mosque of Córdoba and unlike almost any other in India — it has no open courtyard at all, its prayer hall roofed over by dozens of small domes. The city later became a Sufi centre around the dargah of Bande Nawaz.",
+        sources: ["https://dakhni.org/cities/gulbarga/", "https://www.karnatakatouristplaces.com/destinations/gulbarga-kalaburagi"],
+        gallery: [
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Arches%40Jama_Masjid.jpg?width=960", caption: "Jama Masjid, Gulbarga Fort" },
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Balahisar_bastion_for_cannon_located_center_of_the_fort.jpg?width=960", caption: "Gulbarga Fort" },
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Cannon-II_at_Balahisar_of_Gulbarga_fort.jpg?width=960", caption: "Gulbarga Fort" },
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Gulbarga-Dargah-maingate.JPG?width=960", caption: "Khwaja Bande Nawaz Dargah" },
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Archs%40Jama_Masjid.jpg?width=960", caption: "Jama Masjid, Gulbarga Fort" }
+        ]
     },
     {
         id: "kodagu",
@@ -525,7 +554,17 @@ const districts = [
         map: "https://maps.google.com/?q=Kotilingeshwara+Temple",
         highlights: ["Kotilingeshwara Temple", "Kolaramma Temple", "Kolar Gold Fields (KGF)"],
         bestTime: "Sep – Mar",
-        howToReach: "Nearest airport: Bengaluru (KIA) (~75 km) · Rail: Kolar"
+        howToReach: "Nearest airport: Bengaluru (KIA) (~75 km) · Rail: Kolar",
+        about: "Kolar is the 'Land of Gold', home to the Kolar Gold Fields, which produced some 800 tonnes of gold between 1880 and 2001 and in some years accounted for almost all of India's output. The Champion Reef mine was worked to more than 3.2 kilometres below the surface — among the deepest mine workings on Earth — before closing in 2001. Above ground, the district turns devotional: at Kotilingeshwara, devotees have installed millions of Shiva lingas in a single temple courtyard, and the count keeps rising.",
+        sources: ["https://www.edgepedia.org/kolar-gold-fields", "https://korhogominerals.com/kolar-gold-fields-india-gold/"],
+        gallery: [
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Kotilingeshwara.JPG?width=960", caption: "Kotilingeshwara Temple" },
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Kalyana_Mantapa_(hall)_in_Someshvara_temple_at_Kolar.JPG?width=960", caption: "Someshwara Temple, Kolar" },
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Main_gopura_(tower)_in_Someshvara_Temple_at_Kolar.JPG?width=960", caption: "Someshwara Temple, Kolar" },
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Rear_view_of_shrine_with_ornate_sikhara,_mantapa_half_pillars_and_gopura_of_Someshwara_Temple_at_Kolar.jpg?width=960", caption: "Someshwara Temple, Kolar" },
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/KGF_008.JPG?width=960", caption: "Kolar Gold Fields" },
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/St._Michael%27s_and_All_Angels%27_Church,_Oorgaum,_KGF.jpg?width=960", caption: "St. Michael's Church, Kolar Gold Fields" }
+        ]
     },
     {
         id: "koppal",
@@ -545,7 +584,17 @@ const districts = [
         map: "https://maps.google.com/?q=Anegundi+Karnataka",
         highlights: ["Anegundi", "Anjanadri Hill", "Mahadeva Temple, Itagi"],
         bestTime: "Oct – Mar",
-        howToReach: "Nearest airport: Jindal Vijaynagar (~85 km) · Rail: Koppal"
+        howToReach: "Nearest airport: Jindal Vijaynagar (~85 km) · Rail: Koppal",
+        about: "Koppal, across the Tungabhadra from Hampi, guards the older, quieter half of the Vijayanagara story. At Itagi stands the Mahadeva Temple, built in 1112 CE under the Western Chalukya emperor Vikramaditya VI — an inscription in the temple itself proudly calls it the 'Emperor among Temples', and its mirror-polished pillars justify the boast. Down by the river, Anegundi is identified in the Ramayana tradition as part of Kishkindha, the monkey kingdom, and Anjanadri Hill is revered as the birthplace of Hanuman.",
+        sources: ["https://structurae.net/en/structures/mahadeva-temple", "https://www.hiddenroutes.in/ka/koppal"],
+        gallery: [
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/A_temple_to_the_West_of_Pampa_Sarovar.jpg?width=960", caption: "Pampa Sarovar, Anegundi" },
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Gagan_Mahal_palace,_Anegundi.jpg?width=960", caption: "Gagan Mahal, Anegundi" },
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Hachappa_Mantapa_through_the_woods_at_Anegundi.jpg?width=960", caption: "Hachappa Mantapa, Anegundi" },
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Main_Entrance_of_Anegundi_Fort_(01).jpg?width=960", caption: "Anegundi Fort" },
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Decorative_door_jamb_and_lintel_over_the_entrance_to_the_sanctum_in_the_Mahadeva_Temple_at_Itagi_in_the_Koppal_district.JPG?width=960", caption: "Mahadeva Temple, Itagi" },
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Hall_pillar_pedestal_relief_in_the_Mahadeva_Temple_at_Itagi_in_the_Koppal_district.JPG?width=960", caption: "Mahadeva Temple, Itagi" }
+        ]
     },
     {
         id: "mandya",
@@ -565,7 +614,17 @@ const districts = [
         map: "https://maps.google.com/?q=Ranganathittu+Bird+Sanctuary",
         highlights: ["Ranganathittu Bird Sanctuary", "Srirangapatna Fort & Temples", "Brindavan Gardens (KRS Dam)"],
         bestTime: "Sep – Mar",
-        howToReach: "Nearest airport: Mysuru (~35 km) · Rail: Mandya"
+        howToReach: "Nearest airport: Mysuru (~35 km) · Rail: Mandya",
+        about: "Mandya, Karnataka's sugar country, holds one of history's most dramatic island fortresses: Srirangapatna, ringed by the Kaveri river. It was the capital from which Tipu Sultan, the 'Tiger of Mysore', defied the British, and here he was killed on 4 May 1799 when the fort fell in the Fourth Anglo-Mysore War — a turning point in India's colonial history. The same district softens the story with the terraced Brindavan Gardens below the KRS dam and the pelican-filled islets of Ranganathittu Bird Sanctuary.",
+        sources: ["https://en.wikipedia.org/wiki/Tippu_Sultan", "https://en.wikipedia.org/wiki/Battle_of_Seringapatam"],
+        gallery: [
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Boats_Pelicans_Islands_Kaveri_Ranganathittu_Jan24_A7C_09122.jpg?width=960", caption: "Ranganathittu Bird Sanctuary" },
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Crocodile_Gaping.jpg?width=960", caption: "Ranganathittu Bird Sanctuary" },
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Eurasian_Spoonbill_imported_from_iNaturalist_photo_350848202_on_6_April_2024.jpg?width=960", caption: "Ranganathittu Bird Sanctuary" },
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Colonel_Bailey%27s_Dungeon_-_Ground_View.jpg?width=960", caption: "Colonel Bailey's Dungeon, Srirangapatna" },
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Gopuram_of_the_Ranganathaswamy_Temple,_Srirangapatna_Karnataka_India.jpg?width=960", caption: "Ranganathaswamy Temple, Srirangapatna" },
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/An_evening_view_of_Brindavan_garden.jpg?width=960", caption: "Brindavan Gardens" }
+        ]
     },
     {
         id: "mysuru",
@@ -615,7 +674,17 @@ const districts = [
         map: "https://maps.google.com/?q=Raichur+Fort",
         highlights: ["Raichur Fort", "Jaladurga Fort", "Deosugur Sugureshwara Temple"],
         bestTime: "Oct – Mar",
-        howToReach: "Nearest airport: Hyderabad (~190 km) · Rail: Raichur Junction"
+        howToReach: "Nearest airport: Hyderabad (~190 km) · Rail: Raichur Junction",
+        about: "Raichur sits in the doab, the fertile wedge between the Krishna and Tungabhadra rivers, and empires fought over it for centuries. An inscription records that its granite fort was built in 1294, in the Kakatiya era, and control of the fortress swung repeatedly between Vijayanagara and the Bahmani Sultanate and its successors. Its most famous day came in 1520, when the Vijayanagara emperor Krishnadevaraya defeated Ismail Adil Shah of Bijapur in the great Battle of Raichur, fought on the plains below the walls.",
+        sources: ["https://dakhni.org/cities/raichur/", "https://En.Wikisource.org/wiki/Historic_Landmarks_of_the_Deccan/Chapter_6"],
+        gallery: [
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Lake_Aam_Talab,_Raichur.jpg?width=960", caption: "Aam Talab, Raichur" },
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Mudgal_fort_2.jpg?width=960", caption: "Mudgal Fort" },
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Mudgal_fort_3.jpg?width=960", caption: "Mudgal Fort" },
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Mudgal_fort_5.jpg?width=960", caption: "Mudgal Fort" },
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Maski_Malllikarjun_Temple.jpg?width=960", caption: "Mallikarjun Temple, Maski" },
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Maski_city.jpg?width=960", caption: "Maski" }
+        ]
     },
     {
         id: "ramanagara",
