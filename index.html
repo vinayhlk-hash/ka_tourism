@@ -1880,7 +1880,9 @@
             const daysHtml = dayPlans.map((items,i) => {
                 const heading = items.length ? items.map(item=>escapeHtml(item.district.name)).join(' + ') : 'Flexible time / local exploration';
                 const content = items.map(item => {
-                    const map = 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(item.district.spot+', '+item.district.name+', Karnataka, India');
+                    const dayRoute = 'https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(item.stops[0]+', '+item.district.name+', Karnataka, India')+
+                        '&destination='+encodeURIComponent(item.stops[item.stops.length-1]+', '+item.district.name+', Karnataka, India')+
+                        (item.stops.length>2 ? '&waypoints='+encodeURIComponent(item.stops.slice(1,-1).map(stop=>stop+', '+item.district.name+', Karnataka, India').join('|')) : '')+'&travelmode=driving';
                     const interestLabel = '<p><strong>Matched interests:</strong> '+item.matchedInterests.map(escapeHtml).join(', ')+'</p>';
                     return '<p><strong>'+escapeHtml(item.district.spot)+' · '+escapeHtml(item.title)+'</strong></p>'+interestLabel+
                         '<ol>'+item.stops.map(p=>'<li>'+escapeHtml(p)+'</li>').join('')+'</ol>'+
@@ -1888,7 +1890,7 @@
                         (item.food ? '<p><strong>Food:</strong> '+escapeHtml(item.food)+'</p>' : '')+
                         (item.stay ? '<p><strong>Where to stay:</strong> '+escapeHtml(item.stay)+'</p>' : '')+
                         (item.tips.length ? '<p><strong>Visitor tips</strong></p><ul>'+item.tips.map(t=>'<li>'+escapeHtml(t)+'</li>').join('')+'</ul>' : '')+
-                        '<small>'+escapeHtml(item.note)+'</small><a class="trip-map-link" href="'+(item.map||map)+'" target="_blank" rel="noopener">Open this day route in Google Maps ↗</a>';
+                        '<small>'+escapeHtml(item.note)+'</small><a class="trip-map-link" href="'+dayRoute+'" target="_blank" rel="noopener">Open this filtered day route in Google Maps ↗</a>';
                 }).join('');
                 return '<section class="trip-day"><h3>Day '+(i+1)+' · '+heading+'</h3>'+(content||'<p>Keep this day flexible for local travel, rest or additional visits. Check nearby attractions and current access with official operators.</p>')+'</section>';
             }).join('');
