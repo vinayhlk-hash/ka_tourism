@@ -1489,7 +1489,7 @@
             if (!item) return;
 
             document.getElementById('modalTitle').textContent = item.spot;
-            document.getElementById('modalSubtitle').textContent = `${item.name} District • ${item.category}`;
+            document.getElementById('modalSubtitle').textContent = `${item.name} District • ${item.category}${item.checkedOn ? ' • Practical details checked ' + item.checkedOn : ''}`;
             document.getElementById('modalImg').src = item.image;
             document.getElementById('modalImg').alt = item.spot + ', ' + item.name + ' District';
             document.getElementById('modalPhotoCaption').textContent = item.spot;
@@ -1526,7 +1526,7 @@
                     <h3 class="guide-section-title">Explore by area and theme</h3><div class="guide-zone-grid">${renderCards(guide.zones,'zone')}</div>
                     <h3 class="guide-section-title">Visitor essentials</h3><div class="guide-practical-grid">${renderCards(guide.practical,'practical')}</div>
                     <h3 class="guide-section-title">${escapeHtml(item.name)} travel FAQs</h3>${guide.faqs.map(f => `<details class="guide-faq"><summary>${escapeHtml(f.q)}</summary><p>${escapeHtml(f.a)}</p></details>`).join('')}
-                    <p class="guide-source-note">Research basis: Karnataka Tourism destination information and the destination-specific references linked below. Confirm current ticketing, opening hours, permits, transport and seasonal access with the responsible official authority before travelling.</p>`;
+                    <p class="guide-source-note">${item.checkedOn ? `Practical details last checked: ${escapeHtml(item.checkedOn)}. ` : ''}Research basis: Karnataka Tourism and destination-specific references linked below. Confirm current ticketing, opening hours, permits, transport and seasonal access with the responsible authority before travelling.</p>`;
                 guideEl.style.display = 'block';
             } else { guideEl.innerHTML = ''; guideEl.style.display = 'none'; }
 
@@ -1806,7 +1806,7 @@
         function generateTripPlan() {
             const selected = Array.from(document.querySelectorAll('input[name="tripDistrict"]:checked')).map(o => districts.find(d => d.id === o.value)).filter(Boolean);
             const routeOrder = orderTripDistrictsFromStart(selected, document.getElementById('tripStart').value);
-            const days = Number(document.getElementById('tripDays').value);
+            const days = Math.max(1, Math.min(10, Number(document.getElementById('tripDays').value) || 1));
             const startPlace = document.getElementById('tripStart').value.trim() || 'Your starting point';
             const budget = Number(document.getElementById('tripBudget').value);
             const style = document.getElementById('tripStyle').value;
@@ -1814,41 +1814,97 @@
             const output = document.getElementById('tripPlanOutput'), actions = document.getElementById('plannerActions');
             if (!selected.length) { output.innerHTML = '<p class="empty-state">Choose at least one district to build your itinerary.</p>'; actions.hidden = true; return; }
             if (!interests.length) { output.innerHTML = '<p class="empty-state">Choose at least one travel interest.</p>'; actions.hidden = true; return; }
-            // Score full-day district circuits against selected interests. Never place
-            // two full-day circuits into the same trip day.
-            const interestTerms={Heritage:['temple','monument','fort','palace','heritage','archaeolog','museum','cave','historic','ruin','architecture','bazaar','chariot'],Nature:['hill','waterfall','lake','river','forest','garden','viewpoint','sunset','valley','trek','beach','coast','landscape','dam'],Beach:['beach','coast','shore','island','sea','marine'],Wildlife:['wildlife','safari','tiger','elephant','bird','sanctuary','national park','reserve','forest'],Pilgrimage:['temple','shrine','matha','pilgrim','monastery','mosque','church','sacred']};
-            const candidates=[];
-            routeOrder.ordered.forEach(d=>{
-                const entries=d.travelGuide&&Array.isArray(d.travelGuide.itinerary)?d.travelGuide.itinerary:[];
-                if(entries.length) entries.forEach(entry=>{
-                    const stops=Array.isArray(entry.stops)?entry.stops:[];
-                    if(!stops.length)return;
-                    const text=(entry.title+' '+stops.join(' ')).toLowerCase();
-                    const matched=interests.filter(interest=>(interestTerms[interest]||[]).some(term=>text.includes(term)));
-                    const schedule=(entry.schedule||[]).slice().sort((x,y)=>{const mins=v=>v.time==='Late afternoon'?1080:(parseInt(v.time,10)||0)*60+(parseInt((v.time||'').slice(6,8),10)||0);return mins(x)-mins(y);});
-                    candidates.push({district:d,title:entry.title||entry.day||'Suggested area',stops,note:entry.note||'Suggested grouping. Confirm local access and transport.',schedule,tips:entry.tips||[],food:entry.food||'',stay:entry.stay||'',map:entry.map||'',matchedInterests:matched,interestScore:matched.length});
+            const terms = {
+                Heritage:['temple','monument','fort','palace','heritage','archaeolog','museum','cave','historic','ruin','architecture','bazaar','chariot','royal enclosure','inscription','stepwell'],
+                Nature:['hill','waterfall','lake','river','forest','garden','viewpoint','sunset','valley','trek','landscape','dam','coffee estate','plantation','peak','boulder','falls','backwater','waterbody'],
+                Beach:['beach','coast','shore','island','sea','marine','seaside','lighthouse'],
+                Wildlife:['wildlife','safari','tiger','elephant','bird','sanctuary','national park','reserve','bear','forest','birdwatch'],
+                Pilgrimage:['temple','shrine','matha','pilgrim','monastery','mosque','church','sacred','darshan','dargah','gurudwara']
+            };
+            const textOf = value => String(value || '').toLowerCase();
+            const interestsFor = value => interests.filter(interest =>
+                (terms[interest] || []).some(term => textOf(value).includes(term))
+            );
+            const candidatesByRound = [];
+            const addCandidate = (district, entry, round) => {
+                const rawStops = Array.isArray(entry.stops) ? entry.stops : [];
+                const matchedStops = rawStops.map(stop => ({stop, interests:interestsFor(stop)})).filter(item => item.interests.length);
+                if (!matchedStops.length) return;
+                const stops = matchedStops.map(item => item.stop);
+                const matchedInterests = [...new Set(matchedStops.flatMap(item => item.interests))];
+                const slots = Array.isArray(entry.schedule) ? entry.schedule : [];
+                const genericSlot = activity => /start the day|meal and rest|return and buffer|lunch|break/i.test(String(activity || ''));
+                const schedule = slots.filter(slot => {
+                    if (genericSlot(slot.activity)) return true;
+                    const activity = textOf(slot.activity);
+                    return matchedStops.some(item => {
+                        const stop = textOf(item.stop);
+                        return activity === stop || activity.includes(stop) || stop.includes(activity);
+                    });
+                }).slice().sort((x,y) => {
+                    const mins = slot => { const m=String(slot.time||'').match(/(\d{1,2}):(\d{2})/); return m ? Number(m[1])*60+Number(m[2]) : 1440; };
+                    return mins(x)-mins(y);
                 });
-                else {const raw=d.highlights&&d.highlights.length?d.highlights:(d.attractions||[]);const clean=raw.map(x=>String(x).split(' — ')[0]).filter(Boolean);if(clean.length)candidates.push({district:d,title:'Suggested places',stops:clean,note:'Suggested grouping from the published attraction list. Check distances, opening arrangements and local transport before travelling.',schedule:[],tips:[],food:'',stay:'',map:'',matchedInterests:[],interestScore:0});}
+                while (!candidatesByRound[round]) candidatesByRound[round] = [];
+                candidatesByRound[round].push({
+                    district,title:entry.title||entry.day||'Suggested area',stops,
+                    note:entry.note||'Suggested grouping. Confirm local access and transport.',
+                    schedule,tips:entry.tips||[],food:entry.food||'',stay:entry.stay||'',map:entry.map||'',
+                    matchedInterests,interestScore:matchedInterests.length
+                });
+            };
+            // Interleave districts by itinerary day so one district cannot consume all
+            // available trip days before the next selected district is considered.
+            routeOrder.ordered.forEach(d => {
+                const entries = d.travelGuide && Array.isArray(d.travelGuide.itinerary) ? d.travelGuide.itinerary : [];
+                if (entries.length) entries.forEach((entry,index) => addCandidate(d,entry,index));
+                else {
+                    const raw = d.highlights && d.highlights.length ? d.highlights : (d.attractions || []);
+                    const stops = raw.map(x => String(x).split(' — ')[0]).filter(Boolean);
+                    addCandidate(d,{day:'Suggested places',title:'Suggested places',stops,note:'Filtered from the district attraction list. Check distances, opening arrangements and local transport before travelling.'},0);
+                }
             });
-            const ranked=candidates.filter(x=>x.interestScore>0).sort((x,y)=>y.interestScore-x.interestScore);
-            const pool=ranked.length?ranked:candidates;
-            const itineraryItems=pool.slice(0,days);
-            const omittedCircuits=Math.max(0,candidates.length-itineraryItems.length);
-            const dayPlans=Array.from({length:days},(_,i)=>itineraryItems[i]?[itineraryItems[i]]:[]);
-            const pace = style === 'relaxed' ? 'Allow extra time for breaks and unhurried visits.' : style === 'packed' ? 'This fuller pace may mean longer days; remove stops if transfers take longer.' : 'Keep flexibility for transfers, meals and delays.';
-            const budgetHtml = budget > 0 ? '<p><strong>Budget target:</strong> ₹'+budget.toLocaleString('en-IN')+' for the trip. This is not a calculated cost estimate.</p>' : '<p><strong>Budget:</strong> Not specified.</p>';
+            const matchingPlans = candidatesByRound.flat();
+            if (!matchingPlans.length) {
+                output.innerHTML = '<h3>No matching attractions found</h3><p class="empty-state">The selected districts do not currently list attractions matching these interests. Change your interests or districts; unrelated places will not be substituted.</p>';
+                actions.hidden = true; return;
+            }
+            // A trip day receives at most one full-day circuit. Remaining circuits are
+            // shown as unplanned rather than merged into a day that is already full.
+            const itineraryItems = matchingPlans.slice(0,days);
+            const dayPlans = Array.from({length:days},(_,i) => itineraryItems[i] ? [itineraryItems[i]] : []);
+            const scheduledDistricts = [...new Map(itineraryItems.map(item => [item.district.id,item.district])).values()];
+            const omittedCircuits = Math.max(0,matchingPlans.length-itineraryItems.length);
+            const pace = style==='relaxed' ? 'Allow extra time for breaks and unhurried visits.' : style==='packed' ? 'This fuller pace may mean longer days; remove stops if transfers take longer.' : 'Keep flexibility for transfers, meals and delays.';
+            const budgetHtml = budget>0 ? '<p><strong>Budget target:</strong> ₹'+budget.toLocaleString('en-IN')+' for the trip. This is not a calculated cost estimate.</p>' : '<p><strong>Budget:</strong> Not specified.</p>';
             const daysHtml = dayPlans.map((items,i) => {
-                const heading = items.length ? items.map(item=>escapeHtml(item.district.name)).filter((name,index,arr)=>arr.indexOf(name)===index).join(' + ') : 'Flexible time / local exploration';
+                const heading = items.length ? items.map(item=>escapeHtml(item.district.name)).join(' + ') : 'Flexible time / local exploration';
                 const content = items.map(item => {
-                    const map='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(item.district.spot+', '+item.district.name+', Karnataka, India');
-                    return '<p><strong>'+escapeHtml(item.district.spot)+' · '+escapeHtml(item.title)+'</strong></p><ol>'+item.stops.map(p=>'<li>'+escapeHtml(p)+'</li>').join('')+'</ol>'+(item.schedule.length?'<h4>Suggested day schedule</h4>'+item.schedule.map(slot=>'<p><strong>'+escapeHtml(slot.time)+' · '+escapeHtml(slot.activity)+'</strong><br>'+escapeHtml(slot.detail)+'</p>').join(''):'')+(item.food?'<p><strong>Food:</strong> '+escapeHtml(item.food)+'</p>':'')+(item.stay?'<p><strong>Where to stay:</strong> '+escapeHtml(item.stay)+'</p>':'')+(item.tips.length?'<p><strong>Visitor tips</strong></p><ul>'+item.tips.map(t=>'<li>'+escapeHtml(t)+'</li>').join('')+'</ul>':'')+'<small>'+escapeHtml(item.note)+'</small><a class="trip-map-link" href="'+(item.map||map)+'" target="_blank" rel="noopener">Open this day route in Google Maps ↗</a>';
+                    const dayRoute = 'https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(item.stops[0]+', '+item.district.name+', Karnataka, India')+
+                        '&destination='+encodeURIComponent(item.stops[item.stops.length-1]+', '+item.district.name+', Karnataka, India')+
+                        (item.stops.length>2 ? '&waypoints='+encodeURIComponent(item.stops.slice(1,-1).map(stop=>stop+', '+item.district.name+', Karnataka, India').join('|')) : '')+'&travelmode=driving';
+                    const interestLabel = '<p><strong>Matched interests:</strong> '+item.matchedInterests.map(escapeHtml).join(', ')+'</p>';
+                    return '<p><strong>'+escapeHtml(item.stops.slice(0,2).join(' · '))+(item.stops.length>2?' and more':'')+'</strong></p>'+interestLabel+
+                        '<ol>'+item.stops.map(p=>'<li>'+escapeHtml(p)+'</li>').join('')+'</ol>'+
+                        (item.schedule.length ? '<h4>Suggested day schedule</h4>'+item.schedule.map(slot=>'<p><strong>'+escapeHtml(slot.time)+' · '+escapeHtml(slot.activity)+'</strong><br>'+escapeHtml(slot.detail)+'</p>').join('') : '')+
+                        (item.food ? '<p><strong>Food:</strong> '+escapeHtml(item.food)+'</p>' : '')+
+                        (item.stay ? '<p><strong>Where to stay:</strong> '+escapeHtml(item.stay)+'</p>' : '')+
+                        (item.tips.length ? '<p><strong>Visitor tips</strong></p><ul>'+item.tips.map(t=>'<li>'+escapeHtml(t)+'</li>').join('')+'</ul>' : '')+
+                        '<small>'+escapeHtml(item.note)+'</small><a class="trip-map-link" href="'+dayRoute+'" target="_blank" rel="noopener">Open this filtered day route in Google Maps ↗</a>';
                 }).join('');
-                return '<section class="trip-day"><h3>Day '+(i+1)+' · '+heading+'</h3>'+(content || '<p>Keep this day flexible for local travel, rest or additional visits. Check nearby attractions and current access with official operators.</p>')+'</section>';
+                return '<section class="trip-day"><h3>Day '+(i+1)+' · '+heading+'</h3>'+(content||'<p>Keep this day flexible for local travel, rest or additional visits. Check nearby attractions and current access with official operators.</p>')+'</section>';
             }).join('');
-            const orderedDistricts=routeOrder.ordered;
-            const route='https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(startPlace+', India')+'&destination='+encodeURIComponent(orderedDistricts[orderedDistricts.length-1].spot+', Karnataka, India')+(orderedDistricts.length>1?'&waypoints='+encodeURIComponent(orderedDistricts.slice(0,-1).map(d=>d.spot+', Karnataka, India').join('|')):'')+'&travelmode=driving';
-            output.innerHTML='<h3>Your Karnataka trip draft</h3><div class="trip-summary"><p><strong>Start:</strong> '+escapeHtml(startPlace)+' · <strong>Duration:</strong> '+days+' days · <strong>Style:</strong> '+escapeHtml(style)+'</p><p><strong>Interests:</strong> '+interests.map(escapeHtml).join(', ')+'</p>'+budgetHtml+'<p>'+pace+'</p></div>'+daysHtml+'<p><a class="trip-map-link" href="'+route+'" target="_blank" rel="noopener">Open start-to-finish route in Google Maps ↗</a></p><p><strong>Route order:</strong> '+(routeOrder.optimized?'Districts are arranged from your starting city using approximate straight-line distance between district headquarters. This is not road-distance or traffic optimisation; Google Maps provides actual road directions and current ETA.':'Your selected order is retained because the starting place or a selected district does not have a supported coordinate.')+'</p>'+(omittedCircuits?'<p><strong>Planning note:</strong> '+omittedCircuits+' additional full-day circuit(s) did not fit into your '+days+' selected day(s), so they were not squeezed into another day. Increase trip duration to include more.</p>':'');
-            actions.hidden=false;
+            const route = 'https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(startPlace+', India')+
+                '&destination='+encodeURIComponent(scheduledDistricts[scheduledDistricts.length-1].spot+', Karnataka, India')+
+                (scheduledDistricts.length>1 ? '&waypoints='+encodeURIComponent(scheduledDistricts.slice(0,-1).map(d=>d.spot+', Karnataka, India').join('|')) : '')+'&travelmode=driving';
+            const followsApproximateOrder = routeOrder.optimized && scheduledDistricts.length===routeOrder.ordered.length && scheduledDistricts.every((d,i)=>d.id===routeOrder.ordered[i].id);
+            const routeNote = followsApproximateOrder ? 'District order uses approximate straight-line distance between district headquarters, not road distance or traffic. Google Maps provides actual road directions and current ETA.' : 'The route includes only districts assigned to a day plan. Google Maps calculates actual road directions and current ETA; the itinerary sequence is not road-time optimised.';
+            const unplanned = selected.filter(d=>!scheduledDistricts.some(p=>p.id===d.id));
+            output.innerHTML = '<h3>Your Karnataka trip draft</h3><div class="trip-summary"><p><strong>Start:</strong> '+escapeHtml(startPlace)+' · <strong>Duration:</strong> '+days+' days · <strong>Style:</strong> '+escapeHtml(style)+'</p><p><strong>Interests:</strong> '+interests.map(escapeHtml).join(', ')+'</p>'+budgetHtml+'<p>'+pace+'</p></div>'+daysHtml+
+                '<p><a class="trip-map-link" href="'+route+'" target="_blank" rel="noopener">Open planned route in Google Maps ↗</a></p><p><strong>Route note:</strong> '+routeNote+'</p>'+
+                (omittedCircuits ? '<p><strong>Planning note:</strong> '+omittedCircuits+' additional matching full-day circuit(s) did not fit into your '+days+' selected day(s); they were not combined with another day.</p>' : '')+
+                (unplanned.length ? '<p><strong>Selected districts without a scheduled day:</strong> '+unplanned.map(d=>escapeHtml(d.name)).join(', ')+'.</p>' : '');
+            actions.hidden = false;
         }
         function escapeHtml(value) {
             return String(value).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));

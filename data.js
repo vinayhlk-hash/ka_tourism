@@ -8,16 +8,16 @@ const districts = [
         "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/Badami_caves_temple.jpg/960px-Badami_caves_temple.jpg",
         "shortDesc": "The cradle of Indian temple architecture featuring ancient sandstone rock-cut caves and UNESCO World Heritage monuments.",
         "overview": "Bagalkote district served as the capital of the Early Chalukya dynasty (540–757 CE). The region is world-renowned for Badami's four monolithic rock-cut cave temples carved directly into red sandstone cliffs overlooking the Agastya Lake.",
-        "season": "October to March",
-        "timings": "Opening hours vary by site. Confirm current timings with the official temple, monument or site operator before visiting.",
-        "fee": "Entry fees vary by attraction and visitor category. Confirm current charges with the official ticketing authority before visiting.",
+        "season": "October to February is generally the most comfortable period for the Badami heritage circuit.",
+        "timings": "Badami Cave Temples: 6:00 AM–6:00 PM daily, according to Karnataka Tourism. The archaeological museum is closed Fridays. Pattadakal and Aihole have separate site hours; confirm before travelling.",
+        "fee": "Badami Cave Temples: ₹40 for Indian visitors and ₹600 for foreign visitors on the current Karnataka Tourism guide. The fort climb is included with the cave ticket; no separate fort entry fee is listed. Confirm current charges at the ticket counter.",
         "attractions": [
             "Badami Sandstone Cave Temples",
             "Pattadakal UNESCO Group of Monuments",
             "Aihole Archaeological Complex",
             "Agastya Tirtha Lake"
         ],
-        "reach": "Nearest Airport: Hubballi Airport (~105 km). Rail: Badami Railway Station.",
+        "reach": "Badami has its own railway station. By air, Hubballi Airport is about 105 km away; allow roughly 2 hours by road. From Bengaluru, Badami is about 450 km (around 7–8 hours by car); KSRTC overnight buses and overnight trains are options. Pattadakal is about 21 km from Badami and Aihole about 36 km, so use Badami as the base for the heritage circuit.",
         "food": "Jolada Rotti, Shenga Chutney, Badanekayi Yennegai, and Badami Pedha.",
         "map": "https://maps.google.com/?q=Badami+Cave+Temples",
         "highlights": [
@@ -29,11 +29,12 @@ const districts = [
             "Mahakuta Temple — ~14 km from Badami · autos & taxis from Badami",
             "Banashankari Temple — ~5 km from Badami · autos & local buses from Badami"
         ],
-        "bestTime": "Oct – Mar",
-        "howToReach": "Confirm current train schedules with Indian Railways, bus services with KSRTC, and airport routes with the relevant airport operator. Check the road route and last-mile transport for each attraction before departure.",
+        "bestTime": "October to February is generally the most comfortable period for the Badami heritage circuit.",
+        "howToReach": "Badami has its own railway station. By air, Hubballi Airport is about 105 km away; allow roughly 2 hours by road. From Bengaluru, Badami is about 450 km (around 7–8 hours by car); KSRTC overnight buses and overnight trains are options. Pattadakal is about 21 km from Badami and Aihole about 36 km, so use Badami as the base for the heritage circuit.",
         "about": "Bagalkote is the cradle of Indian temple architecture, where the Early Chalukyas ruled from their capital at Badami between the 6th and 8th centuries. Their sculptors cut four cave temples into the red sandstone cliff above Agastya Lake — the largest, Cave 3, carries an inscription dated 578 CE — while nearby Pattadakal became the dynasty's coronation ground and is now a UNESCO World Heritage Site. At Pattadakal, northern Nagara and southern Dravida temple towers stand side by side in one complex, built as royal experiments in stone.",
         "sources": [
-            "https://karnatakatourism.org/en/destinations/bagalkote/"
+            "https://karnatakatourism.org/en/destinations/badami/",
+            "https://karnatakatourism.org/en/experiences/hampi-aihole-pattadakal-badami/"
         ],
         "gallery": [
             {
@@ -267,7 +268,8 @@ const districts = [
                 "https://bagalkot.nic.in/en/tourist-place/aihole/",
                 "https://www.asidharwadcircle.in/wp-content/uploads/2025/02/Aihole-English-broucher.pdf"
             ]
-        }
+        },
+        "checkedOn": "2026-12-25"
     },
     {
         "id": "ballari",
@@ -279,14 +281,14 @@ const districts = [
         "shortDesc": "A historic fortress city anchored by a massive granite monolith hill fort and the lush, mineral-rich Sandur valley.",
         "overview": "Ballari district is distinguished by the majestic Ballari Fort, constructed atop the 'Ballari Gudda'—a sprawling single-rock monolith.",
         "season": "October to February",
-        "timings": "Opening hours vary by site. Confirm current timings with the official temple, monument or site operator before visiting.",
-        "fee": "Entry fees vary by attraction and visitor category. Confirm current charges with the official ticketing authority before visiting.",
+        "timings": "Bellary Fort: open daily 6:00 AM–6:00 PM. The Upper Fort climb involves roughly 400 stone steps; start early or late in the day to avoid intense heat.",
+        "fee": "Bellary Fort: free entry for visitors, according to Karnataka Tourism. Carry water and wear shoes with grip; no separate ticket is listed.",
         "attractions": [
             "Ballari Fort Citadel",
             "Sandur Kumaraswamy Temple",
             "Mincheri Hill Viewpoint"
         ],
-        "reach": "Nearest Airport: Jindal Vijaynagar Airport (~40 km). Rail: Ballari Junction.",
+        "reach": "Ballari is about 310 km from Bengaluru and about 60 km from Hosapete. Ballari Junction has regular train connections from Bengaluru, Hyderabad and Hubballi. Jindal Vijayanagar Airport at Toranagallu is about 35 km away. The fort is within Ballari city; use a local auto or taxi for the entrance.",
         "food": "Jowar Rotti Meals, Uggani with Spicy Mirchi Bajji.",
         "map": "https://maps.google.com/?q=Ballari+Fort",
         "highlights": [
@@ -298,10 +300,11 @@ const districts = [
             "Kampli Fort — ~30 km from Ballari · buses & autos to Kampli"
         ],
         "bestTime": "Oct – Feb",
-        "howToReach": "Confirm current train schedules with Indian Railways, bus services with KSRTC, and airport routes with the relevant airport operator. Check the road route and last-mile transport for each attraction before departure.",
+        "howToReach": "Ballari is about 310 km from Bengaluru and about 60 km from Hosapete. Ballari Junction has regular train connections from Bengaluru, Hyderabad and Hubballi. Jindal Vijayanagar Airport at Toranagallu is about 35 km away. The fort is within Ballari city; use a local auto or taxi for the entrance.",
         "about": "Ballari is dominated by its fort, stacked in two tiers on Ballari Gudda, a sheer granite monolith rising out of the plains. The Upper Fort was built in the 16th century by Hanumappa Nayaka, a chieftain of the Vijayanagara Empire, and Hyder Ali added the Lower Fort in the late 18th century with the help of a French engineer. Local legend says Hyder Ali had that engineer hanged when he realised a neighbouring hill overlooked the new fort — a grave dated 1769 still stands at the east gate.",
         "sources": [
-            "https://karnatakatourism.org/en/destinations/ballari/"
+            "https://karnatakatourism.org/en/attractions/bellary-fort/",
+            "https://karnatakatourism.org/en/destinations/ballari-2/"
         ],
         "gallery": [
             {
@@ -536,7 +539,8 @@ const districts = [
                 "https://karnatakatourism.org/en/destinations/ballari/",
                 "https://karnatakatourism.org/en/destinations/"
             ]
-        }
+        },
+        "checkedOn": "2026-12-25"
     },
     {
         "id": "belagavi",
@@ -548,14 +552,14 @@ const districts = [
         "shortDesc": "The second capital of Karnataka, featuring horseshoe waterfalls, historic forts, and Western Ghat foothills.",
         "overview": "Belagavi lies along the Western Ghats. The district is celebrated for Gokak Falls, where the Ghataprabha River plunges 52 meters down a sandstone cliff.",
         "season": "July to January",
-        "timings": "Opening hours vary by site. Confirm current timings with the official temple, monument or site operator before visiting.",
-        "fee": "Entry fees vary by attraction and visitor category. Confirm current charges with the official ticketing authority before visiting.",
+        "timings": "Gokak Falls: open during daylight hours; Karnataka Tourism advises leaving before sunset. The viewing paths and hanging bridge may be affected by water levels or local safety restrictions; check on arrival.",
+        "fee": "Gokak Falls: no entry fee is listed by Karnataka Tourism; nominal parking or camera charges may apply locally. Confirm at the entrance.",
         "attractions": [
             "Gokak Falls & Suspension Bridge",
             "Belagavi Fort & Kamal Basti",
             "Kittur Fort"
         ],
-        "reach": "Airport: Belagavi Airport. Rail: Belagavi Railway Station.",
+        "reach": "Gokak Falls is about 6.5 km from Gokak town and approximately 62 km from Belagavi. From the parking area, it is a short walk to the viewpoints and hanging bridge. Bengaluru is about 500–522 km away by road. Local buses, taxis and private cars serve the falls.",
         "food": "Belagavi Kunda, Mandige, Sol Kadi, and Butter Dosa.",
         "map": "https://maps.google.com/?q=Gokak+Falls",
         "highlights": [
@@ -568,10 +572,11 @@ const districts = [
             "Sural Falls — ~55 km from Belagavi · taxis via Khanapur, a monsoon trek"
         ],
         "bestTime": "Jul – Jan",
-        "howToReach": "Confirm current train schedules with Indian Railways, bus services with KSRTC, and airport routes with the relevant airport operator. Check the road route and last-mile transport for each attraction before departure.",
+        "howToReach": "Gokak Falls is about 6.5 km from Gokak town and approximately 62 km from Belagavi. From the parking area, it is a short walk to the viewpoints and hanging bridge. Bengaluru is about 500–522 km away by road. Local buses, taxis and private cars serve the falls.",
         "about": "Belagavi, Karnataka's second capital, mixes Western Ghats greenery with the horseshoe-shaped Gokak Falls, where the Ghataprabha River pours over a sandstone cliff. The district's proudest chapter is Kittur, whose queen Rani Chennamma took up arms against the East India Company in 1824 after it refused to recognise her adopted heir. Her forces won the first battle and killed the Company's political agent — one of India's earliest armed revolts against the British, more than three decades before 1857.",
         "sources": [
-            "https://karnatakatourism.org/en/destinations/belagavi/"
+            "https://karnatakatourism.org/en/attractions/gokak-falls/",
+            "https://karnatakatourism.org/en/experiences/gokak-falls-the-niagara-of-karnataka/"
         ],
         "gallery": [
             {
@@ -812,7 +817,8 @@ const districts = [
                 "https://karnatakatourism.org/en/destinations/belagavi/",
                 "https://karnatakatourism.org/en/destinations/"
             ]
-        }
+        },
+        "checkedOn": "2026-12-25"
     },
     {
         "id": "bengaluru-rural",
@@ -824,14 +830,14 @@ const districts = [
         "shortDesc": "A serene getaway surrounding the state capital, offering trekking peaks, silk production hubs, and ancient shrines.",
         "overview": "Encircling the capital city, Bengaluru Rural blends rural landscapes with rich historic heritage like Devanahalli Fort and Ghati Subramanya.",
         "season": "September to March",
-        "timings": "Opening hours vary by site. Confirm current timings with the official temple, monument or site operator before visiting.",
-        "fee": "Entry fees vary by attraction and visitor category. Confirm current charges with the official ticketing authority before visiting.",
+        "timings": "Makalidurga Fort Trek requires an official trek slot; the Karnataka Tourism district page does not publish a fixed walk-in timetable. Ghati Subramanya Temple and Devanahalli Fort have separate visitor arrangements; confirm darshan/fort access locally before travelling.",
+        "fee": "The current Karnataka Tourism Bengaluru Rural guide does not publish a fixed entry fee for Devanahalli Fort or Ghati Subramanya Temple. Makalidurga trekking uses an official slot-booking system; check the current portal for the permit charge before booking.",
         "attractions": [
             "Ghati Subramanya Temple",
             "Devanahalli Fort",
             "Makalidurga Fort Trek"
         ],
-        "reach": "Airport: Kempegowda International Airport. Rail: Doddaballapura Station.",
+        "reach": "Devanahalli is about 35 km north of central Bengaluru via NH44 and is beside Kempegowda International Airport. Doddaballapur is the practical base for Ghati Subramanya (about 10 km from town) and Makalidurga; Makalidurga Railway Halt serves the trek base. Taxis and buses run from Bengaluru and Doddaballapur.",
         "food": "Ragi Mudde with Avarekalu Saaru, Akki Roti.",
         "map": "https://maps.google.com/?q=Ghati+Subramanya+Temple",
         "highlights": [
@@ -842,10 +848,11 @@ const districts = [
             "Nallur Tamarind Grove — ~35 km from Doddaballapura · taxis via Devanahalli, a centuries-old heritage grove"
         ],
         "bestTime": "Sep – Mar",
-        "howToReach": "Confirm current train schedules with Indian Railways, bus services with KSRTC, and airport routes with the relevant airport operator. Check the road route and last-mile transport for each attraction before departure.",
+        "howToReach": "Devanahalli is about 35 km north of central Bengaluru via NH44 and is beside Kempegowda International Airport. Doddaballapur is the practical base for Ghati Subramanya (about 10 km from town) and Makalidurga; Makalidurga Railway Halt serves the trek base. Taxis and buses run from Bengaluru and Doddaballapur.",
         "about": "Bengaluru Rural wraps around the capital with hill shrines, treks and one very storied fort at Devanahalli. The fort began as a mud stronghold raised in 1501 by the chieftain Malla Baire Gowda and was later rebuilt in stone under Hyder Ali of Mysore. Just outside its walls stands a small pillared memorial marking the birthplace of Tipu Sultan, the 'Tiger of Mysore', born here in 1751. Pilgrims, meanwhile, head to Ghati Subramanya, one of the region's most visited temples.",
         "sources": [
-            "https://karnatakatourism.org/en/destinations/bengaluru-rural/"
+            "https://karnatakatourism.org/en/destinations/bengaluru-rural/",
+            "https://karnatakatourism.org/en/attractions/ghati-subramanya-temple/"
         ],
         "gallery": [
             {
@@ -1074,7 +1081,8 @@ const districts = [
                 "https://karnatakatourism.org/en/destinations/bengaluru-rural/",
                 "https://karnatakatourism.org/en/destinations/"
             ]
-        }
+        },
+        "checkedOn": "2026-12-25"
     },
     {
         "id": "bengaluru-urban",
@@ -1086,8 +1094,8 @@ const districts = [
         "shortDesc": "The Silicon Valley of Asia, seamlessly blending 19th-century royal palaces with urban greenery and tech hubs.",
         "overview": "Bengaluru Urban is the capital city of Karnataka. Major highlights include Bengaluru Palace, Lalbagh Botanical Garden, and Cubbon Park.",
         "season": "Year-Round",
-        "timings": "Opening hours vary by site. Confirm current timings with the official temple, monument or site operator before visiting.",
-        "fee": "Entry fees vary by attraction and visitor category. Confirm current charges with the official ticketing authority before visiting.",
+        "timings": "Bangalore Palace: 10:00 AM–5:30 PM (last entry usually 5:00 PM). Lalbagh Botanical Garden: free morning walk 6:00–9:00 AM, paid visitor hours 9:00 AM–6:00 PM, and free evening walk 6:00–7:00 PM. Flower Show dates use separate hours and tickets.",
+        "fee": "Bangalore Palace: approximately ₹240 Indian adult / ₹460 foreign visitor; camera and audio-guide charges are extra. Lalbagh: ₹30 adult entry during paid hours; morning and evening walking windows are free. Flower Show tickets are separate and vary by event.",
         "attractions": [
             "Bengaluru Palace",
             "Lalbagh Botanical Garden",
@@ -1095,7 +1103,7 @@ const districts = [
             "Cubbon Park",
             "ISKCON Temple"
         ],
-        "reach": "Airport: Kempegowda Int'l Airport. Metro: Namma Metro.",
+        "reach": "Bangalore Palace is in Vasanth Nagar, central Bengaluru; use city buses, Metro plus a short auto/taxi ride, or app-based cabs. Lalbagh has its own Green Line Metro station. Bengaluru is served by Kempegowda International Airport and KSR Bengaluru City Junction; allow extra time for city traffic.",
         "food": "Crispy Benne Masala Dosa, Filter Coffee, Mysore Pak.",
         "map": "https://maps.google.com/?q=Bangalore+Palace",
         "highlights": [
@@ -1108,9 +1116,11 @@ const districts = [
             "Bannerghatta National Park — ~22 km from the city centre · BMTC buses & cabs from Majestic"
         ],
         "bestTime": "Oct – Feb",
-        "howToReach": "Confirm current train schedules with Indian Railways, bus services with KSRTC, and airport routes with the relevant airport operator. Check the road route and last-mile transport for each attraction before departure.",
+        "howToReach": "Bangalore Palace is in Vasanth Nagar, central Bengaluru; use city buses, Metro plus a short auto/taxi ride, or app-based cabs. Lalbagh has its own Green Line Metro station. Bengaluru is served by Kempegowda International Airport and KSR Bengaluru City Junction; allow extra time for city traffic.",
         "about": "Bengaluru, India's tech capital, began as a planned market town founded in 1537 by Kempe Gowda I, a chieftain of the Vijayanagara Empire, who ringed it with a mud fort and watchtowers. Layers of Mysore, British cantonment and IT-era history sit between green anchors like Lalbagh and Cubbon Park. Its grandest civic monument, the granite Vidhana Soudha, was completed in 1956 as the seat of the state legislature. Kempe Gowda's four watchtowers, built to mark the city's limits, now stand deep inside the sprawling metropolis.",
         "sources": [
+            "https://karnatakatourism.org/en/attractions/bangalore-palace/",
+            "https://karnatakatourism.org/en/attractions/lalbagh-botanical-garden/",
             "https://karnatakatourism.org/en/destinations/bengaluru/"
         ],
         "gallery": [
@@ -1352,7 +1362,8 @@ const districts = [
                 "https://karnatakatourism.org/en/destinations/bengaluru/",
                 "https://karnatakatourism.org/en/destinations/"
             ]
-        }
+        },
+        "checkedOn": "2026-12-25"
     },
     {
         "id": "bidar",
@@ -1364,14 +1375,14 @@ const districts = [
         "shortDesc": "Karnataka's northern crown, packed with medieval Islamic architecture, Bahmani forts, and Bidriware metal craft.",
         "overview": "Bidar served as the capital of the Bahmani Kingdom. The massive Bidar Fort complex features Rangeen Mahal and Solah Khamba Mosque.",
         "season": "October to March",
-        "timings": "Opening hours vary by site. Confirm current timings with the official temple, monument or site operator before visiting.",
-        "fee": "Entry fees vary by attraction and visitor category. Confirm current charges with the official ticketing authority before visiting.",
+        "timings": "Bidar Fort: 9:00 AM–6:00 PM; restoration or restricted-area closures may affect access. Plan the fort visit in daylight and check any on-site notices.",
+        "fee": "The current Karnataka Tourism Bidar Fort page does not publish an entry price. Confirm whether any ticket or guide charge applies at the fort entrance before visiting.",
         "attractions": [
             "Bidar Fort Complex",
             "Mahmud Gawan Madrasa",
             "Gurudwara Nanak Jhira Sahib"
         ],
-        "reach": "Airport: Bidar Airport / Kalaburagi Airport. Rail: Bidar Railway Station.",
+        "reach": "Bidar is about 690 km from Bengaluru by road and is connected by rail to Hyderabad, Bengaluru and Solapur. Hyderabad International Airport is about 120 km away. Bidar Railway Station is the local railhead; taxis and autos connect the fort, madrasa and Gurudwara within the city.",
         "food": "Naan Qalia, Bidri Mutton Biryani, Tahari.",
         "map": "https://maps.google.com/?q=Bidar+Fort",
         "highlights": [
@@ -1384,9 +1395,10 @@ const districts = [
             "Basavakalyan Fort — ~75 km from Bidar · KSRTC buses to Basavakalyan"
         ],
         "bestTime": "Oct – Mar",
-        "howToReach": "Confirm current train schedules with Indian Railways, bus services with KSRTC, and airport routes with the relevant airport operator. Check the road route and last-mile transport for each attraction before departure.",
+        "howToReach": "Bidar is about 690 km from Bengaluru by road and is connected by rail to Hyderabad, Bengaluru and Solapur. Hyderabad International Airport is about 120 km away. Bidar Railway Station is the local railhead; taxis and autos connect the fort, madrasa and Gurudwara within the city.",
         "about": "Bidar, on Karnataka's northern edge, became the capital of the Bahmani Sultanate in 1425, when Ahmad Shah I moved his court here from Gulbarga and rebuilt the great fort in laterite and basalt. Inside its triple moat stand palaces, the sixteen-pillared Solah Khamba Mosque and royal tombs, while the Persian-style Madrasa of Mahmud Gawan, founded in 1472, once held a library of some 3,000 manuscripts. Bidar also gave its name to Bidriware, the blackened metal craft inlaid with silver that carries a GI tag.",
         "sources": [
+            "https://karnatakatourism.org/en/attractions/bidar-fort/",
             "https://karnatakatourism.org/en/destinations/bidar/"
         ],
         "gallery": [
@@ -1628,7 +1640,8 @@ const districts = [
                 "https://karnatakatourism.org/en/destinations/bidar/",
                 "https://karnatakatourism.org/en/destinations/"
             ]
-        }
+        },
+        "checkedOn": "2026-12-25"
     },
     {
         "id": "chamarajanagar",
@@ -1640,14 +1653,14 @@ const districts = [
         "shortDesc": "A wilderness haven featuring tiger reserves, dense elephant corridors, and sacred mountain ranges.",
         "overview": "Chamarajanagar shelters Bandipur National Park and Biligirirangana Hills (BR Hills) Wildlife Sanctuary.",
         "season": "October to May",
-        "timings": "Opening hours vary by site. Confirm current timings with the official temple, monument or site operator before visiting.",
-        "fee": "Entry fees vary by attraction and visitor category. Confirm current charges with the official ticketing authority before visiting.",
+        "timings": "Bandipur Forest Department bus safari: 6:15 AM–9:00 AM and 2:15 PM–5:00 PM, according to Karnataka Tourism. Safari operations are subject to permits, availability, weather and forest-department restrictions; confirm the current slot before travelling.",
+        "fee": "Bandipur Forest Department bus safari: ₹350 per person according to Karnataka Tourism. Jeep safari is separately operated and priced; confirm current availability and price with Jungle Lodges & Resorts or the Forest Department. Entry to the wider reserve is not a self-drive sightseeing ticket.",
         "attractions": [
             "Bandipur Tiger Reserve",
             "BR Hills Sanctuary",
             "Male Mahadeshwara Betta"
         ],
-        "reach": "Airport: Mysore Airport (~70 km). Road: Mysuru-Ooty Highway.",
+        "reach": "Bandipur is reached by road via Mysuru and Gundlupet; Chamarajanagar is about 190 km from Bengaluru via Mysuru. Chamarajanagar Railway Station is in the town. Kempegowda International Airport, Bengaluru, is about 160 km away. Avoid night driving through forest stretches and use authorised safari transport.",
         "food": "Banana Leaf Thali, Naati Koli Saaru, Wild Forest Honey.",
         "map": "https://maps.google.com/?q=Bandipur+National+Park",
         "highlights": [
@@ -1659,10 +1672,11 @@ const districts = [
             "Chamarajeshwara Temple — in Chamarajanagar · walk or auto in the town centre"
         ],
         "bestTime": "Oct – May",
-        "howToReach": "Confirm current train schedules with Indian Railways, bus services with KSRTC, and airport routes with the relevant airport operator. Check the road route and last-mile transport for each attraction before departure.",
+        "howToReach": "Bandipur is reached by road via Mysuru and Gundlupet; Chamarajanagar is about 190 km from Bengaluru via Mysuru. Chamarajanagar Railway Station is in the town. Kempegowda International Airport, Bengaluru, is about 160 km away. Avoid night driving through forest stretches and use authorised safari transport.",
         "about": "Chamarajanagar is Karnataka's wild southern frontier, where Bandipur's dry forests roll into the Nilgiri hills alongside the BR Hills and Male Mahadeshwara Hills. Bandipur began in 1931 as the Maharaja of Mysore's Venugopala Wildlife Park, a private hunting reserve, before becoming one of the first nine reserves chosen for Project Tiger in 1973. Today it forms part of the Nilgiri Biosphere Reserve, India's first, and shelters one of the largest wild populations of Asian elephants in South Asia.",
         "sources": [
-            "https://karnatakatourism.org/en/destinations/chamarajanagar/"
+            "https://karnatakatourism.org/en/destinations/chamarajanagar/",
+            "https://karnatakatourism.org/en/attractions/bandipura-national-park/"
         ],
         "gallery": [
             {
@@ -1897,7 +1911,8 @@ const districts = [
                 "https://karnatakatourism.org/en/destinations/chamarajanagar/",
                 "https://karnatakatourism.org/en/destinations/"
             ]
-        }
+        },
+        "checkedOn": "2026-12-25"
     },
     {
         "id": "chikkaballapura",
@@ -1909,14 +1924,14 @@ const districts = [
         "shortDesc": "Famous hill station for cloud-sea sunrises, adventure night treks, and ancient Dravidian stone temples.",
         "overview": "Chikkaballapura is famous for Nandi Hills (Nandidurga), offering cloud vistas and Bhoga Nandeeshwara Temple.",
         "season": "September to March",
-        "timings": "Opening hours vary by site. Confirm current timings with the official temple, monument or site operator before visiting.",
-        "fee": "Entry fees vary by attraction and visitor category. Confirm current charges with the official ticketing authority before visiting.",
+        "timings": "Nandi Hills: 6:00 AM–6:00 PM. Entry is controlled and may be restricted during heavy crowding or adverse weather; check the local gate notice before driving up.",
+        "fee": "Nandi Hills: approximately ₹10–₹20 per person; vehicle parking is charged separately and varies by vehicle type and weekday/weekend. Confirm the current amount at the entry gate.",
         "attractions": [
             "Nandi Hills Viewpoint",
             "Bhoga Nandeeshwara Temple",
             "Skandagiri Night Trek"
         ],
-        "reach": "Airport: Kempegowda Int'l Airport (35 km).",
+        "reach": "Nandi Hills is about 60 km from Bengaluru by road. Chikkaballapur Railway Station is about 9 km from the hill; local buses, taxis and private vehicles serve the last stretch. Start early for sunrise and expect weekend traffic controls.",
         "food": "Fresh Grape Juices, Crispy Masala Dosa, Filter Coffee.",
         "map": "https://maps.google.com/?q=Nandi+Hills",
         "highlights": [
@@ -1929,10 +1944,11 @@ const districts = [
             "Avalabetta — ~35 km from Chikkaballapura · taxis via Peresandra, short climb to the hanging rock"
         ],
         "bestTime": "Sep – Mar",
-        "howToReach": "Confirm current train schedules with Indian Railways, bus services with KSRTC, and airport routes with the relevant airport operator. Check the road route and last-mile transport for each attraction before departure.",
+        "howToReach": "Nandi Hills is about 60 km from Bengaluru by road. Chikkaballapur Railway Station is about 9 km from the hill; local buses, taxis and private vehicles serve the last stretch. Start early for sunrise and expect weekend traffic controls.",
         "about": "Chikkaballapura is Bengaluru's sunrise district, famous for Nandi Hills and the dawn sea of clouds that forms below its summit. At the hill's foot stands the Bhoga Nandeeshwara Temple, among Karnataka's oldest temples, with inscriptions going back to about 806–810 CE and additions by five successive dynasties — Nolamba, Ganga, Chola, Hoysala and Vijayanagara. Unusually, its shrines map Shiva's whole life: childhood and youth in the village temples, his marriage in the wedding hall, and renunciation in the quiet hilltop shrine.",
         "sources": [
-            "https://karnatakatourism.org/en/destinations/chikkaballapur/"
+            "https://karnatakatourism.org/en/attractions/nandi-hills/",
+            "https://karnatakatourism.org/en/experiences/nandi-hills-bengaluru/"
         ],
         "gallery": [
             {
@@ -2173,7 +2189,8 @@ const districts = [
                 "https://karnatakatourism.org/en/destinations/chikkaballapur/",
                 "https://karnatakatourism.org/en/destinations/"
             ]
-        }
+        },
+        "checkedOn": "2026-12-25"
     },
     {
         "id": "chikkamagaluru",
@@ -2184,16 +2201,16 @@ const districts = [
         "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/25/Mullayanagiri_in_Chikmagalur_district_of_Karnataka.jpg/960px-Mullayanagiri_in_Chikmagalur_district_of_Karnataka.jpg",
         "shortDesc": "The Coffee Land of Karnataka, offering mountain peaks, cascading waterfalls, and heritage homestays.",
         "overview": "Chikkamagaluru is the birthplace of coffee in India and home to Mullayanagiri, the highest peak in Karnataka.",
-        "season": "September to March",
-        "timings": "Opening hours vary by site. Confirm current timings with the official temple, monument or site operator before visiting.",
-        "fee": "Entry fees vary by attraction and visitor category. Confirm current charges with the official ticketing authority before visiting.",
+        "season": "September to April for Mullayanagiri; October to March is a comfortable general sightseeing window. Monsoon rain can reduce visibility and make trails slippery.",
+        "timings": "Mullayanagiri Peak: 6:00 AM–6:00 PM on the current Karnataka Tourism district guide. Weather, traffic controls and vehicle access can change; check local notices before setting out. Jhari Falls and Baba Budangiri have separate access arrangements.",
+        "fee": "Mullayanagiri: no pedestrian entry fee is listed; Karnataka Tourism lists ₹50 vehicle parking. Check for any current vehicle pass or weekend traffic restriction at the access check-post. Jhari Falls jeep transfers are separately charged by local operators; confirm the fare before boarding.",
         "attractions": [
             "Mullayanagiri Peak",
             "Baba Budangiri",
             "Hebbe Falls",
             "Kudremukh National Park"
         ],
-        "reach": "Airport: Mangaluru Airport (150 km). Road: Direct buses from Bengaluru.",
+        "reach": "Mullayanagiri is about 12 km from Chikkamagaluru town. From Bengaluru, the peak is about 265 km (roughly 5–6 hours by road). KSRTC buses connect Bengaluru with Chikkamagaluru; from town, hire a taxi, jeep or local vehicle for the hill circuit. The nearest railway station is Chikkamagaluru; the district guide lists it about 23 km from Mullayanagiri.",
         "food": "Malnad Thali, Akki Roti with Bamboo Shoot Curry, Filter Coffee.",
         "map": "https://maps.google.com/?q=Mullayanagiri",
         "highlights": [
@@ -2206,11 +2223,13 @@ const districts = [
             "Sringeri Sharada Peetham — ~90 km from Chikkamagaluru · KSRTC buses via Balehonnur",
             "Horanadu Annapoorneshwari Temple — ~100 km from Chikkamagaluru · KSRTC buses via Kalasa"
         ],
-        "bestTime": "Sep – Mar",
-        "howToReach": "Confirm current train schedules with Indian Railways, bus services with KSRTC, and airport routes with the relevant airport operator. Check the road route and last-mile transport for each attraction before departure.",
+        "bestTime": "September to April for Mullayanagiri; October to March is a comfortable general sightseeing window. Monsoon rain can reduce visibility and make trails slippery.",
+        "howToReach": "Mullayanagiri is about 12 km from Chikkamagaluru town. From Bengaluru, the peak is about 265 km (roughly 5–6 hours by road). KSRTC buses connect Bengaluru with Chikkamagaluru; from town, hire a taxi, jeep or local vehicle for the hill circuit. The nearest railway station is Chikkamagaluru; the district guide lists it about 23 km from Mullayanagiri.",
         "about": "Chikkamagaluru is Karnataka's coffee country, a green highland crowned by Mullayanagiri, the state's highest peak, and laced with estates and waterfalls like Hebbe Falls. Local legend says coffee first came to India when the Sufi saint Baba Budan smuggled seven raw beans from Yemen in the 17th century and planted them on these very slopes — the range is still called Baba Budangiri after him. Whether or not the tale is exact, this district is where Indian coffee truly began.",
         "sources": [
-            "https://karnatakatourism.org/en/destinations/chikkamagalur/"
+            "https://karnatakatourism.org/en/destinations/chikkamagalur/",
+            "https://karnatakatourism.org/en/attractions/mullayyanagiri-peak/",
+            "https://karnatakatourism.org/en/experiences/mullayanagiri-hill-escape/"
         ],
         "gallery": [
             {
@@ -2457,7 +2476,8 @@ const districts = [
                 "https://karnatakatourism.org/en/destinations/chikkamagalur/",
                 "https://karnatakatourism.org/en/destinations/"
             ]
-        }
+        },
+        "checkedOn": "2026-12-25"
     },
     {
         "id": "chitradurga",
@@ -2468,16 +2488,16 @@ const districts = [
         "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/73/1_of_7_concentric_walled_layers_of_Chitradurga_fort.jpg/960px-1_of_7_concentric_walled_layers_of_Chitradurga_fort.jpg",
         "shortDesc": "An impregnable stone fortress featuring seven concentric wall rings, secret passages, and rock legends.",
         "overview": "Chitradurga is famous for 'Kallina Kote' (Stone Fort), a massive military stronghold with seven concentric rings of defensive stone walls and Obavana Kindi.",
-        "season": "October to March",
-        "timings": "Opening hours vary by site. Confirm current timings with the official temple, monument or site operator before visiting.",
-        "fee": "Entry fees vary by attraction and visitor category. Confirm current charges with the official ticketing authority before visiting.",
+        "season": "October to February is the most comfortable period for climbing the exposed fort and walking the rocky landscape.",
+        "timings": "Chitradurga Fort: approximately 10:00 AM–5:30 PM daily, according to Karnataka Tourism's Kannada destination page. Murugha Vana: 9:00 AM–7:30 PM; verify before visiting. Allow several hours for the fort's steep steps and spread-out sections.",
+        "fee": "Chitradurga Fort: approximately ₹20 for Indian visitors and ₹250 for foreign visitors, as listed on Karnataka Tourism's Kannada destination page. Murugha Vana has a separate approximate ₹30–₹50 entry charge. Confirm current prices at the gates.",
         "attractions": [
             "Chitradurga Fort",
             "Obavana Kindi Crevice",
             "Hidimbeshwara Temple",
             "Chandravalli Caves"
         ],
-        "reach": "Rail: Chitradurga Station. Highway: Located on NH-48.",
+        "reach": "Chitradurga is about 200 km from Bengaluru by road via NH48. Chitradurga Railway Station is in the town; Davanagere is about 60 km away and has broader rail connections. Bengaluru Airport is about 200 km away. Local autos and taxis serve the fort and Chandravalli area.",
         "food": "Davanagere-style Benne Dosa, Groundnut Chutney, Jolada Rotti.",
         "map": "https://maps.google.com/?q=Chitradurga+Fort",
         "highlights": [
@@ -2488,11 +2508,14 @@ const districts = [
             "Vani Vilas Sagar Dam (Marikanive) — ~55 km from Chitradurga · buses via Hiriyur",
             "Nayakanahatti Thipperudra Swamy Temple — ~50 km from Chitradurga · KSRTC buses via the Challakere side"
         ],
-        "bestTime": "Oct – Mar",
-        "howToReach": "Confirm current train schedules with Indian Railways, bus services with KSRTC, and airport routes with the relevant airport operator. Check the road route and last-mile transport for each attraction before departure.",
+        "bestTime": "October to February is the most comfortable period for climbing the exposed fort and walking the rocky landscape.",
+        "howToReach": "Chitradurga is about 200 km from Bengaluru by road via NH48. Chitradurga Railway Station is in the town; Davanagere is about 60 km away and has broader rail connections. Bengaluru Airport is about 200 km away. Local autos and taxis serve the fort and Chandravalli area.",
         "about": "Chitradurga is built around Kallina Kote, the 'stone fort', a maze of granite boulders wrapped in seven concentric rings of wall. Successive rulers added to it over centuries, but the Nayaka chieftains expanded it most between the 15th and 18th centuries, until Hyder Ali captured it in 1779. Local legend tells of Onake Obavva, a soldier's wife who, armed only with a wooden pestle, silently felled enemy soldiers one by one as they squeezed through a crack in the rock — the crevice still bears her name.",
         "sources": [
-            "https://karnatakatourism.org/en/destinations/chitradurga/"
+            "https://karnatakatourism.org/en/destinations/chitradurga/",
+            "https://karnatakatourism.org/kn/destinations/chitradurga/",
+            "https://karnatakatourism.org/en/attractions/chitradurga-fort/",
+            "https://karnatakatourism.org/en/attractions/murugha-vana/"
         ],
         "gallery": [
             {
@@ -2727,7 +2750,8 @@ const districts = [
                 "https://karnatakatourism.org/en/destinations/chitradurga/",
                 "https://karnatakatourism.org/en/destinations/"
             ]
-        }
+        },
+        "checkedOn": "2026-12-25"
     },
     {
         "id": "dakshina-kannada",
@@ -2739,15 +2763,15 @@ const districts = [
         "shortDesc": "A coastal destination renowned for golden beaches, Tulunadu culture, seafood, and pilgrimage centers.",
         "overview": "Headquartered in Mangaluru, Dakshina Kannada offers Panambur beach and temples like Dharmasthala and Kukke Subramanya.",
         "season": "October to March",
-        "timings": "Opening hours vary by site. Confirm current timings with the official temple, monument or site operator before visiting.",
-        "fee": "Entry fees vary by attraction and visitor category. Confirm current charges with the official ticketing authority before visiting.",
+        "timings": "Panambur Beach: 8:00 AM–7:00 PM for day visitors. Water sports and other activities operate on separate operator schedules and may stop due to sea conditions; confirm locally.",
+        "fee": "The Karnataka Tourism Panambur Beach page does not publish a fixed beach-entry ticket price. Budget separately for parking, food and operator-run activities, and confirm any charges at the beach.",
         "attractions": [
             "Panambur Beach",
             "Kadri Temple",
             "Kukke Subramanya",
             "Dharmasthala Temple"
         ],
-        "reach": "Airport: Mangaluru Int'l Airport. Rail: Mangaluru Central.",
+        "reach": "Panambur Beach is about 9 km from Mangaluru city and can be reached by local bus, auto-rickshaw or taxi. Mangaluru is about 350 km from Bengaluru and is connected by air, rail and road. Use Mangaluru as the transport base for Kadri Temple, Panambur and nearby coastal attractions; Kukke Subramanya is a separate inland excursion.",
         "food": "Mangalorean Fish Curry, Kori Rotti, Neer Dosa.",
         "map": "https://maps.google.com/?q=Panambur+Beach",
         "highlights": [
@@ -2761,9 +2785,10 @@ const districts = [
             "Kukke Subramanya Temple — ~105 km from Mangaluru · KSRTC buses & trains (Subrahmanya Road station)"
         ],
         "bestTime": "Oct – Mar",
-        "howToReach": "Confirm current train schedules with Indian Railways, bus services with KSRTC, and airport routes with the relevant airport operator. Check the road route and last-mile transport for each attraction before departure.",
+        "howToReach": "Panambur Beach is about 9 km from Mangaluru city and can be reached by local bus, auto-rickshaw or taxi. Mangaluru is about 350 km from Bengaluru and is connected by air, rail and road. Use Mangaluru as the transport base for Kadri Temple, Panambur and nearby coastal attractions; Kukke Subramanya is a separate inland excursion.",
         "about": "Dakshina Kannada, headquartered at Mangaluru, is Tulunadu's coastal heartland of beaches, seafood and great pilgrimage towns like Dharmasthala and Kukke Subramanya. Dharmasthala's Manjunatha temple runs on an arrangement found almost nowhere else: the deity is Shiva, the priests are Vaishnava Brahmins, and hereditary administration rests with the Jain Heggade family, as it has for centuries. Temple tradition traces its founding to a Jain chieftain about 800 years ago, and its kitchen still feeds every pilgrim who arrives, free of charge.",
         "sources": [
+            "https://karnatakatourism.org/en/attractions/panambur-beach/",
             "https://karnatakatourism.org/en/destinations/dakshina-kannada/"
         ],
         "gallery": [
@@ -3011,7 +3036,8 @@ const districts = [
                 "https://karnatakatourism.org/en/destinations/dakshina-kannada/",
                 "https://karnatakatourism.org/en/destinations/"
             ]
-        }
+        },
+        "checkedOn": "2026-12-25"
     },
     {
         "id": "davanagere",
@@ -3023,14 +3049,14 @@ const districts = [
         "shortDesc": "The butter dosa capital of Karnataka, combining Hoysala temple heritage with serene lakes.",
         "overview": "Davanagere features the 12th-century Hoysala Harihareshwara Temple and is famous across India for Benne Dosa.",
         "season": "October to March",
-        "timings": "Opening hours vary by site. Confirm current timings with the official temple, monument or site operator before visiting.",
-        "fee": "Entry fees vary by attraction and visitor category. Confirm current charges with the official ticketing authority before visiting.",
+        "timings": "The current Karnataka Tourism Davanagere guide does not publish confirmed daily visitor hours for Harihareshwara Temple or Kunduvada Kere. Treat the lake as a daylight/evening stop and confirm temple darshan hours with the temple before travelling.",
+        "fee": "The current Karnataka Tourism Davanagere guide does not list a fixed entry ticket for Harihareshwara Temple or Kunduvada Kere. Confirm any special-event, parking or activity charges locally.",
         "attractions": [
             "Harihareshwara Temple",
             "Kunduvada Kere Lake",
             "Bathi Gudda Viewpoint"
         ],
-        "reach": "Rail: Davanagere Station. Highway: NH-48.",
+        "reach": "Davanagere is connected by rail and NH48. Harihar, home of Harihareshwara Temple, is about 14 km from Davanagere; local buses and taxis connect the two towns. Kunduvada Kere is on the outskirts of Davanagere and is easiest to reach by local auto or taxi. Bengaluru is roughly 260 km away by road.",
         "food": "Davanagere Benne Masala Dosa, Nargis Mandakki.",
         "map": "https://maps.google.com/?q=Harihareshwara+Temple+Harihar",
         "highlights": [
@@ -3042,10 +3068,11 @@ const districts = [
             "Kondajji Lake & Basappa Temple — ~25 km from Davanagere · buses & taxis via the Harihar side"
         ],
         "bestTime": "Oct – Mar",
-        "howToReach": "Confirm current train schedules with Indian Railways, bus services with KSRTC, and airport routes with the relevant airport operator. Check the road route and last-mile transport for each attraction before departure.",
+        "howToReach": "Davanagere is connected by rail and NH48. Harihar, home of Harihareshwara Temple, is about 14 km from Davanagere; local buses and taxis connect the two towns. Kunduvada Kere is on the outskirts of Davanagere and is easiest to reach by local auto or taxi. Bengaluru is roughly 260 km away by road.",
         "about": "Davanagere, in the heart of Karnataka, is famed across the state for benne dosa — crisp dosas flooded with white butter, a speciality local accounts trace back to 1928. Its heritage anchor stands 14 km away at Harihar, where the Harihareshwara Temple was built around 1223–24 CE by Polalva, a commander of the Hoysala king Vira Narasimha II. The temple's god is himself a merger: Harihara, one body that is half Vishnu and half Shiva, carved to settle which of the two was greater.",
         "sources": [
-            "https://karnatakatourism.org/en/destinations/davanagere/"
+            "https://karnatakatourism.org/en/destinations/davanagere/",
+            "https://karnatakatourism.org/en/destinations/harihara/"
         ],
         "gallery": [
             {
@@ -3276,7 +3303,8 @@ const districts = [
                 "https://karnatakatourism.org/en/destinations/davanagere/",
                 "https://karnatakatourism.org/en/destinations/"
             ]
-        }
+        },
+        "checkedOn": "2026-12-25"
     },
     {
         "id": "dharwad",
@@ -3288,14 +3316,14 @@ const districts = [
         "shortDesc": "The cultural hub of North Karnataka, famous for Badami Chalukyan stone temples and Dharwad Pedha.",
         "overview": "Dharwad and Hubballi feature the 900-year-old Chandramouleshwara Temple and Unkal Lake.",
         "season": "October to March",
-        "timings": "Opening hours vary by site. Confirm current timings with the official temple, monument or site operator before visiting.",
-        "fee": "Entry fees vary by attraction and visitor category. Confirm current charges with the official ticketing authority before visiting.",
+        "timings": "Chandramouleshwara Temple, Unkal: 6:00 AM–11:00 AM and 5:00 PM–7:30 PM daily. Unkal Lake: 8:00 AM–8:00 PM; boating operates mainly on weekends and during the tourist season.",
+        "fee": "Chandramouleshwara Temple: free entry. Unkal Lake: ₹20 adult / ₹10 child; boating is charged separately at the lake counter. Confirm current boating rates before boarding.",
         "attractions": [
             "Chandramouleshwara Temple",
             "Unkal Lake",
             "Nrupatunga Betta"
         ],
-        "reach": "Airport: Hubballi Airport. Rail: Hubballi Junction.",
+        "reach": "Chandramouleshwara Temple is about 5 km from Hubballi Junction; Unkal Lake is about 6–8 km from Hubballi Railway Station and about 1.2 km from the temple. Hubballi Airport is about 10 km from the temple. Autos, cabs and local buses connect the twin cities and lake.",
         "food": "Dharwad Pedha, Jolada Rotti Meals, Girmit.",
         "map": "https://maps.google.com/?q=Unkal+Lake+Hubli",
         "highlights": [
@@ -3308,10 +3336,12 @@ const districts = [
             "Siddharoodha Matha, Hubballi — ~20 km from Dharwad · autos in Hubballi"
         ],
         "bestTime": "Oct – Mar",
-        "howToReach": "Confirm current train schedules with Indian Railways, bus services with KSRTC, and airport routes with the relevant airport operator. Check the road route and last-mile transport for each attraction before departure.",
+        "howToReach": "Chandramouleshwara Temple is about 5 km from Hubballi Junction; Unkal Lake is about 6–8 km from Hubballi Railway Station and about 1.2 km from the temple. Hubballi Airport is about 10 km from the temple. Autos, cabs and local buses connect the twin cities and lake.",
         "about": "Dharwad, twin city of Hubballi, is North Karnataka's cultural capital of music, letters and one very famous sweet. Its oldest monument is the Chandramouleshwara Temple at Unkal, a Chalukya-era Shiva temple some 900 years old, built around the 1080s with entrances on all four cardinal sides and a rare four-faced linga. The temple was never actually finished — yet its carved black-stone pillars still rank among Karnataka's finest. Afterwards, do what every local insists on: a GI-tagged Dharwad pedha from Line Bazaar.",
         "sources": [
-            "https://karnatakatourism.org/en/destinations/dharwad/"
+            "https://karnatakatourism.org/en/attractions/chandramouleshwara-temple-unkal/",
+            "https://karnatakatourism.org/en/attractions/unkal-lake-hubli/",
+            "https://karnatakatourism.org/en/destinations/hubballi/"
         ],
         "gallery": [
             {
@@ -3548,7 +3578,8 @@ const districts = [
                 "https://karnatakatourism.org/en/destinations/dharwad/",
                 "https://karnatakatourism.org/en/destinations/"
             ]
-        }
+        },
+        "checkedOn": "2026-12-25"
     },
     {
         "id": "gadag",
@@ -3560,14 +3591,14 @@ const districts = [
         "shortDesc": "An architectural landmark showcasing Kalyani Chalukya stone temples, ornate stepwells, and wind farms.",
         "overview": "Gadag houses Trikuteshwara Temple and nearby Lakkundi, which features over 50 stone temples and stepwells.",
         "season": "October to March",
-        "timings": "Opening hours vary by site. Confirm current timings with the official temple, monument or site operator before visiting.",
-        "fee": "Entry fees vary by attraction and visitor category. Confirm current charges with the official ticketing authority before visiting.",
+        "timings": "Gajendragad Fort: 9:00 AM–3:00 PM according to Karnataka Tourism. Lakkundi and the Trikuteshwara Temple complex have separate access and worship arrangements; confirm local timings before travelling.",
+        "fee": "The current Karnataka Tourism pages for Gajendragad Fort and the Lakkundi heritage circuit do not publish a fixed entry ticket. Confirm any local guide, museum or parking charges at the site.",
         "attractions": [
             "Trikuteshwara Temple",
             "Lakkundi Stepwells",
             "Magadi Bird Sanctuary"
         ],
-        "reach": "Rail: Gadag Junction. Highway: NH-67.",
+        "reach": "Gadag Junction is the district's main rail hub, with direct trains to Bengaluru, Mumbai, Hyderabad and Vijayapura. Hubballi Airport is about 60 km away. Lakkundi is about 12 km from Gadag; Gajendragad is reachable by road from Gadag and Hubballi using local buses or taxis. Bengaluru is about 400 km away.",
         "food": "Jowar Rotti, Badanekayi Yennegai, Girmit.",
         "map": "https://maps.google.com/?q=Lakkundi+Gadag",
         "highlights": [
@@ -3580,10 +3611,12 @@ const districts = [
             "Gajendragad Fort — ~55 km from Gadag · KSRTC buses to Gajendragad"
         ],
         "bestTime": "Oct – Mar",
-        "howToReach": "Confirm current train schedules with Indian Railways, bus services with KSRTC, and airport routes with the relevant airport operator. Check the road route and last-mile transport for each attraction before departure.",
+        "howToReach": "Gadag Junction is the district's main rail hub, with direct trains to Bengaluru, Mumbai, Hyderabad and Vijayapura. Hubballi Airport is about 60 km away. Lakkundi is about 12 km from Gadag; Gajendragad is reachable by road from Gadag and Hubballi using local buses or taxis. Bengaluru is about 400 km away.",
         "about": "Gadag is an open-air museum of the Western Chalukyas, whose architects developed a whole new temple style here between the 10th and 12th centuries — polished, lathe-turned pillars and carved stone screens that later inspired the Hoysalas. In Gadag town, the Trikuteshwara complex honours three gods in one shrine, while the poet Kumaravyasa is said to have composed his celebrated Kannada Mahabharata in this district. Nearby Lakkundi packs more than fifty ancient temples and dozens of ornate stepwells into a single small village.",
         "sources": [
-            "https://karnatakatourism.org/en/destinations/gadag/"
+            "https://karnatakatourism.org/en/destinations/gadag/",
+            "https://karnatakatourism.org/en/attractions/gajendragad-fort/",
+            "https://karnatakatourism.org/wp-content/uploads/2020/05/SYA-Heritage-Brochure-English-1.pdf"
         ],
         "gallery": [
             {
@@ -3824,7 +3857,8 @@ const districts = [
                 "https://karnatakatourism.org/en/destinations/gadag/",
                 "https://karnatakatourism.org/en/destinations/"
             ]
-        }
+        },
+        "checkedOn": "2026-12-25"
     },
     {
         "id": "hassan",
@@ -3836,14 +3870,14 @@ const districts = [
         "shortDesc": "The epicenter of Hoysala stone carving art and home to the world's tallest monolithic Jain statue.",
         "overview": "Hassan contains UNESCO-recognized Hoysala temples at Belur and Halebeedu, and the 57-ft Gommateshwara monolith at Shravanabelagola.",
         "season": "October to March",
-        "timings": "Opening hours vary by site. Confirm current timings with the official temple, monument or site operator before visiting.",
-        "fee": "Entry fees vary by attraction and visitor category. Confirm current charges with the official ticketing authority before visiting.",
+        "timings": "Belur Chennakeshava Temple and Halebeedu Hoysaleswara Temple: Karnataka Tourism does not list one confirmed daily visitor timetable on its current district guide. Check site access and any worship-related restrictions locally. Hasanamba Temple in Hassan opens to the public only for about 10–14 days around Deepavali.",
+        "fee": "Belur and Halebeedu temples: no entry ticket is listed in Karnataka Tourism's current circuit guide. Government-approved guides are listed at approximately ₹300–₹400; agree the fee and duration before the tour. Verify any museum or special-event charges locally.",
         "attractions": [
             "Belur Chennakeshava Temple",
             "Halebeedu Hoysaleswara Temple",
             "Shravanabelagola Gommateshwara"
         ],
-        "reach": "Rail: Hassan Junction. Highway: NH-75.",
+        "reach": "Hassan is about 180 km from Bengaluru via NH 75 and is connected by road and rail. Belur is about 38 km from Hassan; Halebeedu is about 17 km from Belur. Hassan Junction is the nearest main rail hub. Mangaluru Airport is about 175 km away and Bengaluru Airport about 210 km. KSRTC buses and taxis connect Hassan with Belur and Halebeedu.",
         "food": "Ragi Mudde with Soppu Saaru, Akki Roti.",
         "map": "https://maps.google.com/?q=Belur+Temple",
         "highlights": [
@@ -3856,10 +3890,12 @@ const districts = [
             "Bisle Ghat Viewpoint — ~75 km from Hassan · taxis via Sakleshpur & Bisle village"
         ],
         "bestTime": "Oct – Mar",
-        "howToReach": "Confirm current train schedules with Indian Railways, bus services with KSRTC, and airport routes with the relevant airport operator. Check the road route and last-mile transport for each attraction before departure.",
+        "howToReach": "Hassan is about 180 km from Bengaluru and is connected by road and rail. Belur is about 24 km from Hassan; Halebidu is another short regional transfer. Mangaluru Airport is about 175 km away and Bengaluru about 220 km. KSRTC buses and taxis connect Hassan with Belur and Halebidu.",
         "about": "Hassan is the heartland of the Hoysalas, whose soapstone temples reached a level of carving detail rarely matched anywhere in India. King Vishnuvardhana commissioned the Chennakeshava Temple at Belur in 1117 CE, and together with Halebeedu it was inscribed in 2023 as a UNESCO World Heritage Site, the 'Sacred Ensembles of the Hoysalas'. The district also holds Shravanabelagola, where the 57-foot Gommateshwara statue — carved from a single block of granite around 981 CE — is ritually bathed in milk and saffron once every twelve years.",
         "sources": [
-            "https://karnatakatourism.org/en/destinations/hassan/"
+            "https://karnatakatourism.org/en/destinations/hassan/",
+            "https://karnatakatourism.org/en/experiences/belur-halebeedu-shravanabelagola/",
+            "https://karnatakatourism.org/en/destinations/halebeedu/"
         ],
         "gallery": [
             {
@@ -4100,7 +4136,8 @@ const districts = [
                 "https://karnatakatourism.org/en/destinations/hassan/",
                 "https://karnatakatourism.org/en/destinations/"
             ]
-        }
+        },
+        "checkedOn": "2026-12-25"
     },
     {
         "id": "haveri",
@@ -4112,14 +4149,14 @@ const districts = [
         "shortDesc": "Land of saints, Western Chalukya temples, world-famous red chillies, and peacock sanctuaries.",
         "overview": "Haveri features the 11th-century Siddhesvara Chalukya temple and Bankapura Peacock Sanctuary.",
         "season": "October to March",
-        "timings": "Opening hours vary by site. Confirm current timings with the official temple, monument or site operator before visiting.",
-        "fee": "Entry fees vary by attraction and visitor category. Confirm current charges with the official ticketing authority before visiting.",
+        "timings": "Bankapura Peacock Sanctuary: 6:00 AM–6:00 PM. Birdwatching is best in the cooler morning or late-afternoon hours; follow forest staff instructions and stay on permitted paths.",
+        "fee": "The current Karnataka Tourism Bankapura Peacock Sanctuary page does not publish an entry ticket price. Confirm any forest, vehicle or guide charge at the entrance before visiting.",
         "attractions": [
             "Siddhesvara Temple",
             "Bankapura Peacock Sanctuary",
             "Kaginele Kanaka Guru Peetha"
         ],
-        "reach": "Rail: Haveri Station. Highway: NH-48.",
+        "reach": "Bankapura Peacock Sanctuary is about 2 km from Bankapura town, about 28 km from Haveri Railway Station and about 70 km from Hubballi Airport. It lies off NH48 between Haveri and Hubballi; local taxis or autos cover the last stretch.",
         "food": "Jolada Rotti, Byadgi Chilli Curries.",
         "map": "https://maps.google.com/?q=Siddhesvara+Temple+Haveri",
         "highlights": [
@@ -4131,9 +4168,10 @@ const districts = [
             "Chaudayyadanapura Mukteshwara Temple — ~40 km from Haveri · buses & taxis via Ranebennur"
         ],
         "bestTime": "Oct – Mar",
-        "howToReach": "Confirm current train schedules with Indian Railways, bus services with KSRTC, and airport routes with the relevant airport operator. Check the road route and last-mile transport for each attraction before departure.",
+        "howToReach": "Bankapura Peacock Sanctuary is about 2 km from Bankapura town, about 28 km from Haveri Railway Station and about 70 km from Hubballi Airport. It lies off NH48 between Haveri and Hubballi; local taxis or autos cover the last stretch.",
         "about": "Haveri is a quiet temple district on the Bengaluru–Hubballi highway, known for Western Chalukya shrines, peacocks at Bankapura and the fiery Byadgi chilli. Its finest monument, the Siddhesvara Temple, was first consecrated in the late 11th century — inscriptions at the site are dated 1087 and 1108 CE — and is built of carved soapstone in the ornate Chalukya style. Look closely: unlike almost every other temple of its era, this one faces west, away from the rising sun, and nobody knows exactly why.",
         "sources": [
+            "https://karnatakatourism.org/en/experiences/bankapura-peacock-sanctuary/",
             "https://karnatakatourism.org/en/destinations/haveri/"
         ],
         "gallery": [
@@ -4369,7 +4407,8 @@ const districts = [
                 "https://karnatakatourism.org/en/destinations/haveri/",
                 "https://karnatakatourism.org/en/destinations/"
             ]
-        }
+        },
+        "checkedOn": "2026-12-25"
     },
     {
         "id": "kalaburagi",
@@ -4381,14 +4420,14 @@ const districts = [
         "shortDesc": "The historic Bahmani capital featuring medieval forts, vaulted mosques, and Sufi heritage.",
         "overview": "Kalaburagi served as the capital of the Bahmani Sultanate and houses Gulbarga Fort and Khwaja Bande Nawaz Dargah.",
         "season": "October to March",
-        "timings": "Opening hours vary by site. Confirm current timings with the official temple, monument or site operator before visiting.",
-        "fee": "Entry fees vary by attraction and visitor category. Confirm current charges with the official ticketing authority before visiting.",
+        "timings": "Jama Masjid inside Gulbarga Fort: 9:00 AM–5:00 PM on all days except Saturday, according to Karnataka Tourism. Other fort and dargah areas have separate access and prayer schedules; confirm locally.",
+        "fee": "The current Karnataka Tourism pages for Gulbarga Fort and Jama Masjid do not publish a confirmed visitor ticket price. Confirm any guide, museum or special-event charge at the site; respect prayer times and dress modestly.",
         "attractions": [
             "Gulbarga Fort & Jama Masjid",
             "Khwaja Bande Nawaz Dargah",
             "Buddha Vihar"
         ],
-        "reach": "Airport: Kalaburagi Airport. Rail: Kalaburagi Junction.",
+        "reach": "Kalaburagi is about 610 km from Bengaluru by road via NH50. Kalaburagi Railway Station is well connected to major cities. Kalaburagi Airport is about 15 km from the city centre; Hyderabad Airport is about 140 km away. Gulbarga Fort and Khwaja Bande Nawaz Dargah are within the city and are accessible by auto-rickshaw or taxi.",
         "food": "Kalaburagi Tahari, Jolada Rotti, Malpuri Sweets.",
         "map": "https://maps.google.com/?q=Gulbarga+Fort",
         "highlights": [
@@ -4401,10 +4440,12 @@ const districts = [
             "Chandrampalli Dam — ~65 km from Kalaburagi · buses & taxis via Chincholi"
         ],
         "bestTime": "Oct – Mar",
-        "howToReach": "Confirm current train schedules with Indian Railways, bus services with KSRTC, and airport routes with the relevant airport operator. Check the road route and last-mile transport for each attraction before departure.",
+        "howToReach": "Kalaburagi is about 610 km from Bengaluru by road via NH50. Kalaburagi Railway Station is well connected to major cities. Kalaburagi Airport is about 15 km from the city centre; Hyderabad Airport is about 140 km away. Gulbarga Fort and Khwaja Bande Nawaz Dargah are within the city and are accessible by auto-rickshaw or taxi.",
         "about": "Kalaburagi, the old Gulbarga, was the first capital of the Bahmani Sultanate, founded here in 1347 when Ala-ud-Din Bahman Shah broke away from Delhi to create the Deccan's first independent Muslim kingdom. Inside the great moated fort stands the Jama Masjid of 1367, modelled on the mosque of Córdoba and unlike almost any other in India — it has no open courtyard at all, its prayer hall roofed over by dozens of small domes. The city later became a Sufi centre around the dargah of Bande Nawaz.",
         "sources": [
-            "https://karnatakatourism.org/en/destinations/kalaburagi/"
+            "https://karnatakatourism.org/en/destinations/kalaburagi/",
+            "https://karnatakatourism.org/en/attractions/kalaburagi-fort/",
+            "https://karnatakatourism.org/en/attractions/jama-masjid-gulbarga/"
         ],
         "gallery": [
             {
@@ -4641,7 +4682,8 @@ const districts = [
                 "https://karnatakatourism.org/en/destinations/kalaburagi/",
                 "https://karnatakatourism.org/en/destinations/"
             ]
-        }
+        },
+        "checkedOn": "2026-12-25"
     },
     {
         "id": "kodagu",
@@ -4652,16 +4694,16 @@ const districts = [
         "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/Abbey_Falls_New.jpg/960px-Abbey_Falls_New.jpg",
         "shortDesc": "The Scotland of India, world-renowned for coffee estates, misty valleys, elephant camps, and Kodava culture.",
         "overview": "Kodagu is a tranquil hill destination featuring coffee estates, Abbey Falls, Raja's Seat, and Dubare Elephant Camp.",
-        "season": "September to June",
-        "timings": "Opening hours vary by site. Confirm current timings with the official temple, monument or site operator before visiting.",
-        "fee": "Entry fees vary by attraction and visitor category. Confirm current charges with the official ticketing authority before visiting.",
+        "season": "Kodagu's general sightseeing season is October to May; Abbey Falls is especially full during the July–December post-monsoon period. Conditions vary by attraction.",
+        "timings": "Abbey Falls: 9:00 AM–5:00 PM. Visitors reach the viewpoint via steps through a coffee plantation; swimming is not allowed. Dubare Elephant Camp, Talacauvery and other sites have separate operating hours; confirm locally.",
+        "fee": "Abbey Falls: Karnataka Tourism's current attraction page does not publish an entry fee; confirm any current entrance or parking charge at the gate. Dubare activities and transfers may have separate operator charges; verify before paying.",
         "attractions": [
             "Abbey Falls",
             "Raja's Seat Viewpoint",
             "Dubare Elephant Camp",
             "Bylakuppe Golden Temple"
         ],
-        "reach": "Airport: Kannur Airport / Mangaluru Airport. Road: Mysuru Highway.",
+        "reach": "Abbey Falls is about 6 km from Madikeri. From the parking area, allow a 5–10 minute walk down steps through the coffee plantation to the viewpoint. Madikeri is about 250 km from Bengaluru and 140 km from Mangaluru; Kannur International Airport is about 90 km away. Buses connect Madikeri with Bengaluru, Mysuru and Mangaluru; taxis are useful for visiting attractions across Kodagu.",
         "food": "Pandi Curry, Akki Oti, Kadambuttu.",
         "map": "https://maps.google.com/?q=Madikeri+Coorg",
         "highlights": [
@@ -4674,11 +4716,13 @@ const districts = [
             "Namdroling Monastery (Golden Temple), Bylakuppe — ~35 km from Madikeri · buses via Kushalnagar",
             "Talacauvery — ~45 km from Madikeri · KSRTC buses & taxis via Bhagamandala"
         ],
-        "bestTime": "Oct – Mar",
-        "howToReach": "Confirm current train schedules with Indian Railways, bus services with KSRTC, and airport routes with the relevant airport operator. Check the road route and last-mile transport for each attraction before departure.",
+        "bestTime": "Kodagu's general sightseeing season is October to May; Abbey Falls is especially full during the July–December post-monsoon period. Conditions vary by attraction.",
+        "howToReach": "Abbey Falls is about 6 km from Madikeri. From the parking area, allow a 5–10 minute walk down steps through the coffee plantation to the viewpoint. Madikeri is about 250 km from Bengaluru and 140 km from Mangaluru; Kannur International Airport is about 90 km away. Buses connect Madikeri with Bengaluru, Mysuru and Mangaluru; taxis are useful for visiting attractions across Kodagu.",
         "about": "Kodagu, better known as Coorg, is a misty Western Ghats district of coffee estates, waterfalls and the proud Kodava culture, ruled for over two centuries by the Haleri dynasty. At Talakaveri, high on the Brahmagiri hills at 1,276 metres, a small sacred tank marks the traditional source of the river Kaveri, one of South India's holiest rivers. In Madikeri, the garden called Raja's Seat earned its name honestly — Coorg's kings came here simply to sit and watch the sun go down over the valleys.",
         "sources": [
-            "https://karnatakatourism.org/en/destinations/coorg/"
+            "https://karnatakatourism.org/en/destinations/coorg/",
+            "https://karnatakatourism.org/en/attractions/abbey-falls/",
+            "https://karnatakatourism.org/en/experiences/abbey-falls-experience/"
         ],
         "gallery": [
             {
@@ -4925,7 +4969,8 @@ const districts = [
                 "https://karnatakatourism.org/en/destinations/coorg/",
                 "https://karnatakatourism.org/en/destinations/"
             ]
-        }
+        },
+        "checkedOn": "2026-12-25"
     },
     {
         "id": "kolar",
@@ -4937,14 +4982,14 @@ const districts = [
         "shortDesc": "The Land of Gold, featuring a temple with 10 million Shiva Lingas and historic Chola-era architecture.",
         "overview": "Kolar is historically famous for Kolar Gold Fields (KGF) and Kotilingeshwara Temple which hosts millions of Shiva Lingas.",
         "season": "September to March",
-        "timings": "Opening hours vary by site. Confirm current timings with the official temple, monument or site operator before visiting.",
-        "fee": "Entry fees vary by attraction and visitor category. Confirm current charges with the official ticketing authority before visiting.",
+        "timings": "Kotilingeshwara Temple: morning darshan about 6:00 AM–12:30 PM and evening about 5:00 PM–9:00 PM, all seven days. Timings can vary on festival days; confirm with the temple office.",
+        "fee": "Kotilingeshwara Temple: general entry is about ₹20 per person; parking about ₹30 and camera charge about ₹100 may apply. These are approximate published rates and can change; confirm at the counter.",
         "attractions": [
             "Kotilingeshwara Temple",
             "Kolaramma Temple",
             "KGF Gold Fields Ruins"
         ],
-        "reach": "Airport: Kempegowda Int'l Airport (75 km). Highway: NH-75.",
+        "reach": "Kotilingeshwara Temple at Kammasandra is about 15 km from Kolar town and 90–100 km from Bengaluru. Kolar Railway Station is about 12–15 km from the temple; local taxis and shared autos cover the last stretch. Kempegowda International Airport is about 100–110 km away.",
         "food": "Crispy Masala Dosa, Filter Coffee, Mysore Pak.",
         "map": "https://maps.google.com/?q=Kotilingeshwara+Temple",
         "highlights": [
@@ -4958,10 +5003,11 @@ const districts = [
             "Avani Ramalingeshwara Temples — ~35 km from Kolar · buses & taxis via Mulbagal"
         ],
         "bestTime": "Sep – Mar",
-        "howToReach": "Confirm current train schedules with Indian Railways, bus services with KSRTC, and airport routes with the relevant airport operator. Check the road route and last-mile transport for each attraction before departure.",
+        "howToReach": "Kotilingeshwara Temple at Kammasandra is about 15 km from Kolar town and 90–100 km from Bengaluru. Kolar Railway Station is about 12–15 km from the temple; local taxis and shared autos cover the last stretch. Kempegowda International Airport is about 100–110 km away.",
         "about": "Kolar is the 'Land of Gold', home to the Kolar Gold Fields, which produced some 800 tonnes of gold between 1880 and 2001 and in some years accounted for almost all of India's output. The Champion Reef mine was worked to more than 3.2 kilometres below the surface — among the deepest mine workings on Earth — before closing in 2001. Above ground, the district turns devotional: at Kotilingeshwara, devotees have installed millions of Shiva lingas in a single temple courtyard, and the count keeps rising.",
         "sources": [
-            "https://karnatakatourism.org/en/destinations/kolar/"
+            "https://karnatakatourism.org/en/attractions/kotilingeshwara-temple/",
+            "https://karnatakatourism.org/en/attractions/someshwara-temple-kolar/"
         ],
         "gallery": [
             {
@@ -5208,7 +5254,8 @@ const districts = [
                 "https://karnatakatourism.org/en/destinations/kolar/",
                 "https://karnatakatourism.org/en/destinations/"
             ]
-        }
+        },
+        "checkedOn": "2026-12-25"
     },
     {
         "id": "koppal",
@@ -5220,14 +5267,14 @@ const districts = [
         "shortDesc": "The ancient Ramayana kingdom of Kishkindha at Anegundi and Western Chalukyan architectural gems.",
         "overview": "Koppal lies across the river from Hampi. Anegundi is believed to be the Ramayana monkey kingdom Kishkindha.",
         "season": "October to March",
-        "timings": "Opening hours vary by site. Confirm current timings with the official temple, monument or site operator before visiting.",
-        "fee": "Entry fees vary by attraction and visitor category. Confirm current charges with the official ticketing authority before visiting.",
+        "timings": "Anjanadri Hill: the hill climb and temple should be planned in daylight; Karnataka Tourism does not publish a confirmed daily opening/closing timetable. Coracle/ferry crossings from the Hampi side are seasonal and weather-dependent.",
+        "fee": "Anjanadri Hill temple: no entry ticket is listed by Karnataka Tourism. Coracle/ferry crossings, local transport and any optional services are separate; confirm fares and river-crossing operation locally.",
         "attractions": [
             "Anegundi Village & Fort",
             "Anjanadri Hill (Hanuman Birthplace)",
             "Mahadeva Temple Itagi"
         ],
-        "reach": "Rail: Koppal Station. Road: NH-67.",
+        "reach": "Anjanadri Hill is in the Anegundi area, about 40 km from Koppal, Koppal Railway Station or Hosapete/Munirabad railheads. From Hampi, visitors may cross the Tungabhadra by coracle when operating, or use the road route (about 20 km from Hampi). Vidyanagar Airport is about 72 km away; Hubballi Airport about 123 km. The hill climb is roughly 550 steps and takes around 45 minutes.",
         "food": "Jolada Rotti, Sajje Rotti, Shenga Chutney.",
         "map": "https://maps.google.com/?q=Anegundi+Karnataka",
         "highlights": [
@@ -5240,9 +5287,11 @@ const districts = [
             "Anjanadri Hill — ~50 km from Koppal · buses via Gangavathi & Anegundi; ~575 steps to the Hanuman temple"
         ],
         "bestTime": "Oct – Mar",
-        "howToReach": "Confirm current train schedules with Indian Railways, bus services with KSRTC, and airport routes with the relevant airport operator. Check the road route and last-mile transport for each attraction before departure.",
+        "howToReach": "Anjanadri Hill is in the Anegundi area, about 40 km from Koppal, Koppal Railway Station or Hosapete/Munirabad railheads. From Hampi, visitors may cross the Tungabhadra by coracle when operating, or use the road route (about 20 km from Hampi). Vidyanagar Airport is about 72 km away; Hubballi Airport about 123 km. The hill climb is roughly 550 steps and takes around 45 minutes.",
         "about": "Koppal, across the Tungabhadra from Hampi, guards the older, quieter half of the Vijayanagara story. At Itagi stands the Mahadeva Temple, built in 1112 CE under the Western Chalukya emperor Vikramaditya VI — an inscription in the temple itself proudly calls it the 'Emperor among Temples', and its mirror-polished pillars justify the boast. Down by the river, Anegundi is identified in the Ramayana tradition as part of Kishkindha, the monkey kingdom, and Anjanadri Hill is revered as the birthplace of Hanuman.",
         "sources": [
+            "https://karnatakatourism.org/en/attractions/anjanadri-hill/",
+            "https://karnatakatourism.org/en/destinations/anegundi/",
             "https://karnatakatourism.org/en/destinations/koppal/"
         ],
         "gallery": [
@@ -5484,7 +5533,8 @@ const districts = [
                 "https://karnatakatourism.org/en/destinations/koppal/",
                 "https://karnatakatourism.org/en/destinations/"
             ]
-        }
+        },
+        "checkedOn": "2026-12-25"
     },
     {
         "id": "mandya",
@@ -5496,15 +5546,15 @@ const districts = [
         "shortDesc": "The sugar city of Karnataka, featuring riverine bird sanctuaries, island fortresses, and royal dams.",
         "overview": "Mandya houses Ranganathittu Bird Sanctuary, Tipu Sultan's island fortress Srirangapatna, and Brindavan Gardens.",
         "season": "September to March",
-        "timings": "Opening hours vary by site. Confirm current timings with the official temple, monument or site operator before visiting.",
-        "fee": "Entry fees vary by attraction and visitor category. Confirm current charges with the official ticketing authority before visiting.",
+        "timings": "Ranganathittu Bird Sanctuary: about 6:00 AM–5:30 PM daily. Srirangapatna Fort: 8:30 AM–5:30 PM; Sri Ranganathaswamy Temple: 7:00 AM–1:30 PM and 4:00 PM–8:30 PM. Brindavan Gardens: 6:30 AM–8:00 PM; musical fountain schedules vary by weekday/weekend.",
+        "fee": "Ranganathittu: about ₹80 Indian adult / ₹40 child; foreign visitor about ₹600. Boat rides are extra (about ₹120 adult / ₹40 child for Indian visitors). Brindavan Gardens: ₹50 adult / ₹15 child; foreign visitor ₹100. Reconfirm current rates and boat availability at the ticket counter.",
         "attractions": [
             "Ranganathittu Bird Sanctuary",
             "Srirangapatna Fort",
             "Brindavan Gardens KRS",
             "Shivanasamudra Falls"
         ],
-        "reach": "Rail: Mandya Station. Highway: Bengaluru-Mysuru Expressway.",
+        "reach": "Ranganathittu is about 18 km from Mysuru Junction and 5 km from Srirangapatna; Bengaluru is about 133 km away. Srirangapatna has its own railway station and is about 15–20 km from Mysuru. Brindavan Gardens is near the KRS dam, around 20 km from Mysuru; use a taxi or local bus and allow time for return transport after the evening fountain.",
         "food": "Maddur Vada, Ragi Mudde with Naati Koli Curry.",
         "map": "https://maps.google.com/?q=Ranganathittu+Bird+Sanctuary",
         "highlights": [
@@ -5517,10 +5567,13 @@ const districts = [
             "Shivanasamudra Falls (Gaganachukki) — ~65 km from Mandya · KSRTC buses via Malavalli"
         ],
         "bestTime": "Sep – Mar",
-        "howToReach": "Confirm current train schedules with Indian Railways, bus services with KSRTC, and airport routes with the relevant airport operator. Check the road route and last-mile transport for each attraction before departure.",
+        "howToReach": "Ranganathittu is about 18 km from Mysuru Junction and 5 km from Srirangapatna; Bengaluru is about 133 km away. Srirangapatna has its own railway station and is about 15–20 km from Mysuru. Brindavan Gardens is near the KRS dam, around 20 km from Mysuru; use a taxi or local bus and allow time for return transport after the evening fountain.",
         "about": "Mandya, Karnataka's sugar country, holds one of history's most dramatic island fortresses: Srirangapatna, ringed by the Kaveri river. It was the capital from which Tipu Sultan, the 'Tiger of Mysore', defied the British, and here he was killed on 4 May 1799 when the fort fell in the Fourth Anglo-Mysore War — a turning point in India's colonial history. The same district softens the story with the terraced Brindavan Gardens below the KRS dam and the pelican-filled islets of Ranganathittu Bird Sanctuary.",
         "sources": [
-            "https://karnatakatourism.org/en/destinations/mandya/"
+            "https://karnatakatourism.org/en/experiences/ranganathittu-bird-sanctuary/",
+            "https://karnatakatourism.org/en/destinations/srirangapatna/",
+            "https://karnatakatourism.org/en/attractions/srirangapatna-fort/",
+            "https://karnatakatourism.org/en/attractions/brindavan-gardens/"
         ],
         "gallery": [
             {
@@ -5761,7 +5814,8 @@ const districts = [
                 "https://karnatakatourism.org/en/destinations/mandya/",
                 "https://karnatakatourism.org/en/destinations/"
             ]
-        }
+        },
+        "checkedOn": "2026-12-25"
     },
     {
         "id": "mysuru",
@@ -5772,16 +5826,16 @@ const districts = [
         "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Mysore_Palace_Morning.jpg/960px-Mysore_Palace_Morning.jpg",
         "shortDesc": "The Cultural Capital of Karnataka, world-renowned for Mysore Palace, royal Dasara processions, and silk.",
         "overview": "Mysuru is famous for Mysore Palace, Chamundeshwari Temple atop Chamundi Hill, and royal heritage.",
-        "season": "October to March",
-        "timings": "Opening hours vary by site. Confirm current timings with the official temple, monument or site operator before visiting.",
-        "fee": "Entry fees vary by attraction and visitor category. Confirm current charges with the official ticketing authority before visiting.",
+        "season": "October to March (Karnataka Tourism destination guide).",
+        "timings": "Mysore Palace: 10:00 AM–5:30 PM daily (last entry 5:00 PM). Jaganmohan Palace Art Gallery: 10:00 AM–5:00 PM, closed Mondays. Other sites have separate hours; confirm before visiting.",
+        "fee": "Mysore Palace: Karnataka Tourism's current destination and attraction pages show conflicting prices (₹70 Indian adult / ₹200 foreign visitor on the destination page, versus ₹120 per head on the attraction page). Verify the live rate at the palace ticket counter. Jaganmohan Palace Art Gallery: ₹40 Indian visitor / ₹100 foreign visitor.",
         "attractions": [
             "Mysore Palace",
             "Chamundeshwari Temple",
             "Mysore Zoo",
             "St. Philomena's Cathedral"
         ],
-        "reach": "Airport: Mysore Airport. Rail: Mysuru Junction.",
+        "reach": "Mysore Palace is in central Mysuru, near the City Bus Stand. Mysuru Junction railway station is about 2 km away. Autos and taxis are readily available. Mysuru is about 140 km southwest of Bengaluru, with frequent road and rail connections.",
         "food": "Mysore Pak, Mysore Masala Dosa, Filter Coffee.",
         "map": "https://maps.google.com/?q=Mysore+Palace",
         "highlights": [
@@ -5794,11 +5848,13 @@ const districts = [
             "Nanjangud Srikanteshwara Temple — ~25 km from Mysuru · frequent buses & trains",
             "Somanathapura Chennakeshava Temple — ~35 km from Mysuru · KSRTC buses via the T. Narasipura road"
         ],
-        "bestTime": "Oct – Mar",
-        "howToReach": "Confirm current train schedules with Indian Railways, bus services with KSRTC, and airport routes with the relevant airport operator. Check the road route and last-mile transport for each attraction before departure.",
+        "bestTime": "October to March (Karnataka Tourism destination guide).",
+        "howToReach": "Mysore Palace is in central Mysuru, near the City Bus Stand. Mysuru Junction railway station is about 2 km away. Autos and taxis are readily available. Mysuru is about 140 km southwest of Bengaluru, with frequent road and rail connections.",
         "about": "Mysuru is Karnataka's cultural capital, the royal city of the Wodeyar dynasty, whose seat is the glittering Amba Vilas — the Mysore Palace. The present palace was commissioned in 1897 after a fire destroyed the old wooden palace during a royal wedding, and British architect Henry Irwin's Indo-Saracenic masterpiece of domes, arches and stained glass was completed in 1912. Every Sunday evening and through the Dasara festival, the palace is outlined by nearly 100,000 light bulbs — a sight travellers plan whole trips around.",
         "sources": [
-            "https://karnatakatourism.org/en/destinations/mysuru/"
+            "https://karnatakatourism.org/en/destinations/mysuru/",
+            "https://karnatakatourism.org/en/attractions/mysuru-palace/",
+            "https://karnatakatourism.org/en/experiences/jaganmohan-palace-mysuru/"
         ],
         "gallery": [
             {
@@ -6045,7 +6101,8 @@ const districts = [
                 "https://karnatakatourism.org/en/destinations/mysuru/",
                 "https://karnatakatourism.org/en/destinations/"
             ]
-        }
+        },
+        "checkedOn": "2026-12-25"
     },
     {
         "id": "raichur",
@@ -6057,14 +6114,14 @@ const districts = [
         "shortDesc": "A historic fortress region sandwiched between the Krishna and Tungabhadra rivers.",
         "overview": "Raichur features stone fortifications built between the Krishna and Tungabhadra rivers.",
         "season": "October to March",
-        "timings": "Opening hours vary by site. Confirm current timings with the official temple, monument or site operator before visiting.",
-        "fee": "Entry fees vary by attraction and visitor category. Confirm current charges with the official ticketing authority before visiting.",
+        "timings": "The current Karnataka Tourism Raichur district guide does not publish confirmed visitor hours for Raichur Fort or the listed temples. Visit fort areas in daylight and confirm access with the local tourism/monument authority before travelling.",
+        "fee": "The current Karnataka Tourism Raichur guide does not publish confirmed entry fees for Raichur Fort or the listed temples. Check for local guide, museum or parking charges at the site rather than relying on an estimated price.",
         "attractions": [
             "Raichur Fort",
             "Deosugur Sugureshwara Temple",
             "Jaladurga Fort"
         ],
-        "reach": "Rail: Raichur Junction.",
+        "reach": "Raichur is about 207 km from Bengaluru by road via NH167/NH50. Raichur Railway Station connects with Hyderabad and Bengaluru; regular bus and taxi services are available. Hyderabad International Airport is about 200 km away and Bengaluru Airport about 400 km. The fort and riverfront are within Raichur city; use local autos or taxis for the circuit.",
         "food": "Jolada Rotti Meals, Shenga Pudi, Mirchi Bajji.",
         "map": "https://maps.google.com/?q=Raichur+Fort",
         "highlights": [
@@ -6076,10 +6133,11 @@ const districts = [
             "Hutti Gold Mines — ~85 km from Raichur · buses via Lingsugur; India's only major working gold mine, viewed from outside"
         ],
         "bestTime": "Oct – Mar",
-        "howToReach": "Confirm current train schedules with Indian Railways, bus services with KSRTC, and airport routes with the relevant airport operator. Check the road route and last-mile transport for each attraction before departure.",
+        "howToReach": "Raichur is about 207 km from Bengaluru by road via NH167/NH50. Raichur Railway Station connects with Hyderabad and Bengaluru; regular bus and taxi services are available. Hyderabad International Airport is about 200 km away and Bengaluru Airport about 400 km. The fort and riverfront are within Raichur city; use local autos or taxis for the circuit.",
         "about": "Raichur sits in the doab, the fertile wedge between the Krishna and Tungabhadra rivers, and empires fought over it for centuries. An inscription records that its granite fort was built in 1294, in the Kakatiya era, and control of the fortress swung repeatedly between Vijayanagara and the Bahmani Sultanate and its successors. Its most famous day came in 1520, when the Vijayanagara emperor Krishnadevaraya defeated Ismail Adil Shah of Bijapur in the great Battle of Raichur, fought on the plains below the walls.",
         "sources": [
-            "https://karnatakatourism.org/en/destinations/raichur/"
+            "https://karnatakatourism.org/en/destinations/raichur/",
+            "https://karnatakatourism.org/en/blogs/tourist-mitra/"
         ],
         "gallery": [
             {
@@ -6314,7 +6372,8 @@ const districts = [
                 "https://karnatakatourism.org/en/destinations/raichur/",
                 "https://karnatakatourism.org/en/destinations/"
             ]
-        }
+        },
+        "checkedOn": "2026-12-25"
     },
     {
         "id": "ramanagara",
@@ -6326,14 +6385,14 @@ const districts = [
         "shortDesc": "The Silk City, surrounded by granite monoliths, vulture conservation sanctuaries, and folk art museums.",
         "overview": "Ramanagara is famous for silk markets, Ramadevara Betta Vulture Sanctuary, and as the filming site of 'Sholay'.",
         "season": "September to March",
-        "timings": "Opening hours vary by site. Confirm current timings with the official temple, monument or site operator before visiting.",
-        "fee": "Entry fees vary by attraction and visitor category. Confirm current charges with the official ticketing authority before visiting.",
+        "timings": "Ramadevara Betta / vulture sanctuary: sunrise to sunset. Access and trekking may be restricted for conservation or safety reasons; follow forest-department instructions and do not approach nesting cliffs.",
+        "fee": "The current Karnataka Tourism Ramadevara Betta pages do not state a fixed entry fee. Check at the forest checkpost for any visitor, parking or guide charge before starting the climb.",
         "attractions": [
             "Ramadevara Betta Vulture Sanctuary",
             "Janapada Loka Folk Museum",
             "Savandurga Monolith"
         ],
-        "reach": "Airport: Bengaluru (75 km). Highway: Bengaluru-Mysuru Expressway.",
+        "reach": "Ramadevara Betta is about 50–70 km from Bengaluru and about 10 km from Ramanagara town. Ramanagara Railway Station is the nearest practical railhead; NH275 connects the area with Bengaluru. Local autos and taxis can take visitors from town to the hill entrance.",
         "food": "Maddur Vada, Thatte Idli, Ragi Mudde.",
         "map": "https://maps.google.com/?q=Ramadevara+Betta",
         "highlights": [
@@ -6346,10 +6405,11 @@ const districts = [
             "Mekedatu & Sangama — ~55 km from Ramanagara · KSRTC buses via Kanakapura"
         ],
         "bestTime": "Sep – Mar",
-        "howToReach": "Confirm current train schedules with Indian Railways, bus services with KSRTC, and airport routes with the relevant airport operator. Check the road route and last-mile transport for each attraction before departure.",
+        "howToReach": "Ramadevara Betta is about 50–70 km from Bengaluru and about 10 km from Ramanagara town. Ramanagara Railway Station is the nearest practical railhead; NH275 connects the area with Bengaluru. Local autos and taxis can take visitors from town to the hill entrance.",
         "about": "Ramanagara is Bengaluru's adventure backyard — a landscape of giant granite boulders, silk farms and vulture cliffs at Ramadevara Betta. In 2012 the betta was declared a dedicated vulture sanctuary, India's only one, to protect the critically endangered long-billed vulture nesting on its ledges. Film lovers know these rocks better than anyone: Ramanagara's boulder fields played the bandit country of 'Ramgarh' in the 1975 classic Sholay. Nearby Savandurga, rising 1,226 metres, is counted among the largest monolith hills in Asia.",
         "sources": [
-            "https://karnatakatourism.org/en/destinations/ramanagara/"
+            "https://karnatakatourism.org/en/attractions/ramdevara-betta/",
+            "https://karnatakatourism.org/en/experiences/sri-ramadevarabetta-vulture-sanctuary/"
         ],
         "gallery": [
             {
@@ -6590,7 +6650,8 @@ const districts = [
                 "https://karnatakatourism.org/en/destinations/ramanagara/",
                 "https://karnatakatourism.org/en/destinations/"
             ]
-        }
+        },
+        "checkedOn": "2026-12-25"
     },
     {
         "id": "shivamogga",
@@ -6602,14 +6663,14 @@ const districts = [
         "shortDesc": "The Gateway to the Malnad region, featuring India's famous Jog Falls and dense tropical rainforests.",
         "overview": "Shivamogga features the 253m Jog Falls and Agumbe rainforest, known for high rainfall and sunsets.",
         "season": "July to December",
-        "timings": "Opening hours vary by site. Confirm current timings with the official temple, monument or site operator before visiting.",
-        "fee": "Entry fees vary by attraction and visitor category. Confirm current charges with the official ticketing authority before visiting.",
+        "timings": "Jog Falls visitor area: 7:30 AM–9:30 PM daily, according to Karnataka Tourism. The 1,400-step trek to the base is frequently restricted for safety; confirm its status on arrival and do not assume it is open.",
+        "fee": "Jog Falls: ₹20 per Indian visitor, ₹100 for foreign visitors and ₹10 for students aged 6–16, according to Karnataka Tourism. Parking and camera charges are separate; verify current charges at the site.",
         "attractions": [
             "Jog Waterfalls",
             "Agumbe Rainforest",
             "Sakrebyle Elephant Camp"
         ],
-        "reach": "Airport: Shivamogga Airport. Rail: Shivamogga Town Station.",
+        "reach": "Jog Falls is about 106 km from Shivamogga and 30 km from Sagara, the practical base for visiting. Talaguppa railway station is about 13–18 km away; local autos and taxis connect to the falls. Bengaluru is about 400 km by road; KSRTC and private buses serve the route.",
         "food": "Malanadu Thali, Midigayi Pickles, Jackfruit Chips.",
         "map": "https://maps.google.com/?q=Jog+Falls",
         "highlights": [
@@ -6623,10 +6684,12 @@ const districts = [
             "Kodachadri — ~115 km from Shivamogga · buses via Hosanagara; jeeps up from the Nittur side"
         ],
         "bestTime": "Jul – Dec",
-        "howToReach": "Confirm current train schedules with Indian Railways, bus services with KSRTC, and airport routes with the relevant airport operator. Check the road route and last-mile transport for each attraction before departure.",
+        "howToReach": "Jog Falls is about 106 km from Shivamogga and 30 km from Sagara, the practical base for visiting. Talaguppa railway station is about 13–18 km away; local autos and taxis connect to the falls. Bengaluru is about 400 km by road; KSRTC and private buses serve the route.",
         "about": "Shivamogga is the gateway to the Malnad, Karnataka's rain-drenched hill country, and home to its most spectacular waterfall. At Jog Falls, the Sharavati River throws itself 253 metres off a cliff in a single unbroken drop — among the tallest plunge waterfalls in India — splitting into four named cascades: Raja, Rani, Roarer and Rocket. The district's other extreme is Agumbe, a rainforest village famous for some of the heaviest monsoon rainfall in the country and for its sunset views over the Ghats.",
         "sources": [
-            "https://karnatakatourism.org/en/destinations/shivamogga/"
+            "https://karnatakatourism.org/en/destinations/shivamogga/",
+            "https://karnatakatourism.org/en/attractions/jog-falls/",
+            "https://karnatakatourism.org/en/destinations/sagara/"
         ],
         "gallery": [
             {
@@ -6873,7 +6936,8 @@ const districts = [
                 "https://karnatakatourism.org/en/destinations/shivamogga/",
                 "https://karnatakatourism.org/en/destinations/"
             ]
-        }
+        },
+        "checkedOn": "2026-12-25"
     },
     {
         "id": "tumakuru",
@@ -6885,14 +6949,14 @@ const districts = [
         "shortDesc": "An industrial and educational city surrounded by sacred hill ranges, natural springs, and temples.",
         "overview": "Tumakuru is surrounded by Devarayanadurga hill station and Shivagange conical hill peak.",
         "season": "October to March",
-        "timings": "Opening hours vary by site. Confirm current timings with the official temple, monument or site operator before visiting.",
-        "fee": "Entry fees vary by attraction and visitor category. Confirm current charges with the official ticketing authority before visiting.",
+        "timings": "Devarayanadurga hill temples have separate darshan and ritual timings; the current Karnataka Tourism district page does not publish a single daily schedule. Visit in daylight, and confirm temple darshan hours locally before setting out.",
+        "fee": "The current Karnataka Tourism Devarayanadurga and Tumakuru pages do not publish a confirmed entry price for the hill-temple circuit. Check for any parking or local activity charge at the site; do not assume guided trekking is included.",
         "attractions": [
             "Devarayanadurga Hill Temples",
             "Shivagange Hill Peak",
             "Siddaganga Matha"
         ],
-        "reach": "Airport: Kempegowda Int'l Airport. Highway: NH-48.",
+        "reach": "Devarayanadurga is about 73 km from Bengaluru and 17–20 km from Tumakuru. Tumakuru Railway Station and bus stand are the practical public-transport hubs; regular buses and taxis serve Tumakuru, with a local taxi useful for the final hill section. Bengaluru Airport is about 83–90 km away.",
         "food": "Tumakuru Thatte Idli, Benne Dosa.",
         "map": "https://maps.google.com/?q=Devarayanadurga",
         "highlights": [
@@ -6905,10 +6969,12 @@ const districts = [
             "Pavagada Fort — ~85 km from Tumakuru · KSRTC buses to Pavagada"
         ],
         "bestTime": "Oct – Mar",
-        "howToReach": "Confirm current train schedules with Indian Railways, bus services with KSRTC, and airport routes with the relevant airport operator. Check the road route and last-mile transport for each attraction before departure.",
+        "howToReach": "Devarayanadurga is about 73 km from Bengaluru and 17–20 km from Tumakuru. Tumakuru Railway Station and bus stand are the practical public-transport hubs; regular buses and taxis serve Tumakuru, with a local taxi useful for the final hill section. Bengaluru Airport is about 83–90 km away.",
         "about": "Tumakuru is a pilgrim's district of sacred granite hills, anchored by Shivagange and the twin Narasimha temples of Devarayanadurga. Devarayanadurga — 'fort of the god' — got its present name after the Mysore ruler Chikka Devaraja Wodeyar captured the hill, and its summit temple still draws climbers up through the forest. Shivagange, a 1,368-metre peak revered as Dakshina Kashi, plays a trick of perspective: seen from the east it resembles a bull, from the west Ganesha, from the north a cobra and from the south a linga.",
         "sources": [
-            "https://karnatakatourism.org/en/destinations/tumakuru/"
+            "https://karnatakatourism.org/en/destinations/tumakuru/",
+            "https://karnatakatourism.org/en/destinations/devarayanadurga/",
+            "https://karnatakatourism.org/en/attractions/devarayanadurga-trek/"
         ],
         "gallery": [
             {
@@ -7149,7 +7215,8 @@ const districts = [
                 "https://karnatakatourism.org/en/destinations/tumakuru/",
                 "https://karnatakatourism.org/en/destinations/"
             ]
-        }
+        },
+        "checkedOn": "2026-12-25"
     },
     {
         "id": "udupi",
@@ -7160,16 +7227,16 @@ const districts = [
         "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/St._Mary%27s_islands%2C_Udupi_1767.jpg/960px-St._Mary%27s_islands%2C_Udupi_1767.jpg",
         "shortDesc": "Coastal destination famous for basalt rock islands, Malpe sea walk, and Sri Krishna Temple.",
         "overview": "Udupi is famous for Sri Krishna Matha, Malpe Beach, and St. Mary's Island hexagonal basalt rock formations.",
-        "season": "October to March",
-        "timings": "Opening hours vary by site. Confirm current timings with the official temple, monument or site operator before visiting.",
-        "fee": "Entry fees vary by attraction and visitor category. Confirm current charges with the official ticketing authority before visiting.",
+        "season": "October to March for the coastal circuit; ferry services to St. Mary’s Island are seasonal and weather-dependent.",
+        "timings": "Sri Krishna Matha: darshan is listed as 4:30 AM–9:30 PM daily; queues may pause during rituals. Malpe Beach: 6:00 AM–7:00 PM; water activities generally 9:00 AM–6:00 PM and depend on operators and sea conditions.",
+        "fee": "Sri Krishna Matha: free entry and darshan. Malpe Beach: no entry fee for the main beach. Karnataka Tourism lists the St. Mary’s Island round-trip boat at about ₹400–₹600 per person; confirm the current fare and operating status at Malpe Jetty. Ferry services are suspended during the monsoon.",
         "attractions": [
             "St. Mary's Island",
             "Malpe Sea Walk",
             "Sri Krishna Matha",
             "Kapu Lighthouse"
         ],
-        "reach": "Airport: Mangaluru Airport (60 km). Rail: Udupi Station.",
+        "reach": "Sri Krishna Matha is in central Udupi, about 3 km from Udupi Railway Station. Mangaluru International Airport is about 60 km away. Malpe Beach is about 6 km from Udupi town; reach it by city bus, auto-rickshaw or taxi. The Bengaluru–Udupi road journey is about 420–430 km; check current KSRTC and train schedules before departure.",
         "food": "Udupi Masala Dosa, Neer Dosa, Gadbad Ice Cream.",
         "map": "https://maps.google.com/?q=St+Marys+Island+Udupi",
         "highlights": [
@@ -7182,11 +7249,13 @@ const districts = [
             "Karkala Gomateshwara & Chaturmukha Basadi — ~40 km from Udupi · KSRTC buses to Karkala",
             "Maravanthe Beach — ~50 km from Udupi · buses on NH-66; sea on one side, river on the other"
         ],
-        "bestTime": "Oct – Mar",
-        "howToReach": "Confirm current train schedules with Indian Railways, bus services with KSRTC, and airport routes with the relevant airport operator. Check the road route and last-mile transport for each attraction before departure.",
+        "bestTime": "October to March for the coastal circuit; ferry services to St. Mary’s Island are seasonal and weather-dependent.",
+        "howToReach": "Sri Krishna Matha is in central Udupi, about 3 km from Udupi Railway Station. Mangaluru International Airport is about 60 km away. Malpe Beach is about 6 km from Udupi town; reach it by city bus, auto-rickshaw or taxi. The Bengaluru–Udupi road journey is about 420–430 km; check current KSRTC and train schedules before departure.",
         "about": "Udupi is a temple-and-beach town built around the centuries-old Sri Krishna Matha, with the beaches of Malpe and Kapu on its doorstep. A short boat ride out lies its strangest sight: St Mary's Islands, where the rock itself froze into neat hexagonal columns. Geologists say this columnar lava formed around 88 million years ago, when Madagascar tore away from India — and in 1498 Vasco da Gama is recorded to have landed here, planting a cross and naming the island for St Mary on his way to Calicut.",
         "sources": [
-            "https://karnatakatourism.org/en/destinations/udupi-2/"
+            "https://karnatakatourism.org/en/destinations/udupi/",
+            "https://karnatakatourism.org/en/attractions/udupi-sri-krishna-temple/",
+            "https://karnatakatourism.org/en/attractions/malpe-beach/"
         ],
         "gallery": [
             {
@@ -7433,7 +7502,8 @@ const districts = [
                 "https://karnatakatourism.org/en/destinations/udupi-2/",
                 "https://karnatakatourism.org/en/destinations/"
             ]
-        }
+        },
+        "checkedOn": "2026-12-25"
     },
     {
         "id": "uttara-kannada",
@@ -7444,16 +7514,16 @@ const districts = [
         "image": "https://upload.wikimedia.org/wikipedia/commons/d/dc/Shiva_Statue_Murdeshwara_Temple.jpg",
         "shortDesc": "A district offering Gokarna beach treks, Murudeshwar's Shiva statue, and river rafting in Dandeli.",
         "overview": "Uttara Kannada offers Om Beach in Gokarna, 123-ft Shiva statue in Murudeshwar, and rafting in Dandeli.",
-        "season": "October to March",
-        "timings": "Opening hours vary by site. Confirm current timings with the official temple, monument or site operator before visiting.",
-        "fee": "Entry fees vary by attraction and visitor category. Confirm current charges with the official ticketing authority before visiting.",
+        "season": "October to March is the general beach and temple season around Gokarna and Karwar; monsoon conditions can affect beaches, ferries and forest access.",
+        "timings": "Gokarna Mahabaleshwar Temple has worship-specific hours that may change on festival days; confirm with the temple before visiting. Beaches such as Karwar, Om and Kudle are open public coastal areas, but water activities depend on weather and authorised operators.",
+        "fee": "Gokarna Mahabaleshwar Temple: no entry fee is listed by Karnataka Tourism; donations are accepted. Public beach access is generally free; water sports, boat trips, parking and ferries may be chargeable. Confirm operator prices and safety conditions before paying.",
         "attractions": [
             "Gokarna Om Beach",
             "Murudeshwar Shiva Statue",
             "Dandeli River Rafting",
             "Yana Caves"
         ],
-        "reach": "Airport: Goa Dabolim. Rail: Gokarna Road / Murdeshwar.",
+        "reach": "Gokarna Road railway station is about 10 km from Gokarna town; Ankola is about 20 km and Kumta about 31 km. Goa's Dabolim Airport is about 149 km away and Mopa about 175 km. Karwar is connected by rail and road on the coast; use local buses, autos or taxis for beaches and forts. Distances between Karwar, Gokarna, Yana and Dandeli are substantial, so do not treat them as one short day circuit.",
         "food": "Karwar Fish Curry, Banana Pancakes.",
         "map": "https://maps.google.com/?q=Om+Beach+Gokarna",
         "highlights": [
@@ -7467,10 +7537,12 @@ const districts = [
             "Dandeli Wildlife & River Rafting — ~115 km from Karwar · buses & taxis inland via the Yellapur side"
         ],
         "bestTime": "Oct – Mar",
-        "howToReach": "Confirm current train schedules with Indian Railways, bus services with KSRTC, and airport routes with the relevant airport operator. Check the road route and last-mile transport for each attraction before departure.",
+        "howToReach": "Gokarna Road railway station is about 10 km from Gokarna town; Ankola is about 20 km and Kumta about 31 km. Goa's Dabolim Airport is about 149 km away and Mopa about 175 km. Karwar is connected by rail and road on the coast; use local buses, autos or taxis for beaches and forts. Distances between Karwar, Gokarna, Yana and Dandeli are substantial, so do not treat them as one short day circuit.",
         "about": "Uttara Kannada is Karnataka's long green coastline, running from the temple beaches of Gokarna to the river forests of Dandeli. At Murudeshwar, a temple town wrapped on three sides by the Arabian Sea, a seated Shiva rises 123 feet above Kanduka Hill beside a twenty-storey gopuram — among the tallest Shiva statues in the world, positioned to catch the first and last light of the day. Inland, the mood flips to white water: the Kali River at Dandeli is South India's best-known rafting run.",
         "sources": [
-            "https://karnatakatourism.org/en/destinations/uttara-kannada/"
+            "https://karnatakatourism.org/en/destinations/gokarna/",
+            "https://karnatakatourism.org/en/attractions/karwar-beach/",
+            "https://karnatakatourism.org/en/blogs/gokarna-beaches/"
         ],
         "gallery": [
             {
@@ -7717,7 +7789,8 @@ const districts = [
                 "https://karnatakatourism.org/en/destinations/uttara-kannada/",
                 "https://karnatakatourism.org/en/destinations/"
             ]
-        }
+        },
+        "checkedOn": "2026-12-25"
     },
     {
         "id": "vijayanagara",
@@ -7764,8 +7837,8 @@ const districts = [
         "shortDesc": "The capital of the Vijayanagara Empire, featuring stone chariots, royal baths, and boulder landscapes.",
         "overview": "Vijayanagara houses Hampi, a UNESCO World Heritage site with over 1,600 monuments including the Stone Chariot.",
         "season": "October to February (Karnataka Tourism; checked 25 December 2026).",
-        "timings": "Virupaksha Temple: 6:00 AM–1:00 PM and 5:00 PM–9:00 PM, according to Karnataka Tourism. Other monuments have separate schedules; check with the official operator before visiting.",
-        "fee": "Virupaksha Temple: free entry, according to Karnataka Tourism. Photography rules and any charges can change; check current temple or ASI notices. Other monuments may have separate ticket charges; check with the official operator for current fees and visitor categories.",
+        "timings": "ASI-protected Hampi monuments: sunrise to sunset. Virupaksha Temple: 6:00 AM–1:00 PM and 5:00 PM–9:00 PM. Karnataka Tourism lists temple entry as free; a ₹50 camera fee may apply. Confirm current access and camera rules before visiting.",
+        "fee": "Virupaksha Temple: free entry; Karnataka Tourism currently lists a ₹50 camera fee. ASI-protected monuments: ₹40 per Indian visitor and ₹600 for other foreign visitors on the current ASI information; children below 15 are free. Confirm ticket coverage and current rates at the official ASI counter before travel.",
         "attractions": [
             "Virupaksha Temple",
             "Vijaya Vittala Temple & Stone Chariot",
@@ -7774,7 +7847,7 @@ const districts = [
             "Hemakuta Hill",
             "Matanga Hill"
         ],
-        "reach": "Air: Jindal Vidyanagar Airport (VDY), near Hampi. Star Air's published schedule currently lists a direct Bengaluru (BLR)–Vidyanagar (VDY) service; check the airline's live timetable and date-specific availability before booking. Rail: Hosapete (Hospet) Junction, approximately 13 km from Hampi. Road: KSRTC buses, taxis and local autos connect via Hosapete.",
+        "reach": "Air: Star Air's live timetable lists flight S5701 Bengaluru (BLR) 10:25 → Vidyanagar (VDY) 11:15, daily from 21 December 2026 through 3 January 2027. This is a date-limited published schedule, not a year-round guarantee; recheck your travel date on Star Air's timetable. VDY is the closest airport. Rail: Hosapete Junction is about 13 km from Hampi; continue by bus, auto-rickshaw or taxi. Road: KSRTC buses and taxis serve Hosapete and Hampi.",
         "food": "South Indian Thali, Fresh Coconut Water.",
         "map": "https://maps.google.com/?q=Hampi+Karnataka",
         "highlights": [
@@ -7786,17 +7859,14 @@ const districts = [
             "Matanga Hill — central Hampi · steep, uneven stepped climb; avoid in poor weather or low light"
         ],
         "bestTime": "October to February (Karnataka Tourism; checked 25 December 2026).",
-        "howToReach": "Air: Jindal Vidyanagar Airport (VDY), near Hampi. Star Air's published schedule currently lists a direct Bengaluru (BLR)–Vidyanagar (VDY) service; check the airline's live timetable and date-specific availability before booking. Rail: Hosapete (Hospet) Junction, approximately 13 km from Hampi. Road: KSRTC buses, taxis and local autos connect via Hosapete.",
+        "howToReach": "Air: Star Air's live timetable lists flight S5701 Bengaluru (BLR) 10:25 → Vidyanagar (VDY) 11:15, daily from 21 December 2026 through 3 January 2027. This is a date-limited published schedule, not a year-round guarantee; recheck your travel date on Star Air's timetable. VDY is the closest airport. Rail: Hosapete Junction is about 13 km from Hampi; continue by bus, auto-rickshaw or taxi. Road: KSRTC buses and taxis serve Hosapete and Hampi.",
         "about": "Hampi preserves the remains of the Vijayanagara capital, developed from the 14th to 16th centuries beside the Tungabhadra River. The archaeological landscape includes sacred and royal precincts, temples, gateways, water structures and defensive works. UNESCO recognises the Group of Monuments at Hampi as a World Heritage property. Treat the site as a spread-out landscape and follow protected-area access rules.",
         "sources": [
             "https://karnatakatourism.org/en/destinations/hampi/",
-            "https://karnatakatourism.org/en/attractions/virupaksha-temple/",
-            "https://karnatakatourism.org/en/attractions/stone-chariot/",
-            "https://karnatakatourism.org/en/attractions/lotus-mahal/",
             "https://asi.gov.in/pages/WorldHeritageHampi",
-            "https://whc.unesco.org/en/list/241/",
-            "https://swr.indianrailways.gov.in/",
-            "https://karnatakatourism.org/en/destinations/anegundi/"
+            "https://www.starair.in/FaresAndRules/FlightSchedule",
+            "https://karnatakatourism.org/en/attractions/virupaksha-temple/",
+            "https://whc.unesco.org/en/list/241/"
         ],
         "travelGuide": {
             "intro": "A practical visitor plan for Vijayanagara, organised around the district's listed attractions and area groupings. Use the day plans to structure a visit, then verify route distances, journey times, site access and current operating arrangements before departure.",
@@ -7863,22 +7933,22 @@ const districts = [
                             "detail": "Plan this break around the actual route. Use the district's local food suggestions (South Indian Thali, Fresh Coconut Water.) and confirm restaurant opening and location in advance."
                         },
                         {
-                            "time": "14:00–16:00",
+                            "time": "14:00–14:40",
                             "activity": "Kadalekalu Ganesha",
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
                         },
                         {
-                            "time": "14:00–16:00",
+                            "time": "14:45–15:25",
                             "activity": "Lakshmi Narasimha and Badavilinga",
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
                         },
                         {
-                            "time": "14:00–16:00",
+                            "time": "15:30–16:15",
                             "activity": "Achyutaraya Temple / Courtesan’s Street",
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
                         },
                         {
-                            "time": "14:00–16:00",
+                            "time": "16:30–Sunset",
                             "activity": "Matanga Hill or Hemakuta for sunset",
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
                         }
@@ -7933,22 +8003,22 @@ const districts = [
                             "detail": "Plan this break around the actual route. Use the district's local food suggestions (South Indian Thali, Fresh Coconut Water.) and confirm restaurant opening and location in advance."
                         },
                         {
-                            "time": "14:00–16:00",
+                            "time": "14:00–14:40",
                             "activity": "Stepped Tank and public water structures",
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
                         },
                         {
-                            "time": "14:00–16:00",
+                            "time": "14:45–15:25",
                             "activity": "Hazara Rama Temple",
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
                         },
                         {
-                            "time": "14:00–16:00",
+                            "time": "15:30–16:15",
                             "activity": "Lotus Mahal",
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
                         },
                         {
-                            "time": "14:00–16:00",
+                            "time": "16:20–17:00",
                             "activity": "Elephant Stables",
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
                         }
@@ -8001,12 +8071,12 @@ const districts = [
                             "detail": "Plan this break around the actual route. Use the district's local food suggestions (South Indian Thali, Fresh Coconut Water.) and confirm restaurant opening and location in advance."
                         },
                         {
-                            "time": "14:00–16:00",
+                            "time": "14:00–15:00",
                             "activity": "King’s Balance and riverside remains",
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
                         },
                         {
-                            "time": "14:00–16:00",
+                            "time": "15:15–17:00",
                             "activity": "Optional Anegundi / Anjanadri Hill",
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
                         }
@@ -8122,7 +8192,8 @@ const districts = [
                 "url": "https://commons.wikimedia.org/wiki/Special:FilePath/View_of_the_Virupaksha_temple_complex_from_Hemakuta_hill.JPG?width=960",
                 "caption": "Virupaksha Temple, Hampi"
             }
-        ]
+        ],
+        "checkedOn": "2026-12-25"
     },
     {
         "id": "vijayapura",
@@ -8134,15 +8205,15 @@ const districts = [
         "shortDesc": "The Deccan Sultanate capital famous for the world's second-largest dome and its acoustic Whispering Gallery.",
         "overview": "Vijayapura features Gol Gumbaz with its unsupported 44m dome and Whispering Gallery.",
         "season": "October to March",
-        "timings": "Opening hours vary by site. Confirm current timings with the official temple, monument or site operator before visiting.",
-        "fee": "Entry fees vary by attraction and visitor category. Confirm current charges with the official ticketing authority before visiting.",
+        "timings": "Gol Gumbaz and the main protected monuments generally close by 6:00 PM; an older Karnataka Tourism brochure lists Gol Gumbaz as 6:00 AM–5:30 PM. Confirm current ASI opening hours and last entry before visiting.",
+        "fee": "The current Karnataka Tourism Vijayapura destination page does not publish a confirmed Gol Gumbaz ticket price. Older Karnataka Tourism material lists ₹25 for Indian visitors and ₹300 for foreign visitors, but this is not current-verified; check the ASI ticket counter for today's price.",
         "attractions": [
             "Gol Gumbaz",
             "Ibrahim Rauza",
             "Jama Masjid",
             "Bara Kaman"
         ],
-        "reach": "Airport: Kalaburagi Airport. Rail: Vijayapura Station.",
+        "reach": "Vijayapura is about 530 km from Bengaluru by road via NH50/NH52. Vijayapura Railway Station connects with routes toward Mumbai and Hyderabad. Belagavi Airport is about 100 km away and Hubballi Airport about 220 km. Gol Gumbaz and Ibrahim Rauza are within the city; local autos and taxis are practical for the monument circuit.",
         "food": "Jolada Rotti Oota, Shenga Chutney, Badanekayi Yennegai.",
         "map": "https://maps.google.com/?q=Gol+Gumbaz+Bijapur",
         "highlights": [
@@ -8156,10 +8227,12 @@ const districts = [
             "Almatti Dam — ~50 km from Vijayapura · KSRTC buses to Almatti"
         ],
         "bestTime": "Oct – Mar",
-        "howToReach": "Confirm current train schedules with Indian Railways, bus services with KSRTC, and airport routes with the relevant airport operator. Check the road route and last-mile transport for each attraction before departure.",
+        "howToReach": "Vijayapura is about 530 km from Bengaluru by road via NH50/NH52. Vijayapura Railway Station connects with routes toward Mumbai and Hyderabad. Belagavi Airport is about 100 km away and Hubballi Airport about 220 km. Gol Gumbaz and Ibrahim Rauza are within the city; local autos and taxis are practical for the monument circuit.",
         "about": "Vijayapura, the old Bijapur, was a capital of the Adil Shahi sultanate and is crowned by the Gol Gumbaz, the tomb of Mohammed Adil Shah, completed in 1656. Its great dome spans about 44 metres across with no pillars beneath it — among the largest domes of the medieval world — carried on a ring of intersecting arches. Around its base runs the famous Whispering Gallery: whisper against the wall, and a friend at the far side hears you clearly across forty metres of air.",
         "sources": [
-            "https://karnatakatourism.org/en/destinations/vijayapura/"
+            "https://karnatakatourism.org/en/destinations/vijayapura/",
+            "https://karnatakatourism.org/en/blogs/places-to-see-in-vijayapura/",
+            "https://karnatakatourism.org/wp-content/uploads/2017/08/Karnataka.pdf"
         ],
         "gallery": [
             {
@@ -8406,7 +8479,8 @@ const districts = [
                 "https://karnatakatourism.org/en/destinations/vijayapura/",
                 "https://karnatakatourism.org/en/destinations/"
             ]
-        }
+        },
+        "checkedOn": "2026-12-25"
     },
     {
         "id": "yadgir",
@@ -8418,14 +8492,14 @@ const districts = [
         "shortDesc": "A hill fort region featuring a monolithic boulder citadel and hill ranges shaped like a resting Buddha.",
         "overview": "Yadgir features a single-boulder hill fort and the Shahapur hill range shaped like a Sleeping Buddha.",
         "season": "October to March",
-        "timings": "Opening hours vary by site. Confirm current timings with the official temple, monument or site operator before visiting.",
-        "fee": "Entry fees vary by attraction and visitor category. Confirm current charges with the official ticketing authority before visiting.",
+        "timings": "Yadgir Fort: Karnataka Tourism does not publish a fixed daily visitor timetable. Plan the rocky hill-fort walk in daylight and check for local access restrictions or temple activity before climbing.",
+        "fee": "The current Karnataka Tourism Yadgir Fort page does not publish a confirmed entry fee. Confirm any local guide or parking charge at the entrance; do not assume paid facilities are included.",
         "attractions": [
             "Yadgir Hill Fort",
             "Sleeping Buddha Hill Shahapur",
             "Shorapur Fort"
         ],
-        "reach": "Rail: Yadgir Station. Road: State Highways.",
+        "reach": "Yadgir Railway Station connects with major cities in Karnataka and neighbouring states. Kalaburagi Airport is about 79 km from Yadgir town. Road buses and taxis connect Yadgir with Bengaluru and Kalaburagi; the fort is above the town and the final climb is on steep, uneven rocky paths.",
         "food": "Jolada Rotti, Shenga Pudi, Badanekayi Curry.",
         "map": "https://maps.google.com/?q=Yadgir+Fort",
         "highlights": [
@@ -8436,9 +8510,10 @@ const districts = [
             "Chaya Bhagavathi Temple — ~50 km from Yadgir · buses & taxis near Narayanpur, on the Krishna bank"
         ],
         "bestTime": "Oct – Mar",
-        "howToReach": "Confirm current train schedules with Indian Railways, bus services with KSRTC, and airport routes with the relevant airport operator. Check the road route and last-mile transport for each attraction before departure.",
+        "howToReach": "Yadgir Railway Station connects with major cities in Karnataka and neighbouring states. Kalaburagi Airport is about 79 km from Yadgir town. Road buses and taxis connect Yadgir with Bengaluru and Kalaburagi; the fort is above the town and the final climb is on steep, uneven rocky paths.",
         "about": "Yadgir, one of Karnataka's youngest districts, is old in everything that matters: its fort is believed to have been founded under the Western Chalukyas and was later held by the Yadavas, the Bahmanis, the Adil Shahis and the Nizams in turn. The fortress crowns a single 100-metre granite monolith, and inscriptions inside it reach back to the 10th–11th centuries. Near Shahapur, four low hills line up so precisely that, seen from the highway, they form the unmistakable silhouette of a sleeping Buddha.",
         "sources": [
+            "https://karnatakatourism.org/en/attractions/yadagiri-fort/",
             "https://karnatakatourism.org/en/destinations/yadgiri/"
         ],
         "gallery": [
@@ -8660,6 +8735,7 @@ const districts = [
                 "https://karnatakatourism.org/en/destinations/yadgiri/",
                 "https://karnatakatourism.org/en/destinations/"
             ]
-        }
+        },
+        "checkedOn": "2026-12-25"
     }
 ];
