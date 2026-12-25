@@ -1192,6 +1192,10 @@
         .destination-fact-sources a{color:#75472c;font-weight:700;margin-right:.65rem}
         @media(max-width:480px){.destination-tab{font-size:.8rem;padding:.58rem .25rem}.destination-map-frame-wrap{height:270px}}
 
+
+        .guide-extension{margin:1rem 0;padding:1rem;border:1px solid #e8ddce;border-radius:16px;background:#fffaf2}
+        .guide-extension>h4{margin:0 0 .4rem;color:#4b1f1b}
+        .guide-duration-btn.active{background:#65382b;color:#fff;border-color:#65382b}
 </style>
     <!-- Load content dataset file -->
     <script src="data.js"></script>
@@ -1547,9 +1551,24 @@
             const planEl = document.getElementById('destinationChosenPlan');
             const guide = window.activeDestinationGuide;
             if (!planEl || !guide) return;
-            const entries = (guide.itinerary || []).slice(0, Math.min(days, (guide.itinerary || []).length));
-            if (!entries.length) { planEl.innerHTML = '<div class="guide-plan-empty">A verified day-by-day route is not yet available. Use the area groupings below to plan.</div>'; return; }
-            planEl.innerHTML = '<div class="guide-day-grid">' + entries.map(entry => '<article class="guide-card"><p class="guide-meta">' + escapeHtml(entry.day || '') + ' · ' + escapeHtml(entry.duration || 'Flexible day') + '</p><h4>' + escapeHtml(entry.title || 'Suggested route') + '</h4><ol class="guide-stops">' + (entry.stops || []).map(stop => '<li>' + escapeHtml(stop) + '</li>').join('') + '</ol><p>' + escapeHtml(entry.note || 'Suggested grouping only. Confirm access and opening information before travelling.') + '</p></article>').join('') + '</div>';
+            const itinerary = Array.isArray(guide.itinerary) ? guide.itinerary : [];
+            const entries = itinerary.slice(0, Math.min(days, itinerary.length));
+            const cards = entries.map(entry => '<article class="guide-card"><p class="guide-meta">' + escapeHtml(entry.day || '') + ' · ' + escapeHtml(entry.duration || 'Flexible day') + '</p><h4>' + escapeHtml(entry.title || 'Suggested route') + '</h4><ol class="guide-stops">' + (entry.stops || []).map(stop => '<li>' + escapeHtml(stop) + '</li>').join('') + '</ol><p>' + escapeHtml(entry.note || 'Suggested grouping only. Confirm access and opening information before travelling.') + '</p></article>').join('');
+            const nearby = Array.isArray(window.activeDestinationNearby) ? window.activeDestinationNearby : [];
+            const missingDays = Math.max(0, days - entries.length);
+            let extension = '';
+            if (missingDays > 0) {
+                extension = '<section class="guide-extension" aria-label="Nearby district options"><h4>Need more than ' + entries.length + ' days?</h4><p>Only ' + entries.length + ' day plan(s) are currently available for this district. We will not invent extra stops. Choose a nearby district to extend your journey, or keep the remaining days flexible.</p>' +
+                    (nearby.length ? '<div class="guide-zone-grid">' + nearby.map(place => '<article class="guide-card"><h4>' + escapeHtml(place.name) + '</h4><p>' + escapeHtml(place.note || 'Nearby regional extension. Check route distance and access before combining.') + '</p><button type="button" class="guide-duration-btn" onclick="openModal(\'' + escapeHtml(place.id) + '\')">Explore ' + escapeHtml(place.name) + '</button></article>').join('') + '</div>' : '<p>Nearby district options are not yet verified for this destination. Keep the remaining days flexible.</p>') +
+                    '</section>';
+            }
+            const status = entries.length ? '<p class="guide-plan-hint">Showing ' + entries.length + ' available day plan(s) for a ' + days + '-day request. Unplanned days are not filled with invented attractions.</p>' : '<div class="guide-plan-empty">A verified day-by-day route is not yet available. Use the area groupings below to plan.</div>';
+            planEl.innerHTML = status + (cards ? '<div class="guide-day-grid">' + cards + '</div>' : '') + extension;
+            document.querySelectorAll('.guide-duration-btn[data-days]').forEach(button => {
+                const active = Number(button.dataset.days) === days;
+                button.setAttribute('aria-pressed', active ? 'true' : 'false');
+                button.classList.toggle('active', active);
+            });
         }
 
         function switchDestinationTab(tab) {
@@ -1613,6 +1632,7 @@
             if (item.travelGuide) {
                 const guide = item.travelGuide;
                 window.activeDestinationGuide = guide;
+                window.activeDestinationNearby = Array.isArray(item.nearbyDistricts) ? item.nearbyDistricts : [];
                 const renderCards = (items, kind) => items.map((entry) => {
                     if (kind === 'day') return `<article class="guide-card"><p class="guide-meta">${escapeHtml(entry.day)} · ${escapeHtml(entry.duration)}</p><h4>${escapeHtml(entry.title)}</h4><ol class="guide-stops">${entry.stops.map(stop => `<li>${escapeHtml(stop)}</li>`).join('')}</ol><p>${escapeHtml(entry.note)}</p></article>`;
                     return `<article class="guide-card"><h4>${escapeHtml(entry.title)}</h4><p>${escapeHtml(entry.detail)}</p>${entry.places ? `<p><strong>Key places:</strong> ${escapeHtml(entry.places)}</p>` : ''}</article>`;
@@ -1622,7 +1642,8 @@
                         <button type="button" class="guide-duration-btn" data-days="1" aria-pressed="false" onclick="chooseVisitDuration(1)">1 day</button>
                         <button type="button" class="guide-duration-btn" data-days="2" aria-pressed="false" onclick="chooseVisitDuration(2)">2 days</button>
                         <button type="button" class="guide-duration-btn" data-days="3" aria-pressed="false" onclick="chooseVisitDuration(3)">3 days</button>
-                        <button type="button" class="guide-duration-btn" data-days="4" aria-pressed="false" onclick="chooseVisitDuration(4)">4+ days</button>
+                        <button type="button" class="guide-duration-btn" data-days="5" aria-pressed="false" onclick="chooseVisitDuration(5)">5 days</button>
+                        <button type="button" class="guide-duration-btn" data-days="10" aria-pressed="false" onclick="chooseVisitDuration(10)">10 days</button>
                     </div>
                     <p class="guide-plan-hint">This is a suggestion, not a fixed schedule. Adjust it to your pace, interests and local conditions.</p>
                     <div id="destinationChosenPlan" aria-live="polite"><div class="guide-plan-empty">Choose the number of days that suits you to see your suggested itinerary.</div></div>
@@ -1700,7 +1721,7 @@
             const factChecks = Array.isArray(item.factChecks) ? item.factChecks : [];
             if (factWrap && factTarget) {
                 factTarget.innerHTML = factChecks.map(fact => {
-                    const links = (fact.sources || []).filter(url => /^https?:\\/\\//i.test(url)).map(url => '<a href="' + escapeHtml(url) + '" target="_blank" rel="noopener">' + escapeHtml(new URL(url).hostname.replace(/^www\\./, '')) + '</a>').join('');
+                    const links = (fact.sources || []).filter(url => url.startsWith('https://') || url.startsWith('http://')).map(url => '<a href="' + escapeHtml(url) + '" target="_blank" rel="noopener">' + escapeHtml(new URL(url).hostname.replace('www.', '')) + '</a>').join('');
                     return '<article class="destination-fact-card"><h4>' + escapeHtml(fact.attraction || 'Attraction') + '</h4>' +
                         '<p><strong>Timings:</strong> ' + escapeHtml(fact.timings || 'Check with the official operator.') + '</p>' +
                         '<p><strong>Entry fee:</strong> ' + escapeHtml(fact.entryFee || 'Check with the official operator.') + '</p>' +
