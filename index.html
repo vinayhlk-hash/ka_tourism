@@ -1526,7 +1526,7 @@
                     <h3 class="guide-section-title">Explore by area and theme</h3><div class="guide-zone-grid">${renderCards(guide.zones,'zone')}</div>
                     <h3 class="guide-section-title">Visitor essentials</h3><div class="guide-practical-grid">${renderCards(guide.practical,'practical')}</div>
                     <h3 class="guide-section-title">${escapeHtml(item.name)} travel FAQs</h3>${guide.faqs.map(f => `<details class="guide-faq"><summary>${escapeHtml(f.q)}</summary><p>${escapeHtml(f.a)}</p></details>`).join('')}
-                    <p class="guide-source-note">Research basis: Karnataka Tourism destination information and the destination-specific references linked below. Confirm current ticketing, opening hours, permits, transport and seasonal access with the responsible official authority before travelling.</p>`;
+                    <p class="guide-source-note">${item.checkedOn ? `Practical details last checked: ${escapeHtml(item.checkedOn)}. ` : ''}Research basis: Karnataka Tourism and destination-specific references linked below. Confirm current ticketing, opening hours, permits, transport and seasonal access with the responsible authority before travelling.</p>`;
                 guideEl.style.display = 'block';
             } else { guideEl.innerHTML = ''; guideEl.style.display = 'none'; }
 
