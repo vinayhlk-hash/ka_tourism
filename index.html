@@ -1078,8 +1078,13 @@
         .trip-plan-output { margin-top: 1.25rem; }
         .trip-day { border: 1px solid #eee2c8; background: #fffdf7; border-radius: 12px; padding: .9rem 1rem; margin: .7rem 0; }
         .trip-day h3 { color: var(--primary-dark); font: 700 1.1rem Georgia,serif; margin-bottom: .35rem; }
-        .trip-day ul { padding-left: 1.2rem; }
-        .trip-day li { margin: .3rem 0; }
+        .trip-day { min-width:0; overflow-wrap:anywhere; }
+        .trip-day ol,.trip-day ul { margin:.45rem 0 .65rem; padding-left:1.55rem; list-style-position:outside; }
+        .trip-day li { margin:.3rem 0; padding-left:.12rem; overflow-wrap:anywhere; }
+        .trip-day .trip-compact-list { margin:.35rem 0 .25rem; }
+        .trip-day .trip-more { margin-top:.65rem; border-top:1px solid #eee2c8; padding-top:.45rem; }
+        .trip-day .trip-more summary { color:var(--primary-dark); font-weight:750; cursor:pointer; padding:.35rem 0; }
+        .trip-day .trip-more[open] summary { margin-bottom:.45rem; }
         .planner-actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1rem; }
         .planner-secondary { background: #f3f4f6; color: var(--dark); }
         .planner-disclaimer { font-size: .8rem; margin-top: 1.2rem; border-top: 1px solid #eee; padding-top: .8rem; }
@@ -1094,6 +1099,9 @@
             #tripPlanOutput { margin-top: 8mm; }
             .trip-summary, .trip-day { break-inside: avoid; page-break-inside: avoid; box-shadow: none; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
             .trip-day { margin: 5mm 0; }
+            #tripPlannerModal .trip-day details:not([open]) > :not(summary) { display:block !important; }
+            #tripPlannerModal .trip-day details > summary { display:none !important; }
+            #tripPlannerModal .trip-day details { display:block !important; }
             .trip-map-link { overflow-wrap: anywhere; }
             a { color: #7f1d1d !important; text-decoration: underline !important; }
         }
@@ -1414,7 +1422,7 @@
                 <div id="modalAttractionsWrap"><strong>Top attractions</strong>
                     <ul class="attraction-list" id="modalAttractions"></ul>
                 </div>
-                <p id="modalReachWrap"><strong>How to reach:</strong> <span id="modalReach" style="white-space: pre-line;"></span></p>
+                <section id="modalReachWrap" class="destination-reach-wrap" aria-label="Getting there"><h3 class="guide-section-title">Getting There</h3><div id="modalReach" class="destination-reach-options"></div></section>
                 <p id="modalFoodWrap" style="margin-top: 1rem;"><strong>Food:</strong> <span id="modalFood"></span></p>
             </section>
             <div class="share-row">
@@ -1491,6 +1499,15 @@
 
     <div class="toast" id="toast"></div>
 
+    <style>
+        .destination-reach-wrap { margin: 1.25rem 0; }
+        .destination-reach-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: .7rem; }
+        .destination-reach-option { display: grid; grid-template-columns: 2rem minmax(0, 1fr); align-items: start; gap: .65rem; padding: .85rem .9rem; border: 1px solid var(--border, #e5e0dc); border-radius: 12px; background: var(--surface, #fff); min-width: 0; }
+        .destination-reach-icon { font-size: 1.25rem; line-height: 1.5; }
+        .destination-reach-option strong { display: block; margin-bottom: .2rem; }
+        .destination-reach-option p { margin: 0; color: var(--text-secondary, #666); font-size: .92rem; line-height: 1.5; overflow-wrap: anywhere; }
+        @media (max-width: 520px) { .destination-reach-options { grid-template-columns: minmax(0, 1fr); } }
+    </style>
     <script>
         let activeCategory = 'all';
 
@@ -1694,6 +1711,48 @@
             } else {
                 aboutWrap.style.display = 'none';
             }
+    function renderGettingThere(value) {
+        const wrap = document.getElementById('modalReachWrap');
+        const target = document.getElementById('modalReach');
+        const raw = value == null ? '' : String(value).trim();
+        if (!wrap || !target) return;
+        wrap.style.display = raw ? '' : 'none';
+        if (!raw) { target.innerHTML = ''; return; }
+
+        const groups = [
+            { key: 'air', label: 'Air connection', icon: '✈️', test: /\b(airport|air\s*port|flight|by air|air connectivity)\b/i },
+            { key: 'rail', label: 'Rail connection', icon: '🚆', test: /\b(railway|rail|train|junction|station|railhead)\b/i },
+            { key: 'bus', label: 'Bus connection', icon: '🚌', test: /\b(bus|ksrtc|bmtc|private coach)\b/i },
+            { key: 'road', label: 'Road connection', icon: '🚗', test: /\b(road|highway|nh\s*\d|drive|driving|car journey)\b/i },
+            { key: 'local', label: 'Local and last-mile transfers', icon: '🚕', test: null }
+        ];
+        const clauses = raw.split(/(?<=[.!?])\s+|;\s*/).map(part => part.trim()).filter(Boolean);
+        const buckets = new Map(groups.map(group => [group.key, []]));
+        for (const clause of clauses) {
+            const matched = groups.filter(group => group.test && group.test.test(clause));
+            if (!matched.length) buckets.get('local').push(clause);
+            else {
+                const keys = matched.map(group => group.key);
+                const key = keys.length > 1 ? keys.join('+') : keys[0];
+                if (!buckets.has(key)) {
+                    const icon = matched.map(group => group.icon).join(' ');
+                    buckets.set(key, []);
+                    groups.push({ key, label: matched.map(group => group.label.replace(' connection', '')).join(' + ') + ' connection', icon, test: null });
+                }
+                buckets.get(key).push(clause);
+            }
+        }
+        const order = ['air', 'rail', 'bus', 'road'];
+        const keys = [...buckets.keys()].sort((a, b) => {
+            const rank = key => { const parts = key.split('+'); return Math.min(...parts.map(part => order.indexOf(part) < 0 ? 99 : order.indexOf(part))); };
+            return rank(a) - rank(b);
+        });
+        target.innerHTML = keys.filter(key => buckets.get(key).length).map(key => {
+            const group = groups.find(item => item.key === key) || groups[groups.length - 1];
+            return '<article class="destination-reach-option"><span class="destination-reach-icon" aria-hidden="true">' + group.icon + '</span><div><strong>' + escapeHtml(group.label) + '</strong><p>' + escapeHtml(buckets.get(key).join(' ')) + '</p></div></article>';
+        }).join('');
+    }
+
             const setOptionalField = (id, value) => {
                 const wrap = document.getElementById(id + 'Wrap');
                 const target = document.getElementById(id);
@@ -1713,7 +1772,8 @@
                 const mapsUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(`${placeName}, ${districtName}, Karnataka, India`);
                 return `<li><span>${placeName}</span>${rest} <a class="attraction-map-link" href="${mapsUrl}" target="_blank" rel="noopener" aria-label="View ${placeName} on Google Maps">↗ Map</a></li>`;
             }).join('');
-            setOptionalField('modalReach', item.howToReach || item.reach);
+            renderGettingThere(item.howToReach || item.reach);
+
             setOptionalField('modalFood', item.food);
             const mapQuery = [item.spot, item.name, 'Karnataka', 'India'].filter(Boolean).join(', ');
             const mapFrame = document.getElementById('destinationMapFrame');
@@ -2133,14 +2193,21 @@
                     const dayRoute = 'https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(item.stops[0]+', '+item.district.name+', Karnataka, India')+
                         '&destination='+encodeURIComponent(item.stops[item.stops.length-1]+', '+item.district.name+', Karnataka, India')+
                         (item.stops.length>2 ? '&waypoints='+encodeURIComponent(item.stops.slice(1,-1).map(stop=>stop+', '+item.district.name+', Karnataka, India').join('|')) : '')+'&travelmode=driving';
-                    const interestLabel = '<p><strong>Matched interests:</strong> '+item.matchedInterests.map(escapeHtml).join(', ')+'</p>';
-                    return '<p><strong>'+escapeHtml(item.stops.slice(0,2).join(' · '))+(item.stops.length>2?' and more':'')+'</strong></p>'+interestLabel+
-                        '<ol>'+item.stops.map(p=>'<li>'+escapeHtml(p)+'</li>').join('')+'</ol>'+
-                        (item.schedule.length ? '<h4>Suggested day schedule</h4>'+item.schedule.map(slot=>'<p><strong>'+escapeHtml(slot.time)+' · '+escapeHtml(slot.activity)+'</strong><br>'+escapeHtml(slot.detail)+'</p>').join('') : '')+
+                    const compactItems = item.schedule.length
+                        ? item.schedule.map(slot=>'<li><strong>'+escapeHtml(slot.time)+' · '+escapeHtml(slot.activity)+'</strong></li>').join('')
+                        : item.stops.map(stop=>'<li>'+escapeHtml(stop)+'</li>').join('');
+                    const detailedSchedule = item.schedule.length
+                        ? '<h4>Suggested day schedule</h4>'+item.schedule.map(slot=>'<p><strong>'+escapeHtml(slot.time)+' · '+escapeHtml(slot.activity)+'</strong><br>'+escapeHtml(slot.detail)+'</p>').join('')
+                        : '';
+                    const details = '<p><strong>Matched interests:</strong> '+item.matchedInterests.map(escapeHtml).join(', ')+'</p>'+
+                        '<ol>'+item.stops.map(stop=>'<li>'+escapeHtml(stop)+'</li>').join('')+'</ol>'+detailedSchedule+
                         (item.food ? '<p><strong>Food:</strong> '+escapeHtml(item.food)+'</p>' : '')+
                         (item.stay ? '<p><strong>Where to stay:</strong> '+escapeHtml(item.stay)+'</p>' : '')+
-                        (item.tips.length ? '<p><strong>Visitor tips</strong></p><ul>'+item.tips.map(t=>'<li>'+escapeHtml(t)+'</li>').join('')+'</ul>' : '')+
-                        '<small>'+escapeHtml(item.note)+'</small><a class="trip-map-link" href="'+dayRoute+'" target="_blank" rel="noopener">Open this filtered day route in Google Maps ↗</a>';
+                        (item.tips.length ? '<p><strong>Visitor tips</strong></p><ul>'+item.tips.map(tip=>'<li>'+escapeHtml(tip)+'</li>').join('')+'</ul>' : '')+
+                        '<small>'+escapeHtml(item.note)+'</small>';
+                    return '<ol class="trip-compact-list">'+compactItems+'</ol>'+
+                        '<details class="trip-more"><summary>More</summary>'+details+'</details>'+
+                        '<a class="trip-map-link" href="'+dayRoute+'" target="_blank" rel="noopener">Open this filtered day route in Google Maps ↗</a>';
                 }).join('');
                 return '<section class="trip-day"><h3>Day '+(i+1)+' · '+heading+'</h3>'+(content||'<p>Keep this day flexible for local travel, rest or additional visits. Check nearby attractions and current access with official operators.</p>')+'</section>';
             }).join('');
@@ -2225,13 +2292,27 @@
                 alert('Create your itinerary first, then export it as a PDF.');
                 return;
             }
+            const collapsed = Array.from(output.querySelectorAll('.trip-more')).filter(details => !details.open);
             const originalTitle = document.title;
+            collapsed.forEach(details => { details.open = true; });
             document.title = 'Karnataka Trip Itinerary';
-            window.print();
-            window.setTimeout(() => { document.title = originalTitle; }, 1000);
+            try { window.print(); }
+            finally {
+                collapsed.forEach(details => { details.open = false; });
+                document.title = originalTitle;
+            }
         }
         function copyTripPlan() {
-            const text = document.getElementById('tripPlanOutput').innerText;
+            const output = document.getElementById('tripPlanOutput');
+            if (!output || !output.textContent.trim()) { showToast('Create an itinerary first.'); return; }
+            const snapshot = output.cloneNode(true);
+            snapshot.querySelectorAll('.trip-more').forEach(details => { details.open = true; });
+            snapshot.style.position = 'fixed';
+            snapshot.style.left = '-10000px';
+            snapshot.style.top = '0';
+            document.body.appendChild(snapshot);
+            const text = snapshot.innerText;
+            snapshot.remove();
             if (navigator.clipboard && navigator.clipboard.writeText) {
                 navigator.clipboard.writeText(text).then(() => showToast('Itinerary copied')).catch(() => showToast('Copy not available in this browser'));
             } else showToast('Copy not available in this browser');
