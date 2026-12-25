@@ -1027,6 +1027,12 @@
         .planner-fields label { font-weight: 700; color: var(--dark); margin-top: .35rem; }
         .planner-fields select { width: 100%; min-height: 46px; border: 1px solid #d1d5db; border-radius: 10px; padding: .65rem .8rem; background: white; color: var(--dark); font: inherit; }
         .planner-fields select[multiple] { min-height: 180px; }
+        .trip-district-list { display:grid; grid-template-columns:1fr; gap:.35rem; max-height:240px; overflow-y:auto; overscroll-behavior:contain; border:1px solid #d1d5db; border-radius:12px; padding:.55rem; background:#fff; }
+        .trip-district-option { display:flex; align-items:center; gap:.65rem; padding:.55rem .6rem; border-radius:8px; font-weight:600; color:var(--dark); }
+        .trip-district-option:has(input:checked) { background:#fef3c7; }
+        .trip-district-option input { width:20px; height:20px; flex:0 0 20px; accent-color:var(--primary); }
+        .trip-selection-count { color:var(--primary-dark); font-size:.88rem; font-weight:750; margin:.35rem 0; }
+        #tripDistrictSearch { width:100%; min-height:44px; border:1px solid #d1d5db; border-radius:10px; padding:.65rem .8rem; background:#fff; color:var(--dark); font:inherit; }
         .planner-fields small,.planner-disclaimer { color: var(--gray); line-height: 1.55; }
         .planner-primary,.planner-secondary { border: 0; border-radius: 999px; padding: .8rem 1.15rem; font: inherit; font-weight: 750; cursor: pointer; }
         .planner-primary { background: var(--primary); color: white; margin-top: .65rem; }
@@ -1342,9 +1348,12 @@
                 <div class="field-full"><label>Interests</label><div class="planner-checks">
                     <label><input type="checkbox" name="tripInterest" value="Heritage" checked> Heritage</label><label><input type="checkbox" name="tripInterest" value="Nature" checked> Nature</label><label><input type="checkbox" name="tripInterest" value="Beach"> Beaches</label><label><input type="checkbox" name="tripInterest" value="Wildlife"> Wildlife</label><label><input type="checkbox" name="tripInterest" value="Pilgrimage"> Pilgrimage</label>
                 </div></div>
-                <label class="field-full" for="tripDistricts">Choose districts (in preferred visit order)</label>
-                <select id="tripDistricts" multiple size="7" aria-describedby="tripSelectHint"></select>
-                <small class="field-full" id="tripSelectHint">Select one or more districts. The planner keeps your order and does not invent distances or live journey times.</small>
+                <div class="field-full"><label for="tripDistrictSearch">Choose districts for your Karnataka trip</label>
+                    <input id="tripDistrictSearch" type="search" placeholder="Find a district..." autocomplete="off" oninput="filterTripDistricts()">
+                    <p class="trip-selection-count" id="tripSelectionCount" aria-live="polite">0 districts selected</p>
+                    <div class="trip-district-list" id="tripDistrictList" role="group" aria-describedby="tripSelectHint"></div>
+                </div>
+                <small class="field-full" id="tripSelectHint">Tap each district to select it. You can choose multiple districts; the planner will use the order shown.</small>
                 <button class="planner-primary field-full" type="button" onclick="generateTripPlan()">Create my itinerary</button>
             </div>
             <div id="tripPlanOutput" class="trip-plan-output" aria-live="polite"></div>
@@ -1698,12 +1707,27 @@
         }
 
         let lastPlannerFocus = null;
+        function renderTripDistricts() {
+            const list = document.getElementById('tripDistrictList');
+            if (!list || list.dataset.ready === 'true') return;
+            list.innerHTML = districts.map(d => `<label class="trip-district-option" data-search="${escapeHtml((d.name+' '+d.spot).toLowerCase())}"><input type="checkbox" name="tripDistrict" value="${escapeHtml(d.id)}" onchange="updateTripDistrictCount()"><span>${escapeHtml(d.name)} — ${escapeHtml(d.spot)}</span></label>`).join('');
+            list.dataset.ready = 'true';
+            updateTripDistrictCount();
+        }
+        function updateTripDistrictCount() {
+            const count = document.querySelectorAll('input[name="tripDistrict"]:checked').length;
+            const display = document.getElementById('tripSelectionCount');
+            if (display) display.textContent = count + (count === 1 ? ' district selected' : ' districts selected');
+        }
+        function filterTripDistricts() {
+            const query = document.getElementById('tripDistrictSearch').value.trim().toLowerCase();
+            document.querySelectorAll('#tripDistrictList .trip-district-option').forEach(item => {
+                item.hidden = !item.dataset.search.includes(query);
+            });
+        }
         function openTripPlanner() {
             const modal = document.getElementById('tripPlannerModal');
-            const select = document.getElementById('tripDistricts');
-            if (!select.options.length) {
-                select.innerHTML = districts.map(d => `<option value="${d.id}">${d.name} — ${d.spot}</option>`).join('');
-            }
+            renderTripDistricts();
             lastPlannerFocus = document.activeElement;
             modal.style.display = 'block';
             document.body.style.overflow = 'hidden';
@@ -1715,7 +1739,7 @@
             if (lastPlannerFocus && lastPlannerFocus.focus) lastPlannerFocus.focus();
         }
         function generateTripPlan() {
-            const selected = Array.from(document.getElementById('tripDistricts').selectedOptions).map(o => districts.find(d => d.id === o.value)).filter(Boolean);
+            const selected = Array.from(document.querySelectorAll('input[name="tripDistrict"]:checked')).map(o => districts.find(d => d.id === o.value)).filter(Boolean);
             const days = Number(document.getElementById('tripDays').value);
             const startPlace = document.getElementById('tripStart').value.trim() || 'Your starting point';
             const budget = Number(document.getElementById('tripBudget').value);
