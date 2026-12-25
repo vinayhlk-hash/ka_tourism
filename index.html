@@ -1027,8 +1027,20 @@
         .planner-hero-cta button { border:0; border-radius:999px; padding:.8rem 1.35rem; background:var(--accent); color:#292524; font-weight:800; font-size:1rem; box-shadow:0 5px 16px #0003; cursor:pointer; }
         .trip-map-link { display:inline-block; margin-top:.6rem; color:var(--primary-dark); font-weight:750; }
         .trip-summary { padding:.85rem 1rem; background:#fef2f2; border-radius:10px; margin:.8rem 0; }
+        .planner-cost-inputs { border:1px solid #eee2c8; border-radius:12px; padding:.85rem; margin:.35rem 0; background:#fffdf7; }
+        .planner-cost-inputs h3 { color:var(--primary-dark); font:700 1.05rem Georgia,serif; }
+        .planner-field-note { color:var(--gray); font-size:.82rem; margin:.25rem 0 .5rem; }
+        .planner-fields.planner-cost-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.55rem .8rem; }
+        .planner-cost-grid label { display:block; min-width:0; font-size:.86rem; }
+        .planner-cost-grid input { display:block; width:100%; min-width:0; margin-top:.2rem; }
+        .trip-cost-breakdown { border:1px solid #e5e7eb; border-radius:10px; padding:.8rem 1rem; margin:.8rem 0; }
+        .trip-cost-breakdown h4 { color:var(--primary-dark); margin-bottom:.3rem; }
+        .trip-cost-total { font-size:1.15rem; font-weight:800; }
+        #tripRoadRouteResult { margin:.7rem 0; padding:.8rem 1rem; border-left:3px solid var(--accent-dark); background:#fffbeb; border-radius:8px; }
+        #tripRoadRouteResult:empty { display:none; }
         .trip-day small { display:block; color:var(--gray); margin-top:.45rem; }
-        @media(max-width:600px) { .planner-fields { grid-template-columns:1fr; } .planner-fields .field-full,.planner-fields select[multiple] { grid-column:1; } }
+        @media(max-width:600px) { .planner-fields { grid-template-columns:1fr; } .planner-fields .field-full,.planner-fields select[multiple] { grid-column:1; } .planner-fields.planner-cost-grid { grid-template-columns:1fr 1fr; } }
+        @media(max-width:380px) { .planner-fields.planner-cost-grid { grid-template-columns:1fr; } }
         .planner-kicker { color: var(--accent-dark); font-size: .75rem; font-weight: 800; letter-spacing: .14em; margin: .25rem 0 .4rem; }
         .planner-content h2 { color: var(--primary-dark); font: 700 clamp(1.7rem, 4vw, 2.4rem)/1.15 Georgia, serif; margin-bottom: .5rem; }
         .planner-intro { color: var(--gray); margin-bottom: 1.25rem; max-width: 58ch; }
@@ -1361,13 +1373,25 @@
             <button class="close-btn" type="button" aria-label="Close trip planner" onclick="closeTripPlanner()">&times;</button>
             <p class="planner-kicker">YOUR KARNATAKA JOURNEY</p>
             <h2 id="tripPlannerTitle">Build your trip</h2>
-            <p class="planner-intro">Plan your Karnataka journey. Enter your starting place, trip length, budget target and interests. Choose the districts you want to explore and build a day-by-day draft with attraction ideas and Google Maps links.</p>
+            <p class="planner-intro">Plan your Karnataka journey with day-by-day attraction ideas, editable cost assumptions and an optional road-distance check. Route results use district-centre coordinates and are planning estimates, not turn-by-turn directions.</p>
             <div class="planner-fields">
                 <label for="tripStart">Starting city / place</label><input id="tripStart" value="Bengaluru" placeholder="e.g. Bengaluru" autocomplete="off">
                 <label for="tripDays">Trip duration</label>
                 <select id="tripDays"><option value="1">1 day</option><option value="2">2 days</option><option value="3" selected>3 days</option><option value="4">4 days</option><option value="5">5 days</option><option value="6">6 days</option><option value="7">7 days</option><option value="8">8 days</option><option value="9">9 days</option><option value="10">10 days</option></select>
-                <label for="tripBudget">Total budget (₹, optional)</label><input id="tripBudget" type="number" min="0" step="500" placeholder="e.g. 15000">
+                <label for="tripBudget">Your total budget (₹, optional)</label><input id="tripBudget" type="number" min="0" step="500" placeholder="e.g. 25000">
                 <label for="tripStyle">Travel style</label><select id="tripStyle"><option value="balanced">Balanced</option><option value="relaxed">Relaxed pace</option><option value="packed">See more places</option></select>
+                <div class="field-full planner-cost-inputs">
+                    <h3>Trip cost assumptions</h3>
+                    <p class="planner-field-note">Editable planning estimates in INR — these are not live hotel, restaurant or transport prices.</p>
+                    <div class="planner-fields planner-cost-grid">
+                        <label for="tripTravellers">Travellers<input id="tripTravellers" type="number" min="1" max="30" step="1" value="2"></label>
+                        <label for="tripRooms">Hotel rooms<input id="tripRooms" type="number" min="0" max="15" step="1" value="1"></label>
+                        <label for="tripRoomRate">Hotel per room / night (₹)<input id="tripRoomRate" type="number" min="0" step="100" value="2500"></label>
+                        <label for="tripFoodRate">Food per person / day (₹)<input id="tripFoodRate" type="number" min="0" step="50" value="600"></label>
+                        <label for="tripLocalRate">Local transport / day (₹)<input id="tripLocalRate" type="number" min="0" step="100" value="1000"></label>
+                        <label for="tripIntercityRate">Intercity travel total (₹)<input id="tripIntercityRate" type="number" min="0" step="100" value="3000"></label>
+                    </div>
+                </div>
                 <div class="field-full"><label>Interests</label><div class="planner-checks">
                     <label><input type="checkbox" name="tripInterest" value="Heritage" checked> Heritage</label><label><input type="checkbox" name="tripInterest" value="Nature" checked> Nature</label><label><input type="checkbox" name="tripInterest" value="Beach"> Beaches</label><label><input type="checkbox" name="tripInterest" value="Wildlife"> Wildlife</label><label><input type="checkbox" name="tripInterest" value="Pilgrimage"> Pilgrimage</label>
                 </div></div>
@@ -1381,10 +1405,11 @@
             </div>
             <div id="tripPlanOutput" class="trip-plan-output" aria-live="polite"></div>
             <div class="planner-actions" id="plannerActions" hidden>
+                <button type="button" class="planner-secondary" onclick="calculateTripRoadRoute()">Optimise road order &amp; check ETA</button>
                 <button type="button" class="planner-secondary" onclick="exportTripPdf()">Export itinerary as PDF</button>
                 <button type="button" class="planner-secondary" onclick="copyTripPlan()">Copy itinerary</button>
             </div>
-            <p class="planner-disclaimer">What you get: a suggested daily schedule, district attraction ideas and Google Maps links. What this tool does not yet do: calculate a trip price, optimise the driving route or check live opening/access status. Your budget is only a target. Always confirm distances, travel times, permits, timings and fees with official operators.</p>
+            <p class="planner-disclaimer">Cost totals use the editable assumptions above and are not confirmed quotes. Road checks use a public routing service and approximate district-centre coordinates; they are not attraction-to-attraction directions. Confirm live routes, fares, hotel availability, entry fees, permits and opening arrangements before booking. No booking or payment is made by this planner.</p>
         </div>
     </div>
 
@@ -1805,10 +1830,26 @@
         }
         function generateTripPlan() {
             const selected = Array.from(document.querySelectorAll('input[name="tripDistrict"]:checked')).map(o => districts.find(d => d.id === o.value)).filter(Boolean);
-            const routeOrder = orderTripDistrictsFromStart(selected, document.getElementById('tripStart').value);
+            const startKey = document.getElementById('tripStart').value.trim().toLowerCase();
+            const savedRoadOrder = window.tripRoadOptimizedDistrictOrder;
+            const savedOrderIsCurrent = window.tripRoadOptimizedForStart === startKey &&
+                Array.isArray(savedRoadOrder) && savedRoadOrder.length === selected.length &&
+                selected.every(d => savedRoadOrder.includes(d.id));
+            if (savedOrderIsCurrent) selected.sort((a,b)=>savedRoadOrder.indexOf(a.id)-savedRoadOrder.indexOf(b.id));
+            else { window.tripRoadOptimizedDistrictOrder = null; window.tripRoadOptimizedForStart = null; }
+            const routeOrder = savedOrderIsCurrent ? {ordered:selected,optimized:true} :
+                orderTripDistrictsFromStart(selected, document.getElementById('tripStart').value);
             const days = Math.max(1, Math.min(10, Number(document.getElementById('tripDays').value) || 1));
             const startPlace = document.getElementById('tripStart').value.trim() || 'Your starting point';
             const budget = Number(document.getElementById('tripBudget').value);
+            const costAssumptions = {
+                travellers: Math.max(1,Math.min(30,Number(document.getElementById('tripTravellers').value)||1)),
+                rooms: Math.max(0,Math.min(15,Number(document.getElementById('tripRooms').value)||0)),
+                roomRate: Math.max(0,Number(document.getElementById('tripRoomRate').value)||0),
+                foodRate: Math.max(0,Number(document.getElementById('tripFoodRate').value)||0),
+                localRate: Math.max(0,Number(document.getElementById('tripLocalRate').value)||0),
+                intercityRate: Math.max(0,Number(document.getElementById('tripIntercityRate').value)||0)
+            };
             const style = document.getElementById('tripStyle').value;
             const interests = Array.from(document.querySelectorAll('input[name="tripInterest"]:checked')).map(x => x.value);
             const output = document.getElementById('tripPlanOutput'), actions = document.getElementById('plannerActions');
@@ -1876,7 +1917,18 @@
             const scheduledDistricts = [...new Map(itineraryItems.map(item => [item.district.id,item.district])).values()];
             const omittedCircuits = Math.max(0,matchingPlans.length-itineraryItems.length);
             const pace = style==='relaxed' ? 'Allow extra time for breaks and unhurried visits.' : style==='packed' ? 'This fuller pace may mean longer days; remove stops if transfers take longer.' : 'Keep flexibility for transfers, meals and delays.';
-            const budgetHtml = budget>0 ? '<p><strong>Budget target:</strong> ₹'+budget.toLocaleString('en-IN')+' for the trip. This is not a calculated cost estimate.</p>' : '<p><strong>Budget:</strong> Not specified.</p>';
+            const nights = Math.max(0,days-1);
+            const costParts = {
+                accommodation: nights * costAssumptions.rooms * costAssumptions.roomRate,
+                food: days * costAssumptions.travellers * costAssumptions.foodRate,
+                localTransport: days * costAssumptions.localRate,
+                intercityTransport: costAssumptions.intercityRate
+            };
+            const estimatedTotal = Object.values(costParts).reduce((sum,value)=>sum+value,0);
+            const perPerson = estimatedTotal / costAssumptions.travellers;
+            const withinBudget = budget>0 ? estimatedTotal<=budget : null;
+            const money = value => '₹'+Math.round(value).toLocaleString('en-IN');
+            const budgetHtml = '<section class="trip-cost-breakdown"><h4>Estimated trip budget</h4><p class="trip-cost-total">'+money(estimatedTotal)+' total · '+money(perPerson)+' per traveller</p><p>Accommodation: '+money(costParts.accommodation)+' ('+nights+' nights × '+costAssumptions.rooms+' rooms × '+money(costAssumptions.roomRate)+')</p><p>Food: '+money(costParts.food)+' ('+days+' days × '+costAssumptions.travellers+' travellers)</p><p>Local transport: '+money(costParts.localTransport)+'</p><p>Intercity travel: '+money(costParts.intercityTransport)+'</p><p><strong>Budget target:</strong> '+(budget>0 ? money(budget)+' · '+(withinBudget?'within your target':'above your target by '+money(estimatedTotal-budget)) : 'Not entered')+'</p><small>Based only on your editable inputs; excludes attraction tickets, shopping, insurance and unexpected costs. Accommodation assumes the room count and nightly rate entered above.</small></section>';
             const daysHtml = dayPlans.map((items,i) => {
                 const heading = items.length ? items.map(item=>escapeHtml(item.district.name)).join(' + ') : 'Flexible time / local exploration';
                 const content = items.map(item => {
@@ -1894,17 +1946,77 @@
                 }).join('');
                 return '<section class="trip-day"><h3>Day '+(i+1)+' · '+heading+'</h3>'+(content||'<p>Keep this day flexible for local travel, rest or additional visits. Check nearby attractions and current access with official operators.</p>')+'</section>';
             }).join('');
+            window.tripRoadRoutePoints = [startPlace].concat(scheduledDistricts.map(d=>d.name+' district centre, Karnataka')).concat([]);
+            window.tripRoadRouteDistrictIds = scheduledDistricts.map(d=>d.id);
             const route = 'https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(startPlace+', India')+
                 '&destination='+encodeURIComponent(scheduledDistricts[scheduledDistricts.length-1].spot+', Karnataka, India')+
                 (scheduledDistricts.length>1 ? '&waypoints='+encodeURIComponent(scheduledDistricts.slice(0,-1).map(d=>d.spot+', Karnataka, India').join('|')) : '')+'&travelmode=driving';
             const followsApproximateOrder = routeOrder.optimized && scheduledDistricts.length===routeOrder.ordered.length && scheduledDistricts.every((d,i)=>d.id===routeOrder.ordered[i].id);
-            const routeNote = followsApproximateOrder ? 'District order uses approximate straight-line distance between district headquarters, not road distance or traffic. Google Maps provides actual road directions and current ETA.' : 'The route includes only districts assigned to a day plan. Google Maps calculates actual road directions and current ETA; the itinerary sequence is not road-time optimised.';
+            const roadOrderIsCurrent = window.tripRoadOptimizedForStart === startPlace.toLowerCase() &&
+                Array.isArray(window.tripRoadOptimizedDistrictOrder) &&
+                scheduledDistricts.every((d,i)=>d.id===window.tripRoadOptimizedDistrictOrder[i]);
+            const routeNote = roadOrderIsCurrent
+                ? 'District order was optimised using estimated road distance from the public routing service. Traffic, breaks and attraction-level routing are not included.'
+                : 'District order is a draft sequence, not verified road-time optimisation. Use the road-order check below or open Google Maps for current directions.';
             const unplanned = selected.filter(d=>!scheduledDistricts.some(p=>p.id===d.id));
-            output.innerHTML = '<h3>Your Karnataka trip draft</h3><div class="trip-summary"><p><strong>Start:</strong> '+escapeHtml(startPlace)+' · <strong>Duration:</strong> '+days+' days · <strong>Style:</strong> '+escapeHtml(style)+'</p><p><strong>Interests:</strong> '+interests.map(escapeHtml).join(', ')+'</p>'+budgetHtml+'<p>'+pace+'</p></div>'+daysHtml+
+            output.innerHTML = '<h3>Your Karnataka trip draft</h3><div class="trip-summary"><p><strong>Start:</strong> '+escapeHtml(startPlace)+' · <strong>Duration:</strong> '+days+' days · <strong>Style:</strong> '+escapeHtml(style)+'</p><p><strong>Travellers:</strong> '+costAssumptions.travellers+' · <strong>Interests:</strong> '+interests.map(escapeHtml).join(', ')+'</p>'+budgetHtml+'<p>'+pace+'</p></div><div id="tripRoadRouteResult" aria-live="polite"></div>'+daysHtml+
                 '<p><a class="trip-map-link" href="'+route+'" target="_blank" rel="noopener">Open planned route in Google Maps ↗</a></p><p><strong>Route note:</strong> '+routeNote+'</p>'+
                 (omittedCircuits ? '<p><strong>Planning note:</strong> '+omittedCircuits+' additional matching full-day circuit(s) did not fit into your '+days+' selected day(s); they were not combined with another day.</p>' : '')+
                 (unplanned.length ? '<p><strong>Selected districts without a scheduled day:</strong> '+unplanned.map(d=>escapeHtml(d.name)).join(', ')+'.</p>' : '');
             actions.hidden = false;
+        }
+        async function calculateTripRoadRoute() {
+            const resultEl = document.getElementById('tripRoadRouteResult');
+            if (!resultEl || !Array.isArray(window.tripRoadRoutePoints) || !window.tripRoadRoutePoints.length) {
+                showToast('Create an itinerary first.');
+                return;
+            }
+            resultEl.textContent = 'Checking road distance and estimated driving time…';
+            try {
+                const known = {
+                    bengaluru:[12.9716,77.5946], bangalore:[12.9716,77.5946],
+                    mysuru:[12.2958,76.6394], mysore:[12.2958,76.6394],
+                    mangaluru:[12.9141,74.8560], mangalore:[12.9141,74.8560],
+                    hubballi:[15.3647,75.1240], hubli:[15.3647,75.1240],
+                    belagavi:[15.8497,74.4977], belgaum:[15.8497,74.4977],
+                    shivamogga:[13.9299,75.5681], shimoga:[13.9299,75.5681],
+                    ballari:[15.1394,76.9214], bellary:[15.1394,76.9214],
+                    hassan:[13.0068,76.0996], tumakuru:[13.3379,77.1173], tumkur:[13.3379,77.1173]
+                };
+                const startText = String(window.tripRoadRoutePoints[0]||'').trim();
+                let start = known[startText.toLowerCase()];
+                if (!start) {
+                    const geoUrl = 'https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&q='+encodeURIComponent(startText+', India');
+                    const geoResponse = await fetch(geoUrl,{headers:{'Accept':'application/json'}});
+                    if (!geoResponse.ok) throw new Error('Starting place lookup is unavailable.');
+                    const matches = await geoResponse.json();
+                    if (!matches.length) throw new Error('Could not locate the starting place. Try a recognised city name.');
+                    start = [Number(matches[0].lat),Number(matches[0].lon)];
+                }
+                const points = [start].concat((window.tripRoadRouteDistrictIds||[]).map(id=>tripDistrictCenters[id]).filter(Boolean));
+                if (points.length<2) throw new Error('Select at least one district with a mapped district centre.');
+                const coordinatePath = points.map(p=>p[1]+','+p[0]).join(';');
+                const response = await fetch('https://router.project-osrm.org/trip/v1/driving/'+coordinatePath+'?roundtrip=false&source=first&destination=last&overview=false&steps=false');
+                if (!response.ok) throw new Error('Road routing service did not respond.');
+                const payload = await response.json();
+                if (payload.code!=='Ok' || !payload.trips || !payload.trips.length || !payload.waypoints) throw new Error('No road route was returned for this selection.');
+                const trip = payload.trips[0];
+                const orderedIds = payload.waypoints.map((waypoint,originalIndex)=>({
+                    waypoint, id:originalIndex===0?null:(window.tripRoadRouteDistrictIds||[])[originalIndex-1]
+                })).filter(item=>item.id).sort((a,b)=>a.waypoint.waypoint_index-b.waypoint.waypoint_index).map(item=>item.id);
+                if (orderedIds.length === (window.tripRoadRouteDistrictIds||[]).length) {
+                    window.tripRoadOptimizedDistrictOrder = orderedIds;
+                    window.tripRoadOptimizedForStart = startText.toLowerCase();
+                    generateTripPlan();
+                }
+                const km = trip.distance/1000;
+                const mins = Math.round(trip.duration/60);
+                const hours = Math.floor(mins/60), remainder=mins%60;
+                const refreshedResult = document.getElementById('tripRoadRouteResult');
+                if (refreshedResult) refreshedResult.innerHTML = '<strong>Road-order estimate:</strong> '+km.toFixed(0)+' km · '+(hours?hours+' hr ':'')+remainder+' min driving time (routing-service estimate, not live traffic).<p>District order has been updated using the road-routing estimate. The route connects district centres, not individual attractions, and excludes breaks and stop durations.</p>';
+            } catch (error) {
+                resultEl.textContent = (error && error.message ? error.message : 'Road routing is temporarily unavailable.')+' Open the Google Maps route above for current navigation.';
+            }
         }
         function escapeHtml(value) {
             return String(value).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
