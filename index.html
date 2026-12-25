@@ -993,6 +993,63 @@
             .search-btn { padding: .75rem .9rem; }
         }
 
+
+        /* ---- Unified destination detail experience ---- */
+        .modal { padding: clamp(.5rem, 2.5vw, 1.5rem); }
+        .modal-content {
+            width: min(100%, 900px); max-width: 900px; margin: 0 auto;
+            padding: clamp(1rem, 3vw, 2rem); max-height: 94vh;
+            border-radius: 24px; background: #fffdf9;
+        }
+        .modal-content > h2 {
+            clear: none; padding: .35rem 3rem .2rem 0;
+            font: 700 clamp(1.65rem, 4vw, 2.45rem)/1.15 Georgia, 'Times New Roman', serif;
+            letter-spacing: -.5px; color: #4b1f1b;
+        }
+        #modalSubtitle { margin: .25rem 0 .9rem; font-size: .9rem; letter-spacing: .04em; }
+        #modalImg {
+            display: block; width: 100%; height: clamp(220px, 42vw, 390px) !important;
+            object-fit: cover; object-position: center; border-radius: 18px !important;
+            margin: .8rem 0 .75rem !important; background: #eee7de;
+        }
+        #modalGallery {
+            display: flex; gap: .65rem; overflow-x: auto; padding: .15rem .1rem .8rem;
+            margin: 0 0 1.2rem; scroll-snap-type: x mandatory;
+        }
+        #modalGallery .strip-thumb { flex: 0 0 clamp(112px, 20vw, 164px); scroll-snap-align: start; }
+        #modalGallery .strip-thumb img { width: 100%; height: 94px; border-radius: 11px; }
+        #modalGallery .caption-chip { font-size: .65rem; padding: 3px 7px; }
+        #modalDesc { font-size: 1.02rem; line-height: 1.8; color: #51483f; margin: .65rem 0 1rem; }
+        #modalAboutWrap {
+            background: #f8f2e9; border: 1px solid #eee2d1; border-radius: 16px;
+            padding: 1.1rem 1.2rem; margin: 1.1rem 0 !important;
+        }
+        #modalAboutWrap > strong, .modal-content > strong {
+            display: block; color: #4b1f1b; font: 700 1.22rem Georgia, 'Times New Roman', serif;
+            margin: 1.2rem 0 .55rem;
+        }
+        #modalAbout { line-height: 1.8; color: #51483f; }
+        .travel-info-notice { border-radius: 0 12px 12px 0; margin: 1.1rem 0; }
+        .detail-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem; margin: 1.1rem 0 1.4rem; }
+        .detail-item { min-width: 0; border-radius: 13px; padding: .9rem; }
+        .detail-item strong { font-size: .78rem; text-transform: uppercase; letter-spacing: .06em; }
+        .detail-item span { display: block; line-height: 1.5; overflow-wrap: anywhere; }
+        .attraction-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55rem 1.4rem; margin: .5rem 0 1.35rem 1.15rem; }
+        .attraction-list li { padding: .2rem 0; line-height: 1.6; }
+        .modal-content > p:not(#modalDesc):not(.travel-info-notice) { line-height: 1.75; margin-top: .75rem; }
+        #modalMapLink { padding: .7rem 1rem; border: 1px solid #dfc79f; border-radius: 10px; text-decoration: none; }
+        .close-btn { position: sticky; top: 0; z-index: 4; float: right; width: 40px; height: 40px; border-radius: 50%; background: #f4eadc; color: #4b1f1b; }
+        @media (max-width: 600px) {
+            .modal { padding: .35rem; }
+            .modal-content { max-height: 96vh; border-radius: 18px; padding: .9rem; }
+            #modalImg { height: 235px !important; border-radius: 13px !important; }
+            #modalGallery .strip-thumb { flex-basis: 118px; }
+            #modalGallery .strip-thumb img { height: 78px; }
+            .detail-grid { grid-template-columns: 1fr; gap: .55rem; }
+            .detail-item { padding: .7rem .85rem; }
+            .attraction-list { grid-template-columns: 1fr; gap: .3rem; }
+        }
+
     </style>
     <!-- Load content dataset file -->
     <script src="data.js"></script>
