@@ -1947,7 +1947,7 @@
                 return '<section class="trip-day"><h3>Day '+(i+1)+' · '+heading+'</h3>'+(content||'<p>Keep this day flexible for local travel, rest or additional visits. Check nearby attractions and current access with official operators.</p>')+'</section>';
             }).join('');
             window.tripRoadRoutePoints = [startPlace].concat(scheduledDistricts.map(d=>d.name+' district centre, Karnataka')).concat([]);
-            window.tripRoadRouteDistrictIds = selected.map(d=>d.id);
+            window.tripRoadRouteDistrictIds = scheduledDistricts.map(d=>d.id);
             const route = 'https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(startPlace+', India')+
                 '&destination='+encodeURIComponent(scheduledDistricts[scheduledDistricts.length-1].spot+', Karnataka, India')+
                 (scheduledDistricts.length>1 ? '&waypoints='+encodeURIComponent(scheduledDistricts.slice(0,-1).map(d=>d.spot+', Karnataka, India').join('|')) : '')+'&travelmode=driving';
