@@ -116,10 +116,16 @@
             padding-bottom: 0.25rem;
         }
 
-        .gallery-strip a {
+        .gallery-strip .strip-thumb {
             position: relative;
             flex: 0 0 auto;
             scroll-snap-align: start;
+            border: none;
+            background: none;
+            padding: 0;
+            margin: 0;
+            cursor: pointer;
+            font: inherit;
         }
 
         .gallery-strip .caption-chip {
@@ -139,7 +145,7 @@
             pointer-events: none;
         }
 
-        .gallery-strip a img {
+        .gallery-strip .strip-thumb img {
             width: 84px;
             height: 64px;
             object-fit: cover;
@@ -306,7 +312,15 @@
         }
 
         function thumbUrl(url) {
-            return url.replace('width=960', 'width=320').replace('/960px-', '/320px-');
+            // Wikimedia only serves standard thumbnail widths (250, 500, 960, ...).
+            // 320px is NOT one of them: direct upload.wikimedia.org thumb URLs at
+            // 320px return HTTP 400 (broken image). 250px is a valid standard width.
+            return url.replace('width=960', 'width=250').replace('/960px-', '/250px-');
+        }
+
+        function showStripPhoto(btn) {
+            // In-page only: swap the modal hero image. No navigation, no download.
+            document.getElementById('modalImg').src = btn.getAttribute('data-full');
         }
 
         function openModal(id) {
@@ -322,7 +336,7 @@
             if (item.gallery && item.gallery.length) {
                 const photos = [{ url: item.image, caption: item.spot }].concat(item.gallery);
                 galleryEl.innerHTML = photos.map(p =>
-                    `<a href="${p.url}" target="_blank" rel="noopener" title="${p.caption}"><img src="${thumbUrl(p.url)}" alt="${p.caption}" loading="lazy"><span class="caption-chip">${p.caption}</span></a>`
+                    `<button type="button" class="strip-thumb" data-full="${p.url}" onclick="showStripPhoto(this)" title="${p.caption}"><img src="${thumbUrl(p.url)}" alt="${p.caption}" loading="lazy"><span class="caption-chip">${p.caption}</span></button>`
                 ).join('');
                 galleryEl.style.display = 'flex';
             } else {
