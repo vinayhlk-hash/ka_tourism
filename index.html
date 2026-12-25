@@ -595,6 +595,13 @@
             margin-bottom: 0.15rem;
         }
 
+        /* Keep long destination facts readable on phones and narrow tablets. */
+        @media (max-width: 900px) {
+            .detail-grid { grid-template-columns: minmax(0, 1fr); }
+            .detail-item { min-width: 0; padding: 1rem; }
+            .detail-item span { display: block; font-size: 1rem; line-height: 1.55; overflow-wrap: anywhere; }
+        }
+
         .attraction-list {
             margin: 0.5rem 0 1rem 1.25rem;
         }
@@ -1205,6 +1212,19 @@
         .destination-fact-checks{margin:1.2rem 0}
         .destination-fact-card{border:1px solid #e7dccd;border-radius:14px;padding:1rem;margin:.75rem 0;background:#fffdf9}
         .destination-fact-card h4{margin:0 0 .6rem;color:#4b1f1b}
+        .reach-info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:.6rem;margin:.55rem 0}
+        .reach-info-card{display:grid;grid-template-columns:1.7rem minmax(0,1fr);gap:.55rem;align-items:start;padding:.75rem;border:1px solid #e7dccd;border-radius:11px;background:#fff}
+        .reach-info-card>span{font-size:1.15rem}
+        .reach-info-card strong{display:block;color:#4b1f1b;margin-bottom:.2rem}
+        .reach-info-card p{margin:0;font-size:.9rem;line-height:1.5;overflow-wrap:anywhere}
+        .reach-provider-links{display:grid;gap:.45rem;margin-top:.65rem;padding:.8rem;border:1px solid #e7dccd;border-radius:11px;background:#fffaf2}
+        .reach-provider-links a{color:#75472c;font-weight:750;text-decoration:underline;text-underline-offset:3px}
+        .reach-provider-links small{color:#62584f;line-height:1.5}
+        .trip-how-to-reach{margin:.8rem 0;padding:.85rem;border:1px solid #e7dccd;border-radius:12px;background:#fffaf2}
+        .trip-how-to-reach h4{margin:0 0 .45rem;color:#4b1f1b}
+        .fact-reach-block{margin:.55rem 0}
+        .fact-reach-block>strong{display:block;margin-bottom:.35rem}
+        @media(max-width:520px){.reach-info-grid{grid-template-columns:minmax(0,1fr)}}
         .destination-fact-card p{margin:.45rem 0;line-height:1.6;color:#51483f}
         .destination-fact-sources{font-size:.82rem;margin-top:.7rem}
         .destination-fact-sources a{color:#75472c;font-weight:700;margin-right:.65rem}
@@ -1506,6 +1526,10 @@
         .destination-reach-icon { font-size: 1.25rem; line-height: 1.5; }
         .destination-reach-option strong { display: block; margin-bottom: .2rem; }
         .destination-reach-option p { margin: 0; color: var(--text-secondary, #666); font-size: .92rem; line-height: 1.5; overflow-wrap: anywhere; }
+        .destination-reach-links { grid-column: 1 / -1; display: grid; gap: .55rem; margin-top: .25rem; padding: .9rem 1rem; border: 1px solid var(--border, #e5e0dc); border-radius: 12px; background: var(--surface, #fff); }
+        .destination-reach-links p { margin: 0 0 .1rem; }
+        .destination-reach-links a { color: var(--accent, #7f1d1d); font-weight: 650; text-decoration: underline; text-underline-offset: 3px; }
+        .destination-reach-links small { color: var(--text-secondary, #666); line-height: 1.5; }
         @media (max-width: 520px) { .destination-reach-options { grid-template-columns: minmax(0, 1fr); } }
     </style>
     <script>
@@ -1711,46 +1735,40 @@
             } else {
                 aboutWrap.style.display = 'none';
             }
-    function renderGettingThere(value) {
+    function renderReachCardsHtml(value, districtId) {
+        const raw = value == null ? '' : String(value).trim();
+        if (!raw) return '<p>Check current transport options with the relevant operator.</p>';
+        const labels = [
+            { key:'air', label:'Air', icon:'✈️' },
+            { key:'rail', label:'Rail', icon:'🚆' },
+            { key:'bus', label:'Bus', icon:'🚌' },
+            { key:'road', label:'Road', icon:'🚗' }
+        ];
+        const parts = [];
+        const pattern = /(?:^|\s)(Air|Rail|Bus|Road):\s*/ig;
+        const matches = [...raw.matchAll(pattern)];
+        if (matches.length) {
+            matches.forEach((match,index) => {
+                const valueStart = match.index + match[0].length;
+                const valueEnd = index+1<matches.length ? matches[index+1].index : raw.length;
+                parts.push({key:match[1].toLowerCase(), text:raw.slice(valueStart,valueEnd).trim().replace(/[;.]\s*$/,'')});
+            });
+        } else parts.push({key:'info',text:raw});
+        const cards = parts.map(part => {
+            const meta = labels.find(label=>label.key===part.key) || {label:'Travel information',icon:'ℹ️'};
+            return '<article class="reach-info-card"><span aria-hidden="true">'+meta.icon+'</span><div><strong>'+meta.label+'</strong><p>'+escapeHtml(part.text)+'</p></div></article>';
+        }).join('');
+        const links = districtId === 'vijayanagara' ? '<div class="reach-provider-links"><strong>Check transport with official providers</strong><a href="https://www.starair.in/FaresAndRules/FlightSchedule" target="_blank" rel="noopener noreferrer">Star Air · flight timetable ↗</a><a href="https://enquiry.indianrail.gov.in/mntes/" target="_blank" rel="noopener noreferrer">Indian Railways · train search ↗</a><a href="https://ksrtc.in/" target="_blank" rel="noopener noreferrer">KSRTC · bus search and booking ↗</a><small>For Hampi, use Vidyanagar (VDY) for the nearby airport and Hosapete Junction for rail. Hampi itself has no railway station. Check your exact date with the operator; the published Star Air service in the facts above is date-limited.</small></div>' : '';
+        return '<div class="reach-info-grid">'+cards+'</div>'+links;
+    }
+
+    function renderGettingThere(value, districtId) {
         const wrap = document.getElementById('modalReachWrap');
         const target = document.getElementById('modalReach');
         const raw = value == null ? '' : String(value).trim();
         if (!wrap || !target) return;
         wrap.style.display = raw ? '' : 'none';
-        if (!raw) { target.innerHTML = ''; return; }
-
-        const groups = [
-            { key: 'air', label: 'Air connection', icon: '✈️', test: /\b(airport|air\s*port|flight|by air|air connectivity)\b/i },
-            { key: 'rail', label: 'Rail connection', icon: '🚆', test: /\b(railway|rail|train|junction|station|railhead)\b/i },
-            { key: 'bus', label: 'Bus connection', icon: '🚌', test: /\b(bus|ksrtc|bmtc|private coach)\b/i },
-            { key: 'road', label: 'Road connection', icon: '🚗', test: /\b(road|highway|nh\s*\d|drive|driving|car journey)\b/i },
-            { key: 'local', label: 'Local and last-mile transfers', icon: '🚕', test: null }
-        ];
-        const clauses = raw.split(/(?<=[.!?])\s+|;\s*/).map(part => part.trim()).filter(Boolean);
-        const buckets = new Map(groups.map(group => [group.key, []]));
-        for (const clause of clauses) {
-            const matched = groups.filter(group => group.test && group.test.test(clause));
-            if (!matched.length) buckets.get('local').push(clause);
-            else {
-                const keys = matched.map(group => group.key);
-                const key = keys.length > 1 ? keys.join('+') : keys[0];
-                if (!buckets.has(key)) {
-                    const icon = matched.map(group => group.icon).join(' ');
-                    buckets.set(key, []);
-                    groups.push({ key, label: matched.map(group => group.label.replace(' connection', '')).join(' + ') + ' connection', icon, test: null });
-                }
-                buckets.get(key).push(clause);
-            }
-        }
-        const order = ['air', 'rail', 'bus', 'road'];
-        const keys = [...buckets.keys()].sort((a, b) => {
-            const rank = key => { const parts = key.split('+'); return Math.min(...parts.map(part => order.indexOf(part) < 0 ? 99 : order.indexOf(part))); };
-            return rank(a) - rank(b);
-        });
-        target.innerHTML = keys.filter(key => buckets.get(key).length).map(key => {
-            const group = groups.find(item => item.key === key) || groups[groups.length - 1];
-            return '<article class="destination-reach-option"><span class="destination-reach-icon" aria-hidden="true">' + group.icon + '</span><div><strong>' + escapeHtml(group.label) + '</strong><p>' + escapeHtml(buckets.get(key).join(' ')) + '</p></div></article>';
-        }).join('');
+        target.innerHTML = raw ? renderReachCardsHtml(raw, districtId) : '';
     }
 
             const setOptionalField = (id, value) => {
@@ -1772,7 +1790,7 @@
                 const mapsUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(`${placeName}, ${districtName}, Karnataka, India`);
                 return `<li><span>${placeName}</span>${rest} <a class="attraction-map-link" href="${mapsUrl}" target="_blank" rel="noopener" aria-label="View ${placeName} on Google Maps">↗ Map</a></li>`;
             }).join('');
-            renderGettingThere(item.howToReach || item.reach);
+            renderGettingThere(item.howToReach || item.reach, item.id);
 
             setOptionalField('modalFood', item.food);
             const mapQuery = [item.spot, item.name, 'Karnataka', 'India'].filter(Boolean).join(', ');
@@ -1792,13 +1810,13 @@
             const factChecks = Array.isArray(item.factChecks) ? item.factChecks : [];
             if (factWrap && factTarget) {
                 factTarget.innerHTML = factChecks.map(fact => {
-                    const links = (fact.sources || []).filter(url => url.startsWith('https://') || url.startsWith('http://')).map(url => '<a href="' + escapeHtml(url) + '" target="_blank" rel="noopener">' + escapeHtml(new URL(url).hostname.replace('www.', '')) + '</a>').join('');
+                    const links = (fact.sources || []).filter(url => url.startsWith('https://') || url.startsWith('http://')).map(url => '<a href="' + escapeHtml(url) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(new URL(url).hostname.replace('www.', '')) + ' ↗</a>').join('');
                     return '<article class="destination-fact-card"><h4>' + escapeHtml(fact.attraction || 'Attraction') + '</h4>' +
-                        '<p><strong>Timings:</strong> ' + escapeHtml(fact.timings || 'Check with the official operator.') + '</p>' +
-                        '<p><strong>Entry fee:</strong> ' + escapeHtml(fact.entryFee || 'Check with the official operator.') + '</p>' +
-                        '<p><strong>How to reach:</strong> ' + escapeHtml(fact.howToReach || 'Check with the official operator.') + '</p>' +
-                        '<p><strong>Map verification:</strong> ' + escapeHtml(fact.mapCheck || 'Independent map check pending.') + '</p>' +
-                        '<p class="destination-fact-sources"><strong>Sources (checked ' + escapeHtml(item.checkedOn || 'date not recorded') + '):</strong> ' + links + '</p></article>';
+                        '<p><strong>Timings</strong><br>' + escapeHtml(fact.timings || 'Check with the official operator.') + '</p>' +
+                        '<p><strong>Entry fee</strong><br>' + escapeHtml(fact.entryFee || 'Check with the official operator.') + '</p>' +
+                        '<div class="fact-reach-block"><strong>How to reach</strong>' + renderReachCardsHtml(fact.howToReach, item.id) + '</div>' +
+                        '<p><strong>Map verification</strong><br>' + escapeHtml(fact.mapCheck || 'Independent map check pending.') + '</p>' +
+                        '<p class="destination-fact-sources"><strong>Sources · checked ' + escapeHtml(item.checkedOn || 'date not recorded') + ':</strong> ' + links + '</p></article>';
                 }).join('');
                 factWrap.style.display = factChecks.length ? '' : 'none';
             }
@@ -2207,6 +2225,7 @@
                         '<small>'+escapeHtml(item.note)+'</small>';
                     return '<ol class="trip-compact-list">'+compactItems+'</ol>'+
                         '<details class="trip-more"><summary>More</summary>'+details+'</details>'+
+                        '<section class="trip-how-to-reach"><h4>How to reach there</h4>'+renderReachCardsHtml(item.district.howToReach || item.district.reach, item.district.id)+'</section>'+
                         '<a class="trip-map-link" href="'+dayRoute+'" target="_blank" rel="noopener">Open this filtered day route in Google Maps ↗</a>';
                 }).join('');
                 return '<section class="trip-day"><h3>Day '+(i+1)+' · '+heading+'</h3>'+(content||'<p>Keep this day flexible for local travel, rest or additional visits. Check nearby attractions and current access with official operators.</p>')+'</section>';
