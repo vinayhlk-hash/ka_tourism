@@ -1752,8 +1752,50 @@
             document.body.style.overflow = '';
             if (lastPlannerFocus && lastPlannerFocus.focus) lastPlannerFocus.focus();
         }
+        // Approximate district-headquarters coordinates for geographic ordering only.
+        // Final road directions, distances and ETAs are always delegated to Google Maps.
+        const tripDistrictCenters = {
+            'bagalkote':[16.1725,75.6557], 'ballari':[15.1394,76.9214], 'belagavi':[15.8497,74.4977],
+            'bengaluru-rural':[13.2920,77.5400], 'bengaluru-urban':[12.9716,77.5946], 'bidar':[17.9133,77.5301],
+            'chamarajanagar':[11.9230,76.9390], 'chikkaballapura':[13.4350,77.7310], 'chikkamagaluru':[13.3161,75.7720],
+            'chitradurga':[14.2251,76.3980], 'dakshina-kannada':[12.9141,74.8560], 'davanagere':[14.4644,75.9218],
+            'dharwad':[15.4589,75.0078], 'gadag':[15.4166,75.6290], 'hassan':[13.0068,76.0996],
+            'haveri':[14.7951,75.3991], 'kalaburagi':[17.3297,76.8343], 'kodagu':[12.4244,75.7382],
+            'kolar':[13.1367,78.1292], 'koppal':[15.3505,76.1567], 'mandya':[12.5220,76.8950],
+            'mysuru':[12.2958,76.6394], 'raichur':[16.2076,77.3463], 'ramanagara':[12.7150,77.2810],
+            'shivamogga':[13.9299,75.5681], 'tumakuru':[13.3379,77.1173], 'udupi':[13.3409,74.7421],
+            'uttara-kannada':[14.8136,74.1297], 'vijayanagara':[15.2695,76.3871],
+            'vijayapura':[16.8302,75.7100], 'yadgir':[16.7700,77.1400]
+        };
+        function tripDistanceKm(a,b) {
+            const rad=x=>x*Math.PI/180, dLat=rad(b[0]-a[0]), dLon=rad(b[1]-a[1]);
+            const h=Math.sin(dLat/2)**2+Math.cos(rad(a[0]))*Math.cos(rad(b[0]))*Math.sin(dLon/2)**2;
+            return 6371*2*Math.atan2(Math.sqrt(h),Math.sqrt(1-h));
+        }
+        function orderTripDistrictsFromStart(chosen,startText) {
+            const knownStarts = {
+                'bengaluru':[12.9716,77.5946], 'bangalore':[12.9716,77.5946],
+                'mysuru':[12.2958,76.6394], 'mysore':[12.2958,76.6394],
+                'mangaluru':[12.9141,74.8560], 'mangalore':[12.9141,74.8560],
+                'hubballi':[15.3647,75.1240], 'hubli':[15.3647,75.1240],
+                'belagavi':[15.8497,74.4977], 'belgaum':[15.8497,74.4977],
+                'shivamogga':[13.9299,75.5681], 'shimoga':[13.9299,75.5681],
+                'ballari':[15.1394,76.9214], 'bellary':[15.1394,76.9214],
+                'hassan':[13.0068,76.0996], 'tumakuru':[13.3379,77.1173], 'tumkur':[13.3379,77.1173]
+            };
+            const start=knownStarts[String(startText||'').trim().toLowerCase()];
+            if(!start || chosen.length<2 || chosen.some(d=>!tripDistrictCenters[d.id])) return {ordered:chosen,optimized:false};
+            const remaining=chosen.slice(), ordered=[]; let current=start;
+            while(remaining.length) {
+                let best=0, bestDistance=Infinity;
+                remaining.forEach((d,i)=>{const distance=tripDistanceKm(current,tripDistrictCenters[d.id]);if(distance<bestDistance){bestDistance=distance;best=i;}});
+                const next=remaining.splice(best,1)[0]; ordered.push(next); current=tripDistrictCenters[next.id];
+            }
+            return {ordered,optimized:true};
+        }
         function generateTripPlan() {
             const selected = Array.from(document.querySelectorAll('input[name="tripDistrict"]:checked')).map(o => districts.find(d => d.id === o.value)).filter(Boolean);
+            const routeOrder = orderTripDistrictsFromStart(selected, document.getElementById('tripStart').value);
             const days = Number(document.getElementById('tripDays').value);
             const startPlace = document.getElementById('tripStart').value.trim() || 'Your starting point';
             const budget = Number(document.getElementById('tripBudget').value);
@@ -1765,7 +1807,7 @@
             // Expand each selected district into its own sourced day suggestions, then
             // distribute those suggestions across the trip duration (not district count).
             const itineraryItems = [];
-            selected.forEach(d => {
+            routeOrder.ordered.forEach(d => {
                 const entries = d.travelGuide && Array.isArray(d.travelGuide.itinerary) ? d.travelGuide.itinerary : [];
                 if (entries.length) {
                     entries.forEach(entry => {
@@ -1794,8 +1836,9 @@
                 }).join('');
                 return '<section class="trip-day"><h3>Day '+(i+1)+' · '+heading+'</h3>'+(content || '<p>Keep this day flexible for local travel, rest or additional visits. Check nearby attractions and current access with official operators.</p>')+'</section>';
             }).join('');
-            const route='https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(startPlace+', India')+'&destination='+encodeURIComponent(selected[selected.length-1].spot+', Karnataka, India')+'&travelmode=driving';
-            output.innerHTML='<h3>Your Karnataka trip draft</h3><div class="trip-summary"><p><strong>Start:</strong> '+escapeHtml(startPlace)+' · <strong>Duration:</strong> '+days+' days · <strong>Style:</strong> '+escapeHtml(style)+'</p><p><strong>Interests:</strong> '+interests.map(escapeHtml).join(', ')+'</p>'+budgetHtml+'<p>'+pace+'</p></div>'+daysHtml+'<p><a class="trip-map-link" href="'+route+'" target="_blank" rel="noopener">Open start-to-finish route in Google Maps ↗</a></p><p><strong>Route note:</strong> Districts stay in your chosen order; this is not an optimised multi-stop route. Review the map and rearrange districts if needed.</p>';
+            const orderedDistricts=routeOrder.ordered;
+            const route='https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(startPlace+', India')+'&destination='+encodeURIComponent(orderedDistricts[orderedDistricts.length-1].spot+', Karnataka, India')+(orderedDistricts.length>1?'&waypoints='+encodeURIComponent(orderedDistricts.slice(0,-1).map(d=>d.spot+', Karnataka, India').join('|')):'')+'&travelmode=driving';
+            output.innerHTML='<h3>Your Karnataka trip draft</h3><div class="trip-summary"><p><strong>Start:</strong> '+escapeHtml(startPlace)+' · <strong>Duration:</strong> '+days+' days · <strong>Style:</strong> '+escapeHtml(style)+'</p><p><strong>Interests:</strong> '+interests.map(escapeHtml).join(', ')+'</p>'+budgetHtml+'<p>'+pace+'</p></div>'+daysHtml+'<p><a class="trip-map-link" href="'+route+'" target="_blank" rel="noopener">Open start-to-finish route in Google Maps ↗</a></p><p><strong>Route order:</strong> '+(routeOrder.optimized?'Districts are arranged from your starting city using approximate straight-line distance between district headquarters, choosing the nearest next district. This is a practical first-pass order, not a road-distance or traffic optimisation. Google Maps provides the actual road route and live ETA.':'Your selected order is retained because the starting place or a selected district does not have a supported coordinate. Google Maps will show the route; review the order before travelling.')+'</p>';
             actions.hidden=false;
         }
         function escapeHtml(value) {
