@@ -1003,7 +1003,20 @@
             
         }
         /* ---- Trip planner ---- */
-        .planner-content { width: min(100%, 760px); }
+        .planner-content { width: min(100%, 820px); }
+        .planner-fields { grid-template-columns: repeat(2,minmax(0,1fr)); gap:.7rem 1rem; }
+        .planner-fields label { display:block; }
+        .planner-fields .field-full,.planner-fields select[multiple] { grid-column:1/-1; }
+        .planner-fields input,.planner-fields select:not([multiple]) { width:100%; min-height:46px; border:1px solid #d1d5db; border-radius:10px; padding:.65rem .8rem; background:#fff; color:var(--dark); font:inherit; }
+        .planner-checks { display:flex; flex-wrap:wrap; gap:.55rem; }
+        .planner-checks label { display:flex; align-items:center; gap:.4rem; margin:0; border:1px solid #e5e7eb; border-radius:999px; padding:.45rem .7rem; font-size:.9rem; }
+        .planner-checks input { width:auto; min-height:0; accent-color:var(--primary); }
+        .planner-hero-cta { display:flex; justify-content:center; margin:1.15rem auto 0; padding:0 1rem; }
+        .planner-hero-cta button { border:0; border-radius:999px; padding:.8rem 1.35rem; background:var(--accent); color:#292524; font-weight:800; font-size:1rem; box-shadow:0 5px 16px #0003; cursor:pointer; }
+        .trip-map-link { display:inline-block; margin-top:.6rem; color:var(--primary-dark); font-weight:750; }
+        .trip-summary { padding:.85rem 1rem; background:#fef2f2; border-radius:10px; margin:.8rem 0; }
+        .trip-day small { display:block; color:var(--gray); margin-top:.45rem; }
+        @media(max-width:600px) { .planner-fields { grid-template-columns:1fr; } .planner-fields .field-full,.planner-fields select[multiple] { grid-column:1; } }
         .planner-kicker { color: var(--accent-dark); font-size: .75rem; font-weight: 800; letter-spacing: .14em; margin: .25rem 0 .4rem; }
         .planner-content h2 { color: var(--primary-dark); font: 700 clamp(1.7rem, 4vw, 2.4rem)/1.15 Georgia, serif; margin-bottom: .5rem; }
         .planner-intro { color: var(--gray); margin-bottom: 1.25rem; max-width: 58ch; }
@@ -1167,6 +1180,8 @@
         <p class="hero-sub">Heritage &#8226; Nature &#8226; Beaches &#8226; Wildlife &#8226; Pilgrimage</p>
     </div>
 
+    <div class="planner-hero-cta"><button type="button" onclick="openTripPlanner()">✦ Plan My Karnataka Trip</button></div>
+
     <div class="search-wrap">
         <div class="search-box">
             <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#6b7280" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>
@@ -1312,25 +1327,27 @@
             <button class="close-btn" type="button" aria-label="Close trip planner" onclick="closeTripPlanner()">&times;</button>
             <p class="planner-kicker">YOUR KARNATAKA JOURNEY</p>
             <h2 id="tripPlannerTitle">Build your trip</h2>
-            <p class="planner-intro">Choose the districts you want to explore. We’ll arrange your selected stops into a simple day-by-day draft you can edit.</p>
+            <p class="planner-intro">Choose your starting point, trip length and interests. Select districts in the order you prefer and get a day-by-day travel draft.</p>
             <div class="planner-fields">
-                <label for="tripDays">How many days?</label>
-                <select id="tripDays">
-                    <option value="1">1 day</option><option value="2">2 days</option><option value="3" selected>3 days</option>
-                    <option value="4">4 days</option><option value="5">5 days</option><option value="6">6 days</option>
-                    <option value="7">7 days</option><option value="8">8 days</option><option value="9">9 days</option><option value="10">10 days</option>
-                </select>
-                <label for="tripDistricts">Choose districts</label>
+                <label for="tripStart">Starting city / place</label><input id="tripStart" value="Bengaluru" placeholder="e.g. Bengaluru" autocomplete="off">
+                <label for="tripDays">Trip duration</label>
+                <select id="tripDays"><option value="1">1 day</option><option value="2">2 days</option><option value="3" selected>3 days</option><option value="4">4 days</option><option value="5">5 days</option><option value="6">6 days</option><option value="7">7 days</option><option value="8">8 days</option><option value="9">9 days</option><option value="10">10 days</option></select>
+                <label for="tripBudget">Total budget (₹, optional)</label><input id="tripBudget" type="number" min="0" step="500" placeholder="e.g. 15000">
+                <label for="tripStyle">Travel style</label><select id="tripStyle"><option value="balanced">Balanced</option><option value="relaxed">Relaxed pace</option><option value="packed">See more places</option></select>
+                <div class="field-full"><label>Interests</label><div class="planner-checks">
+                    <label><input type="checkbox" name="tripInterest" value="Heritage" checked> Heritage</label><label><input type="checkbox" name="tripInterest" value="Nature" checked> Nature</label><label><input type="checkbox" name="tripInterest" value="Beach"> Beaches</label><label><input type="checkbox" name="tripInterest" value="Wildlife"> Wildlife</label><label><input type="checkbox" name="tripInterest" value="Pilgrimage"> Pilgrimage</label>
+                </div></div>
+                <label class="field-full" for="tripDistricts">Choose districts (in preferred visit order)</label>
                 <select id="tripDistricts" multiple size="7" aria-describedby="tripSelectHint"></select>
-                <small id="tripSelectHint">Tip: On mobile, tap each district you want to include. Select in the order you’d like to visit them.</small>
-                <button class="planner-primary" type="button" onclick="generateTripPlan()">Create my itinerary</button>
+                <small class="field-full" id="tripSelectHint">Select one or more districts. The planner keeps your order and does not invent distances or live journey times.</small>
+                <button class="planner-primary field-full" type="button" onclick="generateTripPlan()">Create my itinerary</button>
             </div>
             <div id="tripPlanOutput" class="trip-plan-output" aria-live="polite"></div>
             <div class="planner-actions" id="plannerActions" hidden>
                 <button type="button" class="planner-secondary" onclick="window.print()">Print / Save PDF</button>
                 <button type="button" class="planner-secondary" onclick="copyTripPlan()">Copy itinerary</button>
             </div>
-            <p class="planner-disclaimer">Planning aid only. Travel times, opening hours, transport and entry fees must be checked with official operators before departure. This draft does not calculate road distances or live journey times.</p>
+            <p class="planner-disclaimer">Your budget is a target, not a price quote. This is a planning draft, not a live route optimiser. Confirm road distances, journey times, site access, permits, opening hours and fees with official operators before travelling.</p>
         </div>
     </div>
 
@@ -1697,25 +1714,28 @@
             if (lastPlannerFocus && lastPlannerFocus.focus) lastPlannerFocus.focus();
         }
         function generateTripPlan() {
-            const selected = Array.from(document.getElementById('tripDistricts').selectedOptions)
-                .map(o => districts.find(d => d.id === o.value)).filter(Boolean);
+            const selected = Array.from(document.getElementById('tripDistricts').selectedOptions).map(o => districts.find(d => d.id === o.value)).filter(Boolean);
             const days = Number(document.getElementById('tripDays').value);
-            const output = document.getElementById('tripPlanOutput');
-            const actions = document.getElementById('plannerActions');
-            if (!selected.length) {
-                output.innerHTML = '<p class="empty-state">Choose at least one district to build your itinerary.</p>';
-                actions.hidden = true;
-                return;
-            }
-            const dayCount = Math.min(days, selected.length);
-            const perDay = Math.ceil(selected.length / dayCount);
-            const groups = Array.from({length: dayCount}, (_,i) => selected.slice(i*perDay,(i+1)*perDay));
-            output.innerHTML = '<h3> Your Karnataka itinerary</h3>' + groups.map((group,i) =>
-                `<section class="trip-day"><h3>Day ${i+1}</h3><ul>${group.map(d =>
-                    `<li><strong>${escapeHtml(d.name)}</strong> — ${escapeHtml(d.spot)}<br><span>${escapeHtml(d.shortDesc || '')}</span></li>`
-                ).join('')}</ul></section>`
-            ).join('') + '<p><strong>Before you go:</strong> Check the best route and travel time between your chosen districts. This draft groups destinations in the order you selected; it does not optimise geography.</p>';
-            actions.hidden = false;
+            const startPlace = document.getElementById('tripStart').value.trim() || 'Your starting point';
+            const budget = Number(document.getElementById('tripBudget').value);
+            const style = document.getElementById('tripStyle').value;
+            const interests = Array.from(document.querySelectorAll('input[name="tripInterest"]:checked')).map(x => x.value);
+            const output = document.getElementById('tripPlanOutput'), actions = document.getElementById('plannerActions');
+            if (!selected.length) { output.innerHTML = '<p class="empty-state">Choose at least one district to build your itinerary.</p>'; actions.hidden = true; return; }
+            if (!interests.length) { output.innerHTML = '<p class="empty-state">Choose at least one travel interest.</p>'; actions.hidden = true; return; }
+            const dayCount = Math.min(days, selected.length), perDay = Math.ceil(selected.length / dayCount);
+            const groups = Array.from({length:dayCount},(_,i)=>selected.slice(i*perDay,(i+1)*perDay));
+            const pace = style === 'relaxed' ? 'Allow extra time for breaks and unhurried visits.' : style === 'packed' ? 'This fuller pace may mean longer days; remove stops if transfers take longer.' : 'Keep flexibility for transfers, meals and delays.';
+            const budgetHtml = budget > 0 ? '<p><strong>Budget target:</strong> ₹'+budget.toLocaleString('en-IN')+' for the trip. This is not a calculated cost estimate.</p>' : '<p><strong>Budget:</strong> Not specified.</p>';
+            const daysHtml = groups.map((group,i) => '<section class="trip-day"><h3>Day '+(i+1)+' · '+group.map(d=>escapeHtml(d.name)).join(' + ')+'</h3>'+group.map(d=>{
+                const guide=d.travelGuide, entry=guide&&guide.itinerary&&guide.itinerary[0];
+                const places=entry&&entry.stops&&entry.stops.length?entry.stops:(d.highlights||d.attractions||[]).slice(0,style==='packed'?5:style==='relaxed'?2:3).map(x=>x.split(' — ')[0]);
+                const map='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(d.spot+', '+d.name+', Karnataka, India');
+                return '<p><strong>'+escapeHtml(d.spot)+'</strong></p><ol>'+places.map(p=>'<li>'+escapeHtml(p)+'</li>').join('')+'</ol><small>'+escapeHtml(entry&&entry.note||'Suggested attractions from this district guide. Confirm access and local travel arrangements.')+'</small><a class="trip-map-link" href="'+map+'" target="_blank" rel="noopener">Open destination in Google Maps ↗</a>';
+            }).join('')+'</section>').join('');
+            const route='https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(startPlace+', India')+'&destination='+encodeURIComponent(selected[selected.length-1].spot+', Karnataka, India')+'&travelmode=driving';
+            output.innerHTML='<h3>Your Karnataka trip draft</h3><div class="trip-summary"><p><strong>Start:</strong> '+escapeHtml(startPlace)+' · <strong>Duration:</strong> '+days+' days · <strong>Style:</strong> '+escapeHtml(style)+'</p><p><strong>Interests:</strong> '+interests.map(escapeHtml).join(', ')+'</p>'+budgetHtml+'<p>'+pace+'</p></div>'+daysHtml+'<p><a class="trip-map-link" href="'+route+'" target="_blank" rel="noopener">Open start-to-finish route in Google Maps ↗</a></p><p><strong>Route note:</strong> Districts stay in your chosen order; this is not an optimised multi-stop route. Review the map and rearrange districts if needed.</p>';
+            actions.hidden=false;
         }
         function escapeHtml(value) {
             return String(value).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
