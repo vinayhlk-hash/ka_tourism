@@ -4652,16 +4652,16 @@ const districts = [
         "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/Abbey_Falls_New.jpg/960px-Abbey_Falls_New.jpg",
         "shortDesc": "The Scotland of India, world-renowned for coffee estates, misty valleys, elephant camps, and Kodava culture.",
         "overview": "Kodagu is a tranquil hill destination featuring coffee estates, Abbey Falls, Raja's Seat, and Dubare Elephant Camp.",
-        "season": "September to June",
-        "timings": "Opening hours vary by site. Confirm current timings with the official temple, monument or site operator before visiting.",
-        "fee": "Entry fees vary by attraction and visitor category. Confirm current charges with the official ticketing authority before visiting.",
+        "season": "October to May (Karnataka Tourism destination guide).",
+        "timings": "Abbey Falls: 9:00 AM–5:00 PM. Bathing and swimming are not allowed. Other Kodagu attractions, including Dubare Elephant Camp and Talacauvery, have separate timings and seasonal operating arrangements; confirm before travelling.",
+        "fee": "Abbey Falls: the current Karnataka Tourism attraction page does not publish an entry fee; confirm the charge at the entrance. Dubare activities and transfers may have separate operator charges; verify locally before paying.",
         "attractions": [
             "Abbey Falls",
             "Raja's Seat Viewpoint",
             "Dubare Elephant Camp",
             "Bylakuppe Golden Temple"
         ],
-        "reach": "Airport: Kannur Airport / Mangaluru Airport. Road: Mysuru Highway.",
+        "reach": "Abbey Falls is about 6 km from Madikeri. From the parking area, allow a 5–10 minute walk on steps through the plantation to the viewpoint. Madikeri is about 250 km from Bengaluru and 140 km from Mangaluru; Kannur International Airport is about 90 km away. Buses connect Madikeri with Bengaluru, Mysuru and Mangaluru; taxis are useful for visiting attractions across the district.",
         "food": "Pandi Curry, Akki Oti, Kadambuttu.",
         "map": "https://maps.google.com/?q=Madikeri+Coorg",
         "highlights": [
@@ -4674,11 +4674,12 @@ const districts = [
             "Namdroling Monastery (Golden Temple), Bylakuppe — ~35 km from Madikeri · buses via Kushalnagar",
             "Talacauvery — ~45 km from Madikeri · KSRTC buses & taxis via Bhagamandala"
         ],
-        "bestTime": "Oct – Mar",
-        "howToReach": "Confirm current train schedules with Indian Railways, bus services with KSRTC, and airport routes with the relevant airport operator. Check the road route and last-mile transport for each attraction before departure.",
+        "bestTime": "October to May (Karnataka Tourism destination guide).",
+        "howToReach": "Abbey Falls is about 6 km from Madikeri. From the parking area, allow a 5–10 minute walk on steps through the plantation to the viewpoint. Madikeri is about 250 km from Bengaluru and 140 km from Mangaluru; Kannur International Airport is about 90 km away. Buses connect Madikeri with Bengaluru, Mysuru and Mangaluru; taxis are useful for visiting attractions across the district.",
         "about": "Kodagu, better known as Coorg, is a misty Western Ghats district of coffee estates, waterfalls and the proud Kodava culture, ruled for over two centuries by the Haleri dynasty. At Talakaveri, high on the Brahmagiri hills at 1,276 metres, a small sacred tank marks the traditional source of the river Kaveri, one of South India's holiest rivers. In Madikeri, the garden called Raja's Seat earned its name honestly — Coorg's kings came here simply to sit and watch the sun go down over the valleys.",
         "sources": [
-            "https://karnatakatourism.org/en/destinations/coorg/"
+            "https://karnatakatourism.org/en/destinations/coorg/",
+            "https://karnatakatourism.org/en/attractions/abbey-falls/"
         ],
         "gallery": [
             {
@@ -4925,7 +4926,8 @@ const districts = [
                 "https://karnatakatourism.org/en/destinations/coorg/",
                 "https://karnatakatourism.org/en/destinations/"
             ]
-        }
+        },
+        "checkedOn": "2026-12-25"
     },
     {
         "id": "kolar",
@@ -5772,16 +5774,16 @@ const districts = [
         "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Mysore_Palace_Morning.jpg/960px-Mysore_Palace_Morning.jpg",
         "shortDesc": "The Cultural Capital of Karnataka, world-renowned for Mysore Palace, royal Dasara processions, and silk.",
         "overview": "Mysuru is famous for Mysore Palace, Chamundeshwari Temple atop Chamundi Hill, and royal heritage.",
-        "season": "October to March",
-        "timings": "Opening hours vary by site. Confirm current timings with the official temple, monument or site operator before visiting.",
-        "fee": "Entry fees vary by attraction and visitor category. Confirm current charges with the official ticketing authority before visiting.",
+        "season": "All through the year (Karnataka Tourism); October–February is generally more comfortable for outdoor sightseeing.",
+        "timings": "Mysore Palace: 10:00 AM–5:30 PM daily. Jaganmohan Palace Art Gallery: 10:00 AM–5:00 PM, closed Mondays. Other attractions, including Mysuru Zoo and Chamundi Hill, have separate hours; confirm before visiting.",
+        "fee": "Mysore Palace: ₹70 Indian adult, ₹30 child (10–18 years), ₹200 foreign visitor. Jaganmohan Palace Art Gallery: ₹40 Indian visitor / ₹100 foreign visitor. Rates are from Karnataka Tourism and can change; reconfirm at the official ticket counter.",
         "attractions": [
             "Mysore Palace",
             "Chamundeshwari Temple",
             "Mysore Zoo",
             "St. Philomena's Cathedral"
         ],
-        "reach": "Airport: Mysore Airport. Rail: Mysuru Junction.",
+        "reach": "Mysore Palace is in central Mysuru, close to the City Bus Stand; Mysuru Junction railway station is about 2 km away. Autos and taxis are readily available in the city. Mysuru is about 140 km southwest of Bengaluru, with frequent road and rail connections.",
         "food": "Mysore Pak, Mysore Masala Dosa, Filter Coffee.",
         "map": "https://maps.google.com/?q=Mysore+Palace",
         "highlights": [
@@ -5794,11 +5796,13 @@ const districts = [
             "Nanjangud Srikanteshwara Temple — ~25 km from Mysuru · frequent buses & trains",
             "Somanathapura Chennakeshava Temple — ~35 km from Mysuru · KSRTC buses via the T. Narasipura road"
         ],
-        "bestTime": "Oct – Mar",
-        "howToReach": "Confirm current train schedules with Indian Railways, bus services with KSRTC, and airport routes with the relevant airport operator. Check the road route and last-mile transport for each attraction before departure.",
+        "bestTime": "All through the year (Karnataka Tourism); October–February is generally more comfortable for outdoor sightseeing.",
+        "howToReach": "Mysore Palace is in central Mysuru, close to the City Bus Stand; Mysuru Junction railway station is about 2 km away. Autos and taxis are readily available in the city. Mysuru is about 140 km southwest of Bengaluru, with frequent road and rail connections.",
         "about": "Mysuru is Karnataka's cultural capital, the royal city of the Wodeyar dynasty, whose seat is the glittering Amba Vilas — the Mysore Palace. The present palace was commissioned in 1897 after a fire destroyed the old wooden palace during a royal wedding, and British architect Henry Irwin's Indo-Saracenic masterpiece of domes, arches and stained glass was completed in 1912. Every Sunday evening and through the Dasara festival, the palace is outlined by nearly 100,000 light bulbs — a sight travellers plan whole trips around.",
         "sources": [
-            "https://karnatakatourism.org/en/destinations/mysuru/"
+            "https://karnatakatourism.org/en/destinations/mysuru/",
+            "https://karnatakatourism.org/en/attractions/mysuru-palace/",
+            "https://karnatakatourism.org/en/experiences/jaganmohan-palace-mysuru/"
         ],
         "gallery": [
             {
@@ -6045,7 +6049,8 @@ const districts = [
                 "https://karnatakatourism.org/en/destinations/mysuru/",
                 "https://karnatakatourism.org/en/destinations/"
             ]
-        }
+        },
+        "checkedOn": "2026-12-25"
     },
     {
         "id": "raichur",
@@ -7764,8 +7769,8 @@ const districts = [
         "shortDesc": "The capital of the Vijayanagara Empire, featuring stone chariots, royal baths, and boulder landscapes.",
         "overview": "Vijayanagara houses Hampi, a UNESCO World Heritage site with over 1,600 monuments including the Stone Chariot.",
         "season": "October to February (Karnataka Tourism; checked 25 December 2026).",
-        "timings": "Virupaksha Temple: 6:00 AM–1:00 PM and 5:00 PM–9:00 PM, according to Karnataka Tourism. Other monuments have separate schedules; check with the official operator before visiting.",
-        "fee": "Virupaksha Temple: free entry, according to Karnataka Tourism. Photography rules and any charges can change; check current temple or ASI notices. Other monuments may have separate ticket charges; check with the official operator for current fees and visitor categories.",
+        "timings": "ASI Group of Monuments: sunrise to sunset. Virupaksha Temple: 6:00 AM–1:00 PM and 5:00 PM–9:00 PM (Karnataka Tourism). Individual monument access and worship arrangements can vary; confirm before visiting.",
+        "fee": "ASI Group of Monuments: ₹40 per Indian visitor and ₹600 for other foreign visitors on the current Karnataka Tourism / ASI information; children below 15 are listed as free by ASI. Virupaksha Temple is separate from the ASI monument ticket. Confirm ticket coverage and current charges at the official ASI ticket counter or booking site before travel.",
         "attractions": [
             "Virupaksha Temple",
             "Vijaya Vittala Temple & Stone Chariot",
@@ -7774,7 +7779,7 @@ const districts = [
             "Hemakuta Hill",
             "Matanga Hill"
         ],
-        "reach": "Air: Jindal Vidyanagar Airport (VDY), near Hampi. Star Air's published schedule currently lists a direct Bengaluru (BLR)–Vidyanagar (VDY) service; check the airline's live timetable and date-specific availability before booking. Rail: Hosapete (Hospet) Junction, approximately 13 km from Hampi. Road: KSRTC buses, taxis and local autos connect via Hosapete.",
+        "reach": "Air: Star Air announced a daily Bengaluru (BLR)–Jindal Vidyanagar (VDY) service from 1 November 2025. That announcement confirms the launch, not today's operating timetable; check Star Air's live schedule and date-specific availability before booking. VDY is the closest airport. Rail: Hosapete (Hospet) Junction, about 13 km from Hampi; continue by local bus, auto-rickshaw or taxi. Road: KSRTC buses and taxis serve Hosapete and Hampi. Agree local auto/taxi fares before departure.",
         "food": "South Indian Thali, Fresh Coconut Water.",
         "map": "https://maps.google.com/?q=Hampi+Karnataka",
         "highlights": [
@@ -7786,7 +7791,7 @@ const districts = [
             "Matanga Hill — central Hampi · steep, uneven stepped climb; avoid in poor weather or low light"
         ],
         "bestTime": "October to February (Karnataka Tourism; checked 25 December 2026).",
-        "howToReach": "Air: Jindal Vidyanagar Airport (VDY), near Hampi. Star Air's published schedule currently lists a direct Bengaluru (BLR)–Vidyanagar (VDY) service; check the airline's live timetable and date-specific availability before booking. Rail: Hosapete (Hospet) Junction, approximately 13 km from Hampi. Road: KSRTC buses, taxis and local autos connect via Hosapete.",
+        "howToReach": "Air: Star Air announced a daily Bengaluru (BLR)–Jindal Vidyanagar (VDY) service from 1 November 2025. That announcement confirms the launch, not today's operating timetable; check Star Air's live schedule and date-specific availability before booking. VDY is the closest airport. Rail: Hosapete (Hospet) Junction, about 13 km from Hampi; continue by local bus, auto-rickshaw or taxi. Road: KSRTC buses and taxis serve Hosapete and Hampi. Agree local auto/taxi fares before departure.",
         "about": "Hampi preserves the remains of the Vijayanagara capital, developed from the 14th to 16th centuries beside the Tungabhadra River. The archaeological landscape includes sacred and royal precincts, temples, gateways, water structures and defensive works. UNESCO recognises the Group of Monuments at Hampi as a World Heritage property. Treat the site as a spread-out landscape and follow protected-area access rules.",
         "sources": [
             "https://karnatakatourism.org/en/destinations/hampi/",
@@ -7796,7 +7801,8 @@ const districts = [
             "https://asi.gov.in/pages/WorldHeritageHampi",
             "https://whc.unesco.org/en/list/241/",
             "https://swr.indianrailways.gov.in/",
-            "https://karnatakatourism.org/en/destinations/anegundi/"
+            "https://karnatakatourism.org/en/destinations/anegundi/",
+            "https://www.starair.in/Mediacenter/PressRelease"
         ],
         "travelGuide": {
             "intro": "A practical visitor plan for Vijayanagara, organised around the district's listed attractions and area groupings. Use the day plans to structure a visit, then verify route distances, journey times, site access and current operating arrangements before departure.",
@@ -7863,22 +7869,22 @@ const districts = [
                             "detail": "Plan this break around the actual route. Use the district's local food suggestions (South Indian Thali, Fresh Coconut Water.) and confirm restaurant opening and location in advance."
                         },
                         {
-                            "time": "14:00–16:00",
+                            "time": "14:00–14:40",
                             "activity": "Kadalekalu Ganesha",
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
                         },
                         {
-                            "time": "14:00–16:00",
+                            "time": "14:45–15:25",
                             "activity": "Lakshmi Narasimha and Badavilinga",
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
                         },
                         {
-                            "time": "14:00–16:00",
+                            "time": "15:30–16:15",
                             "activity": "Achyutaraya Temple / Courtesan’s Street",
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
                         },
                         {
-                            "time": "14:00–16:00",
+                            "time": "16:30–Sunset",
                             "activity": "Matanga Hill or Hemakuta for sunset",
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
                         }
@@ -7933,22 +7939,22 @@ const districts = [
                             "detail": "Plan this break around the actual route. Use the district's local food suggestions (South Indian Thali, Fresh Coconut Water.) and confirm restaurant opening and location in advance."
                         },
                         {
-                            "time": "14:00–16:00",
+                            "time": "14:00–14:40",
                             "activity": "Stepped Tank and public water structures",
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
                         },
                         {
-                            "time": "14:00–16:00",
+                            "time": "14:45–15:25",
                             "activity": "Hazara Rama Temple",
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
                         },
                         {
-                            "time": "14:00–16:00",
+                            "time": "15:30–16:15",
                             "activity": "Lotus Mahal",
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
                         },
                         {
-                            "time": "14:00–16:00",
+                            "time": "16:20–17:00",
                             "activity": "Elephant Stables",
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
                         }
@@ -8001,12 +8007,12 @@ const districts = [
                             "detail": "Plan this break around the actual route. Use the district's local food suggestions (South Indian Thali, Fresh Coconut Water.) and confirm restaurant opening and location in advance."
                         },
                         {
-                            "time": "14:00–16:00",
+                            "time": "14:00–15:00",
                             "activity": "King’s Balance and riverside remains",
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
                         },
                         {
-                            "time": "14:00–16:00",
+                            "time": "15:15–17:00",
                             "activity": "Optional Anegundi / Anjanadri Hill",
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
                         }
@@ -8122,7 +8128,8 @@ const districts = [
                 "url": "https://commons.wikimedia.org/wiki/Special:FilePath/View_of_the_Virupaksha_temple_complex_from_Hemakuta_hill.JPG?width=960",
                 "caption": "Virupaksha Temple, Hampi"
             }
-        ]
+        ],
+        "checkedOn": "2026-12-25"
     },
     {
         "id": "vijayapura",
