@@ -2255,7 +2255,12 @@
             if (!output || !output.textContent.trim()) { showToast('Create an itinerary first.'); return; }
             const snapshot = output.cloneNode(true);
             snapshot.querySelectorAll('.trip-more').forEach(details => { details.open = true; });
+            snapshot.style.position = 'fixed';
+            snapshot.style.left = '-10000px';
+            snapshot.style.top = '0';
+            document.body.appendChild(snapshot);
             const text = snapshot.innerText;
+            snapshot.remove();
             if (navigator.clipboard && navigator.clipboard.writeText) {
                 navigator.clipboard.writeText(text).then(() => showToast('Itinerary copied')).catch(() => showToast('Copy not available in this browser'));
             } else showToast('Copy not available in this browser');
