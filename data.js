@@ -8,7 +8,7 @@ const districts = [
         "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/Badami_caves_temple.jpg/960px-Badami_caves_temple.jpg",
         "shortDesc": "The cradle of Indian temple architecture featuring ancient sandstone rock-cut caves and UNESCO World Heritage monuments.",
         "overview": "Bagalkote district served as the capital of the Early Chalukya dynasty (540–757 CE). The region is world-renowned for Badami's four monolithic rock-cut cave temples carved directly into red sandstone cliffs overlooking the Agastya Lake.",
-        "season": "October to February is generally the more comfortable period for the Badami–Pattadakal–Aihole heritage circuit.",
+        "season": "October to March (Karnataka Tourism's Badami visitor guide).",
         "timings": "Badami Cave Temples: 6:00 AM–6:00 PM daily. Pattadakal and Aihole are separate protected monument sites; confirm their current visitor hours and access with the ASI before travelling.",
         "fee": "Badami Cave Temples: ₹40 for Indian visitors and ₹600 for foreign visitors, as listed by Karnataka Tourism. Confirm the current ticket price and any camera charges at the official counter. Pattadakal and Aihole may have separate ticket arrangements.",
         "attractions": [
@@ -29,7 +29,7 @@ const districts = [
             "Mahakuta Temple — ~14 km from Badami · autos & taxis from Badami",
             "Banashankari Temple — ~5 km from Badami · autos & local buses from Badami"
         ],
-        "bestTime": "October to February is generally the more comfortable period for the Badami–Pattadakal–Aihole heritage circuit.",
+        "bestTime": "October to March (Karnataka Tourism's Badami visitor guide).",
         "howToReach": "Rail: Badami Railway Station serves the town. Air: Hubballi Airport is the nearest major airport (about 105 km). Road: Badami is about 450 km from Bengaluru; KSRTC buses and trains connect the region. From Badami, Pattadakal is about 21 km and Aihole about 36 km; arrange a local taxi or check bus availability for the day circuit.",
         "about": "Bagalkote is the cradle of Indian temple architecture, where the Early Chalukyas ruled from their capital at Badami between the 6th and 8th centuries. Their sculptors cut four cave temples into the red sandstone cliff above Agastya Lake — the largest, Cave 3, carries an inscription dated 578 CE — while nearby Pattadakal became the dynasty's coronation ground and is now a UNESCO World Heritage Site. At Pattadakal, northern Nagara and southern Dravida temple towers stand side by side in one complex, built as royal experiments in stone.",
         "sources": [
