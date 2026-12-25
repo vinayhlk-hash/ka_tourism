@@ -1390,7 +1390,7 @@
             let forecast = cached && Date.now() - cached.savedAt < 3 * 60 * 60 * 1000 ? cached.data : null;
             try {
                 if (!forecast) {
-                    const place = item.name.replace(/\\s*\\(.*?\\)\\s*/g, '').replace(/\\b(Bengaluru)\\b/i,'Bengaluru').trim();
+                    const place = item.name.replace(/\s*\(.*?\)\s*/g, '').replace(/\b(Bengaluru)\b/i,'Bengaluru').trim();
                     const geoUrl = 'https://geocoding-api.open-meteo.com/v1/search?name=' + encodeURIComponent(place) + '&count=10&language=en&format=json';
                     const geoResponse = await fetch(geoUrl);
                     if (!geoResponse.ok) throw new Error('Location lookup unavailable');
