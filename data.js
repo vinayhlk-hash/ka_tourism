@@ -8,16 +8,16 @@ const districts = [
         "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/Badami_caves_temple.jpg/960px-Badami_caves_temple.jpg",
         "shortDesc": "The cradle of Indian temple architecture featuring ancient sandstone rock-cut caves and UNESCO World Heritage monuments.",
         "overview": "Bagalkote district served as the capital of the Early Chalukya dynasty (540–757 CE). The region is world-renowned for Badami's four monolithic rock-cut cave temples carved directly into red sandstone cliffs overlooking the Agastya Lake.",
-        "season": "October to March",
-        "timings": "Opening hours vary by site. Confirm current timings with the official temple, monument or site operator before visiting.",
-        "fee": "Entry fees vary by attraction and visitor category. Confirm current charges with the official ticketing authority before visiting.",
+        "season": "October to February is generally the more comfortable period for the Badami–Pattadakal–Aihole heritage circuit.",
+        "timings": "Badami Cave Temples: 6:00 AM–6:00 PM daily. Pattadakal and Aihole are separate protected monument sites; confirm their current visitor hours and access with the ASI before travelling.",
+        "fee": "Badami Cave Temples: ₹40 for Indian visitors and ₹600 for foreign visitors, as listed by Karnataka Tourism. Confirm the current ticket price and any camera charges at the official counter. Pattadakal and Aihole may have separate ticket arrangements.",
         "attractions": [
             "Badami Sandstone Cave Temples",
             "Pattadakal UNESCO Group of Monuments",
             "Aihole Archaeological Complex",
             "Agastya Tirtha Lake"
         ],
-        "reach": "Nearest Airport: Hubballi Airport (~105 km). Rail: Badami Railway Station.",
+        "reach": "Rail: Badami Railway Station serves the town. Air: Hubballi Airport is the nearest major airport (about 105 km). Road: Badami is about 450 km from Bengaluru; KSRTC buses and trains connect the region. From Badami, Pattadakal is about 21 km and Aihole about 36 km; arrange a local taxi or check bus availability for the day circuit.",
         "food": "Jolada Rotti, Shenga Chutney, Badanekayi Yennegai, and Badami Pedha.",
         "map": "https://maps.google.com/?q=Badami+Cave+Temples",
         "highlights": [
@@ -29,10 +29,11 @@ const districts = [
             "Mahakuta Temple — ~14 km from Badami · autos & taxis from Badami",
             "Banashankari Temple — ~5 km from Badami · autos & local buses from Badami"
         ],
-        "bestTime": "Oct – Mar",
-        "howToReach": "Confirm current train schedules with Indian Railways, bus services with KSRTC, and airport routes with the relevant airport operator. Check the road route and last-mile transport for each attraction before departure.",
+        "bestTime": "October to February is generally the more comfortable period for the Badami–Pattadakal–Aihole heritage circuit.",
+        "howToReach": "Rail: Badami Railway Station serves the town. Air: Hubballi Airport is the nearest major airport (about 105 km). Road: Badami is about 450 km from Bengaluru; KSRTC buses and trains connect the region. From Badami, Pattadakal is about 21 km and Aihole about 36 km; arrange a local taxi or check bus availability for the day circuit.",
         "about": "Bagalkote is the cradle of Indian temple architecture, where the Early Chalukyas ruled from their capital at Badami between the 6th and 8th centuries. Their sculptors cut four cave temples into the red sandstone cliff above Agastya Lake — the largest, Cave 3, carries an inscription dated 578 CE — while nearby Pattadakal became the dynasty's coronation ground and is now a UNESCO World Heritage Site. At Pattadakal, northern Nagara and southern Dravida temple towers stand side by side in one complex, built as royal experiments in stone.",
         "sources": [
+            "https://karnatakatourism.org/en/destinations/badami/",
             "https://karnatakatourism.org/en/destinations/bagalkote/"
         ],
         "gallery": [
@@ -267,7 +268,8 @@ const districts = [
                 "https://bagalkot.nic.in/en/tourist-place/aihole/",
                 "https://www.asidharwadcircle.in/wp-content/uploads/2025/02/Aihole-English-broucher.pdf"
             ]
-        }
+        },
+        "checkedOn": "2026-12-25"
     },
     {
         "id": "ballari",
@@ -2184,16 +2186,16 @@ const districts = [
         "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/25/Mullayanagiri_in_Chikmagalur_district_of_Karnataka.jpg/960px-Mullayanagiri_in_Chikmagalur_district_of_Karnataka.jpg",
         "shortDesc": "The Coffee Land of Karnataka, offering mountain peaks, cascading waterfalls, and heritage homestays.",
         "overview": "Chikkamagaluru is the birthplace of coffee in India and home to Mullayanagiri, the highest peak in Karnataka.",
-        "season": "September to March",
-        "timings": "Opening hours vary by site. Confirm current timings with the official temple, monument or site operator before visiting.",
-        "fee": "Entry fees vary by attraction and visitor category. Confirm current charges with the official ticketing authority before visiting.",
+        "season": "October to March for the main hill and waterfall circuit; check access after heavy rain.",
+        "timings": "Mullayanagiri Peak: 6:00 AM–6:00 PM. Hebbe Falls access depends on forest permissions, weather and the local jeep/trek arrangement; confirm at the entry point before setting out.",
+        "fee": "Mullayanagiri Peak: no pedestrian entry fee is listed; Karnataka Tourism lists vehicle parking at about ₹50. Hebbe Falls requires permission/ticketing at the Kemmanagundi entry point; the current charge is not published on the official attraction page, so confirm locally.",
         "attractions": [
             "Mullayanagiri Peak",
             "Baba Budangiri",
             "Hebbe Falls",
             "Kudremukh National Park"
         ],
-        "reach": "Airport: Mangaluru Airport (150 km). Road: Direct buses from Bengaluru.",
+        "reach": "Mullayanagiri is about 12 km from Chikkamagaluru town; the official destination guide lists Chikkamagaluru Railway Station about 23 km from the peak via Mullayanagiri Road. Bengaluru is about 265 km by road. KSRTC buses connect Bengaluru with Chikkamagaluru; use a local taxi/jeep for hill attractions. Hebbe Falls is about 65 km from Chikkamagaluru; from Kemmanagundi, the final stretch requires a trek or authorised 4x4 jeep.",
         "food": "Malnad Thali, Akki Roti with Bamboo Shoot Curry, Filter Coffee.",
         "map": "https://maps.google.com/?q=Mullayanagiri",
         "highlights": [
@@ -2206,11 +2208,13 @@ const districts = [
             "Sringeri Sharada Peetham — ~90 km from Chikkamagaluru · KSRTC buses via Balehonnur",
             "Horanadu Annapoorneshwari Temple — ~100 km from Chikkamagaluru · KSRTC buses via Kalasa"
         ],
-        "bestTime": "Sep – Mar",
-        "howToReach": "Confirm current train schedules with Indian Railways, bus services with KSRTC, and airport routes with the relevant airport operator. Check the road route and last-mile transport for each attraction before departure.",
+        "bestTime": "October to March for the main hill and waterfall circuit; check access after heavy rain.",
+        "howToReach": "Mullayanagiri is about 12 km from Chikkamagaluru town; the official destination guide lists Chikkamagaluru Railway Station about 23 km from the peak via Mullayanagiri Road. Bengaluru is about 265 km by road. KSRTC buses connect Bengaluru with Chikkamagaluru; use a local taxi/jeep for hill attractions. Hebbe Falls is about 65 km from Chikkamagaluru; from Kemmanagundi, the final stretch requires a trek or authorised 4x4 jeep.",
         "about": "Chikkamagaluru is Karnataka's coffee country, a green highland crowned by Mullayanagiri, the state's highest peak, and laced with estates and waterfalls like Hebbe Falls. Local legend says coffee first came to India when the Sufi saint Baba Budan smuggled seven raw beans from Yemen in the 17th century and planted them on these very slopes — the range is still called Baba Budangiri after him. Whether or not the tale is exact, this district is where Indian coffee truly began.",
         "sources": [
-            "https://karnatakatourism.org/en/destinations/chikkamagalur/"
+            "https://karnatakatourism.org/en/destinations/chikkamagalur/",
+            "https://karnatakatourism.org/en/attractions/mullayyanagiri-peak/",
+            "https://karnatakatourism.org/en/attractions/hebbe-falls/"
         ],
         "gallery": [
             {
@@ -2457,7 +2461,8 @@ const districts = [
                 "https://karnatakatourism.org/en/destinations/chikkamagalur/",
                 "https://karnatakatourism.org/en/destinations/"
             ]
-        }
+        },
+        "checkedOn": "2026-12-25"
     },
     {
         "id": "chitradurga",
@@ -7165,16 +7170,16 @@ const districts = [
         "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/St._Mary%27s_islands%2C_Udupi_1767.jpg/960px-St._Mary%27s_islands%2C_Udupi_1767.jpg",
         "shortDesc": "Coastal destination famous for basalt rock islands, Malpe sea walk, and Sri Krishna Temple.",
         "overview": "Udupi is famous for Sri Krishna Matha, Malpe Beach, and St. Mary's Island hexagonal basalt rock formations.",
-        "season": "October to March",
-        "timings": "Opening hours vary by site. Confirm current timings with the official temple, monument or site operator before visiting.",
-        "fee": "Entry fees vary by attraction and visitor category. Confirm current charges with the official ticketing authority before visiting.",
+        "season": "October to March for the coastal circuit; ferry services to St. Mary’s Island are seasonal and weather-dependent.",
+        "timings": "Sri Krishna Matha: darshan is listed as 4:30 AM–9:30 PM daily; queues may pause during rituals. Malpe Beach: 6:00 AM–7:00 PM; water activities generally 9:00 AM–6:00 PM and depend on operators and sea conditions.",
+        "fee": "Sri Krishna Matha: free entry and darshan. Malpe Beach: no entry fee for the main beach. Karnataka Tourism lists the St. Mary’s Island round-trip boat at about ₹400–₹600 per person; confirm the current fare and operating status at Malpe Jetty. Ferry services are suspended during the monsoon.",
         "attractions": [
             "St. Mary's Island",
             "Malpe Sea Walk",
             "Sri Krishna Matha",
             "Kapu Lighthouse"
         ],
-        "reach": "Airport: Mangaluru Airport (60 km). Rail: Udupi Station.",
+        "reach": "Sri Krishna Matha is in central Udupi, about 3 km from Udupi Railway Station. Mangaluru International Airport is about 60 km away. Malpe Beach is about 6 km from Udupi town; reach it by city bus, auto-rickshaw or taxi. The Bengaluru–Udupi road journey is about 420–430 km; check current KSRTC and train schedules before departure.",
         "food": "Udupi Masala Dosa, Neer Dosa, Gadbad Ice Cream.",
         "map": "https://maps.google.com/?q=St+Marys+Island+Udupi",
         "highlights": [
@@ -7187,11 +7192,13 @@ const districts = [
             "Karkala Gomateshwara & Chaturmukha Basadi — ~40 km from Udupi · KSRTC buses to Karkala",
             "Maravanthe Beach — ~50 km from Udupi · buses on NH-66; sea on one side, river on the other"
         ],
-        "bestTime": "Oct – Mar",
-        "howToReach": "Confirm current train schedules with Indian Railways, bus services with KSRTC, and airport routes with the relevant airport operator. Check the road route and last-mile transport for each attraction before departure.",
+        "bestTime": "October to March for the coastal circuit; ferry services to St. Mary’s Island are seasonal and weather-dependent.",
+        "howToReach": "Sri Krishna Matha is in central Udupi, about 3 km from Udupi Railway Station. Mangaluru International Airport is about 60 km away. Malpe Beach is about 6 km from Udupi town; reach it by city bus, auto-rickshaw or taxi. The Bengaluru–Udupi road journey is about 420–430 km; check current KSRTC and train schedules before departure.",
         "about": "Udupi is a temple-and-beach town built around the centuries-old Sri Krishna Matha, with the beaches of Malpe and Kapu on its doorstep. A short boat ride out lies its strangest sight: St Mary's Islands, where the rock itself froze into neat hexagonal columns. Geologists say this columnar lava formed around 88 million years ago, when Madagascar tore away from India — and in 1498 Vasco da Gama is recorded to have landed here, planting a cross and naming the island for St Mary on his way to Calicut.",
         "sources": [
-            "https://karnatakatourism.org/en/destinations/udupi-2/"
+            "https://karnatakatourism.org/en/destinations/udupi/",
+            "https://karnatakatourism.org/en/attractions/udupi-sri-krishna-temple/",
+            "https://karnatakatourism.org/en/attractions/malpe-beach/"
         ],
         "gallery": [
             {
@@ -7438,7 +7445,8 @@ const districts = [
                 "https://karnatakatourism.org/en/destinations/udupi-2/",
                 "https://karnatakatourism.org/en/destinations/"
             ]
-        }
+        },
+        "checkedOn": "2026-12-25"
     },
     {
         "id": "uttara-kannada",
