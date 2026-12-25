@@ -1696,7 +1696,7 @@
                     };
                     sourcesEl.innerHTML = 'Sources: ' + item.sources.map(s => {
                         const key = s.replace(/^https?:\/\//, '').replace(/\/$/, '');
-                        const label = Object.entries(sourceLabels).find(([path]) => key.startsWith(path))?.[1] || 'Official source';
+                        const label = Object.entries(sourceLabels).find(([path]) => key.startsWith(path))?.[1] || new URL(s).hostname.replace(/^www\./, '');
                         return `<a href="${s}" target="_blank" rel="noopener">${label}</a>`;
                     }).join(' · ');
                 } else {
@@ -1969,13 +1969,29 @@
       }
       if(!hampiMapInstance){
         hampiMapInstance=L.map('hampiAttractionsMap').setView([15.331,76.466],13);
-        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'}).addTo(hampiMapInstance);
+        const tileLayer=L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'});
+        let tileErrorShown=false;
+        tileLayer.on('tileerror',()=>{
+          if(tileErrorShown) return;
+          tileErrorShown=true;
+          const mapEl=document.getElementById('hampiAttractionsMap');
+          if(mapEl && !mapEl.querySelector('.hampi-map-error')){
+            const notice=document.createElement('div');
+            notice.className='hampi-map-error';
+            notice.setAttribute('role','alert');
+            notice.innerHTML='Map tiles are unavailable. Check your connection and retry. <button type="button" onclick="retryHampiMap()">Retry map</button>';
+            mapEl.appendChild(notice);
+          }
+        });
+        tileLayer.addTo(hampiMapInstance);
       }
       renderHampiMap('All');
       setTimeout(()=>hampiMapInstance.invalidateSize(),180);
     }
     function retryHampiMap(){
       const mapEl=document.getElementById('hampiAttractionsMap');
+      if(hampiMapInstance){hampiMapInstance.remove();hampiMapInstance=null;}
+      hampiMapMarkers=[];
       if(mapEl) mapEl.innerHTML='';
       if(typeof L==='undefined'){
         const script=document.createElement('script');
