@@ -1822,13 +1822,13 @@
                 Pilgrimage:['temple','shrine','matha','pilgrim','monastery','mosque','church','sacred','darshan','dargah','gurudwara']
             };
             const textOf = value => String(value || '').toLowerCase();
-            const interestsFor = (value, district) => interests.filter(interest =>
-                district.category === interest || (terms[interest] || []).some(term => textOf(value).includes(term))
+            const interestsFor = value => interests.filter(interest =>
+                (terms[interest] || []).some(term => textOf(value).includes(term))
             );
             const candidatesByRound = [];
             const addCandidate = (district, entry, round) => {
                 const rawStops = Array.isArray(entry.stops) ? entry.stops : [];
-                const matchedStops = rawStops.map(stop => ({stop, interests:interestsFor(stop,district)})).filter(item => item.interests.length);
+                const matchedStops = rawStops.map(stop => ({stop, interests:interestsFor(stop)})).filter(item => item.interests.length);
                 if (!matchedStops.length) return;
                 const stops = matchedStops.map(item => item.stop);
                 const matchedInterests = [...new Set(matchedStops.flatMap(item => item.interests))];
