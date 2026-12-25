@@ -3,6 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#7f1d1d">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" type="image/svg+xml" href="icon.svg">
+    <link rel="apple-touch-icon" href="icon.svg">
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
     <title>Plan Your Karnataka Trip | Explore 31 Districts</title>
     <meta name="description" content="Plan a Karnataka trip across 31 districts. Discover attractions, build a day-by-day itinerary from your starting point, choose your travel interests and open destinations in Google Maps.">
@@ -1026,6 +1032,10 @@
         .planner-cta-caption { max-width:42rem; margin:.65rem auto 0; padding:0 1rem; text-align:center; color:var(--gray); line-height:1.45; }
         .planner-hero-cta button { border:0; border-radius:999px; padding:.8rem 1.35rem; background:var(--accent); color:#292524; font-weight:800; font-size:1rem; box-shadow:0 5px 16px #0003; cursor:pointer; }
         .trip-map-link { display:inline-block; margin-top:.6rem; color:var(--primary-dark); font-weight:750; }
+        .trip-budget-collapsible { margin:1rem 0; border:1px solid #eadfce; border-radius:12px; background:#fff; overflow:hidden; }
+        .trip-budget-collapsible summary { cursor:pointer; padding:.9rem 1rem; color:#65382b; font-weight:800; }
+        .trip-budget-collapsible[open] summary { border-bottom:1px solid #eadfce; }
+        .trip-budget-collapsible .trip-cost-breakdown { margin:0; border:0; border-radius:0; }
         .trip-summary { padding:.85rem 1rem; background:#fef2f2; border-radius:10px; margin:.8rem 0; }
         .planner-cost-inputs { border:1px solid #eee2c8; border-radius:12px; padding:.85rem; margin:.35rem 0; background:#fffdf7; }
         .planner-cost-inputs h3 { color:var(--primary-dark); font:700 1.05rem Georgia,serif; }
@@ -1255,10 +1265,10 @@
     <div class="search-wrap">
         <div class="search-box">
             <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#6b7280" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>
-            <input type="text" id="searchInput" placeholder="Search Karnataka by district or place..." oninput="renderCards()">
+            <input type="text" id="searchInput" placeholder="Search districts or places..." oninput="renderCards()">
             <button class="search-btn" onclick="submitSearch()">Search</button>
         </div>
-        <p class="search-hint">Find places across Karnataka — try Jog Falls, Hampi or Coorg.</p>
+        <p class="search-hint">Search districts and places across Karnataka.</p>
     </div>
 
     <div class="container">
@@ -1455,8 +1465,9 @@
                 <button type="button" class="planner-secondary" onclick="calculateTripRoadRoute()">Optimise road order &amp; check ETA</button>
                 <button type="button" class="planner-secondary" onclick="exportTripPdf()">Export itinerary as PDF</button>
                 <button type="button" class="planner-secondary" onclick="copyTripPlan()">Copy itinerary</button>
+                <button type="button" class="planner-secondary" onclick="saveTripOnDevice()">Save trip on this device</button>
             </div>
-            <p class="planner-disclaimer">Cost totals use the editable assumptions above and are not confirmed quotes. Road checks use a public routing service and approximate district-centre coordinates; they are not attraction-to-attraction directions. Confirm live routes, fares, hotel availability, entry fees, permits and opening arrangements before booking. No booking or payment is made by this planner.</p>
+            <p class="planner-disclaimer">Saved trips stay only in this browser on this device; they are not synced to an account. Cost totals use the editable assumptions above and are not confirmed quotes. Road checks use a public routing service and approximate district-centre coordinates; they are not attraction-to-attraction directions. Confirm live routes, fares, hotel availability, entry fees, permits and opening arrangements before booking. No booking or payment is made by this planner.</p>
         </div>
     </div>
 
@@ -1902,9 +1913,68 @@
                 item.hidden = !item.dataset.search.includes(query);
             });
         }
+        const SAVED_TRIP_STORAGE_KEY = 'kaSavedTripV1';
+        function getTripFormState() {
+            return {
+                start: document.getElementById('tripStart').value,
+                days: document.getElementById('tripDays').value,
+                budget: document.getElementById('tripBudget').value,
+                style: document.getElementById('tripStyle').value,
+                travellers: document.getElementById('tripTravellers').value,
+                rooms: document.getElementById('tripRooms').value,
+                roomRate: document.getElementById('tripRoomRate').value,
+                foodRate: document.getElementById('tripFoodRate').value,
+                localRate: document.getElementById('tripLocalRate').value,
+                intercityRate: document.getElementById('tripIntercityRate').value,
+                interests: Array.from(document.querySelectorAll('input[name="tripInterest"]:checked')).map(x => x.value),
+                districts: Array.from(document.querySelectorAll('input[name="tripDistrict"]:checked')).map(x => x.value)
+            };
+        }
+        function saveTripOnDevice() {
+            const state = getTripFormState();
+            if (!state.districts.length) { showToast('Choose at least one district before saving.'); return; }
+            try {
+                localStorage.setItem(SAVED_TRIP_STORAGE_KEY, JSON.stringify(state));
+                showToast('Trip saved on this device.');
+            } catch (error) {
+                showToast('Could not save this trip in this browser.');
+            }
+        }
+        function restoreSavedTripOnDevice() {
+            if (window.tripSavedRestoreAttempted) return;
+            window.tripSavedRestoreAttempted = true;
+            try {
+                const raw = localStorage.getItem(SAVED_TRIP_STORAGE_KEY);
+                if (!raw) return;
+                const state = JSON.parse(raw);
+                const fields = {
+                    tripStart:'start', tripDays:'days', tripBudget:'budget', tripStyle:'style',
+                    tripTravellers:'travellers', tripRooms:'rooms', tripRoomRate:'roomRate',
+                    tripFoodRate:'foodRate', tripLocalRate:'localRate', tripIntercityRate:'intercityRate'
+                };
+                Object.entries(fields).forEach(([id,key]) => {
+                    const el = document.getElementById(id);
+                    if (el && state[key] !== undefined) el.value = state[key];
+                });
+                document.querySelectorAll('input[name="tripInterest"]').forEach(el => {
+                    el.checked = Array.isArray(state.interests) && state.interests.includes(el.value);
+                });
+                document.querySelectorAll('input[name="tripDistrict"]').forEach(el => {
+                    el.checked = Array.isArray(state.districts) && state.districts.includes(el.value);
+                });
+                updateTripDistrictCount();
+                if (Array.isArray(state.districts) && state.districts.length) {
+                    generateTripPlan();
+                    showToast('Your saved trip was restored on this device.');
+                }
+            } catch (error) {
+                showToast('A saved trip could not be restored.');
+            }
+        }
         function openTripPlanner() {
             const modal = document.getElementById('tripPlannerModal');
             renderTripDistricts();
+            restoreSavedTripOnDevice();
             lastPlannerFocus = document.activeElement;
             modal.style.display = 'block';
             document.body.style.overflow = 'hidden';
@@ -2056,7 +2126,7 @@
             const perPerson = estimatedTotal / costAssumptions.travellers;
             const withinBudget = budget>0 ? estimatedTotal<=budget : null;
             const money = value => '₹'+Math.round(value).toLocaleString('en-IN');
-            const budgetHtml = '<section class="trip-cost-breakdown"><h4>Estimated trip budget</h4><p class="trip-cost-total">'+money(estimatedTotal)+' total · '+money(perPerson)+' per traveller</p><p>Accommodation: '+money(costParts.accommodation)+' ('+nights+' nights × '+costAssumptions.rooms+' rooms × '+money(costAssumptions.roomRate)+')</p><p>Food: '+money(costParts.food)+' ('+days+' days × '+costAssumptions.travellers+' travellers)</p><p>Local transport: '+money(costParts.localTransport)+'</p><p>Intercity travel: '+money(costParts.intercityTransport)+'</p><p><strong>Budget target:</strong> '+(budget>0 ? money(budget)+' · '+(withinBudget?'within your target':'above your target by '+money(estimatedTotal-budget)) : 'Not entered')+'</p><small>Based only on your editable inputs; excludes attraction tickets, shopping, insurance and unexpected costs. Accommodation assumes the room count and nightly rate entered above.</small></section>';
+            const budgetHtml = '<details class="trip-budget-collapsible"><summary>Estimated trip budget · '+money(estimatedTotal)+' total</summary><section class="trip-cost-breakdown"><h4>Estimated trip budget</h4><p class="trip-cost-total">'+money(estimatedTotal)+' total · '+money(perPerson)+' per traveller</p><p>Accommodation: '+money(costParts.accommodation)+' ('+nights+' nights × '+costAssumptions.rooms+' rooms × '+money(costAssumptions.roomRate)+')</p><p>Food: '+money(costParts.food)+' ('+days+' days × '+costAssumptions.travellers+' travellers)</p><p>Local transport: '+money(costParts.localTransport)+'</p><p>Intercity travel: '+money(costParts.intercityTransport)+'</p><p><strong>Budget target:</strong> '+(budget>0 ? money(budget)+' · '+(withinBudget?'within your target':'above your target by '+money(estimatedTotal-budget)) : 'Not entered')+'</p><small>Based only on your editable inputs; excludes attraction tickets, shopping, insurance and unexpected costs. Accommodation assumes the room count and nightly rate entered above.</small></section></details>';
             const daysHtml = dayPlans.map((items,i) => {
                 const heading = items.length ? items.map(item=>escapeHtml(item.district.name)).join(' + ') : 'Flexible time / local exploration';
                 const content = items.map(item => {
@@ -2087,7 +2157,7 @@
                 ? 'District order was optimised using estimated road distance from the public routing service. Traffic, breaks and attraction-level routing are not included.'
                 : 'District order is a draft sequence, not verified road-time optimisation. Use the road-order check below or open Google Maps for current directions.';
             const unplanned = selected.filter(d=>!scheduledDistricts.some(p=>p.id===d.id));
-            output.innerHTML = '<h3>Your Karnataka trip draft</h3><div class="trip-summary"><p><strong>Start:</strong> '+escapeHtml(startPlace)+' · <strong>Duration:</strong> '+days+' days · <strong>Style:</strong> '+escapeHtml(style)+'</p><p><strong>Travellers:</strong> '+costAssumptions.travellers+' · <strong>Interests:</strong> '+interests.map(escapeHtml).join(', ')+'</p>'+budgetHtml+'<p>'+pace+'</p></div><div id="tripRoadRouteResult" aria-live="polite"></div>'+daysHtml+
+            output.innerHTML = '<h3>Your Karnataka trip draft</h3><div class="trip-summary"><p><strong>Start:</strong> '+escapeHtml(startPlace)+' · <strong>Duration:</strong> '+days+' days · <strong>Style:</strong> '+escapeHtml(style)+'</p><p><strong>Travellers:</strong> '+costAssumptions.travellers+' · <strong>Interests:</strong> '+interests.map(escapeHtml).join(', ')+'</p><p>'+pace+'</p></div><div id="tripRoadRouteResult" aria-live="polite"></div>'+daysHtml+budgetHtml+
                 '<p><a class="trip-map-link" href="'+route+'" target="_blank" rel="noopener">Open planned route in Google Maps ↗</a></p><p><strong>Route note:</strong> '+routeNote+'</p>'+
                 (omittedCircuits ? '<p><strong>Planning note:</strong> '+omittedCircuits+' additional matching full-day circuit(s) did not fit into your '+days+' selected day(s); they were not combined with another day.</p>' : '')+
                 (unplanned.length ? '<p><strong>Selected districts without a scheduled day:</strong> '+unplanned.map(d=>escapeHtml(d.name)).join(', ')+'.</p>' : '');
@@ -2190,14 +2260,15 @@
       {name:"Virupaksha Temple",lat:15.335376,lng:76.460001,zone:"Sacred Centre",note:"Active temple and Hampi Bazaar area."},
       {name:"Hemakuta Hill & Sasivekalu Ganesha",lat:15.331677,lng:76.459946,zone:"Sacred Centre",note:"Hilltop temples and boulder viewpoints."},
       {name:"Ugra Narasimha & Badavilinga",lat:15.329309,lng:76.458991,zone:"Sacred Centre",note:"Monolithic Narasimha and nearby Shiva lingam."},
-      {name:"Matanga Hill",lat:15.317,lng:76.467,zone:"Sacred Centre",note:"Steep rocky climb; use caution."},
+      {name:"Matanga Hill",lat:15.33164,lng:76.46824,zone:"Sacred Centre",note:"Steep rocky climb; use caution and check local access."},
       {name:"Vijaya Vittala Temple & Stone Chariot",lat:15.342488,lng:76.475469,zone:"Vittala Riverside",note:"Allow time for the protected temple precinct and visitor approach."},
-      {name:"Royal Enclosure & Mahanavami Dibba",lat:15.3179,lng:76.4688,zone:"Royal Centre",note:"Ceremonial heart of the royal complex."},
+      {name:"Royal Enclosure",lat:15.3179,lng:76.4688,zone:"Royal Centre",note:"Ceremonial precinct of the Vijayanagara royal complex."},
+      {name:"Mahanavami Dibba",lat:15.31596,lng:76.47086,zone:"Royal Centre",note:"Ceremonial stone platform within the Royal Centre."},
       {name:"Hazara Rama Temple",lat:15.318041,lng:76.468852,zone:"Royal Centre",note:"Carved Ramayana panels and royal precinct."},
       {name:"Lotus Mahal",lat:15.32028,lng:76.4714,zone:"Royal Centre",note:"Located in the Zenana Enclosure."},
       {name:"Elephant Stables",lat:15.320779,lng:76.472193,zone:"Royal Centre",note:"Monumental arched stable complex."},
       {name:"Anegundi & Anjanadri Hill",lat:15.3554,lng:76.4685,zone:"Anegundi",note:"North-bank area; verify river crossing or road access."},
-      {name:"Tungabhadra Dam",lat:15.267,lng:76.333,zone:"Beyond Hampi",note:"Near Hosapete; a separate excursion from the core heritage zones."}
+      {name:"Tungabhadra Dam",lat:15.26163,lng:76.33689,zone:"Beyond Hampi",note:"Near Hosapete; a separate excursion from the core heritage zones."}
     ];
     let hampiMapInstance=null, hampiMapMarkers=[];
     function initHampiMap(){
@@ -2258,6 +2329,13 @@
       document.getElementById('hampiMapLegend').innerHTML=Object.entries(colors).map(([name,color])=>`<span><i style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${color};margin-right:5px"></i>${name}</span>`).join('');
       if(points.length)hampiMapInstance.fitBounds(L.latLngBounds(points.map(p=>[p.lat,p.lng])).pad(.15),{maxZoom:14});
     }
+    </script>
+    <script>
+      if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => {});
+        });
+      }
     </script>
 </body>
 </html>

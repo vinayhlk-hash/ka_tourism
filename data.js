@@ -5901,7 +5901,7 @@ const districts = [
         "overview": "Mysuru is famous for Mysore Palace, Chamundeshwari Temple atop Chamundi Hill, and royal heritage.",
         "season": "October to March (Karnataka Tourism destination guide).",
         "timings": "Mysore Palace: 10:00 AM–5:30 PM daily (last entry 5:00 PM). Jaganmohan Palace Art Gallery: 10:00 AM–5:00 PM, closed Mondays. Other sites have separate hours; confirm before visiting.",
-        "fee": "Mysore Palace: Karnataka Tourism's current destination and attraction pages show conflicting prices (₹70 Indian adult / ₹200 foreign visitor on the destination page, versus ₹120 per head on the attraction page). Verify the live rate at the palace ticket counter. Jaganmohan Palace Art Gallery: ₹40 Indian visitor / ₹100 foreign visitor.",
+        "fee": "Mysore Palace: the Palace Board's published timings and ticket pages show conflicting adult rates (₹150 on the timings page versus ₹100 on the ticket page); Karnataka Tourism also publishes inconsistent figures. The current entry fee is therefore unconfirmed here—check the official ticket counter or live booking total before visiting. Jaganmohan Palace Art Gallery: ₹40 Indian visitor / ₹100 foreign visitor (confirm before travel).",
         "attractions": [
             "Mysore Palace",
             "Chamundeshwari Temple",
@@ -5946,11 +5946,13 @@ const districts = [
                   {
                             "attraction": "Mysuru Palace",
                             "timings": "10:00 AM–5:30 PM daily (Mysuru district administration visitor page).",
-                            "entryFee": "Check with the official operator. The Mysuru district page lists ₹50 for adults and ₹30 for children aged 7–12, while Karnataka Tourism currently lists a different price. Do not rely on either amount until confirmed at the ticket counter.",
+                            "entryFee": "The Palace Board's own pages currently conflict: its timings page is reported to list ₹150 for Indian adults and ₹1,000 for foreign adults, while its ticket page still shows ₹100 for adults and ₹50 for children. Karnataka Tourism and the Mysuru district page also show older conflicting rates. Treat the fee as unconfirmed and verify the live amount at the official counter or booking checkout.",
                             "howToReach": "Mysuru district administration lists the palace about 1.9 km from Mysuru railway station, 1 km from the suburban bus stand and 10.5 km from the airport.",
                             "mapCheck": "Independent pin verification is pending. The map opens a named-place search rather than asserting unverified coordinates.",
                             "sources": [
                                       "https://mysore.nic.in/en/tourist-place/mysuru-palace/",
+                                      "https://mysorepalace.karnataka.gov.in/timings.html",
+                                      "https://mysorepalace.karnataka.gov.in/tickets.html",
                                       "https://karnatakatourism.org/en/attractions/mysuru-palace/"
                             ]
                   }
@@ -8016,8 +8018,20 @@ const districts = [
             {
                 "id": "matanga",
                 "name": "Matanga Hill",
-                "latitude": 15.317,
-                "longitude": 76.467
+                "latitude": 15.33164,
+                "longitude": 76.46824
+            },
+            {
+                "id": "mahanavami-dibba",
+                "name": "Mahanavami Dibba",
+                "latitude": 15.31596,
+                "longitude": 76.47086
+            },
+            {
+                "id": "tungabhadra-dam",
+                "name": "Tungabhadra Dam",
+                "latitude": 15.26163,
+                "longitude": 76.33689
             }
         ],
         "region": "North Interior",
