@@ -112,7 +112,7 @@ const districts = [
         bestTime: "Sep – Mar",
         howToReach: "Confirm current train schedules with Indian Railways, bus services with KSRTC, and airport routes with the relevant airport operator. Check the road route and last-mile transport for each attraction before departure.",
         about: "Bengaluru Rural wraps around the capital with hill shrines, treks and one very storied fort at Devanahalli. The fort began as a mud stronghold raised in 1501 by the chieftain Malla Baire Gowda and was later rebuilt in stone under Hyder Ali of Mysore. Just outside its walls stands a small pillared memorial marking the birthplace of Tipu Sultan, the 'Tiger of Mysore', born here in 1751. Pilgrims, meanwhile, head to Ghati Subramanya, one of the region's most visited temples.",
-        sources: ["https://karnatakatourism.org/en/destinations//"],
+        sources: ["https://karnatakatourism.org/en/destinations/bengaluru-rural/"],
         gallery: [
             { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Devanahalli_Fort_11.jpg?width=960", caption: "Devanahalli Fort" },
             { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Devanahalli_Fort_Venugopalaswamy_temple_6849.jpg?width=960", caption: "Venugopalaswamy Temple, Devanahalli" },
@@ -236,7 +236,7 @@ const districts = [
         bestTime: "Sep – Mar",
         howToReach: "Confirm current train schedules with Indian Railways, bus services with KSRTC, and airport routes with the relevant airport operator. Check the road route and last-mile transport for each attraction before departure.",
         about: "Chikkaballapura is Bengaluru's sunrise district, famous for Nandi Hills and the dawn sea of clouds that forms below its summit. At the hill's foot stands the Bhoga Nandeeshwara Temple, among Karnataka's oldest temples, with inscriptions going back to about 806–810 CE and additions by five successive dynasties — Nolamba, Ganga, Chola, Hoysala and Vijayanagara. Unusually, its shrines map Shiva's whole life: childhood and youth in the village temples, his marriage in the wedding hall, and renunciation in the quiet hilltop shrine.",
-        sources: ["https://karnatakatourism.org/en/destinations//"],
+        sources: ["https://karnatakatourism.org/en/destinations/chikkaballapur/"],
         gallery: [
             { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Cloud_over_Skandagiri_hills.jpg?width=960", caption: "Skandagiri" },
             { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Skandagiri.jpg?width=960", caption: "Skandagiri" },
@@ -267,7 +267,7 @@ const districts = [
         bestTime: "Sep – Mar",
         howToReach: "Confirm current train schedules with Indian Railways, bus services with KSRTC, and airport routes with the relevant airport operator. Check the road route and last-mile transport for each attraction before departure.",
         about: "Chikkamagaluru is Karnataka's coffee country, a green highland crowned by Mullayanagiri, the state's highest peak, and laced with estates and waterfalls like Hebbe Falls. Local legend says coffee first came to India when the Sufi saint Baba Budan smuggled seven raw beans from Yemen in the 17th century and planted them on these very slopes — the range is still called Baba Budangiri after him. Whether or not the tale is exact, this district is where Indian coffee truly began.",
-        sources: ["https://karnatakatourism.org/en/destinations//"],
+        sources: ["https://karnatakatourism.org/en/destinations/chikkamagalur/"],
         gallery: [
             { url: "https://commons.wikimedia.org/wiki/Special:FilePath/A_scenery_from_bababudan_hill.jpg?width=960", caption: "Baba Budangiri" },
             { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Baba_Budangiri_(Galikere).jpg?width=960", caption: "Baba Budangiri" },
@@ -329,7 +329,7 @@ const districts = [
         bestTime: "Oct – Mar",
         howToReach: "Confirm current train schedules with Indian Railways, bus services with KSRTC, and airport routes with the relevant airport operator. Check the road route and last-mile transport for each attraction before departure.",
         about: "Dakshina Kannada, headquartered at Mangaluru, is Tulunadu's coastal heartland of beaches, seafood and great pilgrimage towns like Dharmasthala and Kukke Subramanya. Dharmasthala's Manjunatha temple runs on an arrangement found almost nowhere else: the deity is Shiva, the priests are Vaishnava Brahmins, and hereditary administration rests with the Jain Heggade family, as it has for centuries. Temple tradition traces its founding to a Jain chieftain about 800 years ago, and its kitchen still feeds every pilgrim who arrives, free of charge.",
-        sources: ["https://karnatakatourism.org/en/destinations//"],
+        sources: ["https://karnatakatourism.org/en/destinations/dakshina-kannada/"],
         gallery: [
             { url: "https://commons.wikimedia.org/wiki/Special:FilePath/PanamburRocks.jpg?width=960", caption: "Panambur Beach" },
             { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Panambur_Beach_(4530444301).jpg?width=960", caption: "Panambur Beach" },
@@ -667,7 +667,7 @@ const districts = [
         bestTime: "Oct – Mar",
         howToReach: "Confirm current train schedules with Indian Railways, bus services with KSRTC, and airport routes with the relevant airport operator. Check the road route and last-mile transport for each attraction before departure.",
         about: "Mysuru is Karnataka's cultural capital, the royal city of the Wodeyar dynasty, whose seat is the glittering Amba Vilas — the Mysore Palace. The present palace was commissioned in 1897 after a fire destroyed the old wooden palace during a royal wedding, and British architect Henry Irwin's Indo-Saracenic masterpiece of domes, arches and stained glass was completed in 1912. Every Sunday evening and through the Dasara festival, the palace is outlined by nearly 100,000 light bulbs — a sight travellers plan whole trips around.",
-        sources: ["https://karnatakatourism.org/en/destinations//"],
+        sources: ["https://karnatakatourism.org/en/destinations/mysuru/"],
         gallery: [
             { url: "https://commons.wikimedia.org/wiki/Special:FilePath/A_Courtyard_of_Amba_Vilas_Palace_(Mysuru_Palace),_during_day.jpg?width=960", caption: "Mysore Palace" },
             { url: "https://commons.wikimedia.org/wiki/Special:FilePath/A_very_well_lit_Durbar_Hall_(ceremonial_meeting_hall_of_the_royal_court)_of_Amba_Vilas_Palace_(Mysuru_Palace),_during_day.jpg?width=960", caption: "Mysore Palace" },
@@ -698,7 +698,7 @@ const districts = [
         bestTime: "Oct – Mar",
         howToReach: "Confirm current train schedules with Indian Railways, bus services with KSRTC, and airport routes with the relevant airport operator. Check the road route and last-mile transport for each attraction before departure.",
         about: "Raichur sits in the doab, the fertile wedge between the Krishna and Tungabhadra rivers, and empires fought over it for centuries. An inscription records that its granite fort was built in 1294, in the Kakatiya era, and control of the fortress swung repeatedly between Vijayanagara and the Bahmani Sultanate and its successors. Its most famous day came in 1520, when the Vijayanagara emperor Krishnadevaraya defeated Ismail Adil Shah of Bijapur in the great Battle of Raichur, fought on the plains below the walls.",
-        sources: ["https://karnatakatourism.org/en/destinations//"],
+        sources: ["https://karnatakatourism.org/en/destinations/raichur/"],
         gallery: [
             { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Lake_Aam_Talab,_Raichur.jpg?width=960", caption: "Aam Talab, Raichur" },
             { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Mudgal_fort_2.jpg?width=960", caption: "Mudgal Fort" },
@@ -955,7 +955,7 @@ const districts = [
         bestTime: "Oct – Mar",
         howToReach: "Confirm current train schedules with Indian Railways, bus services with KSRTC, and airport routes with the relevant airport operator. Check the road route and last-mile transport for each attraction before departure.",
         about: "Vijayapura, the old Bijapur, was a capital of the Adil Shahi sultanate and is crowned by the Gol Gumbaz, the tomb of Mohammed Adil Shah, completed in 1656. Its great dome spans about 44 metres across with no pillars beneath it — among the largest domes of the medieval world — carried on a ring of intersecting arches. Around its base runs the famous Whispering Gallery: whisper against the wall, and a friend at the far side hears you clearly across forty metres of air.",
-        sources: ["https://karnatakatourism.org/en/destinations//"],
+        sources: ["https://karnatakatourism.org/en/destinations/vijayapura/"],
         gallery: [
             { url: "https://commons.wikimedia.org/wiki/Special:FilePath/A_partial_view_of_the_huge_Gol_Gumbaz_and_one_of_the_four_dome-capped_octagonal_tower_seven_stories_high_with_a_staircase_inside._Vijayapura_(Bijapur),_Karnataka.jpg?width=960", caption: "Gol Gumbaz" },
             { url: "https://commons.wikimedia.org/wiki/Special:FilePath/A_view_of_Gol_Gumbaz_from_Entry_gate.jpg?width=960", caption: "Gol Gumbaz" },
