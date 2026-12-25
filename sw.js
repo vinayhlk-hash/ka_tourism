@@ -6,6 +6,11 @@ const APP_SHELL = [
   './manifest.webmanifest',
   './icon.svg'
 ];
+const CACHEABLE_EXTERNAL_HOSTS = new Set([
+  'unpkg.com',
+  'upload.wikimedia.org',
+  'commons.wikimedia.org'
+]);
 
 self.addEventListener('install', event => {
   event.waitUntil(
@@ -31,19 +36,19 @@ self.addEventListener('fetch', event => {
   if (url.origin === self.location.origin) {
     if (request.mode === 'navigate') {
       event.respondWith(
-        fetch(request).then(response => {
-          const copy = response.clone();
-          caches.open(CACHE_NAME).then(cache => cache.put('./index.html', copy));
+        fetch(request).then(async response => {
+          const cache = await caches.open(CACHE_NAME);
+          await cache.put('./index.html', response.clone());
           return response;
         }).catch(() => caches.match('./index.html'))
       );
       return;
     }
     event.respondWith(
-      caches.match(request).then(cached => cached || fetch(request).then(response => {
+      caches.match(request).then(cached => cached || fetch(request).then(async response => {
         if (response.ok) {
-          const copy = response.clone();
-          caches.open(CACHE_NAME).then(cache => cache.put(request, copy));
+          const cache = await caches.open(CACHE_NAME);
+          await cache.put(request, response.clone());
         }
         return response;
       }))
@@ -51,14 +56,14 @@ self.addEventListener('fetch', event => {
     return;
   }
 
-  // Cache external assets after a successful visit so previously viewed
-  // images and Leaflet resources may remain available offline.
-  if (url.protocol === 'https:') {
+  // Cache only essential external libraries and destination photography.
+  // Map tiles, embedded maps and other dynamic third-party requests stay online-only.
+  if (url.protocol === 'https:' && CACHEABLE_EXTERNAL_HOSTS.has(url.hostname)) {
     event.respondWith(
-      caches.match(request).then(cached => cached || fetch(request).then(response => {
+      caches.match(request).then(cached => cached || fetch(request).then(async response => {
         if (response.ok || response.type === 'opaque') {
-          const copy = response.clone();
-          caches.open(CACHE_NAME).then(cache => cache.put(request, copy));
+          const cache = await caches.open(CACHE_NAME);
+          await cache.put(request, response.clone());
         }
         return response;
       }))
