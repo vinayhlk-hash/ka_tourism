@@ -3845,14 +3845,14 @@ const districts = [
         "shortDesc": "The epicenter of Hoysala stone carving art and home to the world's tallest monolithic Jain statue.",
         "overview": "Hassan contains UNESCO-recognized Hoysala temples at Belur and Halebeedu, and the 57-ft Gommateshwara monolith at Shravanabelagola.",
         "season": "October to March",
-        "timings": "Belur and Halebidu temple complexes: Karnataka Tourism does not publish a single confirmed daily visitor timetable on its current circuit guide. Check temple access and any worship-related restrictions locally before departure.",
-        "fee": "Belur and Halebidu temples: no entry ticket is listed in Karnataka Tourism's circuit guide. Government-approved guides are listed at approximately ₹300–₹400; agree the fee and duration before the tour.",
+        "timings": "Belur Chennakeshava Temple and Halebeedu Hoysaleswara Temple: Karnataka Tourism does not list one confirmed daily visitor timetable on its current district guide. Check site access and any worship-related restrictions locally. Hasanamba Temple in Hassan opens to the public only for about 10–14 days around Deepavali.",
+        "fee": "Belur and Halebeedu temples: no entry ticket is listed in Karnataka Tourism's current circuit guide. Government-approved guides are listed at approximately ₹300–₹400; agree the fee and duration before the tour. Verify any museum or special-event charges locally.",
         "attractions": [
             "Belur Chennakeshava Temple",
             "Halebeedu Hoysaleswara Temple",
             "Shravanabelagola Gommateshwara"
         ],
-        "reach": "Hassan is about 180 km from Bengaluru and is connected by road and rail. Belur is about 24 km from Hassan; Halebidu is another short regional transfer. Mangaluru Airport is about 175 km away and Bengaluru about 220 km. KSRTC buses and taxis connect Hassan with Belur and Halebidu.",
+        "reach": "Hassan is about 180 km from Bengaluru via NH 75 and is connected by road and rail. Belur is about 38 km from Hassan; Halebeedu is about 17 km from Belur. Hassan Junction is the nearest main rail hub. Mangaluru Airport is about 175 km away and Bengaluru Airport about 210 km. KSRTC buses and taxis connect Hassan with Belur and Halebeedu.",
         "food": "Ragi Mudde with Soppu Saaru, Akki Roti.",
         "map": "https://maps.google.com/?q=Belur+Temple",
         "highlights": [
@@ -3868,7 +3868,9 @@ const districts = [
         "howToReach": "Hassan is about 180 km from Bengaluru and is connected by road and rail. Belur is about 24 km from Hassan; Halebidu is another short regional transfer. Mangaluru Airport is about 175 km away and Bengaluru about 220 km. KSRTC buses and taxis connect Hassan with Belur and Halebidu.",
         "about": "Hassan is the heartland of the Hoysalas, whose soapstone temples reached a level of carving detail rarely matched anywhere in India. King Vishnuvardhana commissioned the Chennakeshava Temple at Belur in 1117 CE, and together with Halebeedu it was inscribed in 2023 as a UNESCO World Heritage Site, the 'Sacred Ensembles of the Hoysalas'. The district also holds Shravanabelagola, where the 57-foot Gommateshwara statue — carved from a single block of granite around 981 CE — is ritually bathed in milk and saffron once every twelve years.",
         "sources": [
-            "https://karnatakatourism.org/en/experiences/belur-halebeedu-shravanabelagola/"
+            "https://karnatakatourism.org/en/destinations/hassan/",
+            "https://karnatakatourism.org/en/experiences/belur-halebeedu-shravanabelagola/",
+            "https://karnatakatourism.org/en/destinations/halebeedu/"
         ],
         "gallery": [
             {
@@ -6642,7 +6644,9 @@ const districts = [
         "howToReach": "Jog Falls is about 106 km from Shivamogga and 30 km from Sagara, the practical base for visiting. Talaguppa railway station is about 13–18 km away; local autos and taxis connect to the falls. Bengaluru is about 400 km by road; KSRTC and private buses serve the route.",
         "about": "Shivamogga is the gateway to the Malnad, Karnataka's rain-drenched hill country, and home to its most spectacular waterfall. At Jog Falls, the Sharavati River throws itself 253 metres off a cliff in a single unbroken drop — among the tallest plunge waterfalls in India — splitting into four named cascades: Raja, Rani, Roarer and Rocket. The district's other extreme is Agumbe, a rainforest village famous for some of the heaviest monsoon rainfall in the country and for its sunset views over the Ghats.",
         "sources": [
-            "https://karnatakatourism.org/en/attractions/jog-falls/"
+            "https://karnatakatourism.org/en/destinations/shivamogga/",
+            "https://karnatakatourism.org/en/attractions/jog-falls/",
+            "https://karnatakatourism.org/en/destinations/sagara/"
         ],
         "gallery": [
             {
