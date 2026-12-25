@@ -1172,7 +1172,31 @@
             .bottom-nav { display: none; }
             .container { margin-top: 2rem; }
         }
-    </style>
+    
+        .destination-tab-nav{display:flex;gap:.45rem;position:sticky;top:0;z-index:5;padding:.65rem 0;background:#fffdf9;border-bottom:1px solid #e8ddce;margin:.4rem 0 1rem}
+        .destination-tab{flex:1;min-width:0;border:1px solid #ddcfbd;border-radius:999px;background:#fff;color:#5a382c;padding:.65rem .45rem;font-weight:700;font-size:.88rem;font-family:inherit;cursor:pointer}
+        .destination-tab.active{background:#65382b;border-color:#65382b;color:#fff}
+        .destination-tab:focus-visible{outline:3px solid #b88942;outline-offset:2px}
+        .destination-tab-panel[hidden]{display:none!important}
+        .destination-tab-panel{min-width:0}
+        .destination-map-frame-wrap{height:320px;border-radius:14px;overflow:hidden;background:#eee8dc;border:1px solid #e5dacb}
+        .destination-map-frame-wrap iframe{width:100%;height:100%;border:0}
+        .destination-map-places{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:.6rem;margin:1rem 0}
+        .destination-map-place{display:flex;align-items:center;justify-content:space-between;gap:.6rem;padding:.7rem .8rem;border:1px solid #eadfce;border-radius:12px;background:#fff}
+        .destination-map-place a{font-weight:750;color:#70432c;text-decoration:none}
+        .destination-fact-checks{margin:1.2rem 0}
+        .destination-fact-card{border:1px solid #e7dccd;border-radius:14px;padding:1rem;margin:.75rem 0;background:#fffdf9}
+        .destination-fact-card h4{margin:0 0 .6rem;color:#4b1f1b}
+        .destination-fact-card p{margin:.45rem 0;line-height:1.6;color:#51483f}
+        .destination-fact-sources{font-size:.82rem;margin-top:.7rem}
+        .destination-fact-sources a{color:#75472c;font-weight:700;margin-right:.65rem}
+        @media(max-width:480px){.destination-tab{font-size:.8rem;padding:.58rem .25rem}.destination-map-frame-wrap{height:270px}}
+
+
+        .guide-extension{margin:1rem 0;padding:1rem;border:1px solid #e8ddce;border-radius:16px;background:#fffaf2}
+        .guide-extension>h4{margin:0 0 .4rem;color:#4b1f1b}
+        .guide-duration-btn.active{background:#65382b;color:#fff;border-color:#65382b}
+</style>
     <!-- Load content dataset file -->
     <script src="data.js"></script>
 </head>
@@ -1332,34 +1356,57 @@
             <button class="close-btn" type="button" aria-label="Close destination details" onclick="closeModal()">&times;</button>
             <h2 id="modalTitle"></h2>
             <p id="modalSubtitle" style="color: var(--gray);"></p>
-            <p id="modalPhotoCaption" class="modal-photo-caption" aria-live="polite"></p>
-            <img id="modalImg" alt="" style="width: 100%; height: 250px; object-fit: cover; border-radius: 8px; margin: 1rem 0;">
-            <div class="gallery-strip" id="modalGallery"></div>
-            <p id="modalDesc"></p>
-            <div id="modalAboutWrap" style="display: none; margin-top: 1rem;">
-                <strong>About</strong>
-                <p id="modalAbout" style="margin-top: 0.25rem;"></p>
-                <p class="sources-line" id="modalSources"></p>
+            <div class="destination-tab-nav" role="tablist" aria-label="Destination information" onkeydown="handleDestinationTabKey(event)">
+                <button type="button" class="destination-tab active" id="destinationTabButtonOverview" role="tab" aria-selected="true" aria-controls="destinationTabOverview" tabindex="0" onclick="switchDestinationTab('overview')">Overview</button>
+                <button type="button" class="destination-tab" id="destinationTabButtonPlan" role="tab" aria-selected="false" aria-controls="destinationTabPlan" tabindex="-1" onclick="switchDestinationTab('plan')">Plan</button>
+                <button type="button" class="destination-tab" id="destinationTabButtonMap" role="tab" aria-selected="false" aria-controls="destinationTabMap" tabindex="-1" onclick="switchDestinationTab('map')">Map</button>
+                <button type="button" class="destination-tab" id="destinationTabButtonInfo" role="tab" aria-selected="false" aria-controls="destinationTabInfo" tabindex="-1" onclick="switchDestinationTab('info')">Info</button>
             </div>
-            <section id="destinationGuide" class="destination-guide" style="display:none" aria-label="Detailed visitor guide"></section>
-            <p class="travel-info-notice" role="note">Travel information can change. Opening hours, entry fees, ferry services and access conditions are indicative only—confirm with the attraction or official operator before travelling.</p>
-            <div class="detail-grid">
-                <div class="detail-item" id="modalSeasonWrap"><strong>Best season</strong><span id="modalSeason"></span></div>
-                <div class="detail-item" id="modalTimingsWrap"><strong>Timings</strong><span id="modalTimings"></span></div>
-                <div class="detail-item" id="modalFeeWrap"><strong>Entry fee</strong><span id="modalFee"></span></div>
-            </div>
-            <div id="modalAttractionsWrap"><strong>Top attractions</strong>
-            <ul class="attraction-list" id="modalAttractions"></ul></div>
-            <section id="hampiMapSection" class="hampi-map-section" style="display:none" aria-label="Interactive Hampi attractions map">
-                <h3 class="guide-section-title">Explore Hampi on the map</h3>
-                <p class="hampi-map-intro">Choose a zone to focus the map, then tap a pin for details and Google Maps directions.</p>
-                <div id="hampiMapFilters" class="hampi-map-filters" aria-label="Filter map by Hampi zone"></div>
-                <div id="hampiAttractionsMap" class="hampi-attractions-map"></div>
-                <div id="hampiMapLegend" class="hampi-map-legend"></div>
-                <p class="hampi-map-credit">Map data © OpenStreetMap contributors. Pin locations are visitor reference points; follow on-site signs and access rules.</p>
+            <section id="destinationTabOverview" class="destination-tab-panel" role="tabpanel" aria-labelledby="destinationTabButtonOverview">
+                <p id="modalPhotoCaption" class="modal-photo-caption" aria-live="polite"></p>
+                <img id="modalImg" alt="" style="width: 100%; height: 250px; object-fit: cover; border-radius: 8px; margin: 1rem 0;">
+                <div class="gallery-strip" id="modalGallery"></div>
+                <p id="modalDesc"></p>
+                <div id="modalAboutWrap" style="display: none; margin-top: 1rem;">
+                    <strong>About</strong>
+                    <p id="modalAbout" style="margin-top: 0.25rem;"></p>
+                    <p class="sources-line" id="modalSources"></p>
+                </div>
             </section>
-            <p id="modalReachWrap"><strong>How to reach:</strong> <span id="modalReach" style="white-space: pre-line;"></span></p>
-            <p id="modalFoodWrap" style="margin-top: 1rem;"><strong>Food:</strong> <span id="modalFood"></span></p>
+            <section id="destinationTabPlan" class="destination-tab-panel" role="tabpanel" aria-labelledby="destinationTabButtonPlan" hidden>
+                <section id="destinationGuide" class="destination-guide" style="display:none" aria-label="Detailed visitor guide"></section>
+            </section>
+            <section id="destinationTabMap" class="destination-tab-panel" role="tabpanel" aria-labelledby="destinationTabButtonMap" hidden>
+                <h3 class="guide-section-title">Explore this destination</h3>
+                <p class="guide-intro">Map pins are opened as named-place searches. Confirm the exact entrance and current access locally; this page does not claim independently surveyed coordinates.</p>
+                <div class="destination-map-frame-wrap"><iframe id="destinationMapFrame" title="Destination map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
+                <div id="destinationMapPlaces" class="destination-map-places"></div>
+                <section id="hampiMapSection" class="hampi-map-section" style="display:none" aria-label="Interactive Hampi attractions map">
+                    <h3 class="guide-section-title">Explore Hampi on the map</h3>
+                    <p class="hampi-map-intro">Choose a zone to focus the map, then tap a pin for details and Google Maps directions.</p>
+                    <div id="hampiMapFilters" class="hampi-map-filters" aria-label="Filter map by Hampi zone"></div>
+                    <div id="hampiAttractionsMap" class="hampi-attractions-map"></div>
+                    <div id="hampiMapLegend" class="hampi-map-legend"></div>
+                    <p class="hampi-map-credit">Map data © OpenStreetMap contributors. Pin locations are visitor reference points; follow on-site signs and access rules.</p>
+                </section>
+            </section>
+            <section id="destinationTabInfo" class="destination-tab-panel" role="tabpanel" aria-labelledby="destinationTabButtonInfo" hidden>
+                <p class="travel-info-notice" role="note">Travel information can change. Opening hours, entry fees, ferry services and access conditions are indicative only—confirm with the attraction or official operator before travelling.</p>
+                <div class="detail-grid">
+                    <div class="detail-item" id="modalSeasonWrap"><strong>Best season</strong><span id="modalSeason"></span></div>
+                    <div class="detail-item" id="modalTimingsWrap"><strong>Timings</strong><span id="modalTimings"></span></div>
+                    <div class="detail-item" id="modalFeeWrap"><strong>Entry fee</strong><span id="modalFee"></span></div>
+                </div>
+                <section id="modalFactChecksWrap" class="destination-fact-checks" style="display:none" aria-label="Verified visitor facts">
+                    <h3 class="guide-section-title">Practical facts and sources</h3>
+                    <div id="modalFactChecks"></div>
+                </section>
+                <div id="modalAttractionsWrap"><strong>Top attractions</strong>
+                    <ul class="attraction-list" id="modalAttractions"></ul>
+                </div>
+                <p id="modalReachWrap"><strong>How to reach:</strong> <span id="modalReach" style="white-space: pre-line;"></span></p>
+                <p id="modalFoodWrap" style="margin-top: 1rem;"><strong>Food:</strong> <span id="modalFood"></span></p>
+            </section>
             <div class="share-row">
                 <span class="share-label">Share this place</span>
                 <a id="modalShareWa" class="share-btn share-wa" href="#" target="_blank" rel="noopener">WhatsApp</a>
@@ -1504,9 +1551,59 @@
             const planEl = document.getElementById('destinationChosenPlan');
             const guide = window.activeDestinationGuide;
             if (!planEl || !guide) return;
-            const entries = (guide.itinerary || []).slice(0, Math.min(days, (guide.itinerary || []).length));
-            if (!entries.length) { planEl.innerHTML = '<div class="guide-plan-empty">A verified day-by-day route is not yet available. Use the area groupings below to plan.</div>'; return; }
-            planEl.innerHTML = '<div class="guide-day-grid">' + entries.map(entry => '<article class="guide-card"><p class="guide-meta">' + escapeHtml(entry.day || '') + ' · ' + escapeHtml(entry.duration || 'Flexible day') + '</p><h4>' + escapeHtml(entry.title || 'Suggested route') + '</h4><ol class="guide-stops">' + (entry.stops || []).map(stop => '<li>' + escapeHtml(stop) + '</li>').join('') + '</ol><p>' + escapeHtml(entry.note || 'Suggested grouping only. Confirm access and opening information before travelling.') + '</p></article>').join('') + '</div>';
+            const itinerary = Array.isArray(guide.itinerary) ? guide.itinerary : [];
+            const entries = itinerary.slice(0, Math.min(days, itinerary.length));
+            const cards = entries.map(entry => '<article class="guide-card"><p class="guide-meta">' + escapeHtml(entry.day || '') + ' · ' + escapeHtml(entry.duration || 'Flexible day') + '</p><h4>' + escapeHtml(entry.title || 'Suggested route') + '</h4><ol class="guide-stops">' + (entry.stops || []).map(stop => '<li>' + escapeHtml(stop) + '</li>').join('') + '</ol><p>' + escapeHtml(entry.note || 'Suggested grouping only. Confirm access and opening information before travelling.') + '</p></article>').join('');
+            const nearby = Array.isArray(window.activeDestinationNearby) ? window.activeDestinationNearby : [];
+            const missingDays = Math.max(0, days - entries.length);
+            let extension = '';
+            if (missingDays > 0) {
+                extension = '<section class="guide-extension" aria-label="Nearby district options"><h4>Need more than ' + entries.length + ' days?</h4><p>Only ' + entries.length + ' day plan(s) are currently available for this district. We will not invent extra stops. Choose a nearby district to extend your journey, or keep the remaining days flexible.</p>' +
+                    (nearby.length ? '<div class="guide-zone-grid">' + nearby.map(place => '<article class="guide-card"><h4>' + escapeHtml(place.name) + '</h4><p>' + escapeHtml(place.note || 'Nearby regional extension. Check route distance and access before combining.') + '</p><button type="button" class="guide-duration-btn" onclick="openModal(\'' + escapeHtml(place.id) + '\')">Explore ' + escapeHtml(place.name) + '</button></article>').join('') + '</div>' : '<p>Nearby district options are not yet verified for this destination. Keep the remaining days flexible.</p>') +
+                    '</section>';
+            }
+            const status = entries.length ? '<p class="guide-plan-hint">Showing ' + entries.length + ' available day plan(s) for a ' + days + '-day request. Unplanned days are not filled with invented attractions.</p>' : '<div class="guide-plan-empty">A verified day-by-day route is not yet available. Use the area groupings below to plan.</div>';
+            planEl.innerHTML = status + (cards ? '<div class="guide-day-grid">' + cards + '</div>' : '') + extension;
+            document.querySelectorAll('.guide-duration-btn[data-days]').forEach(button => {
+                const active = Number(button.dataset.days) === days;
+                button.setAttribute('aria-pressed', active ? 'true' : 'false');
+                button.classList.toggle('active', active);
+            });
+        }
+
+        function switchDestinationTab(tab) {
+            const tabs = ['overview', 'plan', 'map', 'info'];
+            if (!tabs.includes(tab)) return;
+            tabs.forEach(name => {
+                const button = document.getElementById('destinationTabButton' + name[0].toUpperCase() + name.slice(1));
+                const panel = document.getElementById('destinationTab' + name[0].toUpperCase() + name.slice(1));
+                const active = name === tab;
+                if (button) {
+                    button.classList.toggle('active', active);
+                    button.setAttribute('aria-selected', active ? 'true' : 'false');
+                    button.tabIndex = active ? 0 : -1;
+                }
+                if (panel) panel.hidden = !active;
+            });
+            if (tab === 'map' && typeof hampiMapInstance !== 'undefined' && hampiMapInstance && typeof hampiMapInstance.invalidateSize === 'function') {
+                setTimeout(() => hampiMapInstance.invalidateSize(), 120);
+            }
+        }
+
+        function handleDestinationTabKey(event) {
+            const tabs = ['overview', 'plan', 'map', 'info'];
+            const current = tabs.findIndex(name => document.getElementById('destinationTabButton' + name[0].toUpperCase() + name.slice(1)) === event.target);
+            if (current < 0) return;
+            let next = current;
+            if (event.key === 'ArrowRight') next = (current + 1) % tabs.length;
+            else if (event.key === 'ArrowLeft') next = (current + tabs.length - 1) % tabs.length;
+            else if (event.key === 'Home') next = 0;
+            else if (event.key === 'End') next = tabs.length - 1;
+            else return;
+            event.preventDefault();
+            const name = tabs[next];
+            switchDestinationTab(name);
+            document.getElementById('destinationTabButton' + name[0].toUpperCase() + name.slice(1)).focus();
         }
 
         function openModal(id) {
@@ -1514,7 +1611,7 @@
             if (!item) return;
 
             document.getElementById('modalTitle').textContent = item.spot;
-            document.getElementById('modalSubtitle').textContent = `${item.name} District • ${item.category}${item.checkedOn ? ' • Practical details checked ' + item.checkedOn : ''}`;
+            document.getElementById('modalSubtitle').textContent = `${item.name} District • ${item.category}${item.checkedOn ? ' • Selected attraction facts checked ' + item.checkedOn : ''}`;
             document.getElementById('modalImg').src = item.image;
             document.getElementById('modalImg').alt = item.spot + ', ' + item.name + ' District';
             document.getElementById('modalPhotoCaption').textContent = item.spot;
@@ -1535,6 +1632,7 @@
             if (item.travelGuide) {
                 const guide = item.travelGuide;
                 window.activeDestinationGuide = guide;
+                window.activeDestinationNearby = Array.isArray(item.nearbyDistricts) ? item.nearbyDistricts : [];
                 const renderCards = (items, kind) => items.map((entry) => {
                     if (kind === 'day') return `<article class="guide-card"><p class="guide-meta">${escapeHtml(entry.day)} · ${escapeHtml(entry.duration)}</p><h4>${escapeHtml(entry.title)}</h4><ol class="guide-stops">${entry.stops.map(stop => `<li>${escapeHtml(stop)}</li>`).join('')}</ol><p>${escapeHtml(entry.note)}</p></article>`;
                     return `<article class="guide-card"><h4>${escapeHtml(entry.title)}</h4><p>${escapeHtml(entry.detail)}</p>${entry.places ? `<p><strong>Key places:</strong> ${escapeHtml(entry.places)}</p>` : ''}</article>`;
@@ -1544,14 +1642,15 @@
                         <button type="button" class="guide-duration-btn" data-days="1" aria-pressed="false" onclick="chooseVisitDuration(1)">1 day</button>
                         <button type="button" class="guide-duration-btn" data-days="2" aria-pressed="false" onclick="chooseVisitDuration(2)">2 days</button>
                         <button type="button" class="guide-duration-btn" data-days="3" aria-pressed="false" onclick="chooseVisitDuration(3)">3 days</button>
-                        <button type="button" class="guide-duration-btn" data-days="4" aria-pressed="false" onclick="chooseVisitDuration(4)">4+ days</button>
+                        <button type="button" class="guide-duration-btn" data-days="5" aria-pressed="false" onclick="chooseVisitDuration(5)">5 days</button>
+                        <button type="button" class="guide-duration-btn" data-days="10" aria-pressed="false" onclick="chooseVisitDuration(10)">10 days</button>
                     </div>
                     <p class="guide-plan-hint">This is a suggestion, not a fixed schedule. Adjust it to your pace, interests and local conditions.</p>
                     <div id="destinationChosenPlan" aria-live="polite"><div class="guide-plan-empty">Choose the number of days that suits you to see your suggested itinerary.</div></div>
                     <h3 class="guide-section-title">Explore by area and theme</h3><div class="guide-zone-grid">${renderCards(guide.zones,'zone')}</div>
                     <h3 class="guide-section-title">Visitor essentials</h3><div class="guide-practical-grid">${renderCards(guide.practical,'practical')}</div>
                     <h3 class="guide-section-title">${escapeHtml(item.name)} travel FAQs</h3>${guide.faqs.map(f => `<details class="guide-faq"><summary>${escapeHtml(f.q)}</summary><p>${escapeHtml(f.a)}</p></details>`).join('')}
-                    <p class="guide-source-note">${item.checkedOn ? `Practical details last checked: ${escapeHtml(item.checkedOn)}. ` : ''}Research basis: Karnataka Tourism and destination-specific references linked below. Confirm current ticketing, opening hours, permits, transport and seasonal access with the responsible authority before travelling.</p>`;
+                    <p class="guide-source-note">${item.checkedOn ? `Selected attraction facts checked: ${escapeHtml(item.checkedOn)}. ` : ''}Research basis: Karnataka Tourism and destination-specific references linked below. Confirm current ticketing, opening hours, permits, transport and seasonal access with the responsible authority before travelling.</p>`;
                 guideEl.style.display = 'block';
             } else { guideEl.innerHTML = ''; guideEl.style.display = 'none'; }
 
@@ -1605,6 +1704,35 @@
             }).join('');
             setOptionalField('modalReach', item.howToReach || item.reach);
             setOptionalField('modalFood', item.food);
+            const mapQuery = [item.spot, item.name, 'Karnataka', 'India'].filter(Boolean).join(', ');
+            const mapFrame = document.getElementById('destinationMapFrame');
+            if (mapFrame) mapFrame.src = 'https://www.google.com/maps?q=' + encodeURIComponent(mapQuery) + '&output=embed';
+            const mapPlaces = document.getElementById('destinationMapPlaces');
+            const mapItems = (item.highlights || item.attractions || []).filter(Boolean);
+            if (mapPlaces) {
+                mapPlaces.innerHTML = mapItems.map(entry => {
+                    const placeName = entry.split(' — ')[0].trim();
+                    const query = encodeURIComponent(placeName + ', ' + districtName + ', Karnataka, India');
+                    return '<div class="destination-map-place"><span>' + escapeHtml(placeName) + '</span><a href="https://www.google.com/maps/search/?api=1&query=' + query + '" target="_blank" rel="noopener">Open map ↗</a></div>';
+                }).join('');
+            }
+            const factWrap = document.getElementById('modalFactChecksWrap');
+            const factTarget = document.getElementById('modalFactChecks');
+            const factChecks = Array.isArray(item.factChecks) ? item.factChecks : [];
+            if (factWrap && factTarget) {
+                factTarget.innerHTML = factChecks.map(fact => {
+                    const links = (fact.sources || []).filter(url => url.startsWith('https://') || url.startsWith('http://')).map(url => '<a href="' + escapeHtml(url) + '" target="_blank" rel="noopener">' + escapeHtml(new URL(url).hostname.replace('www.', '')) + '</a>').join('');
+                    return '<article class="destination-fact-card"><h4>' + escapeHtml(fact.attraction || 'Attraction') + '</h4>' +
+                        '<p><strong>Timings:</strong> ' + escapeHtml(fact.timings || 'Check with the official operator.') + '</p>' +
+                        '<p><strong>Entry fee:</strong> ' + escapeHtml(fact.entryFee || 'Check with the official operator.') + '</p>' +
+                        '<p><strong>How to reach:</strong> ' + escapeHtml(fact.howToReach || 'Check with the official operator.') + '</p>' +
+                        '<p><strong>Map verification:</strong> ' + escapeHtml(fact.mapCheck || 'Independent map check pending.') + '</p>' +
+                        '<p class="destination-fact-sources"><strong>Sources (checked ' + escapeHtml(item.checkedOn || 'date not recorded') + '):</strong> ' + links + '</p></article>';
+                }).join('');
+                factWrap.style.display = factChecks.length ? '' : 'none';
+            }
+            switchDestinationTab('overview');
+
             const shareUrl = 'https://vinayhlk-hash.github.io/ka_tourism/?place=' + encodeURIComponent(item.id);
             document.getElementById('modalShareWa').href = 'https://wa.me/?text=' + encodeURIComponent('Explore ' + item.spot + ' in ' + item.name + ', Karnataka: ' + shareUrl);
             document.getElementById('modalShareFb').href = 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(shareUrl);
