@@ -1831,7 +1831,7 @@
                         if (!stops.length) return;
                         const slots = Array.isArray(entry.schedule) ? entry.schedule : [];
                         const searchable = [entry.title,...stops,...slots.map(slot => [slot.activity,slot.detail].join(' ')),entry.food,entry.note].filter(Boolean).join(' ').toLowerCase();
-                        const matched = interests.filter(interest => matches(interest,searchable,d));
+                        const matched = interests.filter(interest => (terms[interest] || []).some(term => searchable.includes(term)));
                         const schedule = slots.slice().sort((x,y) => {
                             const mins = slot => { const m=String(slot.time||'').match(/(\d{1,2}):(\d{2})/); return m ? Number(m[1])*60+Number(m[2]) : 1440; };
                             return mins(x)-mins(y);
