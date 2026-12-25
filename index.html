@@ -1250,6 +1250,22 @@
             </div>
             <div class="featured-dots" id="featuredDots"></div>
         </div>
+        <section class="weather-panel" id="destinationWeather" aria-labelledby="weatherHeading">
+            <div class="weather-heading-row">
+                <div><p class="weather-kicker">CHECK BEFORE YOU GO</p><h3 id="weatherHeading">Weather in Karnataka</h3></div>
+                <span class="weather-live-label"><span></span> 7-day forecast</span>
+            </div>
+            <label for="weatherDestinationSelect" class="weather-location-label">Choose a destination</label>
+            <select id="weatherDestinationSelect" onchange="chooseWeatherDestination(this.value)" style="display:block;width:100%;max-width:420px;padding:.75rem;border:1px solid #d9c8b3;border-radius:10px;background:#fff;color:#342b25;font:inherit;margin:.5rem 0 1rem;">
+                <option value="">Select a Karnataka destination</option>
+            </select>
+            <p class="weather-status" id="weatherStatus" role="status">Select a destination to see its 7-day forecast.</p>
+            <p class="weather-location-label" id="weatherLocationLabel"></p>
+            <div class="weather-location-picker" id="weatherLocationPicker" aria-label="Choose an attraction"></div>
+            <div class="weather-days" id="weatherDays"></div>
+            <div class="weather-share-row"><button type="button" class="weather-share-btn" id="shareWeatherBtn" onclick="shareDestinationWeather()" disabled>↗ Share forecast</button></div>
+            <p class="weather-attribution">Forecast by <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>. Forecasts can change; check again before travelling.</p>
+        </section>
 
         <div class="results-summary" id="resultsSummary" aria-live="polite"></div>
         <div class="grid" id="districtGrid"></div>
@@ -1273,18 +1289,6 @@
             <img id="modalImg" alt="" style="width: 100%; height: 250px; object-fit: cover; border-radius: 8px; margin: 1rem 0;">
             <div class="gallery-strip" id="modalGallery"></div>
             <p id="modalDesc"></p>
-            <section class="weather-panel" id="destinationWeather" aria-labelledby="weatherHeading">
-                <div class="weather-heading-row">
-                    <div><p class="weather-kicker">PLAN AHEAD</p><h3 id="weatherHeading">Hampi · 7-day forecast</h3></div>
-                    <span class="weather-live-label"><span></span> Live forecast</span>
-                </div>
-                <p class="weather-status" id="weatherStatus" role="status">Loading Hampi forecast…</p>
-                <p class="weather-location-label" id="weatherLocationLabel">Choose an attraction for its local forecast</p>
-                <div class="weather-location-picker" id="weatherLocationPicker" aria-label="Choose Hampi attraction"></div>
-                <div class="weather-days" id="weatherDays"></div>
-                <div class="weather-share-row"><button type="button" class="weather-share-btn" id="shareWeatherBtn" onclick="shareDestinationWeather()">↗ Share Hampi forecast</button></div>
-                <p class="weather-attribution">Forecast by <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>. Forecasts can change; check again before travelling.</p>
-            </section>
             <div id="modalAboutWrap" style="display: none; margin-top: 1rem;">
                 <strong>About</strong>
                 <p id="modalAbout" style="margin-top: 0.25rem;"></p>
@@ -1371,6 +1375,15 @@
     <script>
         let activeCategory = 'all';
 
+        function initializeWeatherSelector() {
+            const select = document.getElementById('weatherDestinationSelect');
+            if (!select) return;
+            select.innerHTML = '<option value="">Select a Karnataka destination</option>' +
+                districts.slice().sort((a,b) => a.name.localeCompare(b.name)).map(d =>
+                    '<option value="' + d.id + '">' + d.name + '</option>'
+                ).join('');
+        }
+
         function renderCards() {
             const grid = document.getElementById('districtGrid');
             const query = document.getElementById('searchInput').value.trim().toLowerCase();
@@ -1450,6 +1463,32 @@
         }
         let activeWeatherItem = null;
         let activeWeatherSummary = '';
+        function chooseWeatherDestination(id) {
+            const item = districts.find(d => d.id === id);
+            const picker = document.getElementById('weatherLocationPicker');
+            const share = document.getElementById('shareWeatherBtn');
+            if (!item) {
+                document.getElementById('weatherStatus').textContent = 'Select a destination to see its 7-day forecast.';
+                document.getElementById('weatherDays').innerHTML = '';
+                picker.innerHTML = '';
+                share.disabled = true;
+                activeWeatherItem = null;
+                activeWeatherSummary = '';
+                return;
+            }
+            share.disabled = false;
+            if (item.weatherAttractions && item.weatherAttractions.length) {
+                picker.style.display = 'flex';
+                picker.innerHTML = item.weatherAttractions.map((a, index) =>
+                    '<button type="button" class="weather-location-btn' + (index === 0 ? ' active' : '') + '" data-attraction="' + a.id + '" aria-pressed="' + (index === 0 ? 'true' : 'false') + '" onclick="chooseWeatherAttraction(\'' + a.id + '\')">' + a.name + '</button>'
+                ).join('');
+                loadDestinationWeather(item, item.weatherAttractions[0]);
+            } else {
+                picker.style.display = 'none';
+                picker.innerHTML = '';
+                loadDestinationWeather(item);
+            }
+        }
         async function shareDestinationWeather() {
             if (!activeWeatherSummary) return;
             const shareData = { title: (activeWeatherItem?.weatherPlace || activeWeatherItem?.name || 'Karnataka') + ' 7-day weather forecast', text: activeWeatherSummary, url: 'https://vinayhlk-hash.github.io/ka_tourism/' };
@@ -1534,17 +1573,16 @@
             }
         }
 
-        function chooseHampiWeather(attractionId) {
-            const item = districts.find(d => d.id === 'vijayanagara');
-            if (!item || !item.weatherAttractions) return;
-            const attraction = item.weatherAttractions.find(a => a.id === attractionId);
+        function chooseWeatherAttraction(attractionId) {
+            if (!activeWeatherItem || !activeWeatherItem.weatherAttractions) return;
+            const attraction = activeWeatherItem.weatherAttractions.find(a => a.id === attractionId);
             if (!attraction) return;
-            document.querySelectorAll('.weather-location-btn').forEach(btn => {
+            document.querySelectorAll('#weatherLocationPicker .weather-location-btn').forEach(btn => {
                 const active = btn.dataset.attraction === attractionId;
                 btn.classList.toggle('active', active);
                 btn.setAttribute('aria-pressed', active ? 'true' : 'false');
             });
-            loadDestinationWeather(item, attraction);
+            loadDestinationWeather(activeWeatherItem, attraction);
         }
 
         function chooseHampiVisitDuration(days) {
@@ -1592,19 +1630,6 @@
             document.getElementById('modalImg').alt = item.spot + ', ' + item.name + ' District';
             document.getElementById('modalPhotoCaption').textContent = item.spot;
             document.getElementById('modalDesc').textContent = item.overview;
-            const weatherPicker = document.getElementById('weatherLocationPicker');
-            if (item.weatherAttractions && item.weatherAttractions.length) {
-                weatherPicker.style.display = 'flex';
-                weatherPicker.innerHTML = item.weatherAttractions.map((a, index) =>
-                    '<button type="button" class="weather-location-btn' + (index === 0 ? ' active' : '') + '" data-attraction="' + a.id + '" aria-pressed="' + (index === 0 ? 'true' : 'false') + '" onclick="chooseHampiWeather(\'' + a.id + '\')">' + a.name + '</button>'
-                ).join('');
-                loadDestinationWeather(item, item.weatherAttractions[0]);
-            } else {
-                weatherPicker.style.display = 'none';
-                weatherPicker.innerHTML = '';
-                loadDestinationWeather(item);
-            }
-
             const galleryEl = document.getElementById('modalGallery');
             if (item.gallery && item.gallery.length) {
                 const photos = [{ url: item.image, caption: item.spot }].concat(item.gallery);
@@ -1880,6 +1905,7 @@
         showcase.addEventListener('mouseleave', startCarousel);
         showcase.addEventListener('pointerdown', stopCarousel);
 
+        initializeWeatherSelector();
         renderCards();
     </script>
 
