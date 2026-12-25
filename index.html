@@ -1505,7 +1505,12 @@
         .destination-reach-option { display: grid; grid-template-columns: 2rem minmax(0, 1fr); align-items: start; gap: .65rem; padding: .85rem .9rem; border: 1px solid var(--border, #e5e0dc); border-radius: 12px; background: var(--surface, #fff); min-width: 0; }
         .destination-reach-icon { font-size: 1.25rem; line-height: 1.5; }
         .destination-reach-option strong { display: block; margin-bottom: .2rem; }
-        .destination-reach-option p { margin: 0; color: var(--text-secondary, #666); font-size: .92rem; line-height: 1.5; overflow-wrap: anywhere; }
+        .destination-reach-option p { margin: 0; color: var(--text-secondary, #666); font-size: .92rem; line-height: 1.55; overflow-wrap: anywhere; }
+        .destination-reach-providers { display: grid; gap: .5rem; margin-top: .75rem; padding: .85rem 1rem; border: 1px solid var(--border, #e5e0dc); border-radius: 12px; background: var(--surface, #fff); min-width: 0; }
+        .destination-reach-providers strong { color: var(--primary-dark); }
+        .destination-reach-providers a { color: var(--primary-dark); font-weight: 650; text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+        .destination-reach-providers small { color: var(--text-secondary, #666); line-height: 1.5; }
+        @media (max-width: 900px) { .destination-reach-options { grid-template-columns: minmax(0, 1fr); } .destination-reach-option { padding: 1rem; } .destination-reach-option p { font-size: 1rem; } }
         @media (max-width: 520px) { .destination-reach-options { grid-template-columns: minmax(0, 1fr); } }
     </style>
     <script>
@@ -1747,10 +1752,22 @@
             const rank = key => { const parts = key.split('+'); return Math.min(...parts.map(part => order.indexOf(part) < 0 ? 99 : order.indexOf(part))); };
             return rank(a) - rank(b);
         });
-        target.innerHTML = keys.filter(key => buckets.get(key).length).map(key => {
+        const reachCards = keys.filter(key => buckets.get(key).length).map(key => {
             const group = groups.find(item => item.key === key) || groups[groups.length - 1];
             return '<article class="destination-reach-option"><span class="destination-reach-icon" aria-hidden="true">' + group.icon + '</span><div><strong>' + escapeHtml(group.label) + '</strong><p>' + escapeHtml(buckets.get(key).join(' ')) + '</p></div></article>';
         }).join('');
+        const providerLinks = [
+            '<a href="https://enquiry.indianrail.gov.in/mntes/" target="_blank" rel="noopener noreferrer">Train timings and running status · NTES ↗</a>',
+            '<a href="https://www.irctc.co.in/" target="_blank" rel="noopener noreferrer">Train availability and booking · IRCTC ↗</a>',
+            '<a href="https://ksrtc.in/" target="_blank" rel="noopener noreferrer">Karnataka bus search and booking · KSRTC ↗</a>'
+        ];
+        const districtLabel = (window.districts || []).find(item => item.howToReach === raw || item.reach === raw);
+        if (districtLabel && /bengaluru|bangalore/i.test((districtLabel.name || '') + ' ' + (districtLabel.spot || ''))) {
+            providerLinks.push('<a href="https://mybmtc.karnataka.gov.in/" target="_blank" rel="noopener noreferrer">Bengaluru city buses · BMTC ↗</a>');
+        }
+        target.innerHTML = '<div class="destination-reach-options">' + reachCards + '</div>' +
+            '<div class="destination-reach-providers"><strong>Check current services</strong>' + providerLinks.join('') +
+            '<small>These links open official provider websites. Search using the nearest practical station, bus terminal or airport for your destination. Schedules and availability can change; confirm your travel date directly with the operator.</small></div>';
     }
 
             const setOptionalField = (id, value) => {
