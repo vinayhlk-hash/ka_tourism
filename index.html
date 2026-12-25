@@ -1685,9 +1685,20 @@
                 document.getElementById('modalAbout').textContent = item.about;
                 const sourcesEl = document.getElementById('modalSources');
                 if (item.sources && item.sources.length) {
-                    sourcesEl.innerHTML = 'Sources: ' + item.sources.map((s, i) =>
-                        `<a href="${s}" target="_blank" rel="noopener">Source ${i + 1}</a>`
-                    ).join(' · ');
+                    const sourceLabels = {
+                        'karnatakatourism.org/en/destinations/hampi': 'Karnataka Tourism — Hampi',
+                        'karnatakatourism.org/en/attractions/virupaksha-temple': 'Karnataka Tourism — Virupaksha Temple',
+                        'karnatakatourism.org/en/attractions/stone-chariot': 'Karnataka Tourism — Stone Chariot',
+                        'karnatakatourism.org/en/attractions/lotus-mahal': 'Karnataka Tourism — Lotus Mahal',
+                        'asi.gov.in/pages/WorldHeritageHampi': 'Archaeological Survey of India — Hampi',
+                        'whc.unesco.org/en/list/241': 'UNESCO — Group of Monuments at Hampi',
+                        'swr.indianrailways.gov.in': 'South Western Railway'
+                    };
+                    sourcesEl.innerHTML = 'Sources: ' + item.sources.map(s => {
+                        const key = s.replace(/^https?:\\/\\//, '').replace(/\\/$/, '');
+                        const label = Object.entries(sourceLabels).find(([path]) => key.startsWith(path))?.[1] || 'Official source';
+                        return `<a href="${s}" target="_blank" rel="noopener">${label}</a>`;
+                    }).join(' · ');
                 } else {
                     sourcesEl.innerHTML = '';
                 }
