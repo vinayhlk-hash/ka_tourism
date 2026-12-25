@@ -1374,18 +1374,24 @@
             const query = document.getElementById('searchInput').value.trim().toLowerCase();
 
             const categoryMatches = districts.filter(d => activeCategory === 'all' || d.category === activeCategory);
-            // If the query identifies a district or its featured destination, show those
-            // direct matches only. Fall back to full-content search for attraction/topic queries.
+            // Hampi is a destination within Vijayanagara district: resolve the place name
+            // to its single district guide rather than returning every text mention.
+            const destinationAliases = { hampi: 'vijayanagara' };
+            const aliasId = destinationAliases[query];
+            // Prefer a destination alias, then direct district/featured-destination matches.
+            // Only attraction/topic searches should fall back to full-content matching.
             const directMatches = query ? categoryMatches.filter(d =>
                 [d.name, d.spot].filter(Boolean).some(value => value.toLowerCase().includes(query))
             ) : [];
-            const filtered = query && directMatches.length ? directMatches : categoryMatches.filter(d => {
-                const searchable = [
-                    d.name, d.spot, d.region, d.category, d.shortDesc, d.overview, d.about, d.food,
-                    ...(d.attractions || []), ...(d.highlights || [])
-                ].filter(Boolean).join(' ').toLowerCase();
-                return !query || searchable.includes(query);
-            });
+            const filtered = aliasId
+                ? categoryMatches.filter(d => d.id === aliasId)
+                : query && directMatches.length ? directMatches : categoryMatches.filter(d => {
+                    const searchable = [
+                        d.name, d.spot, d.region, d.category, d.shortDesc, d.overview, d.about, d.food,
+                        ...(d.attractions || []), ...(d.highlights || [])
+                    ].filter(Boolean).join(' ').toLowerCase();
+                    return !query || searchable.includes(query);
+                });
 
             const summary = document.getElementById('resultsSummary');
             if (summary) summary.textContent = `Showing ${filtered.length} of ${districts.length} district guides · Search by district, attraction, region or local food.`;
