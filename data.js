@@ -17,7 +17,17 @@ const districts = [
         map: "https://maps.google.com/?q=Badami+Cave+Temples",
         highlights: ["Badami Cave Temples", "Pattadakal Group of Monuments (UNESCO)", "Aihole Temple Complex"],
         bestTime: "Oct – Mar",
-        howToReach: "Nearest airport: Hubballi (~105 km) · Rail: Badami"
+        howToReach: "Nearest airport: Hubballi (~105 km) · Rail: Badami",
+        about: "Bagalkote is the cradle of Indian temple architecture, where the Early Chalukyas ruled from their capital at Badami between the 6th and 8th centuries. Their sculptors cut four cave temples into the red sandstone cliff above Agastya Lake — the largest, Cave 3, carries an inscription dated 578 CE — while nearby Pattadakal became the dynasty's coronation ground and is now a UNESCO World Heritage Site. At Pattadakal, northern Nagara and southern Dravida temple towers stand side by side in one complex, built as royal experiments in stone.",
+        sources: ["https://whc.unesco.org/en/tentativelists/5972", "https://karnatakatourism.org/en/destinations/badami/"],
+        gallery: [
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/7th_-_8th_century_Sangameswara_temple,_Pattadakal_monuments_Karnataka_3.jpg?width=960", caption: "Pattadakal Group of Monuments" },
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Anantashayana_Vishnu_with_Lakshmi,_his_avatars_above_him,_a_devotee_couple_with_a_cow_and_calf,_Badami_monuments_Karnataka.jpg?width=960", caption: "Badami Cave Temples" },
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/6th_century_Vishnu_lifting_a_collapsing_woman_on_pillar_top_looking_below_in_Cave_3,_Badami_Hindu_cave_temple_Karnataka_1.jpg?width=960", caption: "Badami Cave Temples" },
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/8th_century_Nandi_facing_the_Shiva_linga_in_sacrum_sanctum_at_Virupaksha_temple,_Pattadakal_Hindu_monuments_Karnataka_1.jpg?width=960", caption: "Pattadakal Group of Monuments" },
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/6th_century_Ladkhan_temple,_Nandi_watching_Shiva_Linga,_Aihole_Hindu_monuments_Karnataka.jpg?width=960", caption: "Aihole Temple Complex" },
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/7th_-_8th_century_Huchappaya_matha_temple,_exterior_view,_Aihole_Hindu_monuments.jpg?width=960", caption: "Aihole Temple Complex" }
+        ]
     },
     {
         id: "ballari",
@@ -37,7 +47,17 @@ const districts = [
         map: "https://maps.google.com/?q=Ballari+Fort",
         highlights: ["Ballari Fort", "Kumaraswamy Temple, Sandur", "Daroji Sloth Bear Sanctuary"],
         bestTime: "Oct – Feb",
-        howToReach: "Nearest airport: Jindal Vijaynagar (~40 km) · Rail: Ballari Junction"
+        howToReach: "Nearest airport: Jindal Vijaynagar (~40 km) · Rail: Ballari Junction",
+        about: "Ballari is dominated by its fort, stacked in two tiers on Ballari Gudda, a sheer granite monolith rising out of the plains. The Upper Fort was built in the 16th century by Hanumappa Nayaka, a chieftain of the Vijayanagara Empire, and Hyder Ali added the Lower Fort in the late 18th century with the help of a French engineer. Local legend says Hyder Ali had that engineer hanged when he realised a neighbouring hill overlooked the new fort — a grave dated 1769 still stands at the east gate.",
+        sources: ["https://en.wikipedia.org/wiki/Bellary_Fort"],
+        gallery: [
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/BELLARY_FORT_2.jpg?width=960", caption: "Ballari Fort" },
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Ballari-Fort-01.JPG?width=960", caption: "Ballari Fort" },
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Ballari-Fort-02.JPG?width=960", caption: "Ballari Fort" },
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/BELLARY_FORT_6.jpg?width=960", caption: "Ballari Fort" },
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/MelursusUrsinusFemaleCub.jpg?width=960", caption: "Daroji Sloth Bear Sanctuary" },
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Daroji_Bear_Sanctuary_2022_entrance_board.jpg?width=960", caption: "Daroji Sloth Bear Sanctuary" }
+        ]
     },
     {
         id: "belagavi",
@@ -57,7 +77,17 @@ const districts = [
         map: "https://maps.google.com/?q=Gokak+Falls",
         highlights: ["Gokak Falls", "Belagavi Fort & Kamal Basti", "Kittur Fort"],
         bestTime: "Jul – Jan",
-        howToReach: "Airport: Belagavi · Rail: Belagavi"
+        howToReach: "Airport: Belagavi · Rail: Belagavi",
+        about: "Belagavi, Karnataka's second capital, mixes Western Ghats greenery with the horseshoe-shaped Gokak Falls, where the Ghataprabha River pours over a sandstone cliff. The district's proudest chapter is Kittur, whose queen Rani Chennamma took up arms against the East India Company in 1824 after it refused to recognise her adopted heir. Her forces won the first battle and killed the Company's political agent — one of India's earliest armed revolts against the British, more than three decades before 1857.",
+        sources: ["https://kaunkab.com/en/lekh/kittur-rani-chennamma/", "https://swaadhigam.com/upsc/personalities/rani-chennamma"],
+        gallery: [
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/A_scenic_view_of_Gokak_Falls.jpg?width=960", caption: "Gokak Falls" },
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Gokak_Falls.jpg?width=960", caption: "Gokak Falls" },
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Gokak_Falls_During_Night.jpg?width=960", caption: "Gokak Falls" },
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Old_jain_temple_belgaum_(1).jpg?width=960", caption: "Kamal Basti, Belagavi Fort" },
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Safa_masjid_at_Belagavi_fort.jpg?width=960", caption: "Safa Masjid, Belagavi Fort" },
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Kittur_Chenamma.jpg?width=960", caption: "Kittur Chennamma Memorial" }
+        ]
     },
     {
         id: "bengaluru-rural",
@@ -77,7 +107,17 @@ const districts = [
         map: "https://maps.google.com/?q=Ghati+Subramanya+Temple",
         highlights: ["Ghati Subramanya Temple", "Devanahalli Fort", "Makalidurga Trek"],
         bestTime: "Sep – Mar",
-        howToReach: "Nearest airport: Bengaluru (KIA) · Rail: Doddaballapura"
+        howToReach: "Nearest airport: Bengaluru (KIA) · Rail: Doddaballapura",
+        about: "Bengaluru Rural wraps around the capital with hill shrines, treks and one very storied fort at Devanahalli. The fort began as a mud stronghold raised in 1501 by the chieftain Malla Baire Gowda and was later rebuilt in stone under Hyder Ali of Mysore. Just outside its walls stands a small pillared memorial marking the birthplace of Tipu Sultan, the 'Tiger of Mysore', born here in 1751. Pilgrims, meanwhile, head to Ghati Subramanya, one of the region's most visited temples.",
+        sources: ["https://en.wikipedia.org/wiki/Devanahalli_Fort", "https://bangalorerural.nic.in/en/tourist-place/devanahalli-fort-tippus-birth-place/"],
+        gallery: [
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Devanahalli_Fort_11.jpg?width=960", caption: "Devanahalli Fort" },
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Devanahalli_Fort_Venugopalaswamy_temple_6849.jpg?width=960", caption: "Venugopalaswamy Temple, Devanahalli" },
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Makalidurga_Hill.jpg?width=960", caption: "Makalidurga" },
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Makalidurga_Railway_Track.jpg?width=960", caption: "Makalidurga" },
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/View_from_Trail.jpg?width=960", caption: "Makalidurga" },
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Devanahalli_Fort,_Bengaluru_Rural_district_in_the_state_of_Karnataka_02.jpg?width=960", caption: "Devanahalli Fort" }
+        ]
     },
     {
         id: "bengaluru-urban",
@@ -97,7 +137,17 @@ const districts = [
         map: "https://maps.google.com/?q=Bangalore+Palace",
         highlights: ["Bengaluru Palace", "Lalbagh Botanical Garden", "Vidhana Soudha"],
         bestTime: "Oct – Feb",
-        howToReach: "Airport: Kempegowda International · Rail/Metro: Bengaluru city"
+        howToReach: "Airport: Kempegowda International · Rail/Metro: Bengaluru city",
+        about: "Bengaluru, India's tech capital, began as a planned market town founded in 1537 by Kempe Gowda I, a chieftain of the Vijayanagara Empire, who ringed it with a mud fort and watchtowers. Layers of Mysore, British cantonment and IT-era history sit between green anchors like Lalbagh and Cubbon Park. Its grandest civic monument, the granite Vidhana Soudha, was completed in 1956 as the seat of the state legislature. Kempe Gowda's four watchtowers, built to mark the city's limits, now stand deep inside the sprawling metropolis.",
+        sources: ["https://en.wikipedia.org/wiki/History_of_Bengaluru", "https://www.incredibleindia.gov.in/content/incredible-india/en/destinations/karnataka/bengaluru.html"],
+        gallery: [
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Architecture_Bangalore_Palace_Building_Travel_(48186394957).jpg?width=960", caption: "Bengaluru Palace" },
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Bangalore_Mysore_Maharaja_Palace.jpg?width=960", caption: "Bengaluru Palace" },
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Bangalore_City_Central_Library.jpg?width=960", caption: "State Central Library, Cubbon Park" },
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Cubbon_Park_Avenues.JPG?width=960", caption: "Cubbon Park" },
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Domes,_Vidhana_Soudha_(02).jpg?width=960", caption: "Vidhana Soudha" },
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Lighting_of_Vidhana_Soudha.jpg?width=960", caption: "Vidhana Soudha" }
+        ]
     },
     {
         id: "bidar",
@@ -117,7 +167,17 @@ const districts = [
         map: "https://maps.google.com/?q=Bidar+Fort",
         highlights: ["Bidar Fort", "Mahmud Gawan Madrasa", "Gurudwara Nanak Jhira Sahib"],
         bestTime: "Oct – Mar",
-        howToReach: "Nearest airport: Bidar · Rail: Bidar"
+        howToReach: "Nearest airport: Bidar · Rail: Bidar",
+        about: "Bidar, on Karnataka's northern edge, became the capital of the Bahmani Sultanate in 1425, when Ahmad Shah I moved his court here from Gulbarga and rebuilt the great fort in laterite and basalt. Inside its triple moat stand palaces, the sixteen-pillared Solah Khamba Mosque and royal tombs, while the Persian-style Madrasa of Mahmud Gawan, founded in 1472, once held a library of some 3,000 manuscripts. Bidar also gave its name to Bidriware, the blackened metal craft inlaid with silver that carries a GI tag.",
+        sources: ["https://en.wikipedia.org/wiki/Bahmani_Sultanate", "https://iaspoint.com/bidar/"],
+        gallery: [
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Bidar_Fort_Karnataka.jpg?width=960", caption: "Bidar Fort" },
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Bidar_-_Fort_(4278998017).jpg?width=960", caption: "Bidar Fort" },
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Arches_Arches_everywhere.jpg?width=960", caption: "Bidar Fort" },
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Cannon_at_north_bastion_of_Bidar_fort.jpg?width=960", caption: "Bidar Fort" },
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Gurdwara_Nanak_Jhira_Sahib.jpg?width=960", caption: "Gurudwara Nanak Jhira Sahib" },
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Bidar_Gurudwara_Nanak_Jhira_Sahib.jpg?width=960", caption: "Gurudwara Nanak Jhira Sahib" }
+        ]
     },
     {
         id: "chamarajanagar",
@@ -137,7 +197,17 @@ const districts = [
         map: "https://maps.google.com/?q=Bandipur+National+Park",
         highlights: ["Bandipur National Park", "BR Hills (Biligirirangana Hills)", "Male Mahadeshwara Hills"],
         bestTime: "Oct – May",
-        howToReach: "Nearest airport: Mysuru (~70 km) · Rail: Chamarajanagar"
+        howToReach: "Nearest airport: Mysuru (~70 km) · Rail: Chamarajanagar",
+        about: "Chamarajanagar is Karnataka's wild southern frontier, where Bandipur's dry forests roll into the Nilgiri hills alongside the BR Hills and Male Mahadeshwara Hills. Bandipur began in 1931 as the Maharaja of Mysore's Venugopala Wildlife Park, a private hunting reserve, before becoming one of the first nine reserves chosen for Project Tiger in 1973. Today it forms part of the Nilgiri Biosphere Reserve, India's first, and shelters one of the largest wild populations of Asian elephants in South Asia.",
+        sources: ["https://en.wikipedia.org/wiki/Bandipur_National_Park", "https://bandipurtr.in/about"],
+        gallery: [
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/2012-bandipur-moyar.jpg?width=960", caption: "Bandipur National Park" },
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/5W7A1077_(2).jpg?width=960", caption: "Bandipur National Park" },
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/A_Jackal_alongside_the_Kabini_river.jpg?width=960", caption: "Bandipur National Park" },
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Bee-eater_alongside_Kabini_river.jpg?width=960", caption: "Bandipur National Park" },
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Changeable_hawk-eagle.jpg?width=960", caption: "Bandipur National Park" },
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Mahadeshwara_Temple_entrance_and_Nandhi.jpg?width=960", caption: "Male Mahadeshwara Hills" }
+        ]
     },
     {
         id: "chikkaballapura",
