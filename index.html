@@ -929,6 +929,39 @@
             .attraction-list { grid-template-columns: 1fr; gap: .3rem; }
         }
 
+        /* ---- Trip planner ---- */
+        .planner-content { width: min(100%, 760px); }
+        .planner-kicker { color: var(--accent-dark); font-size: .75rem; font-weight: 800; letter-spacing: .14em; margin: .25rem 0 .4rem; }
+        .planner-content h2 { color: var(--primary-dark); font: 700 clamp(1.7rem, 4vw, 2.4rem)/1.15 Georgia, serif; margin-bottom: .5rem; }
+        .planner-intro { color: var(--gray); margin-bottom: 1.25rem; max-width: 58ch; }
+        .planner-fields { display: grid; gap: .55rem; }
+        .planner-fields label { font-weight: 700; color: var(--dark); margin-top: .35rem; }
+        .planner-fields select { width: 100%; min-height: 46px; border: 1px solid #d1d5db; border-radius: 10px; padding: .65rem .8rem; background: white; color: var(--dark); font: inherit; }
+        .planner-fields select[multiple] { min-height: 180px; }
+        .planner-fields small,.planner-disclaimer { color: var(--gray); line-height: 1.55; }
+        .planner-primary,.planner-secondary { border: 0; border-radius: 999px; padding: .8rem 1.15rem; font: inherit; font-weight: 750; cursor: pointer; }
+        .planner-primary { background: var(--primary); color: white; margin-top: .65rem; }
+        .planner-primary:hover { background: var(--primary-dark); }
+        .trip-plan-output { margin-top: 1.25rem; }
+        .trip-day { border: 1px solid #eee2c8; background: #fffdf7; border-radius: 12px; padding: .9rem 1rem; margin: .7rem 0; }
+        .trip-day h3 { color: var(--primary-dark); font: 700 1.1rem Georgia,serif; margin-bottom: .35rem; }
+        .trip-day ul { padding-left: 1.2rem; }
+        .trip-day li { margin: .3rem 0; }
+        .planner-actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1rem; }
+        .planner-secondary { background: #f3f4f6; color: var(--dark); }
+        .planner-disclaimer { font-size: .8rem; margin-top: 1.2rem; border-top: 1px solid #eee; padding-top: .8rem; }
+        @media print {
+            body * { visibility: hidden !important; }
+            #tripPlannerModal, #tripPlannerModal * { visibility: visible !important; }
+            #tripPlannerModal { display: block !important; position: absolute; inset: 0; background: white; padding: 0; overflow: visible; }
+            #tripPlannerModal .modal-content { max-height: none; overflow: visible; box-shadow: none; margin: 0; width: 100%; }
+            #tripPlannerModal .close-btn, #tripPlannerModal .planner-fields, #tripPlannerModal .planner-actions, #tripPlannerModal .planner-disclaimer { display: none !important; }
+        }
+        @media (max-width: 600px) {
+            .planner-modal { padding: .5rem; }
+            .planner-content { margin: .5rem auto; padding: 1rem; max-height: 92vh; }
+        }
+
         /* Responsive layout and content clarity refinements */
         .results-summary {
             color: var(--gray); font-size: .9rem; margin: -.35rem 0 1rem;
@@ -1051,6 +1084,7 @@
             <button onclick="applyCategory('Beach')">Beach</button>
             <button onclick="applyCategory('Wildlife')">Wildlife</button>
             <button onclick="applyCategory('Pilgrimage')">Pilgrimage</button>
+            <button onclick="openTripPlanner()">Plan a trip</button>
         </nav>
     </header>
 
@@ -1153,6 +1187,33 @@
                 <a id="modalShareWa" class="share-btn share-wa" href="#" target="_blank" rel="noopener">WhatsApp</a>
                 <a id="modalShareFb" class="share-btn share-fb" href="#" target="_blank" rel="noopener">Facebook</a>
             </div>
+        </div>
+    </div>
+
+    <div class="modal planner-modal" id="tripPlannerModal" role="dialog" aria-modal="true" aria-labelledby="tripPlannerTitle" tabindex="-1">
+        <div class="modal-content planner-content">
+            <button class="close-btn" type="button" aria-label="Close trip planner" onclick="closeTripPlanner()">&times;</button>
+            <p class="planner-kicker">YOUR KARNATAKA JOURNEY</p>
+            <h2 id="tripPlannerTitle">Build your trip</h2>
+            <p class="planner-intro">Choose the districts you want to explore. We’ll arrange your selected stops into a simple day-by-day draft you can edit.</p>
+            <div class="planner-fields">
+                <label for="tripDays">How many days?</label>
+                <select id="tripDays">
+                    <option value="1">1 day</option><option value="2">2 days</option><option value="3" selected>3 days</option>
+                    <option value="4">4 days</option><option value="5">5 days</option><option value="6">6 days</option>
+                    <option value="7">7 days</option><option value="8">8 days</option><option value="9">9 days</option><option value="10">10 days</option>
+                </select>
+                <label for="tripDistricts">Choose districts</label>
+                <select id="tripDistricts" multiple size="7" aria-describedby="tripSelectHint"></select>
+                <small id="tripSelectHint">Tip: On mobile, tap each district you want to include. Select in the order you’d like to visit them.</small>
+                <button class="planner-primary" type="button" onclick="generateTripPlan()">Create my itinerary</button>
+            </div>
+            <div id="tripPlanOutput" class="trip-plan-output" aria-live="polite"></div>
+            <div class="planner-actions" id="plannerActions" hidden>
+                <button type="button" class="planner-secondary" onclick="window.print()">Print / Save PDF</button>
+                <button type="button" class="planner-secondary" onclick="copyTripPlan()">Copy itinerary</button>
+            </div>
+            <p class="planner-disclaimer">Planning aid only. Travel times, opening hours, transport and entry fees must be checked with official operators before departure. This draft does not calculate road distances or live journey times.</p>
         </div>
     </div>
 
@@ -1425,9 +1486,57 @@
             toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
         }
 
+        let lastPlannerFocus = null;
+        function openTripPlanner() {
+            const modal = document.getElementById('tripPlannerModal');
+            const select = document.getElementById('tripDistricts');
+            if (!select.options.length) {
+                select.innerHTML = districts.map(d => `<option value="${d.id}">${d.name} — ${d.spot}</option>`).join('');
+            }
+            lastPlannerFocus = document.activeElement;
+            modal.style.display = 'block';
+            document.body.style.overflow = 'hidden';
+            modal.querySelector('.close-btn').focus();
+        }
+        function closeTripPlanner() {
+            document.getElementById('tripPlannerModal').style.display = 'none';
+            document.body.style.overflow = '';
+            if (lastPlannerFocus && lastPlannerFocus.focus) lastPlannerFocus.focus();
+        }
+        function generateTripPlan() {
+            const selected = Array.from(document.getElementById('tripDistricts').selectedOptions)
+                .map(o => districts.find(d => d.id === o.value)).filter(Boolean);
+            const days = Number(document.getElementById('tripDays').value);
+            const output = document.getElementById('tripPlanOutput');
+            const actions = document.getElementById('plannerActions');
+            if (!selected.length) {
+                output.innerHTML = '<p class="empty-state">Choose at least one district to build your itinerary.</p>';
+                actions.hidden = true;
+                return;
+            }
+            const dayCount = Math.min(days, selected.length);
+            const perDay = Math.ceil(selected.length / dayCount);
+            const groups = Array.from({length: dayCount}, (_,i) => selected.slice(i*perDay,(i+1)*perDay));
+            output.innerHTML = '<h3> Your Karnataka itinerary</h3>' + groups.map((group,i) =>
+                `<section class="trip-day"><h3>Day ${i+1}</h3><ul>${group.map(d =>
+                    `<li><strong>${escapeHtml(d.name)}</strong> — ${escapeHtml(d.spot)}<br><span>${escapeHtml(d.shortDesc || '')}</span></li>`
+                ).join('')}</ul></section>`
+            ).join('') + '<p><strong>Before you go:</strong> Check the best route and travel time between your chosen districts. This draft groups destinations in the order you selected; it does not optimise geography.</p>';
+            actions.hidden = false;
+        }
+        function escapeHtml(value) {
+            return String(value).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+        }
+        function copyTripPlan() {
+            const text = document.getElementById('tripPlanOutput').innerText;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(() => showToast('Itinerary copied')).catch(() => showToast('Copy not available in this browser'));
+            } else showToast('Copy not available in this browser');
+        }
+
         function navHome() { window.scrollTo({ top: 0, behavior: 'smooth' }); }
         function navExplore() { document.getElementById('districtGrid').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
-        function navPlanTrip() { showToast('Trip planner coming soon'); }
+        function navPlanTrip() { openTripPlanner(); }
         function navMore() { toggleMenu(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
 
         buildFeatured();
