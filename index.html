@@ -945,6 +945,10 @@
         .weather-day-temp { display:block; color:var(--dark); font-size:.78rem; font-weight:800; white-space:nowrap; }
         .weather-day-rain { display:block; margin-top:.28rem; color:#287eaa; font-size:.66rem; white-space:nowrap; }
         .weather-attribution { color:var(--gray); font-size:.68rem; margin:.75rem 0 0; }
+        .weather-share-row { display:flex; justify-content:flex-end; margin-top:.7rem; }
+        .weather-share-btn { border:1px solid #8b1821; background:#fff; color:#8b1821; border-radius:999px; padding:.55rem .9rem; font:700 .78rem inherit; cursor:pointer; }
+        .weather-share-btn:active { transform:scale(.98); }
+
         .weather-attribution a { color:var(--accent-dark); }
         @media(max-width:600px) {
             .weather-panel { padding:.8rem; margin:1rem 0; }
@@ -1226,11 +1230,12 @@
             <p id="modalDesc"></p>
             <section class="weather-panel" id="destinationWeather" aria-labelledby="weatherHeading">
                 <div class="weather-heading-row">
-                    <div><p class="weather-kicker">PLAN AHEAD</p><h3 id="weatherHeading">7-day local forecast</h3></div>
+                    <div><p class="weather-kicker">PLAN AHEAD</p><h3 id="weatherHeading">Hampi · 7-day forecast</h3></div>
                     <span class="weather-live-label"><span></span> Live forecast</span>
                 </div>
-                <p class="weather-status" id="weatherStatus" role="status">Loading local forecast…</p>
+                <p class="weather-status" id="weatherStatus" role="status">Loading Hampi forecast…</p>
                 <div class="weather-days" id="weatherDays"></div>
+                <div class="weather-share-row"><button type="button" class="weather-share-btn" id="shareWeatherBtn" onclick="shareDestinationWeather()">↗ Share Hampi forecast</button></div>
                 <p class="weather-attribution">Forecast by <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>. Forecasts can change; check again before travelling.</p>
             </section>
             <div id="modalAboutWrap" style="display: none; margin-top: 1rem;">
@@ -1373,25 +1378,53 @@
             if (index === 1) return 'Tomorrow';
             return new Date(dateString + 'T12:00:00').toLocaleDateString('en-IN',{weekday:'short'});
         }
+        let activeWeatherItem = null;
+        let activeWeatherSummary = '';
+        async function shareDestinationWeather() {
+            if (!activeWeatherSummary) return;
+            const shareData = { title: 'Hampi 7-day weather forecast', text: activeWeatherSummary, url: 'https://vinayhlk-hash.github.io/ka_tourism/' };
+            try {
+                if (navigator.share) await navigator.share(shareData);
+                else if (navigator.clipboard && navigator.clipboard.writeText) {
+                    await navigator.clipboard.writeText(shareData.text + '\\n' + shareData.url);
+                    const btn = document.getElementById('shareWeatherBtn');
+                    btn.textContent = '✓ Forecast copied';
+                    setTimeout(() => { btn.textContent = '↗ Share Hampi forecast'; }, 2200);
+                } else {
+                    window.prompt('Copy Hampi forecast:', shareData.text + '\\n' + shareData.url);
+                }
+            } catch (error) {
+                if (error.name !== 'AbortError') console.error('Weather share failed', error);
+            }
+        }
+
         async function loadDestinationWeather(item) {
             const status = document.getElementById('weatherStatus');
             const daysEl = document.getElementById('weatherDays');
-            status.textContent = 'Loading 7-day forecast for ' + item.name + '…';
+            activeWeatherItem = item;
+            activeWeatherSummary = '';
+            status.textContent = 'Loading 7-day forecast for ' + (item.weatherPlace || item.name) + '…';
             daysEl.innerHTML = '';
             const cached = weatherCache.get(item.id);
             let forecast = cached && Date.now() - cached.savedAt < 3 * 60 * 60 * 1000 ? cached.data : null;
             try {
                 if (!forecast) {
-                    const place = item.name.replace(/\s*\(.*?\)\s*/g, '').replace(/\b(Bengaluru)\b/i,'Bengaluru').trim();
-                    const geoUrl = 'https://geocoding-api.open-meteo.com/v1/search?name=' + encodeURIComponent(place) + '&count=10&language=en&format=json';
-                    const geoResponse = await fetch(geoUrl);
-                    if (!geoResponse.ok) throw new Error('Location lookup unavailable');
-                    const geoData = await geoResponse.json();
-                    const match = (geoData.results || []).find(x => x.country_code === 'IN' && (x.admin1 || '').toLowerCase().includes('karnataka')) ||
-                                  (geoData.results || []).find(x => x.country_code === 'IN');
-                    if (!match) throw new Error('Could not locate this district');
+                    let latitude = item.weatherLatitude;
+                    let longitude = item.weatherLongitude;
+                    if (latitude == null || longitude == null) {
+                        const place = item.weatherPlace || item.name.replace(/\s*\(.*?\)\s*/g, '').trim();
+                        const geoUrl = 'https://geocoding-api.open-meteo.com/v1/search?name=' + encodeURIComponent(place) + '&count=10&language=en&format=json';
+                        const geoResponse = await fetch(geoUrl);
+                        if (!geoResponse.ok) throw new Error('Location lookup unavailable');
+                        const geoData = await geoResponse.json();
+                        const match = (geoData.results || []).find(x => x.country_code === 'IN' && (x.admin1 || '').toLowerCase().includes('karnataka')) ||
+                                      (geoData.results || []).find(x => x.country_code === 'IN');
+                        if (!match) throw new Error('Could not locate this district');
+                        latitude = match.latitude;
+                        longitude = match.longitude;
+                    }
                     const params = new URLSearchParams({
-                        latitude: match.latitude, longitude: match.longitude, timezone: 'Asia/Kolkata', forecast_days: '7',
+                        latitude, longitude, timezone: 'Asia/Kolkata', forecast_days: '7',
                         daily: 'weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,precipitation_sum'
                     });
                     const weatherResponse = await fetch('https://api.open-meteo.com/v1/forecast?' + params.toString());
@@ -1412,7 +1445,15 @@
                         '<span class="weather-day-temp">' + Math.round(daily.temperature_2m_max[i]) + '° / ' + Math.round(daily.temperature_2m_min[i]) + '°</span>' +
                         '<span class="weather-day-rain">💧 ' + rain + '</span></div>';
                 }).join('');
-                status.textContent = 'Daily high / low · Rain probability · ' + (forecast.timezone || 'local time');
+                const placeLabel = item.weatherPlace || item.name;
+                activeWeatherSummary = placeLabel + ', Karnataka — 7-day weather forecast\\n' +
+                    daily.time.map((date,i) => {
+                        const code = daily.weather_code[i];
+                        const icon = weatherIcons[code] || ['🌡️','Conditions'];
+                        const rain = daily.precipitation_probability_max?.[i];
+                        return weatherDayLabel(date,i) + ': ' + icon[1] + ', ' + Math.round(daily.temperature_2m_max[i]) + '°/' + Math.round(daily.temperature_2m_min[i]) + '°' + (rain == null ? '' : ', rain ' + rain + '%');
+                    }).join('\\n');
+                status.textContent = placeLabel + ' · Daily high / low · Rain probability · ' + (forecast.timezone || 'local time');
             } catch (error) {
                 status.textContent = 'Weather is temporarily unavailable. Please try again later.';
             }
