@@ -1585,8 +1585,8 @@
                 }
                 if (panel) panel.hidden = !active;
             });
-            if (tab === 'map' && window.hampiMap && typeof window.hampiMap.invalidateSize === 'function') {
-                setTimeout(() => window.hampiMap.invalidateSize(), 80);
+            if (tab === 'map' && typeof hampiMapInstance !== 'undefined' && hampiMapInstance && typeof hampiMapInstance.invalidateSize === 'function') {
+                setTimeout(() => hampiMapInstance.invalidateSize(), 120);
             }
         }
 
@@ -1611,7 +1611,7 @@
             if (!item) return;
 
             document.getElementById('modalTitle').textContent = item.spot;
-            document.getElementById('modalSubtitle').textContent = `${item.name} District • ${item.category}${item.checkedOn ? ' • Practical details checked ' + item.checkedOn : ''}`;
+            document.getElementById('modalSubtitle').textContent = `${item.name} District • ${item.category}${item.checkedOn ? ' • Selected attraction facts checked ' + item.checkedOn : ''}`;
             document.getElementById('modalImg').src = item.image;
             document.getElementById('modalImg').alt = item.spot + ', ' + item.name + ' District';
             document.getElementById('modalPhotoCaption').textContent = item.spot;
@@ -1650,7 +1650,7 @@
                     <h3 class="guide-section-title">Explore by area and theme</h3><div class="guide-zone-grid">${renderCards(guide.zones,'zone')}</div>
                     <h3 class="guide-section-title">Visitor essentials</h3><div class="guide-practical-grid">${renderCards(guide.practical,'practical')}</div>
                     <h3 class="guide-section-title">${escapeHtml(item.name)} travel FAQs</h3>${guide.faqs.map(f => `<details class="guide-faq"><summary>${escapeHtml(f.q)}</summary><p>${escapeHtml(f.a)}</p></details>`).join('')}
-                    <p class="guide-source-note">${item.checkedOn ? `Practical details last checked: ${escapeHtml(item.checkedOn)}. ` : ''}Research basis: Karnataka Tourism and destination-specific references linked below. Confirm current ticketing, opening hours, permits, transport and seasonal access with the responsible authority before travelling.</p>`;
+                    <p class="guide-source-note">${item.checkedOn ? `Selected attraction facts checked: ${escapeHtml(item.checkedOn)}. ` : ''}Research basis: Karnataka Tourism and destination-specific references linked below. Confirm current ticketing, opening hours, permits, transport and seasonal access with the responsible authority before travelling.</p>`;
                 guideEl.style.display = 'block';
             } else { guideEl.innerHTML = ''; guideEl.style.display = 'none'; }
 
