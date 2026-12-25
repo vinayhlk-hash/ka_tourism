@@ -5901,7 +5901,7 @@ const districts = [
         "overview": "Mysuru is famous for Mysore Palace, Chamundeshwari Temple atop Chamundi Hill, and royal heritage.",
         "season": "October to March (Karnataka Tourism destination guide).",
         "timings": "Mysore Palace: 10:00 AM–5:30 PM daily (last entry 5:00 PM). Jaganmohan Palace Art Gallery: 10:00 AM–5:00 PM, closed Mondays. Other sites have separate hours; confirm before visiting.",
-        "fee": "Mysore Palace: the Palace Board's published timings and ticket pages show conflicting adult rates (₹150 on the timings page versus ₹100 on the ticket page); Karnataka Tourism also publishes inconsistent figures. The current entry fee is therefore unconfirmed here—check the official ticket counter or live booking total before visiting. Jaganmohan Palace Art Gallery: ₹40 Indian visitor / ₹100 foreign visitor (confirm before travel).",
+        "fee": "Mysore Palace fee (Not officially confirmed – check with Palace Board before visiting). Jaganmohan Palace Art Gallery: ₹40 Indian visitor / ₹100 foreign visitor (confirm before travel).",
         "attractions": [
             "Mysore Palace",
             "Chamundeshwari Temple",
