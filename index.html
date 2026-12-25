@@ -1748,16 +1748,38 @@
             const output = document.getElementById('tripPlanOutput'), actions = document.getElementById('plannerActions');
             if (!selected.length) { output.innerHTML = '<p class="empty-state">Choose at least one district to build your itinerary.</p>'; actions.hidden = true; return; }
             if (!interests.length) { output.innerHTML = '<p class="empty-state">Choose at least one travel interest.</p>'; actions.hidden = true; return; }
-            const dayCount = Math.min(days, selected.length), perDay = Math.ceil(selected.length / dayCount);
-            const groups = Array.from({length:dayCount},(_,i)=>selected.slice(i*perDay,(i+1)*perDay));
+            // Expand each selected district into its own sourced day suggestions, then
+            // distribute those suggestions across the trip duration (not district count).
+            const itineraryItems = [];
+            selected.forEach(d => {
+                const entries = d.travelGuide && Array.isArray(d.travelGuide.itinerary) ? d.travelGuide.itinerary : [];
+                if (entries.length) {
+                    entries.forEach(entry => {
+                        const stops = Array.isArray(entry.stops) ? entry.stops : [];
+                        if (stops.length) itineraryItems.push({ district:d, title:entry.title || entry.day || 'Suggested area', stops, note:entry.note || 'Suggested grouping from this district guide. Confirm local access and transport.' });
+                    });
+                } else {
+                    const raw = d.highlights && d.highlights.length ? d.highlights : (d.attractions || []);
+                    const clean = raw.map(x => String(x).split(' — ')[0]).filter(Boolean);
+                    const perGroup = Math.max(2, Math.ceil(clean.length / Math.max(1, days)));
+                    for (let i=0;i<clean.length;i+=perGroup) itineraryItems.push({ district:d, title:'Suggested places', stops:clean.slice(i,i+perGroup), note:'Suggested grouping from the published attraction list. Check distances, opening arrangements and local transport before travelling.' });
+                }
+            });
+            const dayPlans = Array.from({length:days},()=>[]);
+            itineraryItems.forEach((item,index) => {
+                const dayIndex = Math.min(days-1, Math.floor(index * days / Math.max(1,itineraryItems.length)));
+                dayPlans[dayIndex].push(item);
+            });
             const pace = style === 'relaxed' ? 'Allow extra time for breaks and unhurried visits.' : style === 'packed' ? 'This fuller pace may mean longer days; remove stops if transfers take longer.' : 'Keep flexibility for transfers, meals and delays.';
             const budgetHtml = budget > 0 ? '<p><strong>Budget target:</strong> ₹'+budget.toLocaleString('en-IN')+' for the trip. This is not a calculated cost estimate.</p>' : '<p><strong>Budget:</strong> Not specified.</p>';
-            const daysHtml = groups.map((group,i) => '<section class="trip-day"><h3>Day '+(i+1)+' · '+group.map(d=>escapeHtml(d.name)).join(' + ')+'</h3>'+group.map(d=>{
-                const guide=d.travelGuide, entry=guide&&guide.itinerary&&guide.itinerary[0];
-                const places=entry&&entry.stops&&entry.stops.length?entry.stops:(d.highlights||d.attractions||[]).slice(0,style==='packed'?5:style==='relaxed'?2:3).map(x=>x.split(' — ')[0]);
-                const map='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(d.spot+', '+d.name+', Karnataka, India');
-                return '<p><strong>'+escapeHtml(d.spot)+'</strong></p><ol>'+places.map(p=>'<li>'+escapeHtml(p)+'</li>').join('')+'</ol><small>'+escapeHtml(entry&&entry.note||'Suggested attractions from this district guide. Confirm access and local travel arrangements.')+'</small><a class="trip-map-link" href="'+map+'" target="_blank" rel="noopener">Open destination in Google Maps ↗</a>';
-            }).join('')+'</section>').join('');
+            const daysHtml = dayPlans.map((items,i) => {
+                const heading = items.length ? items.map(item=>escapeHtml(item.district.name)).filter((name,index,arr)=>arr.indexOf(name)===index).join(' + ') : 'Flexible time / local exploration';
+                const content = items.map(item => {
+                    const map='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(item.district.spot+', '+item.district.name+', Karnataka, India');
+                    return '<p><strong>'+escapeHtml(item.district.spot)+' · '+escapeHtml(item.title)+'</strong></p><ol>'+item.stops.map(p=>'<li>'+escapeHtml(p)+'</li>').join('')+'</ol><small>'+escapeHtml(item.note)+'</small><a class="trip-map-link" href="'+map+'" target="_blank" rel="noopener">Open destination in Google Maps ↗</a>';
+                }).join('');
+                return '<section class="trip-day"><h3>Day '+(i+1)+' · '+heading+'</h3>'+(content || '<p>Keep this day flexible for local travel, rest or additional visits. Check nearby attractions and current access with official operators.</p>')+'</section>';
+            }).join('');
             const route='https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(startPlace+', India')+'&destination='+encodeURIComponent(selected[selected.length-1].spot+', Karnataka, India')+'&travelmode=driving';
             output.innerHTML='<h3>Your Karnataka trip draft</h3><div class="trip-summary"><p><strong>Start:</strong> '+escapeHtml(startPlace)+' · <strong>Duration:</strong> '+days+' days · <strong>Style:</strong> '+escapeHtml(style)+'</p><p><strong>Interests:</strong> '+interests.map(escapeHtml).join(', ')+'</p>'+budgetHtml+'<p>'+pace+'</p></div>'+daysHtml+'<p><a class="trip-map-link" href="'+route+'" target="_blank" rel="noopener">Open start-to-finish route in Google Maps ↗</a></p><p><strong>Route note:</strong> Districts stay in your chosen order; this is not an optimised multi-stop route. Review the map and rearrange districts if needed.</p>';
             actions.hidden=false;
