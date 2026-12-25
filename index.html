@@ -1078,8 +1078,13 @@
         .trip-plan-output { margin-top: 1.25rem; }
         .trip-day { border: 1px solid #eee2c8; background: #fffdf7; border-radius: 12px; padding: .9rem 1rem; margin: .7rem 0; }
         .trip-day h3 { color: var(--primary-dark); font: 700 1.1rem Georgia,serif; margin-bottom: .35rem; }
-        .trip-day ul { padding-left: 1.2rem; }
-        .trip-day li { margin: .3rem 0; }
+        .trip-day { min-width:0; overflow-wrap:anywhere; }
+        .trip-day ol,.trip-day ul { margin:.45rem 0 .65rem; padding-left:1.55rem; list-style-position:outside; }
+        .trip-day li { margin:.3rem 0; padding-left:.12rem; overflow-wrap:anywhere; }
+        .trip-day .trip-compact-list { margin:.35rem 0 .25rem; }
+        .trip-day .trip-more { margin-top:.65rem; border-top:1px solid #eee2c8; padding-top:.45rem; }
+        .trip-day .trip-more summary { color:var(--primary-dark); font-weight:750; cursor:pointer; padding:.35rem 0; }
+        .trip-day .trip-more[open] summary { margin-bottom:.45rem; }
         .planner-actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1rem; }
         .planner-secondary { background: #f3f4f6; color: var(--dark); }
         .planner-disclaimer { font-size: .8rem; margin-top: 1.2rem; border-top: 1px solid #eee; padding-top: .8rem; }
@@ -1094,6 +1099,9 @@
             #tripPlanOutput { margin-top: 8mm; }
             .trip-summary, .trip-day { break-inside: avoid; page-break-inside: avoid; box-shadow: none; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
             .trip-day { margin: 5mm 0; }
+            #tripPlannerModal .trip-day details:not([open]) > :not(summary) { display:block !important; }
+            #tripPlannerModal .trip-day details > summary { display:none !important; }
+            #tripPlannerModal .trip-day details { display:block !important; }
             .trip-map-link { overflow-wrap: anywhere; }
             a { color: #7f1d1d !important; text-decoration: underline !important; }
         }
@@ -2133,14 +2141,21 @@
                     const dayRoute = 'https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(item.stops[0]+', '+item.district.name+', Karnataka, India')+
                         '&destination='+encodeURIComponent(item.stops[item.stops.length-1]+', '+item.district.name+', Karnataka, India')+
                         (item.stops.length>2 ? '&waypoints='+encodeURIComponent(item.stops.slice(1,-1).map(stop=>stop+', '+item.district.name+', Karnataka, India').join('|')) : '')+'&travelmode=driving';
-                    const interestLabel = '<p><strong>Matched interests:</strong> '+item.matchedInterests.map(escapeHtml).join(', ')+'</p>';
-                    return '<p><strong>'+escapeHtml(item.stops.slice(0,2).join(' · '))+(item.stops.length>2?' and more':'')+'</strong></p>'+interestLabel+
-                        '<ol>'+item.stops.map(p=>'<li>'+escapeHtml(p)+'</li>').join('')+'</ol>'+
-                        (item.schedule.length ? '<h4>Suggested day schedule</h4>'+item.schedule.map(slot=>'<p><strong>'+escapeHtml(slot.time)+' · '+escapeHtml(slot.activity)+'</strong><br>'+escapeHtml(slot.detail)+'</p>').join('') : '')+
+                    const compactItems = item.schedule.length
+                        ? item.schedule.map(slot=>'<li><strong>'+escapeHtml(slot.time)+' · '+escapeHtml(slot.activity)+'</strong></li>').join('')
+                        : item.stops.map(stop=>'<li>'+escapeHtml(stop)+'</li>').join('');
+                    const detailedSchedule = item.schedule.length
+                        ? '<h4>Suggested day schedule</h4>'+item.schedule.map(slot=>'<p><strong>'+escapeHtml(slot.time)+' · '+escapeHtml(slot.activity)+'</strong><br>'+escapeHtml(slot.detail)+'</p>').join('')
+                        : '';
+                    const details = '<p><strong>Matched interests:</strong> '+item.matchedInterests.map(escapeHtml).join(', ')+'</p>'+
+                        '<ol>'+item.stops.map(stop=>'<li>'+escapeHtml(stop)+'</li>').join('')+'</ol>'+detailedSchedule+
                         (item.food ? '<p><strong>Food:</strong> '+escapeHtml(item.food)+'</p>' : '')+
                         (item.stay ? '<p><strong>Where to stay:</strong> '+escapeHtml(item.stay)+'</p>' : '')+
-                        (item.tips.length ? '<p><strong>Visitor tips</strong></p><ul>'+item.tips.map(t=>'<li>'+escapeHtml(t)+'</li>').join('')+'</ul>' : '')+
-                        '<small>'+escapeHtml(item.note)+'</small><a class="trip-map-link" href="'+dayRoute+'" target="_blank" rel="noopener">Open this filtered day route in Google Maps ↗</a>';
+                        (item.tips.length ? '<p><strong>Visitor tips</strong></p><ul>'+item.tips.map(tip=>'<li>'+escapeHtml(tip)+'</li>').join('')+'</ul>' : '')+
+                        '<small>'+escapeHtml(item.note)+'</small>';
+                    return '<ol class="trip-compact-list">'+compactItems+'</ol>'+
+                        '<details class="trip-more"><summary>More</summary>'+details+'</details>'+
+                        '<a class="trip-map-link" href="'+dayRoute+'" target="_blank" rel="noopener">Open this filtered day route in Google Maps ↗</a>';
                 }).join('');
                 return '<section class="trip-day"><h3>Day '+(i+1)+' · '+heading+'</h3>'+(content||'<p>Keep this day flexible for local travel, rest or additional visits. Check nearby attractions and current access with official operators.</p>')+'</section>';
             }).join('');
@@ -2225,13 +2240,22 @@
                 alert('Create your itinerary first, then export it as a PDF.');
                 return;
             }
+            const collapsed = Array.from(output.querySelectorAll('.trip-more')).filter(details => !details.open);
             const originalTitle = document.title;
+            collapsed.forEach(details => { details.open = true; });
             document.title = 'Karnataka Trip Itinerary';
-            window.print();
-            window.setTimeout(() => { document.title = originalTitle; }, 1000);
+            try { window.print(); }
+            finally {
+                collapsed.forEach(details => { details.open = false; });
+                document.title = originalTitle;
+            }
         }
         function copyTripPlan() {
-            const text = document.getElementById('tripPlanOutput').innerText;
+            const output = document.getElementById('tripPlanOutput');
+            if (!output || !output.textContent.trim()) { showToast('Create an itinerary first.'); return; }
+            const snapshot = output.cloneNode(true);
+            snapshot.querySelectorAll('.trip-more').forEach(details => { details.open = true; });
+            const text = snapshot.innerText;
             if (navigator.clipboard && navigator.clipboard.writeText) {
                 navigator.clipboard.writeText(text).then(() => showToast('Itinerary copied')).catch(() => showToast('Copy not available in this browser'));
             } else showToast('Copy not available in this browser');
