@@ -698,6 +698,7 @@
             margin-bottom: 1.75rem;
         }
 
+        .tile.active { outline: 3px solid #facc15; outline-offset: 2px; }
         .tile {
             background: var(--white);
             border: 1px solid #f3f4f6;
@@ -1195,15 +1196,6 @@
 
         <div class="section-heading"><h2>Explore Karnataka</h2></div>
 
-        <div class="filter-group">
-            <button class="filter-btn active" data-cat="all" onclick="setFilter('all', this)">All</button>
-            <button class="filter-btn" data-cat="Heritage" onclick="setFilter('Heritage', this)">Heritage</button>
-            <button class="filter-btn" data-cat="Nature" onclick="setFilter('Nature', this)">Nature</button>
-            <button class="filter-btn" data-cat="Beach" onclick="setFilter('Beach', this)">Beach</button>
-            <button class="filter-btn" data-cat="Wildlife" onclick="setFilter('Wildlife', this)">Wildlife</button>
-            <button class="filter-btn" data-cat="Pilgrimage" onclick="setFilter('Pilgrimage', this)">Pilgrimage</button>
-        </div>
-
         <div class="featured" id="featuredShowcase">
             <div class="featured-viewport">
                 <div class="featured-track" id="featuredTrack"></div>
@@ -1535,8 +1527,14 @@
         }
 
         function applyCategory(category) {
-            const pill = document.querySelector('.filter-btn[data-cat="' + category + '"]');
-            if (pill) setFilter(category, pill);
+            activeCategory = category;
+            renderCards();
+            document.querySelectorAll('.tile').forEach(tile => {
+                const label = tile.querySelector('span')?.textContent?.trim();
+                const selected = category !== 'all' && label === category;
+                tile.classList.toggle('active', selected);
+                tile.setAttribute('aria-pressed', selected ? 'true' : 'false');
+            });
             document.getElementById('menuDropdown').classList.remove('open');
         }
 
