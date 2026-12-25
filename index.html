@@ -1884,7 +1884,7 @@
                         '&destination='+encodeURIComponent(item.stops[item.stops.length-1]+', '+item.district.name+', Karnataka, India')+
                         (item.stops.length>2 ? '&waypoints='+encodeURIComponent(item.stops.slice(1,-1).map(stop=>stop+', '+item.district.name+', Karnataka, India').join('|')) : '')+'&travelmode=driving';
                     const interestLabel = '<p><strong>Matched interests:</strong> '+item.matchedInterests.map(escapeHtml).join(', ')+'</p>';
-                    return '<p><strong>'+escapeHtml(item.district.spot)+' · '+escapeHtml(item.title)+'</strong></p>'+interestLabel+
+                    return '<p><strong>'+escapeHtml(item.stops.slice(0,2).join(' · '))+(item.stops.length>2?' and more':'')+'</strong></p>'+interestLabel+
                         '<ol>'+item.stops.map(p=>'<li>'+escapeHtml(p)+'</li>').join('')+'</ol>'+
                         (item.schedule.length ? '<h4>Suggested day schedule</h4>'+item.schedule.map(slot=>'<p><strong>'+escapeHtml(slot.time)+' · '+escapeHtml(slot.activity)+'</strong><br>'+escapeHtml(slot.detail)+'</p>').join('') : '')+
                         (item.food ? '<p><strong>Food:</strong> '+escapeHtml(item.food)+'</p>' : '')+
