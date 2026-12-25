@@ -2126,7 +2126,7 @@
         function selectTripSearchResult(districtId) {
             const checkbox = document.querySelector('input[name="tripDistrict"][value="' + districtId + '"]');
             if (!checkbox) return;
-            checkbox.checked = !checkbox.checked;
+            checkbox.checked = true;
             updateTripDistrictCount();
             filterTripDistricts();
         }
