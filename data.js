@@ -437,7 +437,17 @@ const districts = [
         map: "https://maps.google.com/?q=Mysore+Palace",
         highlights: ["Mysore Palace", "Chamundeshwari Temple, Chamundi Hill", "Mysore Zoo"],
         bestTime: "Oct – Mar",
-        howToReach: "Airport: Mysuru · Rail: Mysuru Junction"
+        howToReach: "Airport: Mysuru · Rail: Mysuru Junction",
+        about: "Mysuru is Karnataka's cultural capital, the royal city of the Wodeyar dynasty, whose seat is the glittering Amba Vilas — the Mysore Palace. The present palace was commissioned in 1897 after a fire destroyed the old wooden palace during a royal wedding, and British architect Henry Irwin's Indo-Saracenic masterpiece of domes, arches and stained glass was completed in 1912. Every Sunday evening and through the Dasara festival, the palace is outlined by nearly 100,000 light bulbs — a sight travellers plan whole trips around.",
+        sources: ["https://en.wikipedia.org/wiki/Mysore_Palace", "https://karnatakatourism.org/en/attractions/mysuru-palace/"],
+        gallery: [
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/A_Courtyard_of_Amba_Vilas_Palace_(Mysuru_Palace),_during_day.jpg?width=960", caption: "Mysore Palace" },
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/A_very_well_lit_Durbar_Hall_(ceremonial_meeting_hall_of_the_royal_court)_of_Amba_Vilas_Palace_(Mysuru_Palace),_during_day.jpg?width=960", caption: "Mysore Palace" },
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Arches_inside_Mysore_Palace_10.jpg?width=960", caption: "Mysore Palace" },
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Chamundeshwari_Temple_Mysore.jpg?width=960", caption: "Chamundeshwari Temple, Chamundi Hill" },
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Nandi,_the_bull-Chamundi_hills.jpg?width=960", caption: "Nandi Statue, Chamundi Hills" },
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Bhuvaneshwari_temple_in_the_Mysore_Palace_grounds.jpg?width=960", caption: "Bhuvaneshwari Temple, Mysore Palace Grounds" }
+        ]
     },
     {
         id: "raichur",

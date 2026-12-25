@@ -6,9 +6,11 @@
     <title>Karnataka Tourism Directory</title>
     <style>
         :root {
-            --primary: #c2410c;
-            --primary-dark: #9a3412;
-            --primary-light: #fff7ed;
+            --primary: #b91c1c;
+            --primary-dark: #7f1d1d;
+            --primary-light: #fef2f2;
+            --accent: #facc15;
+            --accent-dark: #a16207;
             --dark: #1f2937;
             --gray: #6b7280;
             --light-bg: #f9fafb;
@@ -27,10 +29,11 @@
             position: sticky;
             top: 0;
             z-index: 100;
+            border-bottom: 4px solid var(--accent);
         }
 
         .hero {
-            background: linear-gradient(rgba(154, 52, 18, 0.85), rgba(194, 65, 12, 0.85)), url('https://images.unsplash.com/photo-1600100397608-f09070624022?auto=format&fit=crop&w=1200&q=80') center/cover;
+            background: linear-gradient(rgba(127, 29, 29, 0.84), rgba(185, 28, 28, 0.84)), url('https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Mysore_Palace_Morning.jpg/960px-Mysore_Palace_Morning.jpg') center/cover;
             color: var(--white);
             text-align: center;
             padding: 3rem 1.5rem;
@@ -65,7 +68,7 @@
             cursor: pointer;
         }
 
-        .filter-btn.active { background: var(--primary); color: var(--white); }
+        .filter-btn.active { background: var(--accent); color: var(--dark); border-color: var(--accent-dark); font-weight: 600; }
 
         .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem; }
 
@@ -92,13 +95,42 @@
         .card-desc { font-size: 0.9rem; color: var(--gray); margin: 0.5rem 0 1rem; flex: 1; }
 
         .card-btn {
-            background: var(--primary);
-            color: var(--white);
+            background: var(--accent);
+            color: var(--dark);
             border: none;
             padding: 0.6rem;
             border-radius: 8px;
             font-weight: 600;
             cursor: pointer;
+        }
+
+        .gallery-strip {
+            display: none;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin: 0 0 1rem;
+        }
+
+        .gallery-strip a img {
+            width: 84px;
+            height: 64px;
+            object-fit: cover;
+            border-radius: 6px;
+            display: block;
+        }
+
+        .sources-line {
+            font-size: 0.8rem;
+            color: var(--gray);
+            margin-top: 0.35rem;
+        }
+
+        .sources-line a { color: var(--accent-dark); }
+
+        footer a.admin-mail {
+            color: var(--accent-dark);
+            font-weight: 600;
+            text-decoration: none;
         }
 
         .modal {
@@ -181,7 +213,10 @@
         <div class="grid" id="districtGrid"></div>
     </div>
 
-    <footer>Karnataka Tourism Directory · One State, Many Worlds</footer>
+    <footer>
+        <p>Karnataka Tourism Directory · One State, Many Worlds</p>
+        <p style="margin-top: 0.5rem;"><a class="admin-mail" href="mailto:vinay.hlk@gmail.com">✉️ Email the admin</a></p>
+    </footer>
 
     <div class="modal" id="detailsModal">
         <div class="modal-content">
@@ -189,7 +224,13 @@
             <h2 id="modalTitle"></h2>
             <p id="modalSubtitle" style="color: var(--gray);"></p>
             <img id="modalImg" style="width: 100%; height: 250px; object-fit: cover; border-radius: 8px; margin: 1rem 0;">
+            <div class="gallery-strip" id="modalGallery"></div>
             <p id="modalDesc"></p>
+            <div id="modalAboutWrap" style="display: none; margin-top: 1rem;">
+                <strong>About</strong>
+                <p id="modalAbout" style="margin-top: 0.25rem;"></p>
+                <p class="sources-line" id="modalSources"></p>
+            </div>
             <div class="detail-grid">
                 <div class="detail-item"><strong>Best season</strong><span id="modalSeason"></span></div>
                 <div class="detail-item"><strong>Timings</strong><span id="modalTimings"></span></div>
@@ -199,7 +240,7 @@
             <ul class="attraction-list" id="modalAttractions"></ul>
             <p><strong>How to reach:</strong> <span id="modalReach"></span></p>
             <p style="margin-top: 1rem;"><strong>Food:</strong> <span id="modalFood"></span></p>
-            <a id="modalMapLink" href="#" target="_blank" style="display: inline-block; margin-top: 1rem; color: var(--primary); font-weight: bold;">View on Google Maps</a>
+            <a id="modalMapLink" href="#" target="_blank" style="display: inline-block; margin-top: 1rem; color: var(--accent-dark); font-weight: bold;">View on Google Maps</a>
         </div>
     </div>
 
@@ -236,6 +277,10 @@
             renderCards();
         }
 
+        function thumbUrl(url) {
+            return url.replace('width=960', 'width=320').replace('/960px-', '/320px-');
+        }
+
         function openModal(id) {
             const item = districts.find(d => d.id === id);
             if (!item) return;
@@ -244,6 +289,34 @@
             document.getElementById('modalSubtitle').textContent = `${item.name} District • ${item.category}`;
             document.getElementById('modalImg').src = item.image;
             document.getElementById('modalDesc').textContent = item.overview;
+
+            const galleryEl = document.getElementById('modalGallery');
+            if (item.gallery && item.gallery.length) {
+                const photos = [{ url: item.image, caption: item.spot }].concat(item.gallery);
+                galleryEl.innerHTML = photos.map(p =>
+                    `<a href="${p.url}" target="_blank" rel="noopener" title="${p.caption}"><img src="${thumbUrl(p.url)}" alt="${p.caption}" loading="lazy"></a>`
+                ).join('');
+                galleryEl.style.display = 'flex';
+            } else {
+                galleryEl.innerHTML = '';
+                galleryEl.style.display = 'none';
+            }
+
+            const aboutWrap = document.getElementById('modalAboutWrap');
+            if (item.about) {
+                document.getElementById('modalAbout').textContent = item.about;
+                const sourcesEl = document.getElementById('modalSources');
+                if (item.sources && item.sources.length) {
+                    sourcesEl.innerHTML = 'Sources: ' + item.sources.map((s, i) =>
+                        `<a href="${s}" target="_blank" rel="noopener">Source ${i + 1}</a>`
+                    ).join(' · ');
+                } else {
+                    sourcesEl.innerHTML = '';
+                }
+                aboutWrap.style.display = 'block';
+            } else {
+                aboutWrap.style.display = 'none';
+            }
             document.getElementById('modalSeason').textContent = item.bestTime || item.season;
             document.getElementById('modalTimings').textContent = item.timings;
             document.getElementById('modalFee').textContent = item.fee;
