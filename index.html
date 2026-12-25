@@ -931,6 +931,9 @@
         }
 
         /* ---- Destination 7-day weather ---- */
+.district-route-link { display:inline-flex; align-items:center; gap:.4rem; margin:.7rem 0 0 .8rem; padding:.65rem .9rem; border-radius:999px; background:#176b45; color:#fff !important; text-decoration:none; font-size:.8rem; font-weight:750; }
+        .district-route-link:hover { background:#105536; }
+        @media(max-width:600px) { .district-route-link { margin:.65rem 0 0; width:100%; justify-content:center; box-sizing:border-box; } }
         .weather-panel { margin: 1.2rem 0 1.4rem; padding: 1rem; border: 1px solid #e8e2d8; border-radius: 18px; background: linear-gradient(145deg,#fffdf8,#f5f8fb); }
         .weather-heading-row { display:flex; align-items:center; justify-content:space-between; gap:.7rem; margin-bottom:.55rem; }
         .weather-kicker { color:var(--accent-dark); font-size:.68rem; font-weight:800; letter-spacing:.14em; margin:0 0 .2rem; }
@@ -1260,6 +1263,7 @@
             <p><strong>How to reach:</strong> <span id="modalReach" style="white-space: pre-line;"></span></p>
             <p style="margin-top: 1rem;"><strong>Food:</strong> <span id="modalFood"></span></p>
             <a id="modalMapLink" href="#" target="_blank" style="display: inline-block; margin-top: 1rem; color: var(--accent-dark); font-weight: bold;">View on Google Maps</a>
+            <a id="modalRouteLink" href="#" target="_blank" rel="noopener" class="district-route-link">↗ Open all attractions route in Google Maps</a>
             <div class="share-row">
                 <span class="share-label">Share this place</span>
                 <a id="modalShareWa" class="share-btn share-wa" href="#" target="_blank" rel="noopener">WhatsApp</a>
@@ -1545,6 +1549,24 @@
             document.getElementById('modalReach').textContent = item.howToReach || item.reach;
             document.getElementById('modalFood').textContent = item.food;
             document.getElementById('modalMapLink').href = item.map;
+            const routeStops = (item.highlights || item.attractions || []).map(value => value.split(' — ')[0].trim()).filter(Boolean);
+            const routeLink = document.getElementById('modalRouteLink');
+            if (routeStops.length >= 2) {
+                const location = item.weatherPlace || item.name.replace(/\\s*\\(.*?\\)\\s*/g, '').trim();
+                const qualify = name => name + ', ' + location + ', Karnataka, India';
+                const origin = qualify(routeStops[0]);
+                const destination = qualify(routeStops[routeStops.length - 1]);
+                const waypoints = routeStops.slice(1, -1).map(qualify).join('|');
+                const params = new URLSearchParams({ api: '1', origin, destination, travelmode: 'driving' });
+                if (waypoints) params.set('waypoints', waypoints);
+                routeLink.href = 'https://www.google.com/maps/dir/?' + params.toString();
+                routeLink.style.display = 'inline-flex';
+                routeLink.textContent = '↗ Connect all ' + routeStops.length + ' attractions in Google Maps';
+                routeLink.setAttribute('aria-label', 'Open driving route connecting all ' + routeStops.length + ' attractions in ' + location + ' in Google Maps');
+            } else {
+                routeLink.style.display = 'none';
+                routeLink.removeAttribute('href');
+            }
             const siteUrl = 'https://vinayhlk-hash.github.io/ka_tourism/';
             document.getElementById('modalShareWa').href = 'https://wa.me/?text=' + encodeURIComponent(`Check out ${item.name} in Karnataka: ${siteUrl}`);
             document.getElementById('modalShareFb').href = 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(siteUrl);
