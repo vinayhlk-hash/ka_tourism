@@ -917,6 +917,9 @@
         .detail-item span { display: block; line-height: 1.5; overflow-wrap: anywhere; }
         .attraction-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55rem 1.4rem; margin: .5rem 0 1.35rem 1.15rem; }
         .attraction-list li { padding: .2rem 0; line-height: 1.6; }
+        .attraction-map-link { display:inline-flex; align-items:center; gap:.25rem; margin-left:.45rem; padding:.16rem .52rem; border:1px solid #dfc79f; border-radius:999px; color:#6b3d19 !important; background:#fffaf1; font-size:.72rem; font-weight:750; text-decoration:none !important; white-space:nowrap; vertical-align:middle; }
+        .attraction-map-link:hover { background:#f4eadc; border-color:#c69a5c; }
+        .attraction-map-link:focus-visible { outline:2px solid var(--accent-dark); outline-offset:2px; }
         .modal-content > p:not(#modalDesc):not(.travel-info-notice) { line-height: 1.75; margin-top: .75rem; }
         #modalMapLink { padding: .7rem 1rem; border: 1px solid #dfc79f; border-radius: 10px; text-decoration: none; }
         .close-btn { position: sticky; top: 0; z-index: 4; float: right; width: 40px; height: 40px; border-radius: 50%; background: #f4eadc; color: #4b1f1b; }
@@ -1550,8 +1553,8 @@
             document.getElementById('modalAttractions').innerHTML = (item.highlights || item.attractions).map(attraction => {
                 const placeName = attraction.split(' — ')[0].trim();
                 const rest = attraction.slice(placeName.length);
-                const mapsUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(`${placeName}, ${districtName}, Karnataka`);
-                return `<li><a href="${mapsUrl}" target="_blank" rel="noopener">${placeName}</a>${rest}</li>`;
+                const mapsUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(`${placeName}, ${districtName}, Karnataka, India`);
+                return `<li><span>${placeName}</span>${rest} <a class="attraction-map-link" href="${mapsUrl}" target="_blank" rel="noopener" aria-label="View ${placeName} on Google Maps">↗ Map</a></li>`;
             }).join('');
             document.getElementById('modalReach').textContent = item.howToReach || item.reach;
             document.getElementById('modalFood').textContent = item.food;
