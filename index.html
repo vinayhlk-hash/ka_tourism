@@ -929,6 +929,85 @@
             .attraction-list { grid-template-columns: 1fr; gap: .3rem; }
         }
 
+        /* Responsive layout and content clarity refinements */
+        .results-summary {
+            color: var(--gray); font-size: .9rem; margin: -.35rem 0 1rem;
+            text-align: center; line-height: 1.5;
+        }
+        .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
+        .card { min-width: 0; }
+        .card-img { width: 100%; aspect-ratio: 16 / 10; height: auto; object-fit: cover; }
+        .card-body { min-width: 0; }
+        .card-title { line-height: 1.35; }
+        .modal-content { width: min(100%, 980px); }
+        .detail-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        .search-box { min-width: 0; }
+        .search-box input { min-width: 0; }
+        @media (min-width: 1400px) {
+            .container { max-width: 1320px; }
+            .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.4rem; }
+        }
+        @media (min-width: 768px) and (max-width: 1100px) {
+            .container { padding-left: 1.25rem; padding-right: 1.25rem; }
+            .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .hero { min-height: 360px; }
+        }
+        @media (max-width: 767px) {
+            html { scroll-padding-top: 1rem; }
+            body { overflow-x: hidden; padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
+            header { padding: .7rem .85rem; }
+            .header-title { font-size: clamp(1.05rem, 5vw, 1.3rem); }
+            .header-tagline { font-size: .68rem; }
+            .header-logo { width: 40px; height: auto; }
+            .hero { min-height: 300px; padding: 3.2rem 1rem 4rem; background-position: center; }
+            .hero-title { font-size: clamp(2.35rem, 10vw, 3.7rem); line-height: 1.05; }
+            .hero-sub { max-width: 330px; margin: .8rem auto 0; line-height: 1.55; }
+            .search-wrap { width: calc(100% - 1.2rem); margin: -1.65rem auto 0; }
+            .search-box { gap: .45rem; padding: .4rem .45rem .4rem .8rem; }
+            .search-box input { font-size: 1rem; }
+            .search-btn { padding: .7rem .9rem; white-space: nowrap; }
+            .container { width: 100%; margin: 1.5rem auto; padding: 0 .85rem; }
+            .tiles { grid-template-columns: repeat(5, minmax(82px, 1fr)); overflow-x: auto; gap: .55rem; padding-bottom: .65rem; }
+            .tile { min-width: 82px; min-height: 92px; }
+            .section-heading { gap: .55rem; }
+            .section-heading h2 { white-space: normal; text-align: center; font-size: clamp(1.35rem, 6vw, 1.8rem); }
+            .filter-group { display: flex; overflow-x: auto; flex-wrap: nowrap; gap: .45rem; padding: .15rem .05rem .7rem; }
+            .filter-btn { flex: 0 0 auto; white-space: nowrap; }
+            .featured { margin: 1rem 0 1.8rem; }
+            .featured-card img { height: clamp(240px, 68vw, 340px); }
+            .featured-overlay { padding: 3.3rem 1rem 1rem; }
+            .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+            .card-img { aspect-ratio: 4 / 3; height: auto; }
+            .card-body { padding: .8rem; }
+            .card-title { font-size: .98rem; }
+            .card-desc { font-size: .82rem; line-height: 1.45; }
+            .card-btn { min-height: 42px; }
+            .results-summary { font-size: .82rem; }
+            .bottom-nav { padding-bottom: env(safe-area-inset-bottom); }
+            .bottom-nav button { min-width: 0; }
+            footer { padding: 1.5rem .85rem 1rem; }
+        }
+        @media (max-width: 430px) {
+            .grid { grid-template-columns: 1fr; }
+            .card { display: grid; grid-template-columns: 38% minmax(0, 1fr); align-items: stretch; }
+            .card-img { height: 100%; min-height: 170px; aspect-ratio: auto; }
+            .card-body { padding: .75rem; }
+            .card-title { font-size: .95rem; }
+            .card-desc { font-size: .78rem; margin: .35rem 0 .6rem; }
+            .card-body > div[style] { font-size: .76rem !important; }
+            .card-btn { width: 100%; padding: .55rem; }
+        }
+        @media (max-width: 360px) {
+            .header-title { font-size: 1rem; }
+            .header-tagline { letter-spacing: 0; }
+            .search-btn { padding: .65rem .7rem; font-size: .88rem; }
+            .card { grid-template-columns: 1fr; }
+            .card-img { height: 190px; min-height: 0; }
+        }
+        @media (min-width: 768px) {
+            .bottom-nav { display: none; }
+            .container { margin-top: 2rem; }
+        }
     </style>
     <!-- Load content dataset file -->
     <script src="data.js"></script>
@@ -1031,6 +1110,7 @@
             <div class="featured-dots" id="featuredDots"></div>
         </div>
 
+        <div class="results-summary" id="resultsSummary" aria-live="polite"></div>
         <div class="grid" id="districtGrid"></div>
     </div>
 
@@ -1104,14 +1184,19 @@
 
         function renderCards() {
             const grid = document.getElementById('districtGrid');
-            const query = document.getElementById('searchInput').value.toLowerCase();
+            const query = document.getElementById('searchInput').value.trim().toLowerCase();
 
             const filtered = districts.filter(d => {
                 const matchesCat = activeCategory === 'all' || d.category === activeCategory;
-                const matchesSearch = d.name.toLowerCase().includes(query) || d.spot.toLowerCase().includes(query) ||
-                    (d.highlights || d.attractions || []).some(h => h.split(' — ')[0].toLowerCase().includes(query));
-                return matchesCat && matchesSearch;
+                const searchable = [
+                    d.name, d.spot, d.region, d.category, d.shortDesc, d.overview, d.about, d.food,
+                    ...(d.attractions || []), ...(d.highlights || [])
+                ].filter(Boolean).join(' ').toLowerCase();
+                return matchesCat && (!query || searchable.includes(query));
             });
+
+            const summary = document.getElementById('resultsSummary');
+            if (summary) summary.textContent = `Showing ${filtered.length} of ${districts.length} district guides · Search by district, attraction, region or local food.`;
 
             grid.innerHTML = filtered.map(item => `
                 <article class="card" id="district-${item.id}">
