@@ -1413,41 +1413,6 @@
                 '</ol><p>' + escapeHtml(entry.note || 'Confirm distances, access and opening times before travelling.') + '</p></article>'
             ).join('') + '</div>';
         }
-        function chooseHampiVisitDuration(days) {
-            const planEl = document.getElementById('hampiChosenPlan');
-            if (!planEl) return;
-            const plans = {
-                1: [
-                    {day:'Day 1',title:'Hampi highlights',duration:'Full day · fast-paced',stops:['Virupaksha Temple and Hampi Bazaar','Hemakuta Hill and Sasivekalu Ganesha','Lakshmi Narasimha and Badavilinga','Vijaya Vittala Temple and Stone Chariot'],note:'This is a highlights-only day. It leaves out the Royal Centre and involves travel between separate areas. Start early and drop a stop if time, heat or walking pace requires it.'}
-                ],
-                2: [
-                    {day:'Day 1',title:'Sacred Centre and boulder landscape',duration:'Full day · walking-focused',stops:['Virupaksha Temple and Hampi Bazaar','Hemakuta Hill and Sasivekalu Ganesha','Kadalekalu Ganesha','Lakshmi Narasimha and Badavilinga','Achyutaraya Temple / Courtesan’s Street'],note:'Start early and explore this cluster on foot. Add Matanga Hill only if you are comfortable with a steep, uneven climb.'},
-                    {day:'Day 2',title:'Royal Centre and Vittala Temple',duration:'Full day · vehicle transfers plus walking',stops:['Queen’s Bath and Royal Enclosure','Mahanavami Dibba and Stepped Tank','Hazara Rama Temple','Lotus Mahal and Elephant Stables','Vijaya Vittala Temple and Stone Chariot'],note:'This is a full day with several transfers. Prioritise the monuments that interest you most and check current opening times.'}
-                ],
-                3: [
-                    {day:'Day 1',title:'Sacred Centre and boulder viewpoints',duration:'Full day · walking-focused',stops:['Virupaksha Temple and Hampi Bazaar','Hemakuta Hill and Sasivekalu Ganesha','Kadalekalu Ganesha','Lakshmi Narasimha and Badavilinga','Achyutaraya Temple / Courtesan’s Street','Matanga Hill or Hemakuta for sunset'],note:'Start early. Matanga Hill involves a steep, uneven climb; choose Hemakuta for a gentler viewpoint.'},
-                    {day:'Day 2',title:'Royal Centre and Kamalapura',duration:'Full day · short vehicle hops plus walking',stops:['Queen’s Bath','Royal Enclosure and Mahanavami Dibba','Stepped Tank and public water structures','Hazara Rama Temple','Lotus Mahal','Elephant Stables'],note:'Group the royal compounds together. Respect barriers and check museum opening days and hours before including it.'},
-                    {day:'Day 3',title:'Vittala Temple and Tungabhadra landscape',duration:'Full day · allow extra time for access and walking',stops:['Vijaya Vittala Temple complex','Stone Chariot and Kalyana Mandapa','King’s Balance and riverside remains'],note:'Use the official visitor access and follow on-site instructions for the last-mile approach.'}
-                ],
-                4: [
-                    {day:'Day 1',title:'Sacred Centre and boulder viewpoints',duration:'Full day · walking-focused',stops:['Virupaksha Temple and Hampi Bazaar','Hemakuta Hill and Sasivekalu Ganesha','Kadalekalu Ganesha','Lakshmi Narasimha and Badavilinga','Achyutaraya Temple / Courtesan’s Street'],note:'Explore at an unhurried pace and leave time for photography.'},
-                    {day:'Day 2',title:'Royal Centre and Kamalapura',duration:'Full day · short vehicle hops plus walking',stops:['Queen’s Bath','Royal Enclosure and Mahanavami Dibba','Stepped Tank','Hazara Rama Temple','Lotus Mahal','Elephant Stables'],note:'Group nearby monuments and take a midday break.'},
-                    {day:'Day 3',title:'Vittala Temple and riverside',duration:'Full day · walking and visitor access',stops:['Vijaya Vittala Temple complex','Stone Chariot and Kalyana Mandapa','King’s Balance','Riverside ruins'],note:'Allow extra time for the designated visitor access and walking inside the protected precinct.'},
-                    {day:'Day 4',title:'Anegundi and the north bank',duration:'Full day · check transport before setting out',stops:['Anegundi village','Anjanadri Hill','Pampa Sarovar','Gagan Mahal'],note:'River crossings can stop or change. Check local conditions and use the road route as a fallback. Anjanadri Hill has a substantial stair climb.'}
-                ]
-            };
-            const selected = plans[days] || plans[4];
-            document.querySelectorAll('.guide-duration-btn').forEach(button => {
-                const active = Number(button.dataset.days) === days;
-                button.setAttribute('aria-pressed', active ? 'true' : 'false');
-            });
-            planEl.innerHTML = '<div class="guide-day-grid">' + selected.map(entry =>
-                '<article class="guide-card"><p class="guide-meta">' + escapeHtml(entry.day) + ' · ' + escapeHtml(entry.duration) + '</p><h4>' + escapeHtml(entry.title) + '</h4><ol class="guide-stops">' +
-                entry.stops.map(stop => '<li>' + escapeHtml(stop) + '</li>').join('') +
-                '</ol><p>' + escapeHtml(entry.note) + '</p></article>'
-            ).join('') + '</div>';
-        }
-
         function openModal(id) {
             const item = districts.find(d => d.id === id);
             if (!item) return;
