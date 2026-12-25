@@ -107,8 +107,18 @@
         .gallery-strip {
             display: none;
             gap: 0.5rem;
-            flex-wrap: wrap;
+            flex-wrap: nowrap;
+            overflow-x: auto;
+            overflow-y: hidden;
+            scroll-snap-type: x mandatory;
+            -webkit-overflow-scrolling: touch;
             margin: 0 0 1rem;
+            padding-bottom: 0.25rem;
+        }
+
+        .gallery-strip a {
+            flex: 0 0 auto;
+            scroll-snap-align: start;
         }
 
         .gallery-strip a img {
