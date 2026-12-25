@@ -8,16 +8,16 @@ const districts = [
         "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/Badami_caves_temple.jpg/960px-Badami_caves_temple.jpg",
         "shortDesc": "The cradle of Indian temple architecture featuring ancient sandstone rock-cut caves and UNESCO World Heritage monuments.",
         "overview": "Bagalkote district served as the capital of the Early Chalukya dynasty (540–757 CE). The region is world-renowned for Badami's four monolithic rock-cut cave temples carved directly into red sandstone cliffs overlooking the Agastya Lake.",
-        "season": "October to March (Karnataka Tourism's Badami visitor guide).",
-        "timings": "Badami Cave Temples: 6:00 AM–6:00 PM daily. Pattadakal and Aihole are separate protected monument sites; confirm their current visitor hours and access with the ASI before travelling.",
-        "fee": "Badami Cave Temples: ₹40 for Indian visitors and ₹600 for foreign visitors, as listed by Karnataka Tourism. Confirm the current ticket price and any camera charges at the official counter. Pattadakal and Aihole may have separate ticket arrangements.",
+        "season": "October to February is generally the most comfortable period for the Badami heritage circuit.",
+        "timings": "Badami Cave Temples: 6:00 AM–6:00 PM daily, according to Karnataka Tourism. The archaeological museum is closed Fridays. Pattadakal and Aihole have separate site hours; confirm before travelling.",
+        "fee": "Badami Cave Temples: ₹40 for Indian visitors and ₹600 for foreign visitors on the current Karnataka Tourism guide. The fort climb is included with the cave ticket; no separate fort entry fee is listed. Confirm current charges at the ticket counter.",
         "attractions": [
             "Badami Sandstone Cave Temples",
             "Pattadakal UNESCO Group of Monuments",
             "Aihole Archaeological Complex",
             "Agastya Tirtha Lake"
         ],
-        "reach": "Rail: Badami Railway Station serves the town. Air: Hubballi Airport is the nearest major airport (about 105 km). Road: Badami is about 450 km from Bengaluru; KSRTC buses and trains connect the region. From Badami, Pattadakal is about 21 km and Aihole about 36 km; arrange a local taxi or check bus availability for the day circuit.",
+        "reach": "Badami has its own railway station. By air, Hubballi Airport is about 105 km away; allow roughly 2 hours by road. From Bengaluru, Badami is about 450 km (around 7–8 hours by car); KSRTC overnight buses and overnight trains are options. Pattadakal is about 21 km from Badami and Aihole about 36 km, so use Badami as the base for the heritage circuit.",
         "food": "Jolada Rotti, Shenga Chutney, Badanekayi Yennegai, and Badami Pedha.",
         "map": "https://maps.google.com/?q=Badami+Cave+Temples",
         "highlights": [
@@ -29,12 +29,12 @@ const districts = [
             "Mahakuta Temple — ~14 km from Badami · autos & taxis from Badami",
             "Banashankari Temple — ~5 km from Badami · autos & local buses from Badami"
         ],
-        "bestTime": "October to March (Karnataka Tourism's Badami visitor guide).",
-        "howToReach": "Rail: Badami Railway Station serves the town. Air: Hubballi Airport is the nearest major airport (about 105 km). Road: Badami is about 450 km from Bengaluru; KSRTC buses and trains connect the region. From Badami, Pattadakal is about 21 km and Aihole about 36 km; arrange a local taxi or check bus availability for the day circuit.",
+        "bestTime": "October to February is generally the most comfortable period for the Badami heritage circuit.",
+        "howToReach": "Badami has its own railway station. By air, Hubballi Airport is about 105 km away; allow roughly 2 hours by road. From Bengaluru, Badami is about 450 km (around 7–8 hours by car); KSRTC overnight buses and overnight trains are options. Pattadakal is about 21 km from Badami and Aihole about 36 km, so use Badami as the base for the heritage circuit.",
         "about": "Bagalkote is the cradle of Indian temple architecture, where the Early Chalukyas ruled from their capital at Badami between the 6th and 8th centuries. Their sculptors cut four cave temples into the red sandstone cliff above Agastya Lake — the largest, Cave 3, carries an inscription dated 578 CE — while nearby Pattadakal became the dynasty's coronation ground and is now a UNESCO World Heritage Site. At Pattadakal, northern Nagara and southern Dravida temple towers stand side by side in one complex, built as royal experiments in stone.",
         "sources": [
             "https://karnatakatourism.org/en/destinations/badami/",
-            "https://karnatakatourism.org/en/destinations/bagalkote/"
+            "https://karnatakatourism.org/en/experiences/hampi-aihole-pattadakal-badami/"
         ],
         "gallery": [
             {
@@ -2190,16 +2190,16 @@ const districts = [
         "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/25/Mullayanagiri_in_Chikmagalur_district_of_Karnataka.jpg/960px-Mullayanagiri_in_Chikmagalur_district_of_Karnataka.jpg",
         "shortDesc": "The Coffee Land of Karnataka, offering mountain peaks, cascading waterfalls, and heritage homestays.",
         "overview": "Chikkamagaluru is the birthplace of coffee in India and home to Mullayanagiri, the highest peak in Karnataka.",
-        "season": "October to March for the main hill and waterfall circuit; check access after heavy rain.",
-        "timings": "Mullayanagiri Peak: 6:00 AM–6:00 PM. Hebbe Falls access depends on forest permissions, weather and the local jeep/trek arrangement; confirm at the entry point before setting out.",
-        "fee": "Mullayanagiri Peak: no pedestrian entry fee is listed; Karnataka Tourism lists vehicle parking at about ₹50. Hebbe Falls requires permission/ticketing at the Kemmanagundi entry point; the current charge is not published on the official attraction page, so confirm locally.",
+        "season": "September to April for Mullayanagiri; October to March is a comfortable general sightseeing window. Monsoon rain can reduce visibility and make trails slippery.",
+        "timings": "Mullayanagiri Peak: 6:00 AM–6:00 PM on the current Karnataka Tourism district guide. Weather, traffic controls and vehicle access can change; check local notices before setting out. Jhari Falls and Baba Budangiri have separate access arrangements.",
+        "fee": "Mullayanagiri: no pedestrian entry fee is listed; Karnataka Tourism lists ₹50 vehicle parking. Check for any current vehicle pass or weekend traffic restriction at the access check-post. Jhari Falls jeep transfers are separately charged by local operators; confirm the fare before boarding.",
         "attractions": [
             "Mullayanagiri Peak",
             "Baba Budangiri",
             "Hebbe Falls",
             "Kudremukh National Park"
         ],
-        "reach": "Mullayanagiri is about 12 km from Chikkamagaluru town; the official destination guide lists Chikkamagaluru Railway Station about 23 km from the peak via Mullayanagiri Road. Bengaluru is about 265 km by road. KSRTC buses connect Bengaluru with Chikkamagaluru; use a local taxi/jeep for hill attractions. Hebbe Falls is about 65 km from Chikkamagaluru; from Kemmanagundi, the final stretch requires a trek or authorised 4x4 jeep.",
+        "reach": "Mullayanagiri is about 12 km from Chikkamagaluru town. From Bengaluru, the peak is about 265 km (roughly 5–6 hours by road). KSRTC buses connect Bengaluru with Chikkamagaluru; from town, hire a taxi, jeep or local vehicle for the hill circuit. The nearest railway station is Chikkamagaluru; the district guide lists it about 23 km from Mullayanagiri.",
         "food": "Malnad Thali, Akki Roti with Bamboo Shoot Curry, Filter Coffee.",
         "map": "https://maps.google.com/?q=Mullayanagiri",
         "highlights": [
@@ -2212,13 +2212,13 @@ const districts = [
             "Sringeri Sharada Peetham — ~90 km from Chikkamagaluru · KSRTC buses via Balehonnur",
             "Horanadu Annapoorneshwari Temple — ~100 km from Chikkamagaluru · KSRTC buses via Kalasa"
         ],
-        "bestTime": "October to March for the main hill and waterfall circuit; check access after heavy rain.",
-        "howToReach": "Mullayanagiri is about 12 km from Chikkamagaluru town; the official destination guide lists Chikkamagaluru Railway Station about 23 km from the peak via Mullayanagiri Road. Bengaluru is about 265 km by road. KSRTC buses connect Bengaluru with Chikkamagaluru; use a local taxi/jeep for hill attractions. Hebbe Falls is about 65 km from Chikkamagaluru; from Kemmanagundi, the final stretch requires a trek or authorised 4x4 jeep.",
+        "bestTime": "September to April for Mullayanagiri; October to March is a comfortable general sightseeing window. Monsoon rain can reduce visibility and make trails slippery.",
+        "howToReach": "Mullayanagiri is about 12 km from Chikkamagaluru town. From Bengaluru, the peak is about 265 km (roughly 5–6 hours by road). KSRTC buses connect Bengaluru with Chikkamagaluru; from town, hire a taxi, jeep or local vehicle for the hill circuit. The nearest railway station is Chikkamagaluru; the district guide lists it about 23 km from Mullayanagiri.",
         "about": "Chikkamagaluru is Karnataka's coffee country, a green highland crowned by Mullayanagiri, the state's highest peak, and laced with estates and waterfalls like Hebbe Falls. Local legend says coffee first came to India when the Sufi saint Baba Budan smuggled seven raw beans from Yemen in the 17th century and planted them on these very slopes — the range is still called Baba Budangiri after him. Whether or not the tale is exact, this district is where Indian coffee truly began.",
         "sources": [
             "https://karnatakatourism.org/en/destinations/chikkamagalur/",
             "https://karnatakatourism.org/en/attractions/mullayyanagiri-peak/",
-            "https://karnatakatourism.org/en/attractions/hebbe-falls/"
+            "https://karnatakatourism.org/en/experiences/mullayanagiri-hill-escape/"
         ],
         "gallery": [
             {
@@ -4662,16 +4662,16 @@ const districts = [
         "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/Abbey_Falls_New.jpg/960px-Abbey_Falls_New.jpg",
         "shortDesc": "The Scotland of India, world-renowned for coffee estates, misty valleys, elephant camps, and Kodava culture.",
         "overview": "Kodagu is a tranquil hill destination featuring coffee estates, Abbey Falls, Raja's Seat, and Dubare Elephant Camp.",
-        "season": "October to May (Karnataka Tourism destination guide).",
-        "timings": "Abbey Falls: 9:00 AM–5:00 PM. Bathing and swimming are not allowed. Other Kodagu attractions, including Dubare Elephant Camp and Talacauvery, have separate timings and seasonal operating arrangements; confirm before travelling.",
-        "fee": "Abbey Falls: the current Karnataka Tourism attraction page does not publish an entry fee; confirm the charge at the entrance. Dubare activities and transfers may have separate operator charges; verify locally before paying.",
+        "season": "Kodagu's general sightseeing season is October to May; Abbey Falls is especially full during the July–December post-monsoon period. Conditions vary by attraction.",
+        "timings": "Abbey Falls: 9:00 AM–5:00 PM. Visitors reach the viewpoint via steps through a coffee plantation; swimming is not allowed. Dubare Elephant Camp, Talacauvery and other sites have separate operating hours; confirm locally.",
+        "fee": "Abbey Falls: Karnataka Tourism's current attraction page does not publish an entry fee; confirm any current entrance or parking charge at the gate. Dubare activities and transfers may have separate operator charges; verify before paying.",
         "attractions": [
             "Abbey Falls",
             "Raja's Seat Viewpoint",
             "Dubare Elephant Camp",
             "Bylakuppe Golden Temple"
         ],
-        "reach": "Abbey Falls is about 6 km from Madikeri. From the parking area, allow a 5–10 minute walk on steps through the plantation to the viewpoint. Madikeri is about 250 km from Bengaluru and 140 km from Mangaluru; Kannur International Airport is about 90 km away. Buses connect Madikeri with Bengaluru, Mysuru and Mangaluru; taxis are useful for visiting attractions across the district.",
+        "reach": "Abbey Falls is about 6 km from Madikeri. From the parking area, allow a 5–10 minute walk down steps through the coffee plantation to the viewpoint. Madikeri is about 250 km from Bengaluru and 140 km from Mangaluru; Kannur International Airport is about 90 km away. Buses connect Madikeri with Bengaluru, Mysuru and Mangaluru; taxis are useful for visiting attractions across Kodagu.",
         "food": "Pandi Curry, Akki Oti, Kadambuttu.",
         "map": "https://maps.google.com/?q=Madikeri+Coorg",
         "highlights": [
@@ -4684,12 +4684,13 @@ const districts = [
             "Namdroling Monastery (Golden Temple), Bylakuppe — ~35 km from Madikeri · buses via Kushalnagar",
             "Talacauvery — ~45 km from Madikeri · KSRTC buses & taxis via Bhagamandala"
         ],
-        "bestTime": "October to May (Karnataka Tourism destination guide).",
-        "howToReach": "Abbey Falls is about 6 km from Madikeri. From the parking area, allow a 5–10 minute walk on steps through the plantation to the viewpoint. Madikeri is about 250 km from Bengaluru and 140 km from Mangaluru; Kannur International Airport is about 90 km away. Buses connect Madikeri with Bengaluru, Mysuru and Mangaluru; taxis are useful for visiting attractions across the district.",
+        "bestTime": "Kodagu's general sightseeing season is October to May; Abbey Falls is especially full during the July–December post-monsoon period. Conditions vary by attraction.",
+        "howToReach": "Abbey Falls is about 6 km from Madikeri. From the parking area, allow a 5–10 minute walk down steps through the coffee plantation to the viewpoint. Madikeri is about 250 km from Bengaluru and 140 km from Mangaluru; Kannur International Airport is about 90 km away. Buses connect Madikeri with Bengaluru, Mysuru and Mangaluru; taxis are useful for visiting attractions across Kodagu.",
         "about": "Kodagu, better known as Coorg, is a misty Western Ghats district of coffee estates, waterfalls and the proud Kodava culture, ruled for over two centuries by the Haleri dynasty. At Talakaveri, high on the Brahmagiri hills at 1,276 metres, a small sacred tank marks the traditional source of the river Kaveri, one of South India's holiest rivers. In Madikeri, the garden called Raja's Seat earned its name honestly — Coorg's kings came here simply to sit and watch the sun go down over the valleys.",
         "sources": [
             "https://karnatakatourism.org/en/destinations/coorg/",
-            "https://karnatakatourism.org/en/attractions/abbey-falls/"
+            "https://karnatakatourism.org/en/attractions/abbey-falls/",
+            "https://karnatakatourism.org/en/experiences/abbey-falls-experience/"
         ],
         "gallery": [
             {
@@ -5784,16 +5785,16 @@ const districts = [
         "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Mysore_Palace_Morning.jpg/960px-Mysore_Palace_Morning.jpg",
         "shortDesc": "The Cultural Capital of Karnataka, world-renowned for Mysore Palace, royal Dasara processions, and silk.",
         "overview": "Mysuru is famous for Mysore Palace, Chamundeshwari Temple atop Chamundi Hill, and royal heritage.",
-        "season": "All through the year (Karnataka Tourism); October–February is generally more comfortable for outdoor sightseeing.",
-        "timings": "Mysore Palace: 10:00 AM–5:30 PM daily. Jaganmohan Palace Art Gallery: 10:00 AM–5:00 PM, closed Mondays. Other attractions, including Mysuru Zoo and Chamundi Hill, have separate hours; confirm before visiting.",
-        "fee": "Mysore Palace: ₹70 Indian adult, ₹30 child (10–18 years), ₹200 foreign visitor. Jaganmohan Palace Art Gallery: ₹40 Indian visitor / ₹100 foreign visitor. Rates are from Karnataka Tourism and can change; reconfirm at the official ticket counter.",
+        "season": "October to March (Karnataka Tourism destination guide).",
+        "timings": "Mysore Palace: 10:00 AM–5:30 PM daily (last entry 5:00 PM). Jaganmohan Palace Art Gallery: 10:00 AM–5:00 PM, closed Mondays. Other sites have separate hours; confirm before visiting.",
+        "fee": "Mysore Palace: Karnataka Tourism's current destination and attraction pages show conflicting prices (₹70 Indian adult / ₹200 foreign visitor on the destination page, versus ₹120 per head on the attraction page). Verify the live rate at the palace ticket counter. Jaganmohan Palace Art Gallery: ₹40 Indian visitor / ₹100 foreign visitor.",
         "attractions": [
             "Mysore Palace",
             "Chamundeshwari Temple",
             "Mysore Zoo",
             "St. Philomena's Cathedral"
         ],
-        "reach": "Mysore Palace is in central Mysuru, close to the City Bus Stand; Mysuru Junction railway station is about 2 km away. Autos and taxis are readily available in the city. Mysuru is about 140 km southwest of Bengaluru, with frequent road and rail connections.",
+        "reach": "Mysore Palace is in central Mysuru, near the City Bus Stand. Mysuru Junction railway station is about 2 km away. Autos and taxis are readily available. Mysuru is about 140 km southwest of Bengaluru, with frequent road and rail connections.",
         "food": "Mysore Pak, Mysore Masala Dosa, Filter Coffee.",
         "map": "https://maps.google.com/?q=Mysore+Palace",
         "highlights": [
@@ -5806,8 +5807,8 @@ const districts = [
             "Nanjangud Srikanteshwara Temple — ~25 km from Mysuru · frequent buses & trains",
             "Somanathapura Chennakeshava Temple — ~35 km from Mysuru · KSRTC buses via the T. Narasipura road"
         ],
-        "bestTime": "All through the year (Karnataka Tourism); October–February is generally more comfortable for outdoor sightseeing.",
-        "howToReach": "Mysore Palace is in central Mysuru, close to the City Bus Stand; Mysuru Junction railway station is about 2 km away. Autos and taxis are readily available in the city. Mysuru is about 140 km southwest of Bengaluru, with frequent road and rail connections.",
+        "bestTime": "October to March (Karnataka Tourism destination guide).",
+        "howToReach": "Mysore Palace is in central Mysuru, near the City Bus Stand. Mysuru Junction railway station is about 2 km away. Autos and taxis are readily available. Mysuru is about 140 km southwest of Bengaluru, with frequent road and rail connections.",
         "about": "Mysuru is Karnataka's cultural capital, the royal city of the Wodeyar dynasty, whose seat is the glittering Amba Vilas — the Mysore Palace. The present palace was commissioned in 1897 after a fire destroyed the old wooden palace during a royal wedding, and British architect Henry Irwin's Indo-Saracenic masterpiece of domes, arches and stained glass was completed in 1912. Every Sunday evening and through the Dasara festival, the palace is outlined by nearly 100,000 light bulbs — a sight travellers plan whole trips around.",
         "sources": [
             "https://karnatakatourism.org/en/destinations/mysuru/",
@@ -7463,16 +7464,16 @@ const districts = [
         "image": "https://upload.wikimedia.org/wikipedia/commons/d/dc/Shiva_Statue_Murdeshwara_Temple.jpg",
         "shortDesc": "A district offering Gokarna beach treks, Murudeshwar's Shiva statue, and river rafting in Dandeli.",
         "overview": "Uttara Kannada offers Om Beach in Gokarna, 123-ft Shiva statue in Murudeshwar, and rafting in Dandeli.",
-        "season": "October to March",
-        "timings": "Gokarna Mahabaleshwar Temple: 6:00 AM–12:30 PM and 5:00 PM–8:00 PM. Murudeshwar Temple: 6:00 AM–8:30 PM, with morning darshan until 1:00 PM and evening darshan from 3:00 PM. Festival and ritual schedules can vary.",
-        "fee": "Both Gokarna Mahabaleshwar Temple and Murudeshwar Temple list free entry. Murudeshwar Raja Gopuram lift is approximately ₹10–₹20. Donations and optional activities are separate; confirm current charges locally.",
+        "season": "October to March is the general beach and temple season around Gokarna and Karwar; monsoon conditions can affect beaches, ferries and forest access.",
+        "timings": "Gokarna Mahabaleshwar Temple has worship-specific hours that may change on festival days; confirm with the temple before visiting. Beaches such as Karwar, Om and Kudle are open public coastal areas, but water activities depend on weather and authorised operators.",
+        "fee": "Gokarna Mahabaleshwar Temple: no entry fee is listed by Karnataka Tourism; donations are accepted. Public beach access is generally free; water sports, boat trips, parking and ferries may be chargeable. Confirm operator prices and safety conditions before paying.",
         "attractions": [
             "Gokarna Om Beach",
             "Murudeshwar Shiva Statue",
             "Dandeli River Rafting",
             "Yana Caves"
         ],
-        "reach": "Gokarna is about 485 km from Bengaluru; Gokarna Road railway station is about 10 km from town, with Ankola and Kumta as alternatives. Murudeshwar has its own Konkan Railway station and is about 500 km from Bengaluru and 165 km from Mangaluru. NH66 connects the coastal towns; local buses, autos and taxis serve last-mile journeys.",
+        "reach": "Gokarna Road railway station is about 10 km from Gokarna town; Ankola is about 20 km and Kumta about 31 km. Goa's Dabolim Airport is about 149 km away and Mopa about 175 km. Karwar is connected by rail and road on the coast; use local buses, autos or taxis for beaches and forts. Distances between Karwar, Gokarna, Yana and Dandeli are substantial, so do not treat them as one short day circuit.",
         "food": "Karwar Fish Curry, Banana Pancakes.",
         "map": "https://maps.google.com/?q=Om+Beach+Gokarna",
         "highlights": [
@@ -7486,11 +7487,12 @@ const districts = [
             "Dandeli Wildlife & River Rafting — ~115 km from Karwar · buses & taxis inland via the Yellapur side"
         ],
         "bestTime": "Oct – Mar",
-        "howToReach": "Gokarna is about 485 km from Bengaluru; Gokarna Road railway station is about 10 km from town, with Ankola and Kumta as alternatives. Murudeshwar has its own Konkan Railway station and is about 500 km from Bengaluru and 165 km from Mangaluru. NH66 connects the coastal towns; local buses, autos and taxis serve last-mile journeys.",
+        "howToReach": "Gokarna Road railway station is about 10 km from Gokarna town; Ankola is about 20 km and Kumta about 31 km. Goa's Dabolim Airport is about 149 km away and Mopa about 175 km. Karwar is connected by rail and road on the coast; use local buses, autos or taxis for beaches and forts. Distances between Karwar, Gokarna, Yana and Dandeli are substantial, so do not treat them as one short day circuit.",
         "about": "Uttara Kannada is Karnataka's long green coastline, running from the temple beaches of Gokarna to the river forests of Dandeli. At Murudeshwar, a temple town wrapped on three sides by the Arabian Sea, a seated Shiva rises 123 feet above Kanduka Hill beside a twenty-storey gopuram — among the tallest Shiva statues in the world, positioned to catch the first and last light of the day. Inland, the mood flips to white water: the Kali River at Dandeli is South India's best-known rafting run.",
         "sources": [
             "https://karnatakatourism.org/en/destinations/gokarna/",
-            "https://karnatakatourism.org/en/destinations/murudeshwara/"
+            "https://karnatakatourism.org/en/attractions/karwar-beach/",
+            "https://karnatakatourism.org/en/blogs/gokarna-beaches/"
         ],
         "gallery": [
             {
@@ -7785,8 +7787,8 @@ const districts = [
         "shortDesc": "The capital of the Vijayanagara Empire, featuring stone chariots, royal baths, and boulder landscapes.",
         "overview": "Vijayanagara houses Hampi, a UNESCO World Heritage site with over 1,600 monuments including the Stone Chariot.",
         "season": "October to February (Karnataka Tourism; checked 25 December 2026).",
-        "timings": "ASI Group of Monuments: sunrise to sunset. Virupaksha Temple: 6:00 AM–1:00 PM and 5:00 PM–9:00 PM (Karnataka Tourism). Individual monument access and worship arrangements can vary; confirm before visiting.",
-        "fee": "ASI Group of Monuments: ₹40 per Indian visitor and ₹600 for other foreign visitors on the current Karnataka Tourism / ASI information; children below 15 are listed as free by ASI. Virupaksha Temple is separate from the ASI monument ticket. Confirm ticket coverage and current charges at the official ASI ticket counter or booking site before travel.",
+        "timings": "ASI-protected Hampi monuments: sunrise to sunset. Virupaksha Temple: 6:00 AM–1:00 PM and 5:00 PM–9:00 PM. Karnataka Tourism lists temple entry as free; a ₹50 camera fee may apply. Confirm current access and camera rules before visiting.",
+        "fee": "Virupaksha Temple: free entry; Karnataka Tourism currently lists a ₹50 camera fee. ASI-protected monuments: ₹40 per Indian visitor and ₹600 for other foreign visitors on the current ASI information; children below 15 are free. Confirm ticket coverage and current rates at the official ASI counter before travel.",
         "attractions": [
             "Virupaksha Temple",
             "Vijaya Vittala Temple & Stone Chariot",
@@ -7795,7 +7797,7 @@ const districts = [
             "Hemakuta Hill",
             "Matanga Hill"
         ],
-        "reach": "Air: Star Air announced a daily Bengaluru (BLR)–Jindal Vidyanagar (VDY) service from 1 November 2025. That announcement confirms the launch, not today's operating timetable; check Star Air's live schedule and date-specific availability before booking. VDY is the closest airport. Rail: Hosapete (Hospet) Junction, about 13 km from Hampi; continue by local bus, auto-rickshaw or taxi. Road: KSRTC buses and taxis serve Hosapete and Hampi. Agree local auto/taxi fares before departure.",
+        "reach": "Air: Star Air's live timetable lists flight S5701 Bengaluru (BLR) 10:25 → Vidyanagar (VDY) 11:15, daily from 21 December 2026 through 3 January 2027. This is a date-limited published schedule, not a year-round guarantee; recheck your travel date on Star Air's timetable. VDY is the closest airport. Rail: Hosapete Junction is about 13 km from Hampi; continue by bus, auto-rickshaw or taxi. Road: KSRTC buses and taxis serve Hosapete and Hampi.",
         "food": "South Indian Thali, Fresh Coconut Water.",
         "map": "https://maps.google.com/?q=Hampi+Karnataka",
         "highlights": [
@@ -7807,18 +7809,14 @@ const districts = [
             "Matanga Hill — central Hampi · steep, uneven stepped climb; avoid in poor weather or low light"
         ],
         "bestTime": "October to February (Karnataka Tourism; checked 25 December 2026).",
-        "howToReach": "Air: Star Air announced a daily Bengaluru (BLR)–Jindal Vidyanagar (VDY) service from 1 November 2025. That announcement confirms the launch, not today's operating timetable; check Star Air's live schedule and date-specific availability before booking. VDY is the closest airport. Rail: Hosapete (Hospet) Junction, about 13 km from Hampi; continue by local bus, auto-rickshaw or taxi. Road: KSRTC buses and taxis serve Hosapete and Hampi. Agree local auto/taxi fares before departure.",
+        "howToReach": "Air: Star Air's live timetable lists flight S5701 Bengaluru (BLR) 10:25 → Vidyanagar (VDY) 11:15, daily from 21 December 2026 through 3 January 2027. This is a date-limited published schedule, not a year-round guarantee; recheck your travel date on Star Air's timetable. VDY is the closest airport. Rail: Hosapete Junction is about 13 km from Hampi; continue by bus, auto-rickshaw or taxi. Road: KSRTC buses and taxis serve Hosapete and Hampi.",
         "about": "Hampi preserves the remains of the Vijayanagara capital, developed from the 14th to 16th centuries beside the Tungabhadra River. The archaeological landscape includes sacred and royal precincts, temples, gateways, water structures and defensive works. UNESCO recognises the Group of Monuments at Hampi as a World Heritage property. Treat the site as a spread-out landscape and follow protected-area access rules.",
         "sources": [
             "https://karnatakatourism.org/en/destinations/hampi/",
-            "https://karnatakatourism.org/en/attractions/virupaksha-temple/",
-            "https://karnatakatourism.org/en/attractions/stone-chariot/",
-            "https://karnatakatourism.org/en/attractions/lotus-mahal/",
             "https://asi.gov.in/pages/WorldHeritageHampi",
-            "https://whc.unesco.org/en/list/241/",
-            "https://swr.indianrailways.gov.in/",
-            "https://karnatakatourism.org/en/destinations/anegundi/",
-            "https://www.starair.in/Mediacenter/PressRelease"
+            "https://www.starair.in/FaresAndRules/FlightSchedule",
+            "https://karnatakatourism.org/en/attractions/virupaksha-temple/",
+            "https://whc.unesco.org/en/list/241/"
         ],
         "travelGuide": {
             "intro": "A practical visitor plan for Vijayanagara, organised around the district's listed attractions and area groupings. Use the day plans to structure a visit, then verify route distances, journey times, site access and current operating arrangements before departure.",
