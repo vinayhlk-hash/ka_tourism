@@ -704,7 +704,17 @@ const districts = [
         map: "https://maps.google.com/?q=Ramadevara+Betta",
         highlights: ["Ramadevara Betta Vulture Sanctuary", "Janapada Loka Folk Museum", "Savandurga"],
         bestTime: "Sep – Mar",
-        howToReach: "Nearest airport: Bengaluru (~55 km) · Rail: Ramanagara"
+        howToReach: "Nearest airport: Bengaluru (~55 km) · Rail: Ramanagara",
+        about: "Ramanagara is Bengaluru's adventure backyard — a landscape of giant granite boulders, silk farms and vulture cliffs at Ramadevara Betta. In 2012 the betta was declared a dedicated vulture sanctuary, India's only one, to protect the critically endangered long-billed vulture nesting on its ledges. Film lovers know these rocks better than anyone: Ramanagara's boulder fields played the bandit country of 'Ramgarh' in the 1975 classic Sholay. Nearby Savandurga, rising 1,226 metres, is counted among the largest monolith hills in Asia.",
+        sources: ["https://www.hiddenroutes.in/ka/ramanagara", "https://www.karnatakatouristplaces.com/destinations/savandurga-trek"],
+        gallery: [
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/A_stone_sculpture_of_god_Vishnu_in_reclining_posture_on_display_in_Janapada_Loka_(Folk_art_museum).jpg?width=960", caption: "Janapada Loka" },
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Amphitheater_in_the_Janapada_Loka_(Folk_art_museum).jpg?width=960", caption: "Janapada Loka" },
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Janapada_Loka_CIS-A2K_TTT_2015_tour_05.jpg?width=960", caption: "Janapada Loka" },
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Janapada_Loka_CIS-A2K_TTT_2015_tour_11.jpg?width=960", caption: "Janapada Loka" },
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Mandap,_Savandurga_(3693104964).jpg?width=960", caption: "Savandurga" },
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Wooden_toys.JPG?width=960", caption: "Channapatna Wooden Toys" }
+        ]
     },
     {
         id: "shivamogga",
@@ -724,7 +734,17 @@ const districts = [
         map: "https://maps.google.com/?q=Jog+Falls",
         highlights: ["Jog Falls", "Agumbe Rainforest", "Sakrebyle Elephant Camp"],
         bestTime: "Jul – Dec",
-        howToReach: "Airport: Shivamogga · Rail: Shivamogga Town"
+        howToReach: "Airport: Shivamogga · Rail: Shivamogga Town",
+        about: "Shivamogga is the gateway to the Malnad, Karnataka's rain-drenched hill country, and home to its most spectacular waterfall. At Jog Falls, the Sharavati River throws itself 253 metres off a cliff in a single unbroken drop — among the tallest plunge waterfalls in India — splitting into four named cascades: Raja, Rani, Roarer and Rocket. The district's other extreme is Agumbe, a rainforest village famous for some of the heaviest monsoon rainfall in the country and for its sunset views over the Ghats.",
+        sources: ["https://en.wikipedia.org/wiki/Jog_Falls", "https://www.edgepedia.org/jog-falls"],
+        gallery: [
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Jog_Falls_05092016.jpg?width=960", caption: "Jog Falls" },
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Jog_Roarer.JPG?width=960", caption: "Jog Falls" },
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Jog_falls_1705.jpg?width=960", caption: "Jog Falls" },
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/People_at_the_Jog_Falls-2.jpg?width=960", caption: "Jog Falls" },
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Agumbe_View_point.jpg?width=960", caption: "Agumbe" },
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Agumbe_Panorama.jpg?width=960", caption: "Agumbe" }
+        ]
     },
     {
         id: "tumakuru",
@@ -744,7 +764,17 @@ const districts = [
         map: "https://maps.google.com/?q=Devarayanadurga",
         highlights: ["Devarayanadurga", "Shivagange", "Siddaganga Matha"],
         bestTime: "Oct – Mar",
-        howToReach: "Nearest airport: Bengaluru (KIA) (~90 km) · Rail: Tumakuru"
+        howToReach: "Nearest airport: Bengaluru (KIA) (~90 km) · Rail: Tumakuru",
+        about: "Tumakuru is a pilgrim's district of sacred granite hills, anchored by Shivagange and the twin Narasimha temples of Devarayanadurga. Devarayanadurga — 'fort of the god' — got its present name after the Mysore ruler Chikka Devaraja Wodeyar captured the hill, and its summit temple still draws climbers up through the forest. Shivagange, a 1,368-metre peak revered as Dakshina Kashi, plays a trick of perspective: seen from the east it resembles a bull, from the west Ganesha, from the north a cobra and from the south a linga.",
+        sources: ["https://en.wikipedia.org/wiki/Shivagange", "https://karnatakatourism.org/en/attractions/devarayanadurga-trek/"],
+        gallery: [
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Yoga_Narasimha_Temple_Devarayanadurga.JPG?width=960", caption: "Yoga Narasimha Temple, Devarayanadurga" },
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Shivaganga.JPG?width=960", caption: "Shivagange" },
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Shivagange_Architecture_1.JPG?width=960", caption: "Shivagange" },
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Shivagange_Basavanna.JPG?width=960", caption: "Shivagange" },
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Shivagange_Basavanna_1.JPG?width=960", caption: "Shivagange" },
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Shivagange_Olakal_Theertha.JPG?width=960", caption: "Shivagange" }
+        ]
     },
     {
         id: "udupi",
@@ -764,7 +794,17 @@ const districts = [
         map: "https://maps.google.com/?q=St+Marys+Island+Udupi",
         highlights: ["Sri Krishna Matha", "Malpe Beach", "St. Mary's Island"],
         bestTime: "Oct – Mar",
-        howToReach: "Nearest airport: Mangaluru (~60 km) · Rail: Udupi"
+        howToReach: "Nearest airport: Mangaluru (~60 km) · Rail: Udupi",
+        about: "Udupi is a temple-and-beach town built around the centuries-old Sri Krishna Matha, with the beaches of Malpe and Kapu on its doorstep. A short boat ride out lies its strangest sight: St Mary's Islands, where the rock itself froze into neat hexagonal columns. Geologists say this columnar lava formed around 88 million years ago, when Madagascar tore away from India — and in 1498 Vasco da Gama is recorded to have landed here, planting a cross and naming the island for St Mary on his way to Calicut.",
+        sources: ["https://en.wikipedia.org/wiki/St._Mary%27s_Islands"],
+        gallery: [
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Decorated_chariot,_Udupi,_India.jpg?width=960", caption: "Sri Krishna Matha, Udupi" },
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/KANAKANA_KINDI(_WINDOW).JPG?width=960", caption: "Kanakana Kindi, Sri Krishna Matha" },
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/MalpeBeach.jpg?width=960", caption: "Malpe Beach" },
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Sunrise_at_Malpe_Beach.jpg?width=960", caption: "Malpe Beach" },
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Basaltic_rock_formation_in_St_Mary%27s_Island,_Karnataka.jpg?width=960", caption: "St. Mary's Island" },
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/St_Mary%27s_Island.JPG?width=960", caption: "St. Mary's Island" }
+        ]
     },
     {
         id: "uttara-kannada",
@@ -784,7 +824,17 @@ const districts = [
         map: "https://maps.google.com/?q=Om+Beach+Gokarna",
         highlights: ["Gokarna & Om Beach", "Murudeshwar Shiva Statue", "Dandeli River Rafting"],
         bestTime: "Oct – Mar",
-        howToReach: "Nearest airport: Goa Dabolim (~150 km) · Rail: Gokarna Road"
+        howToReach: "Nearest airport: Goa Dabolim (~150 km) · Rail: Gokarna Road",
+        about: "Uttara Kannada is Karnataka's long green coastline, running from the temple beaches of Gokarna to the river forests of Dandeli. At Murudeshwar, a temple town wrapped on three sides by the Arabian Sea, a seated Shiva rises 123 feet above Kanduka Hill beside a twenty-storey gopuram — among the tallest Shiva statues in the world, positioned to catch the first and last light of the day. Inland, the mood flips to white water: the Kali River at Dandeli is South India's best-known rafting run.",
+        sources: ["https://en.m.wikipedia.org/wiki/Murdeshwar", "https://indiago.app/en/murudeshwar/history/"],
+        gallery: [
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Om_Beach_Gokarna_(233946249).jpeg?width=960", caption: "Om Beach, Gokarna" },
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Gokarna.JPG?width=960", caption: "Gokarna" },
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Dravidian_style_Gopura_of_Mahabaleshwar_temple_at_Gokaran.jpg?width=960", caption: "Mahabaleshwar Temple, Gokarna" },
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Glazing_Rays_on_Rabindranath_Tagore_Beach,_Karwar.jpg?width=960", caption: "Rabindranath Tagore Beach, Karwar" },
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/The_calm_of_river_kali.jpg?width=960", caption: "Kali River, Dandeli" },
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/%22_Malabar_Pied_Hornbill_%22.jpg?width=960", caption: "Dandeli" }
+        ]
     },
     {
         id: "vijayanagara",
@@ -833,7 +883,17 @@ const districts = [
         map: "https://maps.google.com/?q=Gol+Gumbaz+Bijapur",
         highlights: ["Gol Gumbaz", "Ibrahim Rauza", "Jama Masjid, Vijayapura"],
         bestTime: "Oct – Mar",
-        howToReach: "Nearest airport: Kalaburagi (~200 km) · Rail: Vijayapura"
+        howToReach: "Nearest airport: Kalaburagi (~200 km) · Rail: Vijayapura",
+        about: "Vijayapura, the old Bijapur, was a capital of the Adil Shahi sultanate and is crowned by the Gol Gumbaz, the tomb of Mohammed Adil Shah, completed in 1656. Its great dome spans about 44 metres across with no pillars beneath it — among the largest domes of the medieval world — carried on a ring of intersecting arches. Around its base runs the famous Whispering Gallery: whisper against the wall, and a friend at the far side hears you clearly across forty metres of air.",
+        sources: ["https://en.wikipedia.org/wiki/Gol_Gumbaz"],
+        gallery: [
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/A_partial_view_of_the_huge_Gol_Gumbaz_and_one_of_the_four_dome-capped_octagonal_tower_seven_stories_high_with_a_staircase_inside._Vijayapura_(Bijapur),_Karnataka.jpg?width=960", caption: "Gol Gumbaz" },
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/A_view_of_Gol_Gumbaz_from_Entry_gate.jpg?width=960", caption: "Gol Gumbaz" },
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/A_view_of_Whispering_Gallery_Gol_Gumbaz.JPG?width=960", caption: "Gol Gumbaz" },
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Bijapur_Ibrahim_Rauza_mosque.jpg?width=960", caption: "Ibrahim Rauza" },
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Ibrahim_Roza.jpg?width=960", caption: "Ibrahim Rauza" },
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Ibrahim_Rauza_Tomb_-_2.jpg?width=960", caption: "Ibrahim Rauza" }
+        ]
     },
     {
         id: "yadgir",
@@ -853,6 +913,14 @@ const districts = [
         map: "https://maps.google.com/?q=Yadgir+Fort",
         highlights: ["Yadgir Fort", "Sleeping Buddha Hill, Shahapur", "Shorapur Fort"],
         bestTime: "Oct – Mar",
-        howToReach: "Nearest airport: Kalaburagi (~85 km) · Rail: Yadgir"
+        howToReach: "Nearest airport: Kalaburagi (~85 km) · Rail: Yadgir",
+        about: "Yadgir, one of Karnataka's youngest districts, is old in everything that matters: its fort is believed to have been founded under the Western Chalukyas and was later held by the Yadavas, the Bahmanis, the Adil Shahis and the Nizams in turn. The fortress crowns a single 100-metre granite monolith, and inscriptions inside it reach back to the 10th–11th centuries. Near Shahapur, four low hills line up so precisely that, seen from the highway, they form the unmistakable silhouette of a sleeping Buddha.",
+        sources: ["https://en.wikipedia.org/wiki/Yadgir_Fort", "https://censusindia.gov.in/nada/index.php/catalog/641/download/2212/DH_2011_2926_PART_B_DCHB_YADGIR.pdf"],
+        gallery: [
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Sri_Chaya_Bhagavathi_Temple.jpg?width=960", caption: "Chaya Bhagavathi Temple, Yadgir" },
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Taylor-Manzil-Yadgir.jpg?width=960", caption: "Taylor Manzil, Yadgir" },
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Yadgir_town_view_from_fort.jpg?width=960", caption: "Yadgir" },
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Yadagiri_Railway_Station_(2010).jpg?width=960", caption: "Yadgir Railway Station" }
+        ]
     }
 ];
