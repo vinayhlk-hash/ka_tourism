@@ -4420,14 +4420,14 @@ const districts = [
         "shortDesc": "The historic Bahmani capital featuring medieval forts, vaulted mosques, and Sufi heritage.",
         "overview": "Kalaburagi served as the capital of the Bahmani Sultanate and houses Gulbarga Fort and Khwaja Bande Nawaz Dargah.",
         "season": "October to March",
-        "timings": "Opening hours vary by site. Confirm current timings with the official temple, monument or site operator before visiting.",
-        "fee": "Entry fees vary by attraction and visitor category. Confirm current charges with the official ticketing authority before visiting.",
+        "timings": "Jama Masjid inside Gulbarga Fort: 9:00 AM–5:00 PM on all days except Saturday, according to Karnataka Tourism. Other fort and dargah areas have separate access and prayer schedules; confirm locally.",
+        "fee": "The current Karnataka Tourism pages for Gulbarga Fort and Jama Masjid do not publish a confirmed visitor ticket price. Confirm any guide, museum or special-event charge at the site; respect prayer times and dress modestly.",
         "attractions": [
             "Gulbarga Fort & Jama Masjid",
             "Khwaja Bande Nawaz Dargah",
             "Buddha Vihar"
         ],
-        "reach": "Airport: Kalaburagi Airport. Rail: Kalaburagi Junction.",
+        "reach": "Kalaburagi is about 610 km from Bengaluru by road via NH50. Kalaburagi Railway Station is well connected to major cities. Kalaburagi Airport is about 15 km from the city centre; Hyderabad Airport is about 140 km away. Gulbarga Fort and Khwaja Bande Nawaz Dargah are within the city and are accessible by auto-rickshaw or taxi.",
         "food": "Kalaburagi Tahari, Jolada Rotti, Malpuri Sweets.",
         "map": "https://maps.google.com/?q=Gulbarga+Fort",
         "highlights": [
@@ -4440,10 +4440,12 @@ const districts = [
             "Chandrampalli Dam — ~65 km from Kalaburagi · buses & taxis via Chincholi"
         ],
         "bestTime": "Oct – Mar",
-        "howToReach": "Confirm current train schedules with Indian Railways, bus services with KSRTC, and airport routes with the relevant airport operator. Check the road route and last-mile transport for each attraction before departure.",
+        "howToReach": "Kalaburagi is about 610 km from Bengaluru by road via NH50. Kalaburagi Railway Station is well connected to major cities. Kalaburagi Airport is about 15 km from the city centre; Hyderabad Airport is about 140 km away. Gulbarga Fort and Khwaja Bande Nawaz Dargah are within the city and are accessible by auto-rickshaw or taxi.",
         "about": "Kalaburagi, the old Gulbarga, was the first capital of the Bahmani Sultanate, founded here in 1347 when Ala-ud-Din Bahman Shah broke away from Delhi to create the Deccan's first independent Muslim kingdom. Inside the great moated fort stands the Jama Masjid of 1367, modelled on the mosque of Córdoba and unlike almost any other in India — it has no open courtyard at all, its prayer hall roofed over by dozens of small domes. The city later became a Sufi centre around the dargah of Bande Nawaz.",
         "sources": [
-            "https://karnatakatourism.org/en/destinations/kalaburagi/"
+            "https://karnatakatourism.org/en/destinations/kalaburagi/",
+            "https://karnatakatourism.org/en/attractions/kalaburagi-fort/",
+            "https://karnatakatourism.org/en/attractions/jama-masjid-gulbarga/"
         ],
         "gallery": [
             {
@@ -4680,7 +4682,8 @@ const districts = [
                 "https://karnatakatourism.org/en/destinations/kalaburagi/",
                 "https://karnatakatourism.org/en/destinations/"
             ]
-        }
+        },
+        "checkedOn": "2026-12-25"
     },
     {
         "id": "kodagu",
@@ -4979,14 +4982,14 @@ const districts = [
         "shortDesc": "The Land of Gold, featuring a temple with 10 million Shiva Lingas and historic Chola-era architecture.",
         "overview": "Kolar is historically famous for Kolar Gold Fields (KGF) and Kotilingeshwara Temple which hosts millions of Shiva Lingas.",
         "season": "September to March",
-        "timings": "Opening hours vary by site. Confirm current timings with the official temple, monument or site operator before visiting.",
-        "fee": "Entry fees vary by attraction and visitor category. Confirm current charges with the official ticketing authority before visiting.",
+        "timings": "Kotilingeshwara Temple: morning darshan about 6:00 AM–12:30 PM and evening about 5:00 PM–9:00 PM, all seven days. Timings can vary on festival days; confirm with the temple office.",
+        "fee": "Kotilingeshwara Temple: general entry is about ₹20 per person; parking about ₹30 and camera charge about ₹100 may apply. These are approximate published rates and can change; confirm at the counter.",
         "attractions": [
             "Kotilingeshwara Temple",
             "Kolaramma Temple",
             "KGF Gold Fields Ruins"
         ],
-        "reach": "Airport: Kempegowda Int'l Airport (75 km). Highway: NH-75.",
+        "reach": "Kotilingeshwara Temple at Kammasandra is about 15 km from Kolar town and 90–100 km from Bengaluru. Kolar Railway Station is about 12–15 km from the temple; local taxis and shared autos cover the last stretch. Kempegowda International Airport is about 100–110 km away.",
         "food": "Crispy Masala Dosa, Filter Coffee, Mysore Pak.",
         "map": "https://maps.google.com/?q=Kotilingeshwara+Temple",
         "highlights": [
@@ -5000,10 +5003,11 @@ const districts = [
             "Avani Ramalingeshwara Temples — ~35 km from Kolar · buses & taxis via Mulbagal"
         ],
         "bestTime": "Sep – Mar",
-        "howToReach": "Confirm current train schedules with Indian Railways, bus services with KSRTC, and airport routes with the relevant airport operator. Check the road route and last-mile transport for each attraction before departure.",
+        "howToReach": "Kotilingeshwara Temple at Kammasandra is about 15 km from Kolar town and 90–100 km from Bengaluru. Kolar Railway Station is about 12–15 km from the temple; local taxis and shared autos cover the last stretch. Kempegowda International Airport is about 100–110 km away.",
         "about": "Kolar is the 'Land of Gold', home to the Kolar Gold Fields, which produced some 800 tonnes of gold between 1880 and 2001 and in some years accounted for almost all of India's output. The Champion Reef mine was worked to more than 3.2 kilometres below the surface — among the deepest mine workings on Earth — before closing in 2001. Above ground, the district turns devotional: at Kotilingeshwara, devotees have installed millions of Shiva lingas in a single temple courtyard, and the count keeps rising.",
         "sources": [
-            "https://karnatakatourism.org/en/destinations/kolar/"
+            "https://karnatakatourism.org/en/attractions/kotilingeshwara-temple/",
+            "https://karnatakatourism.org/en/attractions/someshwara-temple-kolar/"
         ],
         "gallery": [
             {
@@ -5250,7 +5254,8 @@ const districts = [
                 "https://karnatakatourism.org/en/destinations/kolar/",
                 "https://karnatakatourism.org/en/destinations/"
             ]
-        }
+        },
+        "checkedOn": "2026-12-25"
     },
     {
         "id": "koppal",
@@ -5262,14 +5267,14 @@ const districts = [
         "shortDesc": "The ancient Ramayana kingdom of Kishkindha at Anegundi and Western Chalukyan architectural gems.",
         "overview": "Koppal lies across the river from Hampi. Anegundi is believed to be the Ramayana monkey kingdom Kishkindha.",
         "season": "October to March",
-        "timings": "Opening hours vary by site. Confirm current timings with the official temple, monument or site operator before visiting.",
-        "fee": "Entry fees vary by attraction and visitor category. Confirm current charges with the official ticketing authority before visiting.",
+        "timings": "Anjanadri Hill: the hill climb and temple should be planned in daylight; Karnataka Tourism does not publish a confirmed daily opening/closing timetable. Coracle/ferry crossings from the Hampi side are seasonal and weather-dependent.",
+        "fee": "Anjanadri Hill temple: no entry ticket is listed by Karnataka Tourism. Coracle/ferry crossings, local transport and any optional services are separate; confirm fares and river-crossing operation locally.",
         "attractions": [
             "Anegundi Village & Fort",
             "Anjanadri Hill (Hanuman Birthplace)",
             "Mahadeva Temple Itagi"
         ],
-        "reach": "Rail: Koppal Station. Road: NH-67.",
+        "reach": "Anjanadri Hill is in the Anegundi area, about 40 km from Koppal, Koppal Railway Station or Hosapete/Munirabad railheads. From Hampi, visitors may cross the Tungabhadra by coracle when operating, or use the road route (about 20 km from Hampi). Vidyanagar Airport is about 72 km away; Hubballi Airport about 123 km. The hill climb is roughly 550 steps and takes around 45 minutes.",
         "food": "Jolada Rotti, Sajje Rotti, Shenga Chutney.",
         "map": "https://maps.google.com/?q=Anegundi+Karnataka",
         "highlights": [
@@ -5282,9 +5287,11 @@ const districts = [
             "Anjanadri Hill — ~50 km from Koppal · buses via Gangavathi & Anegundi; ~575 steps to the Hanuman temple"
         ],
         "bestTime": "Oct – Mar",
-        "howToReach": "Confirm current train schedules with Indian Railways, bus services with KSRTC, and airport routes with the relevant airport operator. Check the road route and last-mile transport for each attraction before departure.",
+        "howToReach": "Anjanadri Hill is in the Anegundi area, about 40 km from Koppal, Koppal Railway Station or Hosapete/Munirabad railheads. From Hampi, visitors may cross the Tungabhadra by coracle when operating, or use the road route (about 20 km from Hampi). Vidyanagar Airport is about 72 km away; Hubballi Airport about 123 km. The hill climb is roughly 550 steps and takes around 45 minutes.",
         "about": "Koppal, across the Tungabhadra from Hampi, guards the older, quieter half of the Vijayanagara story. At Itagi stands the Mahadeva Temple, built in 1112 CE under the Western Chalukya emperor Vikramaditya VI — an inscription in the temple itself proudly calls it the 'Emperor among Temples', and its mirror-polished pillars justify the boast. Down by the river, Anegundi is identified in the Ramayana tradition as part of Kishkindha, the monkey kingdom, and Anjanadri Hill is revered as the birthplace of Hanuman.",
         "sources": [
+            "https://karnatakatourism.org/en/attractions/anjanadri-hill/",
+            "https://karnatakatourism.org/en/destinations/anegundi/",
             "https://karnatakatourism.org/en/destinations/koppal/"
         ],
         "gallery": [
@@ -5526,7 +5533,8 @@ const districts = [
                 "https://karnatakatourism.org/en/destinations/koppal/",
                 "https://karnatakatourism.org/en/destinations/"
             ]
-        }
+        },
+        "checkedOn": "2026-12-25"
     },
     {
         "id": "mandya",
@@ -6106,14 +6114,14 @@ const districts = [
         "shortDesc": "A historic fortress region sandwiched between the Krishna and Tungabhadra rivers.",
         "overview": "Raichur features stone fortifications built between the Krishna and Tungabhadra rivers.",
         "season": "October to March",
-        "timings": "Opening hours vary by site. Confirm current timings with the official temple, monument or site operator before visiting.",
-        "fee": "Entry fees vary by attraction and visitor category. Confirm current charges with the official ticketing authority before visiting.",
+        "timings": "The current Karnataka Tourism Raichur district guide does not publish confirmed visitor hours for Raichur Fort or the listed temples. Visit fort areas in daylight and confirm access with the local tourism/monument authority before travelling.",
+        "fee": "The current Karnataka Tourism Raichur guide does not publish confirmed entry fees for Raichur Fort or the listed temples. Check for local guide, museum or parking charges at the site rather than relying on an estimated price.",
         "attractions": [
             "Raichur Fort",
             "Deosugur Sugureshwara Temple",
             "Jaladurga Fort"
         ],
-        "reach": "Rail: Raichur Junction.",
+        "reach": "Raichur is about 207 km from Bengaluru by road via NH167/NH50. Raichur Railway Station connects with Hyderabad and Bengaluru; regular bus and taxi services are available. Hyderabad International Airport is about 200 km away and Bengaluru Airport about 400 km. The fort and riverfront are within Raichur city; use local autos or taxis for the circuit.",
         "food": "Jolada Rotti Meals, Shenga Pudi, Mirchi Bajji.",
         "map": "https://maps.google.com/?q=Raichur+Fort",
         "highlights": [
@@ -6125,10 +6133,11 @@ const districts = [
             "Hutti Gold Mines — ~85 km from Raichur · buses via Lingsugur; India's only major working gold mine, viewed from outside"
         ],
         "bestTime": "Oct – Mar",
-        "howToReach": "Confirm current train schedules with Indian Railways, bus services with KSRTC, and airport routes with the relevant airport operator. Check the road route and last-mile transport for each attraction before departure.",
+        "howToReach": "Raichur is about 207 km from Bengaluru by road via NH167/NH50. Raichur Railway Station connects with Hyderabad and Bengaluru; regular bus and taxi services are available. Hyderabad International Airport is about 200 km away and Bengaluru Airport about 400 km. The fort and riverfront are within Raichur city; use local autos or taxis for the circuit.",
         "about": "Raichur sits in the doab, the fertile wedge between the Krishna and Tungabhadra rivers, and empires fought over it for centuries. An inscription records that its granite fort was built in 1294, in the Kakatiya era, and control of the fortress swung repeatedly between Vijayanagara and the Bahmani Sultanate and its successors. Its most famous day came in 1520, when the Vijayanagara emperor Krishnadevaraya defeated Ismail Adil Shah of Bijapur in the great Battle of Raichur, fought on the plains below the walls.",
         "sources": [
-            "https://karnatakatourism.org/en/destinations/raichur/"
+            "https://karnatakatourism.org/en/destinations/raichur/",
+            "https://karnatakatourism.org/en/blogs/tourist-mitra/"
         ],
         "gallery": [
             {
@@ -6363,7 +6372,8 @@ const districts = [
                 "https://karnatakatourism.org/en/destinations/raichur/",
                 "https://karnatakatourism.org/en/destinations/"
             ]
-        }
+        },
+        "checkedOn": "2026-12-25"
     },
     {
         "id": "ramanagara",
@@ -8482,14 +8492,14 @@ const districts = [
         "shortDesc": "A hill fort region featuring a monolithic boulder citadel and hill ranges shaped like a resting Buddha.",
         "overview": "Yadgir features a single-boulder hill fort and the Shahapur hill range shaped like a Sleeping Buddha.",
         "season": "October to March",
-        "timings": "Opening hours vary by site. Confirm current timings with the official temple, monument or site operator before visiting.",
-        "fee": "Entry fees vary by attraction and visitor category. Confirm current charges with the official ticketing authority before visiting.",
+        "timings": "Yadgir Fort: Karnataka Tourism does not publish a fixed daily visitor timetable. Plan the rocky hill-fort walk in daylight and check for local access restrictions or temple activity before climbing.",
+        "fee": "The current Karnataka Tourism Yadgir Fort page does not publish a confirmed entry fee. Confirm any local guide or parking charge at the entrance; do not assume paid facilities are included.",
         "attractions": [
             "Yadgir Hill Fort",
             "Sleeping Buddha Hill Shahapur",
             "Shorapur Fort"
         ],
-        "reach": "Rail: Yadgir Station. Road: State Highways.",
+        "reach": "Yadgir Railway Station connects with major cities in Karnataka and neighbouring states. Kalaburagi Airport is about 79 km from Yadgir town. Road buses and taxis connect Yadgir with Bengaluru and Kalaburagi; the fort is above the town and the final climb is on steep, uneven rocky paths.",
         "food": "Jolada Rotti, Shenga Pudi, Badanekayi Curry.",
         "map": "https://maps.google.com/?q=Yadgir+Fort",
         "highlights": [
@@ -8500,9 +8510,10 @@ const districts = [
             "Chaya Bhagavathi Temple — ~50 km from Yadgir · buses & taxis near Narayanpur, on the Krishna bank"
         ],
         "bestTime": "Oct – Mar",
-        "howToReach": "Confirm current train schedules with Indian Railways, bus services with KSRTC, and airport routes with the relevant airport operator. Check the road route and last-mile transport for each attraction before departure.",
+        "howToReach": "Yadgir Railway Station connects with major cities in Karnataka and neighbouring states. Kalaburagi Airport is about 79 km from Yadgir town. Road buses and taxis connect Yadgir with Bengaluru and Kalaburagi; the fort is above the town and the final climb is on steep, uneven rocky paths.",
         "about": "Yadgir, one of Karnataka's youngest districts, is old in everything that matters: its fort is believed to have been founded under the Western Chalukyas and was later held by the Yadavas, the Bahmanis, the Adil Shahis and the Nizams in turn. The fortress crowns a single 100-metre granite monolith, and inscriptions inside it reach back to the 10th–11th centuries. Near Shahapur, four low hills line up so precisely that, seen from the highway, they form the unmistakable silhouette of a sleeping Buddha.",
         "sources": [
+            "https://karnatakatourism.org/en/attractions/yadagiri-fort/",
             "https://karnatakatourism.org/en/destinations/yadgiri/"
         ],
         "gallery": [
@@ -8724,6 +8735,7 @@ const districts = [
                 "https://karnatakatourism.org/en/destinations/yadgiri/",
                 "https://karnatakatourism.org/en/destinations/"
             ]
-        }
+        },
+        "checkedOn": "2026-12-25"
     }
 ];
