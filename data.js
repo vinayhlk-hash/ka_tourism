@@ -7763,7 +7763,7 @@ const districts = [
         "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/76/Galigopuram_of_Virupaksha_Temple%2C_Hampi_%2803%29.jpg/960px-Galigopuram_of_Virupaksha_Temple%2C_Hampi_%2803%29.jpg",
         "shortDesc": "The capital of the Vijayanagara Empire, featuring stone chariots, royal baths, and boulder landscapes.",
         "overview": "Vijayanagara houses Hampi, a UNESCO World Heritage site with over 1,600 monuments including the Stone Chariot.",
-        "season": "October to March (Karnataka Tourism).",
+        "season": "October to February (Karnataka Tourism; checked 25 December 2026).",
         "timings": "Virupaksha Temple: 6:00 AM–1:00 PM and 5:00 PM–9:00 PM, according to Karnataka Tourism. Other monuments have separate schedules; check with the official operator before visiting.",
         "fee": "Virupaksha Temple: free entry, according to Karnataka Tourism. Photography rules and any charges can change; check current temple or ASI notices. Other monuments may have separate ticket charges; check with the official operator for current fees and visitor categories.",
         "attractions": [
@@ -7774,7 +7774,7 @@ const districts = [
             "Hemakuta Hill",
             "Matanga Hill"
         ],
-        "reach": "Rail: Hospet Junction (13 km). Airport: Jindal Vijaynagar.",
+        "reach": "Air: Jindal Vidyanagar Airport (VDY), near Hampi. Star Air's published schedule currently lists a direct Bengaluru (BLR)–Vidyanagar (VDY) service; check the airline's live timetable and date-specific availability before booking. Rail: Hosapete (Hospet) Junction, approximately 13 km from Hampi. Road: KSRTC buses, taxis and local autos connect via Hosapete.",
         "food": "South Indian Thali, Fresh Coconut Water.",
         "map": "https://maps.google.com/?q=Hampi+Karnataka",
         "highlights": [
@@ -7785,8 +7785,8 @@ const districts = [
             "Hemakuta Hill — beside Hampi Bazaar · rocky paths and steps; use caution",
             "Matanga Hill — central Hampi · steep, uneven stepped climb; avoid in poor weather or low light"
         ],
-        "bestTime": "October to March (Karnataka Tourism).",
-        "howToReach": "🚆 Rail: Hosapete Junction is the nearest major railway gateway, around 13 km from Hampi according to Karnataka Tourism. Confirm train schedules with Indian Railways.\n🚌 Bus / road: Continue from Hosapete by bus, taxi or auto-rickshaw; check current KSRTC services and local availability.\n✈️ Air: Check current airport routes and operations before booking; do not assume a flight is operating.",
+        "bestTime": "October to February (Karnataka Tourism; checked 25 December 2026).",
+        "howToReach": "Air: Jindal Vidyanagar Airport (VDY), near Hampi. Star Air's published schedule currently lists a direct Bengaluru (BLR)–Vidyanagar (VDY) service; check the airline's live timetable and date-specific availability before booking. Rail: Hosapete (Hospet) Junction, approximately 13 km from Hampi. Road: KSRTC buses, taxis and local autos connect via Hosapete.",
         "about": "Hampi preserves the remains of the Vijayanagara capital, developed from the 14th to 16th centuries beside the Tungabhadra River. The archaeological landscape includes sacred and royal precincts, temples, gateways, water structures and defensive works. UNESCO recognises the Group of Monuments at Hampi as a World Heritage property. Treat the site as a spread-out landscape and follow protected-area access rules.",
         "sources": [
             "https://karnatakatourism.org/en/destinations/hampi/",
@@ -8025,11 +8025,11 @@ const districts = [
             "practical": [
                 {
                     "title": "Getting there",
-                    "detail": "Hosapete (Hospet) Junction is the main rail gateway, around 13 km from Hampi village. From Hosapete, continue by KSRTC/local bus, taxi or auto. The nearest commercial flight options and road journey times should be checked against your origin before booking."
+                    "detail": "Air: Jindal Vidyanagar Airport (VDY) is the nearest airport gateway. Star Air's official published schedule lists Bengaluru (BLR)–Vidyanagar (VDY) direct flight S5701 at 10:25–11:15 and return S5702 at 11:45–12:35, daily for 21 December 2026–3 January 2027. These are schedule listings for that date range only, not a guarantee of future operations; check the live airline timetable and booking availability for your travel date. Rail: Hosapete (Hospet) Junction is about 13 km from Hampi; continue by bus, taxi or auto. Road: KSRTC services and taxis operate from major Karnataka towns; check current schedules and journey time before departure."
                 },
                 {
                     "title": "When to go",
-                    "detail": "October to February is generally the more comfortable sightseeing period. Summer heat can be severe; monsoon brings greener scenery but can affect trails, river access and outdoor plans. Start outdoor visits early and take a midday break."
+                    "detail": "Karnataka Tourism currently recommends October to February for Hampi. This is the more comfortable sightseeing window; summer heat can be severe, while monsoon conditions may affect outdoor paths and river activities. Checked 25 December 2026."
                 },
                 {
                     "title": "Tickets & opening hours",
@@ -8095,8 +8095,11 @@ const districts = [
                 "https://whc.unesco.org/en/list/241/",
                 "https://swr.indianrailways.gov.in/",
                 "https://karnatakatourism.org/en/destinations/anegundi/",
-                "https://karnatakatourism.org/en/destinations/"
-            ]
+                "https://karnatakatourism.org/en/destinations/",
+                "https://starair.in/FaresAndRules/FlightSchedule",
+                "https://starair.in/Mediacenter/PressRelease"
+            ],
+            "checkedOn": "2026-12-25"
         },
         "gallery": [
             {
