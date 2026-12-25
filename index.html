@@ -1422,7 +1422,7 @@
                 <div id="modalAttractionsWrap"><strong>Top attractions</strong>
                     <ul class="attraction-list" id="modalAttractions"></ul>
                 </div>
-                <p id="modalReachWrap"><strong>How to reach:</strong> <span id="modalReach" style="white-space: pre-line;"></span></p>
+                <section id="modalReachWrap" class="destination-reach-wrap" aria-label="Getting there"><h3 class="guide-section-title">Getting There</h3><div id="modalReach" class="destination-reach-options"></div></section>
                 <p id="modalFoodWrap" style="margin-top: 1rem;"><strong>Food:</strong> <span id="modalFood"></span></p>
             </section>
             <div class="share-row">
@@ -1499,6 +1499,15 @@
 
     <div class="toast" id="toast"></div>
 
+    <style>
+        .destination-reach-wrap { margin: 1.25rem 0; }
+        .destination-reach-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: .7rem; }
+        .destination-reach-option { display: grid; grid-template-columns: 2rem minmax(0, 1fr); align-items: start; gap: .65rem; padding: .85rem .9rem; border: 1px solid var(--border, #e5e0dc); border-radius: 12px; background: var(--surface, #fff); min-width: 0; }
+        .destination-reach-icon { font-size: 1.25rem; line-height: 1.5; }
+        .destination-reach-option strong { display: block; margin-bottom: .2rem; }
+        .destination-reach-option p { margin: 0; color: var(--text-secondary, #666); font-size: .92rem; line-height: 1.5; overflow-wrap: anywhere; }
+        @media (max-width: 520px) { .destination-reach-options { grid-template-columns: minmax(0, 1fr); } }
+    </style>
     <script>
         let activeCategory = 'all';
 
@@ -1702,6 +1711,48 @@
             } else {
                 aboutWrap.style.display = 'none';
             }
+    function renderGettingThere(value) {
+        const wrap = document.getElementById('modalReachWrap');
+        const target = document.getElementById('modalReach');
+        const raw = value == null ? '' : String(value).trim();
+        if (!wrap || !target) return;
+        wrap.style.display = raw ? '' : 'none';
+        if (!raw) { target.innerHTML = ''; return; }
+
+        const groups = [
+            { key: 'air', label: 'Air connection', icon: '✈️', test: /\b(airport|air\s*port|flight|by air|air connectivity)\b/i },
+            { key: 'rail', label: 'Rail connection', icon: '🚆', test: /\b(railway|rail|train|junction|station|railhead)\b/i },
+            { key: 'bus', label: 'Bus connection', icon: '🚌', test: /\b(bus|ksrtc|bmtc|private coach)\b/i },
+            { key: 'road', label: 'Road connection', icon: '🚗', test: /\b(road|highway|nh\s*\d|drive|driving|car journey)\b/i },
+            { key: 'local', label: 'Local and last-mile transfers', icon: '🚕', test: null }
+        ];
+        const clauses = raw.split(/(?<=[.!?])\s+|;\s*/).map(part => part.trim()).filter(Boolean);
+        const buckets = new Map(groups.map(group => [group.key, []]));
+        for (const clause of clauses) {
+            const matched = groups.filter(group => group.test && group.test.test(clause));
+            if (!matched.length) buckets.get('local').push(clause);
+            else {
+                const keys = matched.map(group => group.key);
+                const key = keys.length > 1 ? keys.join('+') : keys[0];
+                if (!buckets.has(key)) {
+                    const icon = matched.map(group => group.icon).join(' ');
+                    buckets.set(key, []);
+                    groups.push({ key, label: matched.map(group => group.label.replace(' connection', '')).join(' + ') + ' connection', icon, test: null });
+                }
+                buckets.get(key).push(clause);
+            }
+        }
+        const order = ['air', 'rail', 'bus', 'road'];
+        const keys = [...buckets.keys()].sort((a, b) => {
+            const rank = key => { const parts = key.split('+'); return Math.min(...parts.map(part => order.indexOf(part) < 0 ? 99 : order.indexOf(part))); };
+            return rank(a) - rank(b);
+        });
+        target.innerHTML = keys.filter(key => buckets.get(key).length).map(key => {
+            const group = groups.find(item => item.key === key) || groups[groups.length - 1];
+            return '<article class="destination-reach-option"><span class="destination-reach-icon" aria-hidden="true">' + group.icon + '</span><div><strong>' + escapeHtml(group.label) + '</strong><p>' + escapeHtml(buckets.get(key).join(' ')) + '</p></div></article>';
+        }).join('');
+    }
+
             const setOptionalField = (id, value) => {
                 const wrap = document.getElementById(id + 'Wrap');
                 const target = document.getElementById(id);
@@ -1721,7 +1772,8 @@
                 const mapsUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(`${placeName}, ${districtName}, Karnataka, India`);
                 return `<li><span>${placeName}</span>${rest} <a class="attraction-map-link" href="${mapsUrl}" target="_blank" rel="noopener" aria-label="View ${placeName} on Google Maps">↗ Map</a></li>`;
             }).join('');
-            setOptionalField('modalReach', item.howToReach || item.reach);
+            renderGettingThere(item.howToReach || item.reach);
+
             setOptionalField('modalFood', item.food);
             const mapQuery = [item.spot, item.name, 'Karnataka', 'India'].filter(Boolean).join(', ');
             const mapFrame = document.getElementById('destinationMapFrame');
