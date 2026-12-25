@@ -24,8 +24,8 @@
   "@graph": [
     {
       "@type": "WebSite",
-      "name": "Karnataka Tourism",
-      "alternateName": "Plan Your Karnataka Trip",
+      "name": "Explore Karnataka",
+      "alternateName": "Karnataka Trip Planner",
       "description": "Plan a Karnataka trip across 31 districts. Discover attractions, build a day-by-day itinerary from your starting point, choose your travel interests and open destinations in Google Maps."
     },
     {
@@ -1154,7 +1154,7 @@
                 <path d="M29 34v-6.5a3 3 0 0 1 6 0V34z" fill="#7f1d1d"/>
             </svg>
                 <div>
-                    <div class="header-title">Karnataka Tourism</div>
+                    <div class="header-title">Explore Karnataka</div>
                     <div class="header-tagline">One State. Many Worlds.</div>
                 </div>
             </div>
@@ -1172,7 +1172,7 @@
             <button onclick="applyCategory('Beach')">Beach</button>
             <button onclick="applyCategory('Wildlife')">Wildlife</button>
             <button onclick="applyCategory('Pilgrimage')">Pilgrimage</button>
-            <button onclick="openTripPlanner()">Plan a trip</button>
+            <button onclick="openTripPlanner()">Plan Your Karnataka Trip</button>
         </nav>
     </header>
 
@@ -1189,10 +1189,10 @@
     <div class="search-wrap">
         <div class="search-box">
             <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#6b7280" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>
-            <input type="text" id="searchInput" placeholder="Search by district or spot..." oninput="renderCards()">
+            <input type="text" id="searchInput" placeholder="Search Karnataka by district or place..." oninput="renderCards()">
             <button class="search-btn" onclick="submitSearch()">Search</button>
         </div>
-        <p class="search-hint">Try a place name too — e.g. Jog Falls</p>
+        <p class="search-hint">Find places across Karnataka — try Jog Falls, Hampi or Coorg.</p>
     </div>
 
     <div class="container">
@@ -1277,7 +1277,7 @@
     </div>
 
     <footer>
-        <p>Karnataka Tourism Directory · One State, Many Worlds</p>
+        <p>Explore Karnataka · Trip planner &amp; guides to 31 districts · One State, Many Worlds</p>
         <div class="share-row">
             <span class="share-label">Share this site</span>
             <a class="share-btn share-wa" href="https://wa.me/?text=Explore%20Karnataka%20%E2%80%94%20One%20State.%20Many%20Worlds.%20https%3A//vinayhlk-hash.github.io/ka_tourism/" target="_blank" rel="noopener">WhatsApp</a>
@@ -1331,7 +1331,7 @@
             <button class="close-btn" type="button" aria-label="Close trip planner" onclick="closeTripPlanner()">&times;</button>
             <p class="planner-kicker">YOUR KARNATAKA JOURNEY</p>
             <h2 id="tripPlannerTitle">Build your trip</h2>
-            <p class="planner-intro">Enter your starting place, trip length, budget target and interests. Select the districts you want to visit and we’ll turn them into a day-by-day draft with attraction ideas and map links.</p>
+            <p class="planner-intro">Plan your Karnataka journey. Enter your starting place, trip length, budget target and interests. Choose the districts you want to explore and build a day-by-day draft with attraction ideas and Google Maps links.</p>
             <div class="planner-fields">
                 <label for="tripStart">Starting city / place</label><input id="tripStart" value="Bengaluru" placeholder="e.g. Bengaluru" autocomplete="off">
                 <label for="tripDays">Trip duration</label>
