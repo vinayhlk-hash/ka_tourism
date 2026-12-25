@@ -2226,6 +2226,31 @@ const districts = [
         "bestTime": "September to April for Mullayanagiri; October to March is a comfortable general sightseeing window. Monsoon rain can reduce visibility and make trails slippery.",
         "howToReach": "Mullayanagiri is about 12 km from Chikkamagaluru town. From Bengaluru, the peak is about 265 km (roughly 5–6 hours by road). KSRTC buses connect Bengaluru with Chikkamagaluru; from town, hire a taxi, jeep or local vehicle for the hill circuit. The nearest railway station is Chikkamagaluru; the district guide lists it about 23 km from Mullayanagiri.",
         "about": "Chikkamagaluru is Karnataka's coffee country, a green highland crowned by Mullayanagiri, the state's highest peak, and laced with estates and waterfalls like Hebbe Falls. Local legend says coffee first came to India when the Sufi saint Baba Budan smuggled seven raw beans from Yemen in the 17th century and planted them on these very slopes — the range is still called Baba Budangiri after him. Whether or not the tale is exact, this district is where Indian coffee truly began.",
+        "checkedOn": "2026-12-25",
+        "factChecks": [
+                  {
+                            "attraction": "Mullayanagiri Peak",
+                            "timings": "6:00 AM–6:00 PM (Karnataka Tourism district guide). Access can change with weather, traffic and local restrictions.",
+                            "entryFee": "No pedestrian entry fee is listed. Karnataka Tourism lists ₹50 vehicle parking; confirm any current vehicle pass or weekend restriction at the access check-post.",
+                            "howToReach": "Karnataka Tourism lists Chikkamagaluru railway station about 23 km from the peak. From Chikkamagaluru town, use a taxi or private vehicle and check current hill-road access.",
+                            "mapCheck": "Independent pin verification is pending. The map opens a named-place search rather than asserting unverified coordinates.",
+                            "sources": [
+                                      "https://karnatakatourism.org/en/destinations/chikkamagalur/",
+                                      "https://karnatakatourism.org/en/attractions/mullayyanagiri-peak/"
+                            ]
+                  },
+                  {
+                            "attraction": "Jhari Falls (Buttermilk Falls)",
+                            "timings": "Check with the official operator. The current Karnataka Tourism attraction page does not publish fixed daily visiting hours.",
+                            "entryFee": "Check with the official operator. The final jeep transfer is chargeable; the official attraction page does not publish a fixed fare.",
+                            "howToReach": "Karnataka Tourism says Jhari Falls is about 24 km from Chikkamagaluru and the last 5 km are accessible by chargeable private jeeps; trekking is another option.",
+                            "mapCheck": "Independent pin verification is pending. The map opens a named-place search rather than asserting unverified coordinates.",
+                            "sources": [
+                                      "https://karnatakatourism.org/en/attractions/jhari-falls/",
+                                      "https://karnatakatourism.org/en/destinations/chikkamagalur/"
+                            ]
+                  }
+        ],
         "sources": [
             "https://karnatakatourism.org/en/destinations/chikkamagalur/",
             "https://karnatakatourism.org/en/attractions/mullayyanagiri-peak/",
@@ -4719,6 +4744,20 @@ const districts = [
         "bestTime": "Kodagu's general sightseeing season is October to May; Abbey Falls is especially full during the July–December post-monsoon period. Conditions vary by attraction.",
         "howToReach": "Abbey Falls is about 6 km from Madikeri. From the parking area, allow a 5–10 minute walk down steps through the coffee plantation to the viewpoint. Madikeri is about 250 km from Bengaluru and 140 km from Mangaluru; Kannur International Airport is about 90 km away. Buses connect Madikeri with Bengaluru, Mysuru and Mangaluru; taxis are useful for visiting attractions across Kodagu.",
         "about": "Kodagu, better known as Coorg, is a misty Western Ghats district of coffee estates, waterfalls and the proud Kodava culture, ruled for over two centuries by the Haleri dynasty. At Talakaveri, high on the Brahmagiri hills at 1,276 metres, a small sacred tank marks the traditional source of the river Kaveri, one of South India's holiest rivers. In Madikeri, the garden called Raja's Seat earned its name honestly — Coorg's kings came here simply to sit and watch the sun go down over the valleys.",
+        "checkedOn": "2026-12-25",
+        "factChecks": [
+                  {
+                            "attraction": "Abbey Falls",
+                            "timings": "9:00 AM–5:00 PM (Karnataka Tourism attraction page).",
+                            "entryFee": "Check with the official operator. The current Karnataka Tourism attraction page does not publish a confirmed entry fee; parking charges may also change.",
+                            "howToReach": "About 6 km from Madikeri. Karnataka Tourism says Madikeri is connected by bus from Bengaluru, Mysuru and Mangaluru; use a local taxi for the final journey and confirm current access.",
+                            "mapCheck": "Independent pin verification is pending. The map opens a named-place search rather than asserting unverified coordinates.",
+                            "sources": [
+                                      "https://karnatakatourism.org/en/attractions/abbey-falls/",
+                                      "https://karnatakatourism.org/en/destinations/coorg/"
+                            ]
+                  }
+        ],
         "sources": [
             "https://karnatakatourism.org/en/destinations/coorg/",
             "https://karnatakatourism.org/en/attractions/abbey-falls/",
@@ -5851,6 +5890,20 @@ const districts = [
         "bestTime": "October to March (Karnataka Tourism destination guide).",
         "howToReach": "Mysore Palace is in central Mysuru, near the City Bus Stand. Mysuru Junction railway station is about 2 km away. Autos and taxis are readily available. Mysuru is about 140 km southwest of Bengaluru, with frequent road and rail connections.",
         "about": "Mysuru is Karnataka's cultural capital, the royal city of the Wodeyar dynasty, whose seat is the glittering Amba Vilas — the Mysore Palace. The present palace was commissioned in 1897 after a fire destroyed the old wooden palace during a royal wedding, and British architect Henry Irwin's Indo-Saracenic masterpiece of domes, arches and stained glass was completed in 1912. Every Sunday evening and through the Dasara festival, the palace is outlined by nearly 100,000 light bulbs — a sight travellers plan whole trips around.",
+        "checkedOn": "2026-12-25",
+        "factChecks": [
+                  {
+                            "attraction": "Mysuru Palace",
+                            "timings": "10:00 AM–5:30 PM daily (Mysuru district administration visitor page).",
+                            "entryFee": "Check with the official operator. The Mysuru district page lists ₹50 for adults and ₹30 for children aged 7–12, while Karnataka Tourism currently lists a different price. Do not rely on either amount until confirmed at the ticket counter.",
+                            "howToReach": "Mysuru district administration lists the palace about 1.9 km from Mysuru railway station, 1 km from the suburban bus stand and 10.5 km from the airport.",
+                            "mapCheck": "Independent pin verification is pending. The map opens a named-place search rather than asserting unverified coordinates.",
+                            "sources": [
+                                      "https://mysore.nic.in/en/tourist-place/mysuru-palace/",
+                                      "https://karnatakatourism.org/en/attractions/mysuru-palace/"
+                            ]
+                  }
+        ],
         "sources": [
             "https://karnatakatourism.org/en/destinations/mysuru/",
             "https://karnatakatourism.org/en/attractions/mysuru-palace/",
@@ -7252,6 +7305,32 @@ const districts = [
         "bestTime": "October to March for the coastal circuit; ferry services to St. Mary’s Island are seasonal and weather-dependent.",
         "howToReach": "Sri Krishna Matha is in central Udupi, about 3 km from Udupi Railway Station. Mangaluru International Airport is about 60 km away. Malpe Beach is about 6 km from Udupi town; reach it by city bus, auto-rickshaw or taxi. The Bengaluru–Udupi road journey is about 420–430 km; check current KSRTC and train schedules before departure.",
         "about": "Udupi is a temple-and-beach town built around the centuries-old Sri Krishna Matha, with the beaches of Malpe and Kapu on its doorstep. A short boat ride out lies its strangest sight: St Mary's Islands, where the rock itself froze into neat hexagonal columns. Geologists say this columnar lava formed around 88 million years ago, when Madagascar tore away from India — and in 1498 Vasco da Gama is recorded to have landed here, planting a cross and naming the island for St Mary on his way to Calicut.",
+        "checkedOn": "2026-12-25",
+        "factChecks": [
+                  {
+                            "attraction": "Udupi Shri Krishna Matha",
+                            "timings": "Check with the official temple. The official Matha website and Karnataka Tourism currently show differing darshan windows; ritual breaks and festival schedules may apply.",
+                            "entryFee": "Karnataka Tourism states entry and darshan are free. Confirm any special seva or offering charges with the temple office.",
+                            "howToReach": "The temple is in central Udupi. Karnataka Tourism lists Mangaluru International Airport about 60 km away; Udupi is connected by rail and NH-66 bus services.",
+                            "mapCheck": "Independent pin verification is pending. The map opens a named-place search rather than asserting unverified coordinates.",
+                            "sources": [
+                                      "https://shrikrishnamatha.org/",
+                                      "https://shrikrishnamatha.org/history?lang=kn",
+                                      "https://karnatakatourism.org/en/attractions/udupi-sri-krishna-temple/"
+                            ]
+                  },
+                  {
+                            "attraction": "St. Mary's Island",
+                            "timings": "Daylight access only; ferry service is seasonal (typically October–May) and weather-dependent. Confirm the day's sailing before travelling.",
+                            "entryFee": "Check with the official ferry operator for the current round-trip fare. Karnataka Tourism's Malpe page gives an indicative ₹400–₹600 range, not a guaranteed current price.",
+                            "howToReach": "Access is by ferry from Malpe. Karnataka Tourism lists Udupi railway station about 10 km from Malpe Port and Mangaluru International Airport about 60 km away.",
+                            "mapCheck": "Independent pin verification is pending. The map opens a named-place search rather than asserting unverified coordinates.",
+                            "sources": [
+                                      "https://karnatakatourism.org/en/attractions/st-marys-island/",
+                                      "https://karnatakatourism.org/en/attractions/malpe-beach/"
+                            ]
+                  }
+        ],
         "sources": [
             "https://karnatakatourism.org/en/destinations/udupi/",
             "https://karnatakatourism.org/en/attractions/udupi-sri-krishna-temple/",
@@ -7539,6 +7618,31 @@ const districts = [
         "bestTime": "Oct – Mar",
         "howToReach": "Gokarna Road railway station is about 10 km from Gokarna town; Ankola is about 20 km and Kumta about 31 km. Goa's Dabolim Airport is about 149 km away and Mopa about 175 km. Karwar is connected by rail and road on the coast; use local buses, autos or taxis for beaches and forts. Distances between Karwar, Gokarna, Yana and Dandeli are substantial, so do not treat them as one short day circuit.",
         "about": "Uttara Kannada is Karnataka's long green coastline, running from the temple beaches of Gokarna to the river forests of Dandeli. At Murudeshwar, a temple town wrapped on three sides by the Arabian Sea, a seated Shiva rises 123 feet above Kanduka Hill beside a twenty-storey gopuram — among the tallest Shiva statues in the world, positioned to catch the first and last light of the day. Inland, the mood flips to white water: the Kali River at Dandeli is South India's best-known rafting run.",
+        "checkedOn": "2026-12-25",
+        "factChecks": [
+                  {
+                            "attraction": "Om Beach, Gokarna",
+                            "timings": "Check with the official operator for water activities and any temporary access restrictions. The beach is a public coastal area; conditions vary with weather and sea state.",
+                            "entryFee": "Check with the official operator for parking, water-sport and boat charges. No verified beach entry charge is published on the Karnataka Tourism attraction page.",
+                            "howToReach": "Karnataka Tourism says Gokarna is served by road and Gokarna Road railway station. Local buses and taxis serve the route from Karwar, Goa and Mangaluru; the beach access includes a short walk/trek.",
+                            "mapCheck": "Independent pin verification is pending. The map opens a named-place search rather than asserting unverified coordinates.",
+                            "sources": [
+                                      "https://karnatakatourism.org/en/attractions/om-beach-gokarna/",
+                                      "https://karnatakatourism.org/en/destinations/gokarna/"
+                            ]
+                  },
+                  {
+                            "attraction": "Karwar Beach (Tagore Beach)",
+                            "timings": "Check with the official operator for current park, museum and activity timings. Karnataka Tourism's attraction page does not publish a fixed visitor schedule.",
+                            "entryFee": "Check with the official operator for any activity, parking or museum charges. No verified beach entry fee is published on the Karnataka Tourism attraction page.",
+                            "howToReach": "Karwar is the district headquarters and is connected by coastal road and rail. Confirm the current local bus, taxi and activity arrangements before travelling.",
+                            "mapCheck": "Independent pin verification is pending. The map opens a named-place search rather than asserting unverified coordinates.",
+                            "sources": [
+                                      "https://karnatakatourism.org/en/attractions/karwar-beach/",
+                                      "https://karnatakatourism.org/en/destinations/gokarna/"
+                            ]
+                  }
+        ],
         "sources": [
             "https://karnatakatourism.org/en/destinations/gokarna/",
             "https://karnatakatourism.org/en/attractions/karwar-beach/",
