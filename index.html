@@ -1695,7 +1695,7 @@
                         'swr.indianrailways.gov.in': 'South Western Railway'
                     };
                     sourcesEl.innerHTML = 'Sources: ' + item.sources.map(s => {
-                        const key = s.replace(/^https?:\\/\\//, '').replace(/\\/$/, '');
+                        const key = s.replace(/^https?:\/\//, '').replace(/\/$/, '');
                         const label = Object.entries(sourceLabels).find(([path]) => key.startsWith(path))?.[1] || 'Official source';
                         return `<a href="${s}" target="_blank" rel="noopener">${label}</a>`;
                     }).join(' · ');
