@@ -929,6 +929,29 @@
             .attraction-list { grid-template-columns: 1fr; gap: .3rem; }
         }
 
+        /* ---- Destination 7-day weather ---- */
+        .weather-panel { margin: 1.2rem 0 1.4rem; padding: 1rem; border: 1px solid #e8e2d8; border-radius: 18px; background: linear-gradient(145deg,#fffdf8,#f5f8fb); }
+        .weather-heading-row { display:flex; align-items:center; justify-content:space-between; gap:.7rem; margin-bottom:.55rem; }
+        .weather-kicker { color:var(--accent-dark); font-size:.68rem; font-weight:800; letter-spacing:.14em; margin:0 0 .2rem; }
+        .weather-heading-row h3 { margin:0; color:var(--primary-dark); font:700 1.25rem Georgia,serif; }
+        .weather-live-label { display:inline-flex; align-items:center; gap:.35rem; white-space:nowrap; color:#287548; font-size:.72rem; font-weight:750; }
+        .weather-live-label span { width:7px; height:7px; border-radius:50%; background:#24a05a; box-shadow:0 0 0 3px #24a05a20; }
+        .weather-status { color:var(--gray); font-size:.86rem; margin:.35rem 0 .75rem; }
+        .weather-days { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:.45rem; }
+        .weather-day { min-width:0; padding:.65rem .3rem; text-align:center; border:1px solid #ece8e1; border-radius:12px; background:#fff; }
+        .weather-day-name { display:block; font-size:.7rem; color:var(--gray); font-weight:750; }
+        .weather-day-icon { display:block; font-size:1.35rem; line-height:1.8; }
+        .weather-day-temp { display:block; color:var(--dark); font-size:.78rem; font-weight:800; white-space:nowrap; }
+        .weather-day-rain { display:block; margin-top:.28rem; color:#287eaa; font-size:.66rem; white-space:nowrap; }
+        .weather-attribution { color:var(--gray); font-size:.68rem; margin:.75rem 0 0; }
+        .weather-attribution a { color:var(--accent-dark); }
+        @media(max-width:600px) {
+            .weather-panel { padding:.8rem; margin:1rem 0; }
+            .weather-days { grid-template-columns:repeat(4,minmax(0,1fr)); }
+            .weather-day { padding:.55rem .2rem; }
+            .weather-day:nth-child(n+5) { margin-top:.05rem; }
+            .weather-day-icon { font-size:1.25rem; }
+        }
         /* ---- Trip planner ---- */
         .planner-content { width: min(100%, 760px); }
         .planner-kicker { color: var(--accent-dark); font-size: .75rem; font-weight: 800; letter-spacing: .14em; margin: .25rem 0 .4rem; }
@@ -1209,6 +1232,15 @@
             <img id="modalImg" alt="" style="width: 100%; height: 250px; object-fit: cover; border-radius: 8px; margin: 1rem 0;">
             <div class="gallery-strip" id="modalGallery"></div>
             <p id="modalDesc"></p>
+            <section class="weather-panel" id="destinationWeather" aria-labelledby="weatherHeading">
+                <div class="weather-heading-row">
+                    <div><p class="weather-kicker">PLAN AHEAD</p><h3 id="weatherHeading">7-day local forecast</h3></div>
+                    <span class="weather-live-label"><span></span> Live forecast</span>
+                </div>
+                <p class="weather-status" id="weatherStatus" role="status">Loading local forecast…</p>
+                <div class="weather-days" id="weatherDays"></div>
+                <p class="weather-attribution">Forecast by <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>. Forecasts can change; check again before travelling.</p>
+            </section>
             <div id="modalAboutWrap" style="display: none; margin-top: 1rem;">
                 <strong>About</strong>
                 <p id="modalAbout" style="margin-top: 0.25rem;"></p>
@@ -1335,6 +1367,65 @@
             document.getElementById('modalImg').src = btn.getAttribute('data-full');
         }
 
+        const weatherCache = new Map();
+        const weatherIcons = {
+            0:['☀️','Clear sky'],1:['🌤️','Mainly clear'],2:['⛅','Partly cloudy'],3:['☁️','Overcast'],
+            45:['🌫️','Fog'],48:['🌫️','Rime fog'],51:['🌦️','Light drizzle'],53:['🌦️','Drizzle'],55:['🌧️','Heavy drizzle'],
+            56:['🌧️','Freezing drizzle'],57:['🌧️','Freezing drizzle'],61:['🌧️','Light rain'],63:['🌧️','Rain'],65:['🌧️','Heavy rain'],
+            66:['🌧️','Freezing rain'],67:['🌧️','Heavy freezing rain'],71:['🌨️','Light snow'],73:['🌨️','Snow'],75:['❄️','Heavy snow'],
+            77:['🌨️','Snow grains'],80:['🌦️','Rain showers'],81:['🌧️','Showers'],82:['⛈️','Heavy showers'],
+            85:['🌨️','Snow showers'],86:['❄️','Heavy snow showers'],95:['⛈️','Thunderstorm'],96:['⛈️','Thunderstorm with hail'],99:['⛈️','Severe thunderstorm']
+        };
+        function weatherDayLabel(dateString, index) {
+            if (index === 0) return 'Today';
+            if (index === 1) return 'Tomorrow';
+            return new Date(dateString + 'T12:00:00').toLocaleDateString('en-IN',{weekday:'short'});
+        }
+        async function loadDestinationWeather(item) {
+            const status = document.getElementById('weatherStatus');
+            const daysEl = document.getElementById('weatherDays');
+            status.textContent = 'Loading 7-day forecast for ' + item.name + '…';
+            daysEl.innerHTML = '';
+            const cached = weatherCache.get(item.id);
+            let forecast = cached && Date.now() - cached.savedAt < 3 * 60 * 60 * 1000 ? cached.data : null;
+            try {
+                if (!forecast) {
+                    const place = item.name.replace(/\s*\(.*?\)\s*/g, '').replace(/\b(Bengaluru)\b/i,'Bengaluru').trim();
+                    const geoUrl = 'https://geocoding-api.open-meteo.com/v1/search?name=' + encodeURIComponent(place) + '&count=10&language=en&format=json';
+                    const geoResponse = await fetch(geoUrl);
+                    if (!geoResponse.ok) throw new Error('Location lookup unavailable');
+                    const geoData = await geoResponse.json();
+                    const match = (geoData.results || []).find(x => x.country_code === 'IN' && (x.admin1 || '').toLowerCase().includes('karnataka')) ||
+                                  (geoData.results || []).find(x => x.country_code === 'IN');
+                    if (!match) throw new Error('Could not locate this district');
+                    const params = new URLSearchParams({
+                        latitude: match.latitude, longitude: match.longitude, timezone: 'Asia/Kolkata', forecast_days: '7',
+                        daily: 'weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,precipitation_sum'
+                    });
+                    const weatherResponse = await fetch('https://api.open-meteo.com/v1/forecast?' + params.toString());
+                    if (!weatherResponse.ok) throw new Error('Weather service unavailable');
+                    forecast = await weatherResponse.json();
+                    weatherCache.set(item.id,{savedAt:Date.now(),data:forecast});
+                }
+                const daily = forecast.daily;
+                if (!daily || !daily.time || !daily.time.length) throw new Error('No forecast available');
+                daysEl.innerHTML = daily.time.map((date,i) => {
+                    const code = daily.weather_code[i];
+                    const icon = weatherIcons[code] || ['🌡️','Conditions'];
+                    const rain = daily.precipitation_probability_max && daily.precipitation_probability_max[i] != null
+                        ? daily.precipitation_probability_max[i] + '% rain' : (daily.precipitation_sum?.[i] || 0) + ' mm';
+                    return '<div class="weather-day" title="' + icon[1] + '">' +
+                        '<span class="weather-day-name">' + weatherDayLabel(date,i) + '</span>' +
+                        '<span class="weather-day-icon" aria-hidden="true">' + icon[0] + '</span>' +
+                        '<span class="weather-day-temp">' + Math.round(daily.temperature_2m_max[i]) + '° / ' + Math.round(daily.temperature_2m_min[i]) + '°</span>' +
+                        '<span class="weather-day-rain">💧 ' + rain + '</span></div>';
+                }).join('');
+                status.textContent = 'Daily high / low · Rain probability · ' + (forecast.timezone || 'local time');
+            } catch (error) {
+                status.textContent = 'Weather is temporarily unavailable. Please try again later.';
+            }
+        }
+
         function openModal(id) {
             const item = districts.find(d => d.id === id);
             if (!item) return;
@@ -1344,6 +1435,7 @@
             document.getElementById('modalImg').src = item.image;
             document.getElementById('modalImg').alt = item.spot + ', ' + item.name + ' District';
             document.getElementById('modalDesc').textContent = item.overview;
+            loadDestinationWeather(item);
 
             const galleryEl = document.getElementById('modalGallery');
             if (item.gallery && item.gallery.length) {
