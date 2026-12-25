@@ -2172,7 +2172,8 @@
                 localRate: document.getElementById('tripLocalRate').value,
                 intercityRate: document.getElementById('tripIntercityRate').value,
                 interests: Array.from(document.querySelectorAll('input[name="tripInterest"]:checked')).map(x => x.value),
-                districts: Array.from(document.querySelectorAll('input[name="tripDistrict"]:checked')).map(x => x.value)
+                districts: Array.from(document.querySelectorAll('input[name="tripDistrict"]:checked')).map(x => x.value),
+                destinations: (window.tripSelectedDestinations || []).map(item => ({type:item.type,id:item.id,name:item.name,districtName:item.districtName,key:item.key}))
             };
         }
         function saveTripOnDevice() {
@@ -2207,6 +2208,17 @@
                 document.querySelectorAll('input[name="tripDistrict"]').forEach(el => {
                     el.checked = Array.isArray(state.districts) && state.districts.includes(el.value);
                 });
+                if (Array.isArray(state.destinations) && state.destinations.length) {
+                    window.tripSelectedDestinations = state.destinations.map(item => ({
+                        ...item,
+                        key:item.key || (item.type + '|' + item.id + '|' + String(item.name).toLowerCase())
+                    }));
+                } else {
+                    window.tripSelectedDestinations = (state.districts || []).map(id => {
+                        const district = districts.find(d => d.id === id);
+                        return district ? {type:'district',id,name:district.name + ' district',districtName:district.name,key:'district|' + id + '|' + (district.name + ' district').toLowerCase()} : null;
+                    }).filter(Boolean);
+                }
                 updateTripDistrictCount();
                 if (Array.isArray(state.districts) && state.districts.length) {
                     generateTripPlan();
