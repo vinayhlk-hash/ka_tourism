@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Karnataka Tourism Directory</title>
+    <title>Karnataka — One State, Many Worlds</title>
     <style>
         :root {
             --primary: #b91c1c;
@@ -37,6 +37,14 @@
             color: var(--white);
             text-align: center;
             padding: 3rem 1.5rem;
+        }
+
+        .hero-tagline {
+            font-size: 1.25rem;
+            color: var(--accent);
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            margin-top: 0.25rem;
         }
 
         .search-box {
@@ -219,11 +227,12 @@
 <body>
 
     <header>
-        <h2>🚩 Explore Karnataka Tourism</h2>
+        <h2>Karnataka</h2>
     </header>
 
     <div class="hero">
-        <h1>Karnataka Districts Directory</h1>
+        <h1>Karnataka</h1>
+        <p class="hero-tagline">One State. Many Worlds.</p>
         <div class="search-box">
             <input type="text" id="searchInput" placeholder="Search by district or spot..." oninput="renderCards()">
         </div>
