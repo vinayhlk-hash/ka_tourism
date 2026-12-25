@@ -360,6 +360,11 @@ const districts = [
                     "note": "Planning itinerary based on the district's published attraction groupings. Time blocks are suggestions only; this is not a verified road-optimised route. Confirm current access, permits, opening arrangements and local transport.",
                     "schedule": [
                         {
+                            "time": "Late afternoon",
+                            "activity": "Return and buffer time",
+                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
+                        },
+                        {
                             "time": "08:30–09:00",
                             "activity": "Start the day's circuit",
                             "detail": "Begin from Ballari (Bellary)'s main town or your confirmed accommodation. Check the day's road conditions, site access and transport before setting out."
@@ -370,19 +375,14 @@ const districts = [
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
                         },
                         {
-                            "time": "12:00–15:00",
-                            "activity": "Kumaraswamy Temple, Sandur",
-                            "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
-                        },
-                        {
-                            "time": "13:00–14:00",
+                            "time": "12:30–13:30",
                             "activity": "Meal and rest break",
                             "detail": "Plan this break around the actual route. Use the district's local food suggestions (Jowar Rotti Meals, Uggani with Spicy Mirchi Bajji.) and confirm restaurant opening and location in advance."
                         },
                         {
-                            "time": "Late afternoon",
-                            "activity": "Return and buffer time",
-                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
+                            "time": "14:00–16:00",
+                            "activity": "Kumaraswamy Temple, Sandur",
+                            "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
                         }
                     ],
                     "food": "Local food ideas: Jowar Rotti Meals, Uggani with Spicy Mirchi Bajji.. These are regional suggestions, not restaurant endorsements; check current menus, location and opening hours.",
@@ -406,6 +406,11 @@ const districts = [
                     "note": "Planning itinerary based on the district's published attraction groupings. Time blocks are suggestions only; this is not a verified road-optimised route. Confirm current access, permits, opening arrangements and local transport.",
                     "schedule": [
                         {
+                            "time": "Late afternoon",
+                            "activity": "Return and buffer time",
+                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
+                        },
+                        {
                             "time": "08:30–09:00",
                             "activity": "Start the day's circuit",
                             "detail": "Begin from Ballari (Bellary)'s main town or your confirmed accommodation. Check the day's road conditions, site access and transport before setting out."
@@ -416,19 +421,14 @@ const districts = [
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
                         },
                         {
-                            "time": "12:00–15:00",
-                            "activity": "Daroji Sloth Bear Sanctuary",
-                            "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
-                        },
-                        {
-                            "time": "13:00–14:00",
+                            "time": "12:30–13:30",
                             "activity": "Meal and rest break",
                             "detail": "Plan this break around the actual route. Use the district's local food suggestions (Jowar Rotti Meals, Uggani with Spicy Mirchi Bajji.) and confirm restaurant opening and location in advance."
                         },
                         {
-                            "time": "Late afternoon",
-                            "activity": "Return and buffer time",
-                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
+                            "time": "14:00–16:00",
+                            "activity": "Daroji Sloth Bear Sanctuary",
+                            "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
                         }
                     ],
                     "food": "Local food ideas: Jowar Rotti Meals, Uggani with Spicy Mirchi Bajji.. These are regional suggestions, not restaurant endorsements; check current menus, location and opening hours.",
@@ -452,6 +452,11 @@ const districts = [
                     "note": "Planning itinerary based on the district's published attraction groupings. Time blocks are suggestions only; this is not a verified road-optimised route. Confirm current access, permits, opening arrangements and local transport.",
                     "schedule": [
                         {
+                            "time": "Late afternoon",
+                            "activity": "Return and buffer time",
+                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
+                        },
+                        {
                             "time": "08:30–09:00",
                             "activity": "Start the day's circuit",
                             "detail": "Begin from Ballari (Bellary)'s main town or your confirmed accommodation. Check the day's road conditions, site access and transport before setting out."
@@ -462,19 +467,14 @@ const districts = [
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
                         },
                         {
-                            "time": "12:00–15:00",
-                            "activity": "Kampli Fort",
-                            "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
-                        },
-                        {
-                            "time": "13:00–14:00",
+                            "time": "12:30–13:30",
                             "activity": "Meal and rest break",
                             "detail": "Plan this break around the actual route. Use the district's local food suggestions (Jowar Rotti Meals, Uggani with Spicy Mirchi Bajji.) and confirm restaurant opening and location in advance."
                         },
                         {
-                            "time": "Late afternoon",
-                            "activity": "Return and buffer time",
-                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
+                            "time": "14:00–16:00",
+                            "activity": "Kampli Fort",
+                            "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
                         }
                     ],
                     "food": "Local food ideas: Jowar Rotti Meals, Uggani with Spicy Mirchi Bajji.. These are regional suggestions, not restaurant endorsements; check current menus, location and opening hours.",
@@ -532,7 +532,10 @@ const districts = [
                     "a": "Not necessarily. The stops are grouped as a planning guide, not a confirmed driving itinerary. Check actual distances and allow for walking, meals, weather and local conditions."
                 }
             ],
-            "sources": []
+            "sources": [
+                "https://karnatakatourism.org/en/destinations/ballari/",
+                "https://karnatakatourism.org/en/destinations/"
+            ]
         }
     },
     {
@@ -628,6 +631,11 @@ const districts = [
                     "note": "Planning itinerary based on the district's published attraction groupings. Time blocks are suggestions only; this is not a verified road-optimised route. Confirm current access, permits, opening arrangements and local transport.",
                     "schedule": [
                         {
+                            "time": "Late afternoon",
+                            "activity": "Return and buffer time",
+                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
+                        },
+                        {
                             "time": "08:30–09:00",
                             "activity": "Start the day's circuit",
                             "detail": "Begin from Belagavi (Belgaum)'s main town or your confirmed accommodation. Check the day's road conditions, site access and transport before setting out."
@@ -638,24 +646,19 @@ const districts = [
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
                         },
                         {
-                            "time": "11:15–13:00",
+                            "time": "11:15–12:30",
                             "activity": "Yellur Fort (Rajhansgad)",
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
+                        },
+                        {
+                            "time": "12:30–13:30",
+                            "activity": "Meal and rest break",
+                            "detail": "Plan this break around the actual route. Use the district's local food suggestions (Belagavi Kunda, Mandige, Sol Kadi, and Butter Dosa.) and confirm restaurant opening and location in advance."
                         },
                         {
                             "time": "14:00–16:00",
                             "activity": "Kittur Fort",
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
-                        },
-                        {
-                            "time": "13:00–14:00",
-                            "activity": "Meal and rest break",
-                            "detail": "Plan this break around the actual route. Use the district's local food suggestions (Belagavi Kunda, Mandige, Sol Kadi, and Butter Dosa.) and confirm restaurant opening and location in advance."
-                        },
-                        {
-                            "time": "Late afternoon",
-                            "activity": "Return and buffer time",
-                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
                         }
                     ],
                     "food": "Local food ideas: Belagavi Kunda, Mandige, Sol Kadi, and Butter Dosa.. These are regional suggestions, not restaurant endorsements; check current menus, location and opening hours.",
@@ -680,6 +683,11 @@ const districts = [
                     "note": "Planning itinerary based on the district's published attraction groupings. Time blocks are suggestions only; this is not a verified road-optimised route. Confirm current access, permits, opening arrangements and local transport.",
                     "schedule": [
                         {
+                            "time": "Late afternoon",
+                            "activity": "Return and buffer time",
+                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
+                        },
+                        {
                             "time": "08:30–09:00",
                             "activity": "Start the day's circuit",
                             "detail": "Begin from Belagavi (Belgaum)'s main town or your confirmed accommodation. Check the day's road conditions, site access and transport before setting out."
@@ -690,24 +698,19 @@ const districts = [
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
                         },
                         {
-                            "time": "11:15–13:00",
+                            "time": "11:15–12:30",
                             "activity": "Godchinmalki Falls",
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
+                        },
+                        {
+                            "time": "12:30–13:30",
+                            "activity": "Meal and rest break",
+                            "detail": "Plan this break around the actual route. Use the district's local food suggestions (Belagavi Kunda, Mandige, Sol Kadi, and Butter Dosa.) and confirm restaurant opening and location in advance."
                         },
                         {
                             "time": "14:00–16:00",
                             "activity": "Hidkal Dam (Raja Lakhamagouda Dam)",
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
-                        },
-                        {
-                            "time": "13:00–14:00",
-                            "activity": "Meal and rest break",
-                            "detail": "Plan this break around the actual route. Use the district's local food suggestions (Belagavi Kunda, Mandige, Sol Kadi, and Butter Dosa.) and confirm restaurant opening and location in advance."
-                        },
-                        {
-                            "time": "Late afternoon",
-                            "activity": "Return and buffer time",
-                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
                         }
                     ],
                     "food": "Local food ideas: Belagavi Kunda, Mandige, Sol Kadi, and Butter Dosa.. These are regional suggestions, not restaurant endorsements; check current menus, location and opening hours.",
@@ -730,6 +733,11 @@ const districts = [
                     "note": "Planning itinerary based on the district's published attraction groupings. Time blocks are suggestions only; this is not a verified road-optimised route. Confirm current access, permits, opening arrangements and local transport.",
                     "schedule": [
                         {
+                            "time": "Late afternoon",
+                            "activity": "Return and buffer time",
+                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
+                        },
+                        {
                             "time": "08:30–09:00",
                             "activity": "Start the day's circuit",
                             "detail": "Begin from Belagavi (Belgaum)'s main town or your confirmed accommodation. Check the day's road conditions, site access and transport before setting out."
@@ -740,14 +748,9 @@ const districts = [
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
                         },
                         {
-                            "time": "13:00–14:00",
+                            "time": "12:30–13:30",
                             "activity": "Meal and rest break",
                             "detail": "Plan this break around the actual route. Use the district's local food suggestions (Belagavi Kunda, Mandige, Sol Kadi, and Butter Dosa.) and confirm restaurant opening and location in advance."
-                        },
-                        {
-                            "time": "Late afternoon",
-                            "activity": "Return and buffer time",
-                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
                         }
                     ],
                     "food": "Local food ideas: Belagavi Kunda, Mandige, Sol Kadi, and Butter Dosa.. These are regional suggestions, not restaurant endorsements; check current menus, location and opening hours.",
@@ -805,7 +808,10 @@ const districts = [
                     "a": "Not necessarily. The stops are grouped as a planning guide, not a confirmed driving itinerary. Check actual distances and allow for walking, meals, weather and local conditions."
                 }
             ],
-            "sources": []
+            "sources": [
+                "https://karnatakatourism.org/en/destinations/belagavi/",
+                "https://karnatakatourism.org/en/destinations/"
+            ]
         }
     },
     {
@@ -898,6 +904,11 @@ const districts = [
                     "note": "Planning itinerary based on the district's published attraction groupings. Time blocks are suggestions only; this is not a verified road-optimised route. Confirm current access, permits, opening arrangements and local transport.",
                     "schedule": [
                         {
+                            "time": "Late afternoon",
+                            "activity": "Return and buffer time",
+                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
+                        },
+                        {
                             "time": "08:30–09:00",
                             "activity": "Start the day's circuit",
                             "detail": "Begin from Bengaluru Rural's main town or your confirmed accommodation. Check the day's road conditions, site access and transport before setting out."
@@ -908,19 +919,14 @@ const districts = [
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
                         },
                         {
-                            "time": "12:00–15:00",
-                            "activity": "Makalidurga",
-                            "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
-                        },
-                        {
-                            "time": "13:00–14:00",
+                            "time": "12:30–13:30",
                             "activity": "Meal and rest break",
                             "detail": "Plan this break around the actual route. Use the district's local food suggestions (Ragi Mudde with Avarekalu Saaru, Akki Roti.) and confirm restaurant opening and location in advance."
                         },
                         {
-                            "time": "Late afternoon",
-                            "activity": "Return and buffer time",
-                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
+                            "time": "14:00–16:00",
+                            "activity": "Makalidurga",
+                            "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
                         }
                     ],
                     "food": "Local food ideas: Ragi Mudde with Avarekalu Saaru, Akki Roti.. These are regional suggestions, not restaurant endorsements; check current menus, location and opening hours.",
@@ -944,6 +950,11 @@ const districts = [
                     "note": "Planning itinerary based on the district's published attraction groupings. Time blocks are suggestions only; this is not a verified road-optimised route. Confirm current access, permits, opening arrangements and local transport.",
                     "schedule": [
                         {
+                            "time": "Late afternoon",
+                            "activity": "Return and buffer time",
+                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
+                        },
+                        {
                             "time": "08:30–09:00",
                             "activity": "Start the day's circuit",
                             "detail": "Begin from Bengaluru Rural's main town or your confirmed accommodation. Check the day's road conditions, site access and transport before setting out."
@@ -954,19 +965,14 @@ const districts = [
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
                         },
                         {
-                            "time": "12:00–15:00",
-                            "activity": "Tipu Sultan's Birthplace",
-                            "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
-                        },
-                        {
-                            "time": "13:00–14:00",
+                            "time": "12:30–13:30",
                             "activity": "Meal and rest break",
                             "detail": "Plan this break around the actual route. Use the district's local food suggestions (Ragi Mudde with Avarekalu Saaru, Akki Roti.) and confirm restaurant opening and location in advance."
                         },
                         {
-                            "time": "Late afternoon",
-                            "activity": "Return and buffer time",
-                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
+                            "time": "14:00–16:00",
+                            "activity": "Tipu Sultan's Birthplace",
+                            "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
                         }
                     ],
                     "food": "Local food ideas: Ragi Mudde with Avarekalu Saaru, Akki Roti.. These are regional suggestions, not restaurant endorsements; check current menus, location and opening hours.",
@@ -989,6 +995,11 @@ const districts = [
                     "note": "Planning itinerary based on the district's published attraction groupings. Time blocks are suggestions only; this is not a verified road-optimised route. Confirm current access, permits, opening arrangements and local transport.",
                     "schedule": [
                         {
+                            "time": "Late afternoon",
+                            "activity": "Return and buffer time",
+                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
+                        },
+                        {
                             "time": "08:30–09:00",
                             "activity": "Start the day's circuit",
                             "detail": "Begin from Bengaluru Rural's main town or your confirmed accommodation. Check the day's road conditions, site access and transport before setting out."
@@ -999,14 +1010,9 @@ const districts = [
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
                         },
                         {
-                            "time": "13:00–14:00",
+                            "time": "12:30–13:30",
                             "activity": "Meal and rest break",
                             "detail": "Plan this break around the actual route. Use the district's local food suggestions (Ragi Mudde with Avarekalu Saaru, Akki Roti.) and confirm restaurant opening and location in advance."
-                        },
-                        {
-                            "time": "Late afternoon",
-                            "activity": "Return and buffer time",
-                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
                         }
                     ],
                     "food": "Local food ideas: Ragi Mudde with Avarekalu Saaru, Akki Roti.. These are regional suggestions, not restaurant endorsements; check current menus, location and opening hours.",
@@ -1064,7 +1070,10 @@ const districts = [
                     "a": "Not necessarily. The stops are grouped as a planning guide, not a confirmed driving itinerary. Check actual distances and allow for walking, meals, weather and local conditions."
                 }
             ],
-            "sources": []
+            "sources": [
+                "https://karnatakatourism.org/en/destinations/bengaluru-rural/",
+                "https://karnatakatourism.org/en/destinations/"
+            ]
         }
     },
     {
@@ -1162,6 +1171,11 @@ const districts = [
                     "note": "Planning itinerary based on the district's published attraction groupings. Time blocks are suggestions only; this is not a verified road-optimised route. Confirm current access, permits, opening arrangements and local transport.",
                     "schedule": [
                         {
+                            "time": "Late afternoon",
+                            "activity": "Return and buffer time",
+                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
+                        },
+                        {
                             "time": "08:30–09:00",
                             "activity": "Start the day's circuit",
                             "detail": "Begin from Bengaluru Urban's main town or your confirmed accommodation. Check the day's road conditions, site access and transport before setting out."
@@ -1172,24 +1186,19 @@ const districts = [
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
                         },
                         {
-                            "time": "11:15–13:00",
+                            "time": "11:15–12:30",
                             "activity": "Lalbagh Botanical Garden",
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
+                        },
+                        {
+                            "time": "12:30–13:30",
+                            "activity": "Meal and rest break",
+                            "detail": "Plan this break around the actual route. Use the district's local food suggestions (Crispy Benne Masala Dosa, Filter Coffee, Mysore Pak.) and confirm restaurant opening and location in advance."
                         },
                         {
                             "time": "14:00–16:00",
                             "activity": "Cubbon Park",
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
-                        },
-                        {
-                            "time": "13:00–14:00",
-                            "activity": "Meal and rest break",
-                            "detail": "Plan this break around the actual route. Use the district's local food suggestions (Crispy Benne Masala Dosa, Filter Coffee, Mysore Pak.) and confirm restaurant opening and location in advance."
-                        },
-                        {
-                            "time": "Late afternoon",
-                            "activity": "Return and buffer time",
-                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
                         }
                     ],
                     "food": "Local food ideas: Crispy Benne Masala Dosa, Filter Coffee, Mysore Pak.. These are regional suggestions, not restaurant endorsements; check current menus, location and opening hours.",
@@ -1214,6 +1223,11 @@ const districts = [
                     "note": "Planning itinerary based on the district's published attraction groupings. Time blocks are suggestions only; this is not a verified road-optimised route. Confirm current access, permits, opening arrangements and local transport.",
                     "schedule": [
                         {
+                            "time": "Late afternoon",
+                            "activity": "Return and buffer time",
+                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
+                        },
+                        {
                             "time": "08:30–09:00",
                             "activity": "Start the day's circuit",
                             "detail": "Begin from Bengaluru Urban's main town or your confirmed accommodation. Check the day's road conditions, site access and transport before setting out."
@@ -1224,24 +1238,19 @@ const districts = [
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
                         },
                         {
-                            "time": "11:15–13:00",
+                            "time": "11:15–12:30",
                             "activity": "Tipu Sultan's Summer Palace",
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
+                        },
+                        {
+                            "time": "12:30–13:30",
+                            "activity": "Meal and rest break",
+                            "detail": "Plan this break around the actual route. Use the district's local food suggestions (Crispy Benne Masala Dosa, Filter Coffee, Mysore Pak.) and confirm restaurant opening and location in advance."
                         },
                         {
                             "time": "14:00–16:00",
                             "activity": "ISKCON Temple, Rajajinagar",
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
-                        },
-                        {
-                            "time": "13:00–14:00",
-                            "activity": "Meal and rest break",
-                            "detail": "Plan this break around the actual route. Use the district's local food suggestions (Crispy Benne Masala Dosa, Filter Coffee, Mysore Pak.) and confirm restaurant opening and location in advance."
-                        },
-                        {
-                            "time": "Late afternoon",
-                            "activity": "Return and buffer time",
-                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
                         }
                     ],
                     "food": "Local food ideas: Crispy Benne Masala Dosa, Filter Coffee, Mysore Pak.. These are regional suggestions, not restaurant endorsements; check current menus, location and opening hours.",
@@ -1264,6 +1273,11 @@ const districts = [
                     "note": "Planning itinerary based on the district's published attraction groupings. Time blocks are suggestions only; this is not a verified road-optimised route. Confirm current access, permits, opening arrangements and local transport.",
                     "schedule": [
                         {
+                            "time": "Late afternoon",
+                            "activity": "Return and buffer time",
+                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
+                        },
+                        {
                             "time": "08:30–09:00",
                             "activity": "Start the day's circuit",
                             "detail": "Begin from Bengaluru Urban's main town or your confirmed accommodation. Check the day's road conditions, site access and transport before setting out."
@@ -1274,14 +1288,9 @@ const districts = [
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
                         },
                         {
-                            "time": "13:00–14:00",
+                            "time": "12:30–13:30",
                             "activity": "Meal and rest break",
                             "detail": "Plan this break around the actual route. Use the district's local food suggestions (Crispy Benne Masala Dosa, Filter Coffee, Mysore Pak.) and confirm restaurant opening and location in advance."
-                        },
-                        {
-                            "time": "Late afternoon",
-                            "activity": "Return and buffer time",
-                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
                         }
                     ],
                     "food": "Local food ideas: Crispy Benne Masala Dosa, Filter Coffee, Mysore Pak.. These are regional suggestions, not restaurant endorsements; check current menus, location and opening hours.",
@@ -1339,7 +1348,10 @@ const districts = [
                     "a": "Not necessarily. The stops are grouped as a planning guide, not a confirmed driving itinerary. Check actual distances and allow for walking, meals, weather and local conditions."
                 }
             ],
-            "sources": []
+            "sources": [
+                "https://karnatakatourism.org/en/destinations/bengaluru/",
+                "https://karnatakatourism.org/en/destinations/"
+            ]
         }
     },
     {
@@ -1435,6 +1447,11 @@ const districts = [
                     "note": "Planning itinerary based on the district's published attraction groupings. Time blocks are suggestions only; this is not a verified road-optimised route. Confirm current access, permits, opening arrangements and local transport.",
                     "schedule": [
                         {
+                            "time": "Late afternoon",
+                            "activity": "Return and buffer time",
+                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
+                        },
+                        {
                             "time": "08:30–09:00",
                             "activity": "Start the day's circuit",
                             "detail": "Begin from Bidar's main town or your confirmed accommodation. Check the day's road conditions, site access and transport before setting out."
@@ -1445,24 +1462,19 @@ const districts = [
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
                         },
                         {
-                            "time": "11:15–13:00",
+                            "time": "11:15–12:30",
                             "activity": "Mahmud Gawan Madrasa",
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
+                        },
+                        {
+                            "time": "12:30–13:30",
+                            "activity": "Meal and rest break",
+                            "detail": "Plan this break around the actual route. Use the district's local food suggestions (Naan Qalia, Bidri Mutton Biryani, Tahari.) and confirm restaurant opening and location in advance."
                         },
                         {
                             "time": "14:00–16:00",
                             "activity": "Gurudwara Nanak Jhira Sahib",
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
-                        },
-                        {
-                            "time": "13:00–14:00",
-                            "activity": "Meal and rest break",
-                            "detail": "Plan this break around the actual route. Use the district's local food suggestions (Naan Qalia, Bidri Mutton Biryani, Tahari.) and confirm restaurant opening and location in advance."
-                        },
-                        {
-                            "time": "Late afternoon",
-                            "activity": "Return and buffer time",
-                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
                         }
                     ],
                     "food": "Local food ideas: Naan Qalia, Bidri Mutton Biryani, Tahari.. These are regional suggestions, not restaurant endorsements; check current menus, location and opening hours.",
@@ -1487,6 +1499,11 @@ const districts = [
                     "note": "Planning itinerary based on the district's published attraction groupings. Time blocks are suggestions only; this is not a verified road-optimised route. Confirm current access, permits, opening arrangements and local transport.",
                     "schedule": [
                         {
+                            "time": "Late afternoon",
+                            "activity": "Return and buffer time",
+                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
+                        },
+                        {
                             "time": "08:30–09:00",
                             "activity": "Start the day's circuit",
                             "detail": "Begin from Bidar's main town or your confirmed accommodation. Check the day's road conditions, site access and transport before setting out."
@@ -1497,24 +1514,19 @@ const districts = [
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
                         },
                         {
-                            "time": "11:15–13:00",
+                            "time": "11:15–12:30",
                             "activity": "Bahmani Tombs, Ashtur",
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
+                        },
+                        {
+                            "time": "12:30–13:30",
+                            "activity": "Meal and rest break",
+                            "detail": "Plan this break around the actual route. Use the district's local food suggestions (Naan Qalia, Bidri Mutton Biryani, Tahari.) and confirm restaurant opening and location in advance."
                         },
                         {
                             "time": "14:00–16:00",
                             "activity": "Barid Shahi Tombs",
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
-                        },
-                        {
-                            "time": "13:00–14:00",
-                            "activity": "Meal and rest break",
-                            "detail": "Plan this break around the actual route. Use the district's local food suggestions (Naan Qalia, Bidri Mutton Biryani, Tahari.) and confirm restaurant opening and location in advance."
-                        },
-                        {
-                            "time": "Late afternoon",
-                            "activity": "Return and buffer time",
-                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
                         }
                     ],
                     "food": "Local food ideas: Naan Qalia, Bidri Mutton Biryani, Tahari.. These are regional suggestions, not restaurant endorsements; check current menus, location and opening hours.",
@@ -1537,6 +1549,11 @@ const districts = [
                     "note": "Planning itinerary based on the district's published attraction groupings. Time blocks are suggestions only; this is not a verified road-optimised route. Confirm current access, permits, opening arrangements and local transport.",
                     "schedule": [
                         {
+                            "time": "Late afternoon",
+                            "activity": "Return and buffer time",
+                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
+                        },
+                        {
                             "time": "08:30–09:00",
                             "activity": "Start the day's circuit",
                             "detail": "Begin from Bidar's main town or your confirmed accommodation. Check the day's road conditions, site access and transport before setting out."
@@ -1547,14 +1564,9 @@ const districts = [
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
                         },
                         {
-                            "time": "13:00–14:00",
+                            "time": "12:30–13:30",
                             "activity": "Meal and rest break",
                             "detail": "Plan this break around the actual route. Use the district's local food suggestions (Naan Qalia, Bidri Mutton Biryani, Tahari.) and confirm restaurant opening and location in advance."
-                        },
-                        {
-                            "time": "Late afternoon",
-                            "activity": "Return and buffer time",
-                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
                         }
                     ],
                     "food": "Local food ideas: Naan Qalia, Bidri Mutton Biryani, Tahari.. These are regional suggestions, not restaurant endorsements; check current menus, location and opening hours.",
@@ -1612,7 +1624,10 @@ const districts = [
                     "a": "Not necessarily. The stops are grouped as a planning guide, not a confirmed driving itinerary. Check actual distances and allow for walking, meals, weather and local conditions."
                 }
             ],
-            "sources": []
+            "sources": [
+                "https://karnatakatourism.org/en/destinations/bidar/",
+                "https://karnatakatourism.org/en/destinations/"
+            ]
         }
     },
     {
@@ -1706,6 +1721,11 @@ const districts = [
                     "note": "Planning itinerary based on the district's published attraction groupings. Time blocks are suggestions only; this is not a verified road-optimised route. Confirm current access, permits, opening arrangements and local transport.",
                     "schedule": [
                         {
+                            "time": "Late afternoon",
+                            "activity": "Return and buffer time",
+                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
+                        },
+                        {
                             "time": "08:30–09:00",
                             "activity": "Start the day's circuit",
                             "detail": "Begin from Chamarajanagar's main town or your confirmed accommodation. Check the day's road conditions, site access and transport before setting out."
@@ -1716,19 +1736,14 @@ const districts = [
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
                         },
                         {
-                            "time": "12:00–15:00",
-                            "activity": "Himavad Gopalaswamy Betta",
-                            "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
-                        },
-                        {
-                            "time": "13:00–14:00",
+                            "time": "12:30–13:30",
                             "activity": "Meal and rest break",
                             "detail": "Plan this break around the actual route. Use the district's local food suggestions (Banana Leaf Thali, Naati Koli Saaru, Wild Forest Honey.) and confirm restaurant opening and location in advance."
                         },
                         {
-                            "time": "Late afternoon",
-                            "activity": "Return and buffer time",
-                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
+                            "time": "14:00–16:00",
+                            "activity": "Himavad Gopalaswamy Betta",
+                            "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
                         }
                     ],
                     "food": "Local food ideas: Banana Leaf Thali, Naati Koli Saaru, Wild Forest Honey.. These are regional suggestions, not restaurant endorsements; check current menus, location and opening hours.",
@@ -1752,6 +1767,11 @@ const districts = [
                     "note": "Planning itinerary based on the district's published attraction groupings. Time blocks are suggestions only; this is not a verified road-optimised route. Confirm current access, permits, opening arrangements and local transport.",
                     "schedule": [
                         {
+                            "time": "Late afternoon",
+                            "activity": "Return and buffer time",
+                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
+                        },
+                        {
                             "time": "08:30–09:00",
                             "activity": "Start the day's circuit",
                             "detail": "Begin from Chamarajanagar's main town or your confirmed accommodation. Check the day's road conditions, site access and transport before setting out."
@@ -1762,19 +1782,14 @@ const districts = [
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
                         },
                         {
-                            "time": "12:00–15:00",
-                            "activity": "Male Mahadeshwara Hills",
-                            "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
-                        },
-                        {
-                            "time": "13:00–14:00",
+                            "time": "12:30–13:30",
                             "activity": "Meal and rest break",
                             "detail": "Plan this break around the actual route. Use the district's local food suggestions (Banana Leaf Thali, Naati Koli Saaru, Wild Forest Honey.) and confirm restaurant opening and location in advance."
                         },
                         {
-                            "time": "Late afternoon",
-                            "activity": "Return and buffer time",
-                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
+                            "time": "14:00–16:00",
+                            "activity": "Male Mahadeshwara Hills",
+                            "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
                         }
                     ],
                     "food": "Local food ideas: Banana Leaf Thali, Naati Koli Saaru, Wild Forest Honey.. These are regional suggestions, not restaurant endorsements; check current menus, location and opening hours.",
@@ -1798,6 +1813,11 @@ const districts = [
                     "note": "Planning itinerary based on the district's published attraction groupings. Time blocks are suggestions only; this is not a verified road-optimised route. Confirm current access, permits, opening arrangements and local transport.",
                     "schedule": [
                         {
+                            "time": "Late afternoon",
+                            "activity": "Return and buffer time",
+                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
+                        },
+                        {
                             "time": "08:30–09:00",
                             "activity": "Start the day's circuit",
                             "detail": "Begin from Chamarajanagar's main town or your confirmed accommodation. Check the day's road conditions, site access and transport before setting out."
@@ -1808,19 +1828,14 @@ const districts = [
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
                         },
                         {
-                            "time": "12:00–15:00",
-                            "activity": "Chamarajeshwara Temple",
-                            "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
-                        },
-                        {
-                            "time": "13:00–14:00",
+                            "time": "12:30–13:30",
                             "activity": "Meal and rest break",
                             "detail": "Plan this break around the actual route. Use the district's local food suggestions (Banana Leaf Thali, Naati Koli Saaru, Wild Forest Honey.) and confirm restaurant opening and location in advance."
                         },
                         {
-                            "time": "Late afternoon",
-                            "activity": "Return and buffer time",
-                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
+                            "time": "14:00–16:00",
+                            "activity": "Chamarajeshwara Temple",
+                            "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
                         }
                     ],
                     "food": "Local food ideas: Banana Leaf Thali, Naati Koli Saaru, Wild Forest Honey.. These are regional suggestions, not restaurant endorsements; check current menus, location and opening hours.",
@@ -1878,7 +1893,10 @@ const districts = [
                     "a": "Not necessarily. The stops are grouped as a planning guide, not a confirmed driving itinerary. Check actual distances and allow for walking, meals, weather and local conditions."
                 }
             ],
-            "sources": []
+            "sources": [
+                "https://karnatakatourism.org/en/destinations/chamarajanagar/",
+                "https://karnatakatourism.org/en/destinations/"
+            ]
         }
     },
     {
@@ -1974,6 +1992,11 @@ const districts = [
                     "note": "Planning itinerary based on the district's published attraction groupings. Time blocks are suggestions only; this is not a verified road-optimised route. Confirm current access, permits, opening arrangements and local transport.",
                     "schedule": [
                         {
+                            "time": "Late afternoon",
+                            "activity": "Return and buffer time",
+                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
+                        },
+                        {
                             "time": "08:30–09:00",
                             "activity": "Start the day's circuit",
                             "detail": "Begin from Chikkaballapura's main town or your confirmed accommodation. Check the day's road conditions, site access and transport before setting out."
@@ -1984,24 +2007,19 @@ const districts = [
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
                         },
                         {
-                            "time": "11:15–13:00",
+                            "time": "11:15–12:30",
                             "activity": "Bhoga Nandeeshwara Temple",
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
+                        },
+                        {
+                            "time": "12:30–13:30",
+                            "activity": "Meal and rest break",
+                            "detail": "Plan this break around the actual route. Use the district's local food suggestions (Fresh Grape Juices, Crispy Masala Dosa, Filter Coffee.) and confirm restaurant opening and location in advance."
                         },
                         {
                             "time": "14:00–16:00",
                             "activity": "Skandagiri (Kalavara Durga)",
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
-                        },
-                        {
-                            "time": "13:00–14:00",
-                            "activity": "Meal and rest break",
-                            "detail": "Plan this break around the actual route. Use the district's local food suggestions (Fresh Grape Juices, Crispy Masala Dosa, Filter Coffee.) and confirm restaurant opening and location in advance."
-                        },
-                        {
-                            "time": "Late afternoon",
-                            "activity": "Return and buffer time",
-                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
                         }
                     ],
                     "food": "Local food ideas: Fresh Grape Juices, Crispy Masala Dosa, Filter Coffee.. These are regional suggestions, not restaurant endorsements; check current menus, location and opening hours.",
@@ -2026,6 +2044,11 @@ const districts = [
                     "note": "Planning itinerary based on the district's published attraction groupings. Time blocks are suggestions only; this is not a verified road-optimised route. Confirm current access, permits, opening arrangements and local transport.",
                     "schedule": [
                         {
+                            "time": "Late afternoon",
+                            "activity": "Return and buffer time",
+                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
+                        },
+                        {
                             "time": "08:30–09:00",
                             "activity": "Start the day's circuit",
                             "detail": "Begin from Chikkaballapura's main town or your confirmed accommodation. Check the day's road conditions, site access and transport before setting out."
@@ -2036,24 +2059,19 @@ const districts = [
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
                         },
                         {
-                            "time": "11:15–13:00",
+                            "time": "11:15–12:30",
                             "activity": "Vidurashwatha",
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
+                        },
+                        {
+                            "time": "12:30–13:30",
+                            "activity": "Meal and rest break",
+                            "detail": "Plan this break around the actual route. Use the district's local food suggestions (Fresh Grape Juices, Crispy Masala Dosa, Filter Coffee.) and confirm restaurant opening and location in advance."
                         },
                         {
                             "time": "14:00–16:00",
                             "activity": "Muddenahalli",
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
-                        },
-                        {
-                            "time": "13:00–14:00",
-                            "activity": "Meal and rest break",
-                            "detail": "Plan this break around the actual route. Use the district's local food suggestions (Fresh Grape Juices, Crispy Masala Dosa, Filter Coffee.) and confirm restaurant opening and location in advance."
-                        },
-                        {
-                            "time": "Late afternoon",
-                            "activity": "Return and buffer time",
-                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
                         }
                     ],
                     "food": "Local food ideas: Fresh Grape Juices, Crispy Masala Dosa, Filter Coffee.. These are regional suggestions, not restaurant endorsements; check current menus, location and opening hours.",
@@ -2076,6 +2094,11 @@ const districts = [
                     "note": "Planning itinerary based on the district's published attraction groupings. Time blocks are suggestions only; this is not a verified road-optimised route. Confirm current access, permits, opening arrangements and local transport.",
                     "schedule": [
                         {
+                            "time": "Late afternoon",
+                            "activity": "Return and buffer time",
+                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
+                        },
+                        {
                             "time": "08:30–09:00",
                             "activity": "Start the day's circuit",
                             "detail": "Begin from Chikkaballapura's main town or your confirmed accommodation. Check the day's road conditions, site access and transport before setting out."
@@ -2086,14 +2109,9 @@ const districts = [
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
                         },
                         {
-                            "time": "13:00–14:00",
+                            "time": "12:30–13:30",
                             "activity": "Meal and rest break",
                             "detail": "Plan this break around the actual route. Use the district's local food suggestions (Fresh Grape Juices, Crispy Masala Dosa, Filter Coffee.) and confirm restaurant opening and location in advance."
-                        },
-                        {
-                            "time": "Late afternoon",
-                            "activity": "Return and buffer time",
-                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
                         }
                     ],
                     "food": "Local food ideas: Fresh Grape Juices, Crispy Masala Dosa, Filter Coffee.. These are regional suggestions, not restaurant endorsements; check current menus, location and opening hours.",
@@ -2151,7 +2169,10 @@ const districts = [
                     "a": "Not necessarily. The stops are grouped as a planning guide, not a confirmed driving itinerary. Check actual distances and allow for walking, meals, weather and local conditions."
                 }
             ],
-            "sources": []
+            "sources": [
+                "https://karnatakatourism.org/en/destinations/chikkaballapur/",
+                "https://karnatakatourism.org/en/destinations/"
+            ]
         }
     },
     {
@@ -2249,6 +2270,11 @@ const districts = [
                     "note": "Planning itinerary based on the district's published attraction groupings. Time blocks are suggestions only; this is not a verified road-optimised route. Confirm current access, permits, opening arrangements and local transport.",
                     "schedule": [
                         {
+                            "time": "Late afternoon",
+                            "activity": "Return and buffer time",
+                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
+                        },
+                        {
                             "time": "08:30–09:00",
                             "activity": "Start the day's circuit",
                             "detail": "Begin from Chikkamagaluru's main town or your confirmed accommodation. Check the day's road conditions, site access and transport before setting out."
@@ -2259,24 +2285,19 @@ const districts = [
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
                         },
                         {
-                            "time": "11:15–13:00",
+                            "time": "11:15–12:30",
                             "activity": "Baba Budangiri",
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
+                        },
+                        {
+                            "time": "12:30–13:30",
+                            "activity": "Meal and rest break",
+                            "detail": "Plan this break around the actual route. Use the district's local food suggestions (Malnad Thali, Akki Roti with Bamboo Shoot Curry, Filter Coffee.) and confirm restaurant opening and location in advance."
                         },
                         {
                             "time": "14:00–16:00",
                             "activity": "Jhari Falls (Buttermilk Falls)",
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
-                        },
-                        {
-                            "time": "13:00–14:00",
-                            "activity": "Meal and rest break",
-                            "detail": "Plan this break around the actual route. Use the district's local food suggestions (Malnad Thali, Akki Roti with Bamboo Shoot Curry, Filter Coffee.) and confirm restaurant opening and location in advance."
-                        },
-                        {
-                            "time": "Late afternoon",
-                            "activity": "Return and buffer time",
-                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
                         }
                     ],
                     "food": "Local food ideas: Malnad Thali, Akki Roti with Bamboo Shoot Curry, Filter Coffee.. These are regional suggestions, not restaurant endorsements; check current menus, location and opening hours.",
@@ -2301,6 +2322,11 @@ const districts = [
                     "note": "Planning itinerary based on the district's published attraction groupings. Time blocks are suggestions only; this is not a verified road-optimised route. Confirm current access, permits, opening arrangements and local transport.",
                     "schedule": [
                         {
+                            "time": "Late afternoon",
+                            "activity": "Return and buffer time",
+                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
+                        },
+                        {
                             "time": "08:30–09:00",
                             "activity": "Start the day's circuit",
                             "detail": "Begin from Chikkamagaluru's main town or your confirmed accommodation. Check the day's road conditions, site access and transport before setting out."
@@ -2311,24 +2337,19 @@ const districts = [
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
                         },
                         {
-                            "time": "11:15–13:00",
+                            "time": "11:15–12:30",
                             "activity": "Hebbe Falls",
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
+                        },
+                        {
+                            "time": "12:30–13:30",
+                            "activity": "Meal and rest break",
+                            "detail": "Plan this break around the actual route. Use the district's local food suggestions (Malnad Thali, Akki Roti with Bamboo Shoot Curry, Filter Coffee.) and confirm restaurant opening and location in advance."
                         },
                         {
                             "time": "14:00–16:00",
                             "activity": "Bhadra Wildlife Sanctuary, Muthodi",
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
-                        },
-                        {
-                            "time": "13:00–14:00",
-                            "activity": "Meal and rest break",
-                            "detail": "Plan this break around the actual route. Use the district's local food suggestions (Malnad Thali, Akki Roti with Bamboo Shoot Curry, Filter Coffee.) and confirm restaurant opening and location in advance."
-                        },
-                        {
-                            "time": "Late afternoon",
-                            "activity": "Return and buffer time",
-                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
                         }
                     ],
                     "food": "Local food ideas: Malnad Thali, Akki Roti with Bamboo Shoot Curry, Filter Coffee.. These are regional suggestions, not restaurant endorsements; check current menus, location and opening hours.",
@@ -2352,6 +2373,11 @@ const districts = [
                     "note": "Planning itinerary based on the district's published attraction groupings. Time blocks are suggestions only; this is not a verified road-optimised route. Confirm current access, permits, opening arrangements and local transport.",
                     "schedule": [
                         {
+                            "time": "Late afternoon",
+                            "activity": "Return and buffer time",
+                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
+                        },
+                        {
                             "time": "08:30–09:00",
                             "activity": "Start the day's circuit",
                             "detail": "Begin from Chikkamagaluru's main town or your confirmed accommodation. Check the day's road conditions, site access and transport before setting out."
@@ -2362,19 +2388,14 @@ const districts = [
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
                         },
                         {
-                            "time": "12:00–15:00",
-                            "activity": "Horanadu Annapoorneshwari Temple",
-                            "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
-                        },
-                        {
-                            "time": "13:00–14:00",
+                            "time": "12:30–13:30",
                             "activity": "Meal and rest break",
                             "detail": "Plan this break around the actual route. Use the district's local food suggestions (Malnad Thali, Akki Roti with Bamboo Shoot Curry, Filter Coffee.) and confirm restaurant opening and location in advance."
                         },
                         {
-                            "time": "Late afternoon",
-                            "activity": "Return and buffer time",
-                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
+                            "time": "14:00–16:00",
+                            "activity": "Horanadu Annapoorneshwari Temple",
+                            "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
                         }
                     ],
                     "food": "Local food ideas: Malnad Thali, Akki Roti with Bamboo Shoot Curry, Filter Coffee.. These are regional suggestions, not restaurant endorsements; check current menus, location and opening hours.",
@@ -2432,7 +2453,10 @@ const districts = [
                     "a": "Not necessarily. The stops are grouped as a planning guide, not a confirmed driving itinerary. Check actual distances and allow for walking, meals, weather and local conditions."
                 }
             ],
-            "sources": []
+            "sources": [
+                "https://karnatakatourism.org/en/destinations/chikkamagalur/",
+                "https://karnatakatourism.org/en/destinations/"
+            ]
         }
     },
     {
@@ -2527,6 +2551,11 @@ const districts = [
                     "note": "Planning itinerary based on the district's published attraction groupings. Time blocks are suggestions only; this is not a verified road-optimised route. Confirm current access, permits, opening arrangements and local transport.",
                     "schedule": [
                         {
+                            "time": "Late afternoon",
+                            "activity": "Return and buffer time",
+                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
+                        },
+                        {
                             "time": "08:30–09:00",
                             "activity": "Start the day's circuit",
                             "detail": "Begin from Chitradurga's main town or your confirmed accommodation. Check the day's road conditions, site access and transport before setting out."
@@ -2537,19 +2566,14 @@ const districts = [
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
                         },
                         {
-                            "time": "12:00–15:00",
-                            "activity": "Obavvana Kindi",
-                            "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
-                        },
-                        {
-                            "time": "13:00–14:00",
+                            "time": "12:30–13:30",
                             "activity": "Meal and rest break",
                             "detail": "Plan this break around the actual route. Use the district's local food suggestions (Davanagere-style Benne Dosa, Groundnut Chutney, Jolada Rotti.) and confirm restaurant opening and location in advance."
                         },
                         {
-                            "time": "Late afternoon",
-                            "activity": "Return and buffer time",
-                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
+                            "time": "14:00–16:00",
+                            "activity": "Obavvana Kindi",
+                            "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
                         }
                     ],
                     "food": "Local food ideas: Davanagere-style Benne Dosa, Groundnut Chutney, Jolada Rotti.. These are regional suggestions, not restaurant endorsements; check current menus, location and opening hours.",
@@ -2573,6 +2597,11 @@ const districts = [
                     "note": "Planning itinerary based on the district's published attraction groupings. Time blocks are suggestions only; this is not a verified road-optimised route. Confirm current access, permits, opening arrangements and local transport.",
                     "schedule": [
                         {
+                            "time": "Late afternoon",
+                            "activity": "Return and buffer time",
+                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
+                        },
+                        {
                             "time": "08:30–09:00",
                             "activity": "Start the day's circuit",
                             "detail": "Begin from Chitradurga's main town or your confirmed accommodation. Check the day's road conditions, site access and transport before setting out."
@@ -2583,19 +2612,14 @@ const districts = [
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
                         },
                         {
-                            "time": "12:00–15:00",
-                            "activity": "Jogimatti Hill",
-                            "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
-                        },
-                        {
-                            "time": "13:00–14:00",
+                            "time": "12:30–13:30",
                             "activity": "Meal and rest break",
                             "detail": "Plan this break around the actual route. Use the district's local food suggestions (Davanagere-style Benne Dosa, Groundnut Chutney, Jolada Rotti.) and confirm restaurant opening and location in advance."
                         },
                         {
-                            "time": "Late afternoon",
-                            "activity": "Return and buffer time",
-                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
+                            "time": "14:00–16:00",
+                            "activity": "Jogimatti Hill",
+                            "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
                         }
                     ],
                     "food": "Local food ideas: Davanagere-style Benne Dosa, Groundnut Chutney, Jolada Rotti.. These are regional suggestions, not restaurant endorsements; check current menus, location and opening hours.",
@@ -2619,6 +2643,11 @@ const districts = [
                     "note": "Planning itinerary based on the district's published attraction groupings. Time blocks are suggestions only; this is not a verified road-optimised route. Confirm current access, permits, opening arrangements and local transport.",
                     "schedule": [
                         {
+                            "time": "Late afternoon",
+                            "activity": "Return and buffer time",
+                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
+                        },
+                        {
                             "time": "08:30–09:00",
                             "activity": "Start the day's circuit",
                             "detail": "Begin from Chitradurga's main town or your confirmed accommodation. Check the day's road conditions, site access and transport before setting out."
@@ -2629,19 +2658,14 @@ const districts = [
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
                         },
                         {
-                            "time": "12:00–15:00",
-                            "activity": "Nayakanahatti Thipperudra Swamy Temple",
-                            "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
-                        },
-                        {
-                            "time": "13:00–14:00",
+                            "time": "12:30–13:30",
                             "activity": "Meal and rest break",
                             "detail": "Plan this break around the actual route. Use the district's local food suggestions (Davanagere-style Benne Dosa, Groundnut Chutney, Jolada Rotti.) and confirm restaurant opening and location in advance."
                         },
                         {
-                            "time": "Late afternoon",
-                            "activity": "Return and buffer time",
-                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
+                            "time": "14:00–16:00",
+                            "activity": "Nayakanahatti Thipperudra Swamy Temple",
+                            "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
                         }
                     ],
                     "food": "Local food ideas: Davanagere-style Benne Dosa, Groundnut Chutney, Jolada Rotti.. These are regional suggestions, not restaurant endorsements; check current menus, location and opening hours.",
@@ -2699,7 +2723,10 @@ const districts = [
                     "a": "Not necessarily. The stops are grouped as a planning guide, not a confirmed driving itinerary. Check actual distances and allow for walking, meals, weather and local conditions."
                 }
             ],
-            "sources": []
+            "sources": [
+                "https://karnatakatourism.org/en/destinations/chitradurga/",
+                "https://karnatakatourism.org/en/destinations/"
+            ]
         }
     },
     {
@@ -2797,6 +2824,11 @@ const districts = [
                     "note": "Planning itinerary based on the district's published attraction groupings. Time blocks are suggestions only; this is not a verified road-optimised route. Confirm current access, permits, opening arrangements and local transport.",
                     "schedule": [
                         {
+                            "time": "Late afternoon",
+                            "activity": "Return and buffer time",
+                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
+                        },
+                        {
                             "time": "08:30–09:00",
                             "activity": "Start the day's circuit",
                             "detail": "Begin from Dakshina Kannada (Mangaluru)'s main town or your confirmed accommodation. Check the day's road conditions, site access and transport before setting out."
@@ -2807,24 +2839,19 @@ const districts = [
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
                         },
                         {
-                            "time": "11:15–13:00",
+                            "time": "11:15–12:30",
                             "activity": "St. Aloysius Chapel",
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
+                        },
+                        {
+                            "time": "12:30–13:30",
+                            "activity": "Meal and rest break",
+                            "detail": "Plan this break around the actual route. Use the district's local food suggestions (Mangalorean Fish Curry, Kori Rotti, Neer Dosa.) and confirm restaurant opening and location in advance."
                         },
                         {
                             "time": "14:00–16:00",
                             "activity": "Panambur Beach",
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
-                        },
-                        {
-                            "time": "13:00–14:00",
-                            "activity": "Meal and rest break",
-                            "detail": "Plan this break around the actual route. Use the district's local food suggestions (Mangalorean Fish Curry, Kori Rotti, Neer Dosa.) and confirm restaurant opening and location in advance."
-                        },
-                        {
-                            "time": "Late afternoon",
-                            "activity": "Return and buffer time",
-                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
                         }
                     ],
                     "food": "Local food ideas: Mangalorean Fish Curry, Kori Rotti, Neer Dosa.. These are regional suggestions, not restaurant endorsements; check current menus, location and opening hours.",
@@ -2849,6 +2876,11 @@ const districts = [
                     "note": "Planning itinerary based on the district's published attraction groupings. Time blocks are suggestions only; this is not a verified road-optimised route. Confirm current access, permits, opening arrangements and local transport.",
                     "schedule": [
                         {
+                            "time": "Late afternoon",
+                            "activity": "Return and buffer time",
+                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
+                        },
+                        {
                             "time": "08:30–09:00",
                             "activity": "Start the day's circuit",
                             "detail": "Begin from Dakshina Kannada (Mangaluru)'s main town or your confirmed accommodation. Check the day's road conditions, site access and transport before setting out."
@@ -2859,24 +2891,19 @@ const districts = [
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
                         },
                         {
-                            "time": "11:15–13:00",
+                            "time": "11:15–12:30",
                             "activity": "Kateel Durga Parameshwari Temple",
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
+                        },
+                        {
+                            "time": "12:30–13:30",
+                            "activity": "Meal and rest break",
+                            "detail": "Plan this break around the actual route. Use the district's local food suggestions (Mangalorean Fish Curry, Kori Rotti, Neer Dosa.) and confirm restaurant opening and location in advance."
                         },
                         {
                             "time": "14:00–16:00",
                             "activity": "Moodabidri Thousand-Pillar Basadi",
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
-                        },
-                        {
-                            "time": "13:00–14:00",
-                            "activity": "Meal and rest break",
-                            "detail": "Plan this break around the actual route. Use the district's local food suggestions (Mangalorean Fish Curry, Kori Rotti, Neer Dosa.) and confirm restaurant opening and location in advance."
-                        },
-                        {
-                            "time": "Late afternoon",
-                            "activity": "Return and buffer time",
-                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
                         }
                     ],
                     "food": "Local food ideas: Mangalorean Fish Curry, Kori Rotti, Neer Dosa.. These are regional suggestions, not restaurant endorsements; check current menus, location and opening hours.",
@@ -2900,6 +2927,11 @@ const districts = [
                     "note": "Planning itinerary based on the district's published attraction groupings. Time blocks are suggestions only; this is not a verified road-optimised route. Confirm current access, permits, opening arrangements and local transport.",
                     "schedule": [
                         {
+                            "time": "Late afternoon",
+                            "activity": "Return and buffer time",
+                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
+                        },
+                        {
                             "time": "08:30–09:00",
                             "activity": "Start the day's circuit",
                             "detail": "Begin from Dakshina Kannada (Mangaluru)'s main town or your confirmed accommodation. Check the day's road conditions, site access and transport before setting out."
@@ -2910,19 +2942,14 @@ const districts = [
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
                         },
                         {
-                            "time": "12:00–15:00",
-                            "activity": "Kukke Subramanya Temple",
-                            "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
-                        },
-                        {
-                            "time": "13:00–14:00",
+                            "time": "12:30–13:30",
                             "activity": "Meal and rest break",
                             "detail": "Plan this break around the actual route. Use the district's local food suggestions (Mangalorean Fish Curry, Kori Rotti, Neer Dosa.) and confirm restaurant opening and location in advance."
                         },
                         {
-                            "time": "Late afternoon",
-                            "activity": "Return and buffer time",
-                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
+                            "time": "14:00–16:00",
+                            "activity": "Kukke Subramanya Temple",
+                            "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
                         }
                     ],
                     "food": "Local food ideas: Mangalorean Fish Curry, Kori Rotti, Neer Dosa.. These are regional suggestions, not restaurant endorsements; check current menus, location and opening hours.",
@@ -2980,7 +3007,10 @@ const districts = [
                     "a": "Not necessarily. The stops are grouped as a planning guide, not a confirmed driving itinerary. Check actual distances and allow for walking, meals, weather and local conditions."
                 }
             ],
-            "sources": []
+            "sources": [
+                "https://karnatakatourism.org/en/destinations/dakshina-kannada/",
+                "https://karnatakatourism.org/en/destinations/"
+            ]
         }
     },
     {
@@ -3070,6 +3100,11 @@ const districts = [
                     "note": "Planning itinerary based on the district's published attraction groupings. Time blocks are suggestions only; this is not a verified road-optimised route. Confirm current access, permits, opening arrangements and local transport.",
                     "schedule": [
                         {
+                            "time": "Late afternoon",
+                            "activity": "Return and buffer time",
+                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
+                        },
+                        {
                             "time": "08:30–09:00",
                             "activity": "Start the day's circuit",
                             "detail": "Begin from Davanagere's main town or your confirmed accommodation. Check the day's road conditions, site access and transport before setting out."
@@ -3080,19 +3115,14 @@ const districts = [
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
                         },
                         {
-                            "time": "12:00–15:00",
-                            "activity": "Durgambika Temple",
-                            "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
-                        },
-                        {
-                            "time": "13:00–14:00",
+                            "time": "12:30–13:30",
                             "activity": "Meal and rest break",
                             "detail": "Plan this break around the actual route. Use the district's local food suggestions (Davanagere Benne Masala Dosa, Nargis Mandakki.) and confirm restaurant opening and location in advance."
                         },
                         {
-                            "time": "Late afternoon",
-                            "activity": "Return and buffer time",
-                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
+                            "time": "14:00–16:00",
+                            "activity": "Durgambika Temple",
+                            "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
                         }
                     ],
                     "food": "Local food ideas: Davanagere Benne Masala Dosa, Nargis Mandakki.. These are regional suggestions, not restaurant endorsements; check current menus, location and opening hours.",
@@ -3116,6 +3146,11 @@ const districts = [
                     "note": "Planning itinerary based on the district's published attraction groupings. Time blocks are suggestions only; this is not a verified road-optimised route. Confirm current access, permits, opening arrangements and local transport.",
                     "schedule": [
                         {
+                            "time": "Late afternoon",
+                            "activity": "Return and buffer time",
+                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
+                        },
+                        {
                             "time": "08:30–09:00",
                             "activity": "Start the day's circuit",
                             "detail": "Begin from Davanagere's main town or your confirmed accommodation. Check the day's road conditions, site access and transport before setting out."
@@ -3126,19 +3161,14 @@ const districts = [
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
                         },
                         {
-                            "time": "12:00–15:00",
-                            "activity": "Harihareshwara Temple, Harihar",
-                            "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
-                        },
-                        {
-                            "time": "13:00–14:00",
+                            "time": "12:30–13:30",
                             "activity": "Meal and rest break",
                             "detail": "Plan this break around the actual route. Use the district's local food suggestions (Davanagere Benne Masala Dosa, Nargis Mandakki.) and confirm restaurant opening and location in advance."
                         },
                         {
-                            "time": "Late afternoon",
-                            "activity": "Return and buffer time",
-                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
+                            "time": "14:00–16:00",
+                            "activity": "Harihareshwara Temple, Harihar",
+                            "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
                         }
                     ],
                     "food": "Local food ideas: Davanagere Benne Masala Dosa, Nargis Mandakki.. These are regional suggestions, not restaurant endorsements; check current menus, location and opening hours.",
@@ -3162,6 +3192,11 @@ const districts = [
                     "note": "Planning itinerary based on the district's published attraction groupings. Time blocks are suggestions only; this is not a verified road-optimised route. Confirm current access, permits, opening arrangements and local transport.",
                     "schedule": [
                         {
+                            "time": "Late afternoon",
+                            "activity": "Return and buffer time",
+                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
+                        },
+                        {
                             "time": "08:30–09:00",
                             "activity": "Start the day's circuit",
                             "detail": "Begin from Davanagere's main town or your confirmed accommodation. Check the day's road conditions, site access and transport before setting out."
@@ -3172,19 +3207,14 @@ const districts = [
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
                         },
                         {
-                            "time": "12:00–15:00",
-                            "activity": "Kondajji Lake & Basappa Temple",
-                            "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
-                        },
-                        {
-                            "time": "13:00–14:00",
+                            "time": "12:30–13:30",
                             "activity": "Meal and rest break",
                             "detail": "Plan this break around the actual route. Use the district's local food suggestions (Davanagere Benne Masala Dosa, Nargis Mandakki.) and confirm restaurant opening and location in advance."
                         },
                         {
-                            "time": "Late afternoon",
-                            "activity": "Return and buffer time",
-                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
+                            "time": "14:00–16:00",
+                            "activity": "Kondajji Lake & Basappa Temple",
+                            "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
                         }
                     ],
                     "food": "Local food ideas: Davanagere Benne Masala Dosa, Nargis Mandakki.. These are regional suggestions, not restaurant endorsements; check current menus, location and opening hours.",
@@ -3242,7 +3272,10 @@ const districts = [
                     "a": "Not necessarily. The stops are grouped as a planning guide, not a confirmed driving itinerary. Check actual distances and allow for walking, meals, weather and local conditions."
                 }
             ],
-            "sources": []
+            "sources": [
+                "https://karnatakatourism.org/en/destinations/davanagere/",
+                "https://karnatakatourism.org/en/destinations/"
+            ]
         }
     },
     {
@@ -3334,6 +3367,11 @@ const districts = [
                     "note": "Planning itinerary based on the district's published attraction groupings. Time blocks are suggestions only; this is not a verified road-optimised route. Confirm current access, permits, opening arrangements and local transport.",
                     "schedule": [
                         {
+                            "time": "Late afternoon",
+                            "activity": "Return and buffer time",
+                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
+                        },
+                        {
                             "time": "08:30–09:00",
                             "activity": "Start the day's circuit",
                             "detail": "Begin from Dharwad's main town or your confirmed accommodation. Check the day's road conditions, site access and transport before setting out."
@@ -3344,24 +3382,19 @@ const districts = [
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
                         },
                         {
-                            "time": "11:15–13:00",
+                            "time": "11:15–12:30",
                             "activity": "Sadhankeri Lake & Bendre Bhavan",
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
+                        },
+                        {
+                            "time": "12:30–13:30",
+                            "activity": "Meal and rest break",
+                            "detail": "Plan this break around the actual route. Use the district's local food suggestions (Dharwad Pedha, Jolada Rotti Meals, Girmit.) and confirm restaurant opening and location in advance."
                         },
                         {
                             "time": "14:00–16:00",
                             "activity": "Murugha Matha, Dharwad",
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
-                        },
-                        {
-                            "time": "13:00–14:00",
-                            "activity": "Meal and rest break",
-                            "detail": "Plan this break around the actual route. Use the district's local food suggestions (Dharwad Pedha, Jolada Rotti Meals, Girmit.) and confirm restaurant opening and location in advance."
-                        },
-                        {
-                            "time": "Late afternoon",
-                            "activity": "Return and buffer time",
-                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
                         }
                     ],
                     "food": "Local food ideas: Dharwad Pedha, Jolada Rotti Meals, Girmit.. These are regional suggestions, not restaurant endorsements; check current menus, location and opening hours.",
@@ -3386,6 +3419,11 @@ const districts = [
                     "note": "Planning itinerary based on the district's published attraction groupings. Time blocks are suggestions only; this is not a verified road-optimised route. Confirm current access, permits, opening arrangements and local transport.",
                     "schedule": [
                         {
+                            "time": "Late afternoon",
+                            "activity": "Return and buffer time",
+                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
+                        },
+                        {
                             "time": "08:30–09:00",
                             "activity": "Start the day's circuit",
                             "detail": "Begin from Dharwad's main town or your confirmed accommodation. Check the day's road conditions, site access and transport before setting out."
@@ -3396,24 +3434,19 @@ const districts = [
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
                         },
                         {
-                            "time": "11:15–13:00",
+                            "time": "11:15–12:30",
                             "activity": "Unkal Lake",
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
+                        },
+                        {
+                            "time": "12:30–13:30",
+                            "activity": "Meal and rest break",
+                            "detail": "Plan this break around the actual route. Use the district's local food suggestions (Dharwad Pedha, Jolada Rotti Meals, Girmit.) and confirm restaurant opening and location in advance."
                         },
                         {
                             "time": "14:00–16:00",
                             "activity": "Nrupatunga Betta",
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
-                        },
-                        {
-                            "time": "13:00–14:00",
-                            "activity": "Meal and rest break",
-                            "detail": "Plan this break around the actual route. Use the district's local food suggestions (Dharwad Pedha, Jolada Rotti Meals, Girmit.) and confirm restaurant opening and location in advance."
-                        },
-                        {
-                            "time": "Late afternoon",
-                            "activity": "Return and buffer time",
-                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
                         }
                     ],
                     "food": "Local food ideas: Dharwad Pedha, Jolada Rotti Meals, Girmit.. These are regional suggestions, not restaurant endorsements; check current menus, location and opening hours.",
@@ -3436,6 +3469,11 @@ const districts = [
                     "note": "Planning itinerary based on the district's published attraction groupings. Time blocks are suggestions only; this is not a verified road-optimised route. Confirm current access, permits, opening arrangements and local transport.",
                     "schedule": [
                         {
+                            "time": "Late afternoon",
+                            "activity": "Return and buffer time",
+                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
+                        },
+                        {
                             "time": "08:30–09:00",
                             "activity": "Start the day's circuit",
                             "detail": "Begin from Dharwad's main town or your confirmed accommodation. Check the day's road conditions, site access and transport before setting out."
@@ -3446,14 +3484,9 @@ const districts = [
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
                         },
                         {
-                            "time": "13:00–14:00",
+                            "time": "12:30–13:30",
                             "activity": "Meal and rest break",
                             "detail": "Plan this break around the actual route. Use the district's local food suggestions (Dharwad Pedha, Jolada Rotti Meals, Girmit.) and confirm restaurant opening and location in advance."
-                        },
-                        {
-                            "time": "Late afternoon",
-                            "activity": "Return and buffer time",
-                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
                         }
                     ],
                     "food": "Local food ideas: Dharwad Pedha, Jolada Rotti Meals, Girmit.. These are regional suggestions, not restaurant endorsements; check current menus, location and opening hours.",
@@ -3511,7 +3544,10 @@ const districts = [
                     "a": "Not necessarily. The stops are grouped as a planning guide, not a confirmed driving itinerary. Check actual distances and allow for walking, meals, weather and local conditions."
                 }
             ],
-            "sources": []
+            "sources": [
+                "https://karnatakatourism.org/en/destinations/dharwad/",
+                "https://karnatakatourism.org/en/destinations/"
+            ]
         }
     },
     {
@@ -3607,6 +3643,11 @@ const districts = [
                     "note": "Planning itinerary based on the district's published attraction groupings. Time blocks are suggestions only; this is not a verified road-optimised route. Confirm current access, permits, opening arrangements and local transport.",
                     "schedule": [
                         {
+                            "time": "Late afternoon",
+                            "activity": "Return and buffer time",
+                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
+                        },
+                        {
                             "time": "08:30–09:00",
                             "activity": "Start the day's circuit",
                             "detail": "Begin from Gadag's main town or your confirmed accommodation. Check the day's road conditions, site access and transport before setting out."
@@ -3617,24 +3658,19 @@ const districts = [
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
                         },
                         {
-                            "time": "11:15–13:00",
+                            "time": "11:15–12:30",
                             "activity": "Lakkundi Temples & Stepwells",
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
+                        },
+                        {
+                            "time": "12:30–13:30",
+                            "activity": "Meal and rest break",
+                            "detail": "Plan this break around the actual route. Use the district's local food suggestions (Jowar Rotti, Badanekayi Yennegai, Girmit.) and confirm restaurant opening and location in advance."
                         },
                         {
                             "time": "14:00–16:00",
                             "activity": "Dambal Dodda Basappa Temple",
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
-                        },
-                        {
-                            "time": "13:00–14:00",
-                            "activity": "Meal and rest break",
-                            "detail": "Plan this break around the actual route. Use the district's local food suggestions (Jowar Rotti, Badanekayi Yennegai, Girmit.) and confirm restaurant opening and location in advance."
-                        },
-                        {
-                            "time": "Late afternoon",
-                            "activity": "Return and buffer time",
-                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
                         }
                     ],
                     "food": "Local food ideas: Jowar Rotti, Badanekayi Yennegai, Girmit.. These are regional suggestions, not restaurant endorsements; check current menus, location and opening hours.",
@@ -3659,6 +3695,11 @@ const districts = [
                     "note": "Planning itinerary based on the district's published attraction groupings. Time blocks are suggestions only; this is not a verified road-optimised route. Confirm current access, permits, opening arrangements and local transport.",
                     "schedule": [
                         {
+                            "time": "Late afternoon",
+                            "activity": "Return and buffer time",
+                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
+                        },
+                        {
                             "time": "08:30–09:00",
                             "activity": "Start the day's circuit",
                             "detail": "Begin from Gadag's main town or your confirmed accommodation. Check the day's road conditions, site access and transport before setting out."
@@ -3669,24 +3710,19 @@ const districts = [
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
                         },
                         {
-                            "time": "11:15–13:00",
+                            "time": "11:15–12:30",
                             "activity": "Sudi Temples",
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
+                        },
+                        {
+                            "time": "12:30–13:30",
+                            "activity": "Meal and rest break",
+                            "detail": "Plan this break around the actual route. Use the district's local food suggestions (Jowar Rotti, Badanekayi Yennegai, Girmit.) and confirm restaurant opening and location in advance."
                         },
                         {
                             "time": "14:00–16:00",
                             "activity": "Nargund Fort",
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
-                        },
-                        {
-                            "time": "13:00–14:00",
-                            "activity": "Meal and rest break",
-                            "detail": "Plan this break around the actual route. Use the district's local food suggestions (Jowar Rotti, Badanekayi Yennegai, Girmit.) and confirm restaurant opening and location in advance."
-                        },
-                        {
-                            "time": "Late afternoon",
-                            "activity": "Return and buffer time",
-                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
                         }
                     ],
                     "food": "Local food ideas: Jowar Rotti, Badanekayi Yennegai, Girmit.. These are regional suggestions, not restaurant endorsements; check current menus, location and opening hours.",
@@ -3709,6 +3745,11 @@ const districts = [
                     "note": "Planning itinerary based on the district's published attraction groupings. Time blocks are suggestions only; this is not a verified road-optimised route. Confirm current access, permits, opening arrangements and local transport.",
                     "schedule": [
                         {
+                            "time": "Late afternoon",
+                            "activity": "Return and buffer time",
+                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
+                        },
+                        {
                             "time": "08:30–09:00",
                             "activity": "Start the day's circuit",
                             "detail": "Begin from Gadag's main town or your confirmed accommodation. Check the day's road conditions, site access and transport before setting out."
@@ -3719,14 +3760,9 @@ const districts = [
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
                         },
                         {
-                            "time": "13:00–14:00",
+                            "time": "12:30–13:30",
                             "activity": "Meal and rest break",
                             "detail": "Plan this break around the actual route. Use the district's local food suggestions (Jowar Rotti, Badanekayi Yennegai, Girmit.) and confirm restaurant opening and location in advance."
-                        },
-                        {
-                            "time": "Late afternoon",
-                            "activity": "Return and buffer time",
-                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
                         }
                     ],
                     "food": "Local food ideas: Jowar Rotti, Badanekayi Yennegai, Girmit.. These are regional suggestions, not restaurant endorsements; check current menus, location and opening hours.",
@@ -3784,7 +3820,10 @@ const districts = [
                     "a": "Not necessarily. The stops are grouped as a planning guide, not a confirmed driving itinerary. Check actual distances and allow for walking, meals, weather and local conditions."
                 }
             ],
-            "sources": []
+            "sources": [
+                "https://karnatakatourism.org/en/destinations/gadag/",
+                "https://karnatakatourism.org/en/destinations/"
+            ]
         }
     },
     {
@@ -3880,6 +3919,11 @@ const districts = [
                     "note": "Planning itinerary based on the district's published attraction groupings. Time blocks are suggestions only; this is not a verified road-optimised route. Confirm current access, permits, opening arrangements and local transport.",
                     "schedule": [
                         {
+                            "time": "Late afternoon",
+                            "activity": "Return and buffer time",
+                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
+                        },
+                        {
                             "time": "08:30–09:00",
                             "activity": "Start the day's circuit",
                             "detail": "Begin from Hassan's main town or your confirmed accommodation. Check the day's road conditions, site access and transport before setting out."
@@ -3890,24 +3934,19 @@ const districts = [
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
                         },
                         {
-                            "time": "11:15–13:00",
+                            "time": "11:15–12:30",
                             "activity": "Belur Chennakeshava Temple",
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
+                        },
+                        {
+                            "time": "12:30–13:30",
+                            "activity": "Meal and rest break",
+                            "detail": "Plan this break around the actual route. Use the district's local food suggestions (Ragi Mudde with Soppu Saaru, Akki Roti.) and confirm restaurant opening and location in advance."
                         },
                         {
                             "time": "14:00–16:00",
                             "activity": "Shravanabelagola Gommateshwara",
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
-                        },
-                        {
-                            "time": "13:00–14:00",
-                            "activity": "Meal and rest break",
-                            "detail": "Plan this break around the actual route. Use the district's local food suggestions (Ragi Mudde with Soppu Saaru, Akki Roti.) and confirm restaurant opening and location in advance."
-                        },
-                        {
-                            "time": "Late afternoon",
-                            "activity": "Return and buffer time",
-                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
                         }
                     ],
                     "food": "Local food ideas: Ragi Mudde with Soppu Saaru, Akki Roti.. These are regional suggestions, not restaurant endorsements; check current menus, location and opening hours.",
@@ -3932,6 +3971,11 @@ const districts = [
                     "note": "Planning itinerary based on the district's published attraction groupings. Time blocks are suggestions only; this is not a verified road-optimised route. Confirm current access, permits, opening arrangements and local transport.",
                     "schedule": [
                         {
+                            "time": "Late afternoon",
+                            "activity": "Return and buffer time",
+                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
+                        },
+                        {
                             "time": "08:30–09:00",
                             "activity": "Start the day's circuit",
                             "detail": "Begin from Hassan's main town or your confirmed accommodation. Check the day's road conditions, site access and transport before setting out."
@@ -3942,24 +3986,19 @@ const districts = [
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
                         },
                         {
-                            "time": "11:15–13:00",
+                            "time": "11:15–12:30",
                             "activity": "Gorur Hemavathy Dam",
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
+                        },
+                        {
+                            "time": "12:30–13:30",
+                            "activity": "Meal and rest break",
+                            "detail": "Plan this break around the actual route. Use the district's local food suggestions (Ragi Mudde with Soppu Saaru, Akki Roti.) and confirm restaurant opening and location in advance."
                         },
                         {
                             "time": "14:00–16:00",
                             "activity": "Manjarabad Fort, Sakleshpur",
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
-                        },
-                        {
-                            "time": "13:00–14:00",
-                            "activity": "Meal and rest break",
-                            "detail": "Plan this break around the actual route. Use the district's local food suggestions (Ragi Mudde with Soppu Saaru, Akki Roti.) and confirm restaurant opening and location in advance."
-                        },
-                        {
-                            "time": "Late afternoon",
-                            "activity": "Return and buffer time",
-                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
                         }
                     ],
                     "food": "Local food ideas: Ragi Mudde with Soppu Saaru, Akki Roti.. These are regional suggestions, not restaurant endorsements; check current menus, location and opening hours.",
@@ -3982,6 +4021,11 @@ const districts = [
                     "note": "Planning itinerary based on the district's published attraction groupings. Time blocks are suggestions only; this is not a verified road-optimised route. Confirm current access, permits, opening arrangements and local transport.",
                     "schedule": [
                         {
+                            "time": "Late afternoon",
+                            "activity": "Return and buffer time",
+                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
+                        },
+                        {
                             "time": "08:30–09:00",
                             "activity": "Start the day's circuit",
                             "detail": "Begin from Hassan's main town or your confirmed accommodation. Check the day's road conditions, site access and transport before setting out."
@@ -3992,14 +4036,9 @@ const districts = [
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
                         },
                         {
-                            "time": "13:00–14:00",
+                            "time": "12:30–13:30",
                             "activity": "Meal and rest break",
                             "detail": "Plan this break around the actual route. Use the district's local food suggestions (Ragi Mudde with Soppu Saaru, Akki Roti.) and confirm restaurant opening and location in advance."
-                        },
-                        {
-                            "time": "Late afternoon",
-                            "activity": "Return and buffer time",
-                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
                         }
                     ],
                     "food": "Local food ideas: Ragi Mudde with Soppu Saaru, Akki Roti.. These are regional suggestions, not restaurant endorsements; check current menus, location and opening hours.",
@@ -4057,7 +4096,10 @@ const districts = [
                     "a": "Not necessarily. The stops are grouped as a planning guide, not a confirmed driving itinerary. Check actual distances and allow for walking, meals, weather and local conditions."
                 }
             ],
-            "sources": []
+            "sources": [
+                "https://karnatakatourism.org/en/destinations/hassan/",
+                "https://karnatakatourism.org/en/destinations/"
+            ]
         }
     },
     {
@@ -4151,6 +4193,11 @@ const districts = [
                     "note": "Planning itinerary based on the district's published attraction groupings. Time blocks are suggestions only; this is not a verified road-optimised route. Confirm current access, permits, opening arrangements and local transport.",
                     "schedule": [
                         {
+                            "time": "Late afternoon",
+                            "activity": "Return and buffer time",
+                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
+                        },
+                        {
                             "time": "08:30–09:00",
                             "activity": "Start the day's circuit",
                             "detail": "Begin from Haveri's main town or your confirmed accommodation. Check the day's road conditions, site access and transport before setting out."
@@ -4161,19 +4208,14 @@ const districts = [
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
                         },
                         {
-                            "time": "12:00–15:00",
-                            "activity": "Bankapura Peacock Sanctuary & Fort",
-                            "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
-                        },
-                        {
-                            "time": "13:00–14:00",
+                            "time": "12:30–13:30",
                             "activity": "Meal and rest break",
                             "detail": "Plan this break around the actual route. Use the district's local food suggestions (Jolada Rotti, Byadgi Chilli Curries.) and confirm restaurant opening and location in advance."
                         },
                         {
-                            "time": "Late afternoon",
-                            "activity": "Return and buffer time",
-                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
+                            "time": "14:00–16:00",
+                            "activity": "Bankapura Peacock Sanctuary & Fort",
+                            "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
                         }
                     ],
                     "food": "Local food ideas: Jolada Rotti, Byadgi Chilli Curries.. These are regional suggestions, not restaurant endorsements; check current menus, location and opening hours.",
@@ -4197,6 +4239,11 @@ const districts = [
                     "note": "Planning itinerary based on the district's published attraction groupings. Time blocks are suggestions only; this is not a verified road-optimised route. Confirm current access, permits, opening arrangements and local transport.",
                     "schedule": [
                         {
+                            "time": "Late afternoon",
+                            "activity": "Return and buffer time",
+                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
+                        },
+                        {
                             "time": "08:30–09:00",
                             "activity": "Start the day's circuit",
                             "detail": "Begin from Haveri's main town or your confirmed accommodation. Check the day's road conditions, site access and transport before setting out."
@@ -4207,19 +4254,14 @@ const districts = [
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
                         },
                         {
-                            "time": "12:00–15:00",
-                            "activity": "Tarakeshwara Temple, Hangal",
-                            "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
-                        },
-                        {
-                            "time": "13:00–14:00",
+                            "time": "12:30–13:30",
                             "activity": "Meal and rest break",
                             "detail": "Plan this break around the actual route. Use the district's local food suggestions (Jolada Rotti, Byadgi Chilli Curries.) and confirm restaurant opening and location in advance."
                         },
                         {
-                            "time": "Late afternoon",
-                            "activity": "Return and buffer time",
-                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
+                            "time": "14:00–16:00",
+                            "activity": "Tarakeshwara Temple, Hangal",
+                            "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
                         }
                     ],
                     "food": "Local food ideas: Jolada Rotti, Byadgi Chilli Curries.. These are regional suggestions, not restaurant endorsements; check current menus, location and opening hours.",
@@ -4243,6 +4285,11 @@ const districts = [
                     "note": "Planning itinerary based on the district's published attraction groupings. Time blocks are suggestions only; this is not a verified road-optimised route. Confirm current access, permits, opening arrangements and local transport.",
                     "schedule": [
                         {
+                            "time": "Late afternoon",
+                            "activity": "Return and buffer time",
+                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
+                        },
+                        {
                             "time": "08:30–09:00",
                             "activity": "Start the day's circuit",
                             "detail": "Begin from Haveri's main town or your confirmed accommodation. Check the day's road conditions, site access and transport before setting out."
@@ -4253,19 +4300,14 @@ const districts = [
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
                         },
                         {
-                            "time": "12:00–15:00",
-                            "activity": "Chaudayyadanapura Mukteshwara Temple",
-                            "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
-                        },
-                        {
-                            "time": "13:00–14:00",
+                            "time": "12:30–13:30",
                             "activity": "Meal and rest break",
                             "detail": "Plan this break around the actual route. Use the district's local food suggestions (Jolada Rotti, Byadgi Chilli Curries.) and confirm restaurant opening and location in advance."
                         },
                         {
-                            "time": "Late afternoon",
-                            "activity": "Return and buffer time",
-                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
+                            "time": "14:00–16:00",
+                            "activity": "Chaudayyadanapura Mukteshwara Temple",
+                            "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
                         }
                     ],
                     "food": "Local food ideas: Jolada Rotti, Byadgi Chilli Curries.. These are regional suggestions, not restaurant endorsements; check current menus, location and opening hours.",
@@ -4323,7 +4365,10 @@ const districts = [
                     "a": "Not necessarily. The stops are grouped as a planning guide, not a confirmed driving itinerary. Check actual distances and allow for walking, meals, weather and local conditions."
                 }
             ],
-            "sources": []
+            "sources": [
+                "https://karnatakatourism.org/en/destinations/haveri/",
+                "https://karnatakatourism.org/en/destinations/"
+            ]
         }
     },
     {
@@ -4415,6 +4460,11 @@ const districts = [
                     "note": "Planning itinerary based on the district's published attraction groupings. Time blocks are suggestions only; this is not a verified road-optimised route. Confirm current access, permits, opening arrangements and local transport.",
                     "schedule": [
                         {
+                            "time": "Late afternoon",
+                            "activity": "Return and buffer time",
+                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
+                        },
+                        {
                             "time": "08:30–09:00",
                             "activity": "Start the day's circuit",
                             "detail": "Begin from Kalaburagi (Gulbarga)'s main town or your confirmed accommodation. Check the day's road conditions, site access and transport before setting out."
@@ -4425,24 +4475,19 @@ const districts = [
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
                         },
                         {
-                            "time": "11:15–13:00",
+                            "time": "11:15–12:30",
                             "activity": "Khwaja Bande Nawaz Dargah",
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
+                        },
+                        {
+                            "time": "12:30–13:30",
+                            "activity": "Meal and rest break",
+                            "detail": "Plan this break around the actual route. Use the district's local food suggestions (Kalaburagi Tahari, Jolada Rotti, Malpuri Sweets.) and confirm restaurant opening and location in advance."
                         },
                         {
                             "time": "14:00–16:00",
                             "activity": "Sharana Basaveshwara Temple",
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
-                        },
-                        {
-                            "time": "13:00–14:00",
-                            "activity": "Meal and rest break",
-                            "detail": "Plan this break around the actual route. Use the district's local food suggestions (Kalaburagi Tahari, Jolada Rotti, Malpuri Sweets.) and confirm restaurant opening and location in advance."
-                        },
-                        {
-                            "time": "Late afternoon",
-                            "activity": "Return and buffer time",
-                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
                         }
                     ],
                     "food": "Local food ideas: Kalaburagi Tahari, Jolada Rotti, Malpuri Sweets.. These are regional suggestions, not restaurant endorsements; check current menus, location and opening hours.",
@@ -4467,6 +4512,11 @@ const districts = [
                     "note": "Planning itinerary based on the district's published attraction groupings. Time blocks are suggestions only; this is not a verified road-optimised route. Confirm current access, permits, opening arrangements and local transport.",
                     "schedule": [
                         {
+                            "time": "Late afternoon",
+                            "activity": "Return and buffer time",
+                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
+                        },
+                        {
                             "time": "08:30–09:00",
                             "activity": "Start the day's circuit",
                             "detail": "Begin from Kalaburagi (Gulbarga)'s main town or your confirmed accommodation. Check the day's road conditions, site access and transport before setting out."
@@ -4477,24 +4527,19 @@ const districts = [
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
                         },
                         {
-                            "time": "11:15–13:00",
+                            "time": "11:15–12:30",
                             "activity": "Malkhed (Manyakheta)",
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
+                        },
+                        {
+                            "time": "12:30–13:30",
+                            "activity": "Meal and rest break",
+                            "detail": "Plan this break around the actual route. Use the district's local food suggestions (Kalaburagi Tahari, Jolada Rotti, Malpuri Sweets.) and confirm restaurant opening and location in advance."
                         },
                         {
                             "time": "14:00–16:00",
                             "activity": "Sannati Buddhist Site",
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
-                        },
-                        {
-                            "time": "13:00–14:00",
-                            "activity": "Meal and rest break",
-                            "detail": "Plan this break around the actual route. Use the district's local food suggestions (Kalaburagi Tahari, Jolada Rotti, Malpuri Sweets.) and confirm restaurant opening and location in advance."
-                        },
-                        {
-                            "time": "Late afternoon",
-                            "activity": "Return and buffer time",
-                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
                         }
                     ],
                     "food": "Local food ideas: Kalaburagi Tahari, Jolada Rotti, Malpuri Sweets.. These are regional suggestions, not restaurant endorsements; check current menus, location and opening hours.",
@@ -4517,6 +4562,11 @@ const districts = [
                     "note": "Planning itinerary based on the district's published attraction groupings. Time blocks are suggestions only; this is not a verified road-optimised route. Confirm current access, permits, opening arrangements and local transport.",
                     "schedule": [
                         {
+                            "time": "Late afternoon",
+                            "activity": "Return and buffer time",
+                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
+                        },
+                        {
                             "time": "08:30–09:00",
                             "activity": "Start the day's circuit",
                             "detail": "Begin from Kalaburagi (Gulbarga)'s main town or your confirmed accommodation. Check the day's road conditions, site access and transport before setting out."
@@ -4527,14 +4577,9 @@ const districts = [
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
                         },
                         {
-                            "time": "13:00–14:00",
+                            "time": "12:30–13:30",
                             "activity": "Meal and rest break",
                             "detail": "Plan this break around the actual route. Use the district's local food suggestions (Kalaburagi Tahari, Jolada Rotti, Malpuri Sweets.) and confirm restaurant opening and location in advance."
-                        },
-                        {
-                            "time": "Late afternoon",
-                            "activity": "Return and buffer time",
-                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
                         }
                     ],
                     "food": "Local food ideas: Kalaburagi Tahari, Jolada Rotti, Malpuri Sweets.. These are regional suggestions, not restaurant endorsements; check current menus, location and opening hours.",
@@ -4592,7 +4637,10 @@ const districts = [
                     "a": "Not necessarily. The stops are grouped as a planning guide, not a confirmed driving itinerary. Check actual distances and allow for walking, meals, weather and local conditions."
                 }
             ],
-            "sources": []
+            "sources": [
+                "https://karnatakatourism.org/en/destinations/kalaburagi/",
+                "https://karnatakatourism.org/en/destinations/"
+            ]
         }
     },
     {
@@ -4690,6 +4738,11 @@ const districts = [
                     "note": "Planning itinerary based on the district's published attraction groupings. Time blocks are suggestions only; this is not a verified road-optimised route. Confirm current access, permits, opening arrangements and local transport.",
                     "schedule": [
                         {
+                            "time": "Late afternoon",
+                            "activity": "Return and buffer time",
+                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
+                        },
+                        {
                             "time": "08:30–09:00",
                             "activity": "Start the day's circuit",
                             "detail": "Begin from Kodagu (Coorg)'s main town or your confirmed accommodation. Check the day's road conditions, site access and transport before setting out."
@@ -4700,24 +4753,19 @@ const districts = [
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
                         },
                         {
-                            "time": "11:15–13:00",
+                            "time": "11:15–12:30",
                             "activity": "Omkareshwara Temple",
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
+                        },
+                        {
+                            "time": "12:30–13:30",
+                            "activity": "Meal and rest break",
+                            "detail": "Plan this break around the actual route. Use the district's local food suggestions (Pandi Curry, Akki Oti, Kadambuttu.) and confirm restaurant opening and location in advance."
                         },
                         {
                             "time": "14:00–16:00",
                             "activity": "Madikeri Fort & Palace",
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
-                        },
-                        {
-                            "time": "13:00–14:00",
-                            "activity": "Meal and rest break",
-                            "detail": "Plan this break around the actual route. Use the district's local food suggestions (Pandi Curry, Akki Oti, Kadambuttu.) and confirm restaurant opening and location in advance."
-                        },
-                        {
-                            "time": "Late afternoon",
-                            "activity": "Return and buffer time",
-                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
                         }
                     ],
                     "food": "Local food ideas: Pandi Curry, Akki Oti, Kadambuttu.. These are regional suggestions, not restaurant endorsements; check current menus, location and opening hours.",
@@ -4742,6 +4790,11 @@ const districts = [
                     "note": "Planning itinerary based on the district's published attraction groupings. Time blocks are suggestions only; this is not a verified road-optimised route. Confirm current access, permits, opening arrangements and local transport.",
                     "schedule": [
                         {
+                            "time": "Late afternoon",
+                            "activity": "Return and buffer time",
+                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
+                        },
+                        {
                             "time": "08:30–09:00",
                             "activity": "Start the day's circuit",
                             "detail": "Begin from Kodagu (Coorg)'s main town or your confirmed accommodation. Check the day's road conditions, site access and transport before setting out."
@@ -4752,24 +4805,19 @@ const districts = [
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
                         },
                         {
-                            "time": "11:15–13:00",
+                            "time": "11:15–12:30",
                             "activity": "Dubare Elephant Camp",
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
+                        },
+                        {
+                            "time": "12:30–13:30",
+                            "activity": "Meal and rest break",
+                            "detail": "Plan this break around the actual route. Use the district's local food suggestions (Pandi Curry, Akki Oti, Kadambuttu.) and confirm restaurant opening and location in advance."
                         },
                         {
                             "time": "14:00–16:00",
                             "activity": "Nisargadhama, Kushalnagar",
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
-                        },
-                        {
-                            "time": "13:00–14:00",
-                            "activity": "Meal and rest break",
-                            "detail": "Plan this break around the actual route. Use the district's local food suggestions (Pandi Curry, Akki Oti, Kadambuttu.) and confirm restaurant opening and location in advance."
-                        },
-                        {
-                            "time": "Late afternoon",
-                            "activity": "Return and buffer time",
-                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
                         }
                     ],
                     "food": "Local food ideas: Pandi Curry, Akki Oti, Kadambuttu.. These are regional suggestions, not restaurant endorsements; check current menus, location and opening hours.",
@@ -4793,6 +4841,11 @@ const districts = [
                     "note": "Planning itinerary based on the district's published attraction groupings. Time blocks are suggestions only; this is not a verified road-optimised route. Confirm current access, permits, opening arrangements and local transport.",
                     "schedule": [
                         {
+                            "time": "Late afternoon",
+                            "activity": "Return and buffer time",
+                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
+                        },
+                        {
                             "time": "08:30–09:00",
                             "activity": "Start the day's circuit",
                             "detail": "Begin from Kodagu (Coorg)'s main town or your confirmed accommodation. Check the day's road conditions, site access and transport before setting out."
@@ -4803,19 +4856,14 @@ const districts = [
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
                         },
                         {
-                            "time": "12:00–15:00",
-                            "activity": "Talacauvery",
-                            "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
-                        },
-                        {
-                            "time": "13:00–14:00",
+                            "time": "12:30–13:30",
                             "activity": "Meal and rest break",
                             "detail": "Plan this break around the actual route. Use the district's local food suggestions (Pandi Curry, Akki Oti, Kadambuttu.) and confirm restaurant opening and location in advance."
                         },
                         {
-                            "time": "Late afternoon",
-                            "activity": "Return and buffer time",
-                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
+                            "time": "14:00–16:00",
+                            "activity": "Talacauvery",
+                            "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
                         }
                     ],
                     "food": "Local food ideas: Pandi Curry, Akki Oti, Kadambuttu.. These are regional suggestions, not restaurant endorsements; check current menus, location and opening hours.",
@@ -4873,7 +4921,10 @@ const districts = [
                     "a": "Not necessarily. The stops are grouped as a planning guide, not a confirmed driving itinerary. Check actual distances and allow for walking, meals, weather and local conditions."
                 }
             ],
-            "sources": []
+            "sources": [
+                "https://karnatakatourism.org/en/destinations/coorg/",
+                "https://karnatakatourism.org/en/destinations/"
+            ]
         }
     },
     {
@@ -4970,6 +5021,11 @@ const districts = [
                     "note": "Planning itinerary based on the district's published attraction groupings. Time blocks are suggestions only; this is not a verified road-optimised route. Confirm current access, permits, opening arrangements and local transport.",
                     "schedule": [
                         {
+                            "time": "Late afternoon",
+                            "activity": "Return and buffer time",
+                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
+                        },
+                        {
                             "time": "08:30–09:00",
                             "activity": "Start the day's circuit",
                             "detail": "Begin from Kolar's main town or your confirmed accommodation. Check the day's road conditions, site access and transport before setting out."
@@ -4980,24 +5036,19 @@ const districts = [
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
                         },
                         {
-                            "time": "11:15–13:00",
+                            "time": "11:15–12:30",
                             "activity": "Someshwara Temple, Kolar",
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
+                        },
+                        {
+                            "time": "12:30–13:30",
+                            "activity": "Meal and rest break",
+                            "detail": "Plan this break around the actual route. Use the district's local food suggestions (Crispy Masala Dosa, Filter Coffee, Mysore Pak.) and confirm restaurant opening and location in advance."
                         },
                         {
                             "time": "14:00–16:00",
                             "activity": "Antara Gange",
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
-                        },
-                        {
-                            "time": "13:00–14:00",
-                            "activity": "Meal and rest break",
-                            "detail": "Plan this break around the actual route. Use the district's local food suggestions (Crispy Masala Dosa, Filter Coffee, Mysore Pak.) and confirm restaurant opening and location in advance."
-                        },
-                        {
-                            "time": "Late afternoon",
-                            "activity": "Return and buffer time",
-                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
                         }
                     ],
                     "food": "Local food ideas: Crispy Masala Dosa, Filter Coffee, Mysore Pak.. These are regional suggestions, not restaurant endorsements; check current menus, location and opening hours.",
@@ -5022,6 +5073,11 @@ const districts = [
                     "note": "Planning itinerary based on the district's published attraction groupings. Time blocks are suggestions only; this is not a verified road-optimised route. Confirm current access, permits, opening arrangements and local transport.",
                     "schedule": [
                         {
+                            "time": "Late afternoon",
+                            "activity": "Return and buffer time",
+                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
+                        },
+                        {
                             "time": "08:30–09:00",
                             "activity": "Start the day's circuit",
                             "detail": "Begin from Kolar's main town or your confirmed accommodation. Check the day's road conditions, site access and transport before setting out."
@@ -5032,24 +5088,19 @@ const districts = [
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
                         },
                         {
-                            "time": "11:15–13:00",
+                            "time": "11:15–12:30",
                             "activity": "Bangaru Tirupati, Guttahalli",
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
+                        },
+                        {
+                            "time": "12:30–13:30",
+                            "activity": "Meal and rest break",
+                            "detail": "Plan this break around the actual route. Use the district's local food suggestions (Crispy Masala Dosa, Filter Coffee, Mysore Pak.) and confirm restaurant opening and location in advance."
                         },
                         {
                             "time": "14:00–16:00",
                             "activity": "Kolar Gold Fields (KGF)",
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
-                        },
-                        {
-                            "time": "13:00–14:00",
-                            "activity": "Meal and rest break",
-                            "detail": "Plan this break around the actual route. Use the district's local food suggestions (Crispy Masala Dosa, Filter Coffee, Mysore Pak.) and confirm restaurant opening and location in advance."
-                        },
-                        {
-                            "time": "Late afternoon",
-                            "activity": "Return and buffer time",
-                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
                         }
                     ],
                     "food": "Local food ideas: Crispy Masala Dosa, Filter Coffee, Mysore Pak.. These are regional suggestions, not restaurant endorsements; check current menus, location and opening hours.",
@@ -5073,6 +5124,11 @@ const districts = [
                     "note": "Planning itinerary based on the district's published attraction groupings. Time blocks are suggestions only; this is not a verified road-optimised route. Confirm current access, permits, opening arrangements and local transport.",
                     "schedule": [
                         {
+                            "time": "Late afternoon",
+                            "activity": "Return and buffer time",
+                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
+                        },
+                        {
                             "time": "08:30–09:00",
                             "activity": "Start the day's circuit",
                             "detail": "Begin from Kolar's main town or your confirmed accommodation. Check the day's road conditions, site access and transport before setting out."
@@ -5083,19 +5139,14 @@ const districts = [
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
                         },
                         {
-                            "time": "12:00–15:00",
-                            "activity": "Avani Ramalingeshwara Temples",
-                            "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
-                        },
-                        {
-                            "time": "13:00–14:00",
+                            "time": "12:30–13:30",
                             "activity": "Meal and rest break",
                             "detail": "Plan this break around the actual route. Use the district's local food suggestions (Crispy Masala Dosa, Filter Coffee, Mysore Pak.) and confirm restaurant opening and location in advance."
                         },
                         {
-                            "time": "Late afternoon",
-                            "activity": "Return and buffer time",
-                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
+                            "time": "14:00–16:00",
+                            "activity": "Avani Ramalingeshwara Temples",
+                            "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
                         }
                     ],
                     "food": "Local food ideas: Crispy Masala Dosa, Filter Coffee, Mysore Pak.. These are regional suggestions, not restaurant endorsements; check current menus, location and opening hours.",
@@ -5153,7 +5204,10 @@ const districts = [
                     "a": "Not necessarily. The stops are grouped as a planning guide, not a confirmed driving itinerary. Check actual distances and allow for walking, meals, weather and local conditions."
                 }
             ],
-            "sources": []
+            "sources": [
+                "https://karnatakatourism.org/en/destinations/kolar/",
+                "https://karnatakatourism.org/en/destinations/"
+            ]
         }
     },
     {
@@ -5249,6 +5303,11 @@ const districts = [
                     "note": "Planning itinerary based on the district's published attraction groupings. Time blocks are suggestions only; this is not a verified road-optimised route. Confirm current access, permits, opening arrangements and local transport.",
                     "schedule": [
                         {
+                            "time": "Late afternoon",
+                            "activity": "Return and buffer time",
+                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
+                        },
+                        {
                             "time": "08:30–09:00",
                             "activity": "Start the day's circuit",
                             "detail": "Begin from Koppal's main town or your confirmed accommodation. Check the day's road conditions, site access and transport before setting out."
@@ -5259,24 +5318,19 @@ const districts = [
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
                         },
                         {
-                            "time": "11:15–13:00",
+                            "time": "11:15–12:30",
                             "activity": "Gavimatha & Palkigundu",
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
+                        },
+                        {
+                            "time": "12:30–13:30",
+                            "activity": "Meal and rest break",
+                            "detail": "Plan this break around the actual route. Use the district's local food suggestions (Jolada Rotti, Sajje Rotti, Shenga Chutney.) and confirm restaurant opening and location in advance."
                         },
                         {
                             "time": "14:00–16:00",
                             "activity": "Kanakagiri Kanakachalapathi Temple",
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
-                        },
-                        {
-                            "time": "13:00–14:00",
-                            "activity": "Meal and rest break",
-                            "detail": "Plan this break around the actual route. Use the district's local food suggestions (Jolada Rotti, Sajje Rotti, Shenga Chutney.) and confirm restaurant opening and location in advance."
-                        },
-                        {
-                            "time": "Late afternoon",
-                            "activity": "Return and buffer time",
-                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
                         }
                     ],
                     "food": "Local food ideas: Jolada Rotti, Sajje Rotti, Shenga Chutney.. These are regional suggestions, not restaurant endorsements; check current menus, location and opening hours.",
@@ -5301,6 +5355,11 @@ const districts = [
                     "note": "Planning itinerary based on the district's published attraction groupings. Time blocks are suggestions only; this is not a verified road-optimised route. Confirm current access, permits, opening arrangements and local transport.",
                     "schedule": [
                         {
+                            "time": "Late afternoon",
+                            "activity": "Return and buffer time",
+                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
+                        },
+                        {
                             "time": "08:30–09:00",
                             "activity": "Start the day's circuit",
                             "detail": "Begin from Koppal's main town or your confirmed accommodation. Check the day's road conditions, site access and transport before setting out."
@@ -5311,24 +5370,19 @@ const districts = [
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
                         },
                         {
-                            "time": "11:15–13:00",
+                            "time": "11:15–12:30",
                             "activity": "Anegundi",
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
+                        },
+                        {
+                            "time": "12:30–13:30",
+                            "activity": "Meal and rest break",
+                            "detail": "Plan this break around the actual route. Use the district's local food suggestions (Jolada Rotti, Sajje Rotti, Shenga Chutney.) and confirm restaurant opening and location in advance."
                         },
                         {
                             "time": "14:00–16:00",
                             "activity": "Sanapur Lake",
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
-                        },
-                        {
-                            "time": "13:00–14:00",
-                            "activity": "Meal and rest break",
-                            "detail": "Plan this break around the actual route. Use the district's local food suggestions (Jolada Rotti, Sajje Rotti, Shenga Chutney.) and confirm restaurant opening and location in advance."
-                        },
-                        {
-                            "time": "Late afternoon",
-                            "activity": "Return and buffer time",
-                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
                         }
                     ],
                     "food": "Local food ideas: Jolada Rotti, Sajje Rotti, Shenga Chutney.. These are regional suggestions, not restaurant endorsements; check current menus, location and opening hours.",
@@ -5351,6 +5405,11 @@ const districts = [
                     "note": "Planning itinerary based on the district's published attraction groupings. Time blocks are suggestions only; this is not a verified road-optimised route. Confirm current access, permits, opening arrangements and local transport.",
                     "schedule": [
                         {
+                            "time": "Late afternoon",
+                            "activity": "Return and buffer time",
+                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
+                        },
+                        {
                             "time": "08:30–09:00",
                             "activity": "Start the day's circuit",
                             "detail": "Begin from Koppal's main town or your confirmed accommodation. Check the day's road conditions, site access and transport before setting out."
@@ -5361,14 +5420,9 @@ const districts = [
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
                         },
                         {
-                            "time": "13:00–14:00",
+                            "time": "12:30–13:30",
                             "activity": "Meal and rest break",
                             "detail": "Plan this break around the actual route. Use the district's local food suggestions (Jolada Rotti, Sajje Rotti, Shenga Chutney.) and confirm restaurant opening and location in advance."
-                        },
-                        {
-                            "time": "Late afternoon",
-                            "activity": "Return and buffer time",
-                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
                         }
                     ],
                     "food": "Local food ideas: Jolada Rotti, Sajje Rotti, Shenga Chutney.. These are regional suggestions, not restaurant endorsements; check current menus, location and opening hours.",
@@ -5426,7 +5480,10 @@ const districts = [
                     "a": "Not necessarily. The stops are grouped as a planning guide, not a confirmed driving itinerary. Check actual distances and allow for walking, meals, weather and local conditions."
                 }
             ],
-            "sources": []
+            "sources": [
+                "https://karnatakatourism.org/en/destinations/koppal/",
+                "https://karnatakatourism.org/en/destinations/"
+            ]
         }
     },
     {
@@ -5523,6 +5580,11 @@ const districts = [
                     "note": "Planning itinerary based on the district's published attraction groupings. Time blocks are suggestions only; this is not a verified road-optimised route. Confirm current access, permits, opening arrangements and local transport.",
                     "schedule": [
                         {
+                            "time": "Late afternoon",
+                            "activity": "Return and buffer time",
+                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
+                        },
+                        {
                             "time": "08:30–09:00",
                             "activity": "Start the day's circuit",
                             "detail": "Begin from Mandya's main town or your confirmed accommodation. Check the day's road conditions, site access and transport before setting out."
@@ -5533,24 +5595,19 @@ const districts = [
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
                         },
                         {
-                            "time": "11:15–13:00",
+                            "time": "11:15–12:30",
                             "activity": "Ranganathittu Bird Sanctuary",
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
+                        },
+                        {
+                            "time": "12:30–13:30",
+                            "activity": "Meal and rest break",
+                            "detail": "Plan this break around the actual route. Use the district's local food suggestions (Maddur Vada, Ragi Mudde with Naati Koli Curry.) and confirm restaurant opening and location in advance."
                         },
                         {
                             "time": "14:00–16:00",
                             "activity": "Daria Daulat Bagh & Gumbaz",
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
-                        },
-                        {
-                            "time": "13:00–14:00",
-                            "activity": "Meal and rest break",
-                            "detail": "Plan this break around the actual route. Use the district's local food suggestions (Maddur Vada, Ragi Mudde with Naati Koli Curry.) and confirm restaurant opening and location in advance."
-                        },
-                        {
-                            "time": "Late afternoon",
-                            "activity": "Return and buffer time",
-                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
                         }
                     ],
                     "food": "Local food ideas: Maddur Vada, Ragi Mudde with Naati Koli Curry.. These are regional suggestions, not restaurant endorsements; check current menus, location and opening hours.",
@@ -5575,6 +5632,11 @@ const districts = [
                     "note": "Planning itinerary based on the district's published attraction groupings. Time blocks are suggestions only; this is not a verified road-optimised route. Confirm current access, permits, opening arrangements and local transport.",
                     "schedule": [
                         {
+                            "time": "Late afternoon",
+                            "activity": "Return and buffer time",
+                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
+                        },
+                        {
                             "time": "08:30–09:00",
                             "activity": "Start the day's circuit",
                             "detail": "Begin from Mandya's main town or your confirmed accommodation. Check the day's road conditions, site access and transport before setting out."
@@ -5585,24 +5647,19 @@ const districts = [
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
                         },
                         {
-                            "time": "11:15–13:00",
+                            "time": "11:15–12:30",
                             "activity": "Melukote Cheluvanarayana Temple",
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
+                        },
+                        {
+                            "time": "12:30–13:30",
+                            "activity": "Meal and rest break",
+                            "detail": "Plan this break around the actual route. Use the district's local food suggestions (Maddur Vada, Ragi Mudde with Naati Koli Curry.) and confirm restaurant opening and location in advance."
                         },
                         {
                             "time": "14:00–16:00",
                             "activity": "Kokkare Bellur Bird Sanctuary",
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
-                        },
-                        {
-                            "time": "13:00–14:00",
-                            "activity": "Meal and rest break",
-                            "detail": "Plan this break around the actual route. Use the district's local food suggestions (Maddur Vada, Ragi Mudde with Naati Koli Curry.) and confirm restaurant opening and location in advance."
-                        },
-                        {
-                            "time": "Late afternoon",
-                            "activity": "Return and buffer time",
-                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
                         }
                     ],
                     "food": "Local food ideas: Maddur Vada, Ragi Mudde with Naati Koli Curry.. These are regional suggestions, not restaurant endorsements; check current menus, location and opening hours.",
@@ -5625,6 +5682,11 @@ const districts = [
                     "note": "Planning itinerary based on the district's published attraction groupings. Time blocks are suggestions only; this is not a verified road-optimised route. Confirm current access, permits, opening arrangements and local transport.",
                     "schedule": [
                         {
+                            "time": "Late afternoon",
+                            "activity": "Return and buffer time",
+                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
+                        },
+                        {
                             "time": "08:30–09:00",
                             "activity": "Start the day's circuit",
                             "detail": "Begin from Mandya's main town or your confirmed accommodation. Check the day's road conditions, site access and transport before setting out."
@@ -5635,14 +5697,9 @@ const districts = [
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
                         },
                         {
-                            "time": "13:00–14:00",
+                            "time": "12:30–13:30",
                             "activity": "Meal and rest break",
                             "detail": "Plan this break around the actual route. Use the district's local food suggestions (Maddur Vada, Ragi Mudde with Naati Koli Curry.) and confirm restaurant opening and location in advance."
-                        },
-                        {
-                            "time": "Late afternoon",
-                            "activity": "Return and buffer time",
-                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
                         }
                     ],
                     "food": "Local food ideas: Maddur Vada, Ragi Mudde with Naati Koli Curry.. These are regional suggestions, not restaurant endorsements; check current menus, location and opening hours.",
@@ -5700,7 +5757,10 @@ const districts = [
                     "a": "Not necessarily. The stops are grouped as a planning guide, not a confirmed driving itinerary. Check actual distances and allow for walking, meals, weather and local conditions."
                 }
             ],
-            "sources": []
+            "sources": [
+                "https://karnatakatourism.org/en/destinations/mandya/",
+                "https://karnatakatourism.org/en/destinations/"
+            ]
         }
     },
     {
@@ -5798,6 +5858,11 @@ const districts = [
                     "note": "Planning itinerary based on the district's published attraction groupings. Time blocks are suggestions only; this is not a verified road-optimised route. Confirm current access, permits, opening arrangements and local transport.",
                     "schedule": [
                         {
+                            "time": "Late afternoon",
+                            "activity": "Return and buffer time",
+                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
+                        },
+                        {
                             "time": "08:30–09:00",
                             "activity": "Start the day's circuit",
                             "detail": "Begin from Mysuru (Mysore)'s main town or your confirmed accommodation. Check the day's road conditions, site access and transport before setting out."
@@ -5808,24 +5873,19 @@ const districts = [
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
                         },
                         {
-                            "time": "11:15–13:00",
+                            "time": "11:15–12:30",
                             "activity": "Chamundeshwari Temple, Chamundi Hill",
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
+                        },
+                        {
+                            "time": "12:30–13:30",
+                            "activity": "Meal and rest break",
+                            "detail": "Plan this break around the actual route. Use the district's local food suggestions (Mysore Pak, Mysore Masala Dosa, Filter Coffee.) and confirm restaurant opening and location in advance."
                         },
                         {
                             "time": "14:00–16:00",
                             "activity": "Mysore Zoo",
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
-                        },
-                        {
-                            "time": "13:00–14:00",
-                            "activity": "Meal and rest break",
-                            "detail": "Plan this break around the actual route. Use the district's local food suggestions (Mysore Pak, Mysore Masala Dosa, Filter Coffee.) and confirm restaurant opening and location in advance."
-                        },
-                        {
-                            "time": "Late afternoon",
-                            "activity": "Return and buffer time",
-                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
                         }
                     ],
                     "food": "Local food ideas: Mysore Pak, Mysore Masala Dosa, Filter Coffee.. These are regional suggestions, not restaurant endorsements; check current menus, location and opening hours.",
@@ -5850,6 +5910,11 @@ const districts = [
                     "note": "Planning itinerary based on the district's published attraction groupings. Time blocks are suggestions only; this is not a verified road-optimised route. Confirm current access, permits, opening arrangements and local transport.",
                     "schedule": [
                         {
+                            "time": "Late afternoon",
+                            "activity": "Return and buffer time",
+                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
+                        },
+                        {
                             "time": "08:30–09:00",
                             "activity": "Start the day's circuit",
                             "detail": "Begin from Mysuru (Mysore)'s main town or your confirmed accommodation. Check the day's road conditions, site access and transport before setting out."
@@ -5860,24 +5925,19 @@ const districts = [
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
                         },
                         {
-                            "time": "11:15–13:00",
+                            "time": "11:15–12:30",
                             "activity": "Jaganmohan Palace & Art Gallery",
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
+                        },
+                        {
+                            "time": "12:30–13:30",
+                            "activity": "Meal and rest break",
+                            "detail": "Plan this break around the actual route. Use the district's local food suggestions (Mysore Pak, Mysore Masala Dosa, Filter Coffee.) and confirm restaurant opening and location in advance."
                         },
                         {
                             "time": "14:00–16:00",
                             "activity": "Karanji Lake",
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
-                        },
-                        {
-                            "time": "13:00–14:00",
-                            "activity": "Meal and rest break",
-                            "detail": "Plan this break around the actual route. Use the district's local food suggestions (Mysore Pak, Mysore Masala Dosa, Filter Coffee.) and confirm restaurant opening and location in advance."
-                        },
-                        {
-                            "time": "Late afternoon",
-                            "activity": "Return and buffer time",
-                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
                         }
                     ],
                     "food": "Local food ideas: Mysore Pak, Mysore Masala Dosa, Filter Coffee.. These are regional suggestions, not restaurant endorsements; check current menus, location and opening hours.",
@@ -5901,6 +5961,11 @@ const districts = [
                     "note": "Planning itinerary based on the district's published attraction groupings. Time blocks are suggestions only; this is not a verified road-optimised route. Confirm current access, permits, opening arrangements and local transport.",
                     "schedule": [
                         {
+                            "time": "Late afternoon",
+                            "activity": "Return and buffer time",
+                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
+                        },
+                        {
                             "time": "08:30–09:00",
                             "activity": "Start the day's circuit",
                             "detail": "Begin from Mysuru (Mysore)'s main town or your confirmed accommodation. Check the day's road conditions, site access and transport before setting out."
@@ -5911,19 +5976,14 @@ const districts = [
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
                         },
                         {
-                            "time": "12:00–15:00",
-                            "activity": "Somanathapura Chennakeshava Temple",
-                            "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
-                        },
-                        {
-                            "time": "13:00–14:00",
+                            "time": "12:30–13:30",
                             "activity": "Meal and rest break",
                             "detail": "Plan this break around the actual route. Use the district's local food suggestions (Mysore Pak, Mysore Masala Dosa, Filter Coffee.) and confirm restaurant opening and location in advance."
                         },
                         {
-                            "time": "Late afternoon",
-                            "activity": "Return and buffer time",
-                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
+                            "time": "14:00–16:00",
+                            "activity": "Somanathapura Chennakeshava Temple",
+                            "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
                         }
                     ],
                     "food": "Local food ideas: Mysore Pak, Mysore Masala Dosa, Filter Coffee.. These are regional suggestions, not restaurant endorsements; check current menus, location and opening hours.",
@@ -5981,7 +6041,10 @@ const districts = [
                     "a": "Not necessarily. The stops are grouped as a planning guide, not a confirmed driving itinerary. Check actual distances and allow for walking, meals, weather and local conditions."
                 }
             ],
-            "sources": []
+            "sources": [
+                "https://karnatakatourism.org/en/destinations/mysuru/",
+                "https://karnatakatourism.org/en/destinations/"
+            ]
         }
     },
     {
@@ -6075,6 +6138,11 @@ const districts = [
                     "note": "Planning itinerary based on the district's published attraction groupings. Time blocks are suggestions only; this is not a verified road-optimised route. Confirm current access, permits, opening arrangements and local transport.",
                     "schedule": [
                         {
+                            "time": "Late afternoon",
+                            "activity": "Return and buffer time",
+                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
+                        },
+                        {
                             "time": "08:30–09:00",
                             "activity": "Start the day's circuit",
                             "detail": "Begin from Raichur's main town or your confirmed accommodation. Check the day's road conditions, site access and transport before setting out."
@@ -6085,19 +6153,14 @@ const districts = [
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
                         },
                         {
-                            "time": "12:00–15:00",
-                            "activity": "Deosugur Sugureshwara Temple",
-                            "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
-                        },
-                        {
-                            "time": "13:00–14:00",
+                            "time": "12:30–13:30",
                             "activity": "Meal and rest break",
                             "detail": "Plan this break around the actual route. Use the district's local food suggestions (Jolada Rotti Meals, Shenga Pudi, Mirchi Bajji.) and confirm restaurant opening and location in advance."
                         },
                         {
-                            "time": "Late afternoon",
-                            "activity": "Return and buffer time",
-                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
+                            "time": "14:00–16:00",
+                            "activity": "Deosugur Sugureshwara Temple",
+                            "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
                         }
                     ],
                     "food": "Local food ideas: Jolada Rotti Meals, Shenga Pudi, Mirchi Bajji.. These are regional suggestions, not restaurant endorsements; check current menus, location and opening hours.",
@@ -6121,6 +6184,11 @@ const districts = [
                     "note": "Planning itinerary based on the district's published attraction groupings. Time blocks are suggestions only; this is not a verified road-optimised route. Confirm current access, permits, opening arrangements and local transport.",
                     "schedule": [
                         {
+                            "time": "Late afternoon",
+                            "activity": "Return and buffer time",
+                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
+                        },
+                        {
                             "time": "08:30–09:00",
                             "activity": "Start the day's circuit",
                             "detail": "Begin from Raichur's main town or your confirmed accommodation. Check the day's road conditions, site access and transport before setting out."
@@ -6131,19 +6199,14 @@ const districts = [
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
                         },
                         {
-                            "time": "12:00–15:00",
-                            "activity": "Maski",
-                            "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
-                        },
-                        {
-                            "time": "13:00–14:00",
+                            "time": "12:30–13:30",
                             "activity": "Meal and rest break",
                             "detail": "Plan this break around the actual route. Use the district's local food suggestions (Jolada Rotti Meals, Shenga Pudi, Mirchi Bajji.) and confirm restaurant opening and location in advance."
                         },
                         {
-                            "time": "Late afternoon",
-                            "activity": "Return and buffer time",
-                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
+                            "time": "14:00–16:00",
+                            "activity": "Maski",
+                            "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
                         }
                     ],
                     "food": "Local food ideas: Jolada Rotti Meals, Shenga Pudi, Mirchi Bajji.. These are regional suggestions, not restaurant endorsements; check current menus, location and opening hours.",
@@ -6167,6 +6230,11 @@ const districts = [
                     "note": "Planning itinerary based on the district's published attraction groupings. Time blocks are suggestions only; this is not a verified road-optimised route. Confirm current access, permits, opening arrangements and local transport.",
                     "schedule": [
                         {
+                            "time": "Late afternoon",
+                            "activity": "Return and buffer time",
+                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
+                        },
+                        {
                             "time": "08:30–09:00",
                             "activity": "Start the day's circuit",
                             "detail": "Begin from Raichur's main town or your confirmed accommodation. Check the day's road conditions, site access and transport before setting out."
@@ -6177,19 +6245,14 @@ const districts = [
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
                         },
                         {
-                            "time": "12:00–15:00",
-                            "activity": "Hutti Gold Mines",
-                            "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
-                        },
-                        {
-                            "time": "13:00–14:00",
+                            "time": "12:30–13:30",
                             "activity": "Meal and rest break",
                             "detail": "Plan this break around the actual route. Use the district's local food suggestions (Jolada Rotti Meals, Shenga Pudi, Mirchi Bajji.) and confirm restaurant opening and location in advance."
                         },
                         {
-                            "time": "Late afternoon",
-                            "activity": "Return and buffer time",
-                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
+                            "time": "14:00–16:00",
+                            "activity": "Hutti Gold Mines",
+                            "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
                         }
                     ],
                     "food": "Local food ideas: Jolada Rotti Meals, Shenga Pudi, Mirchi Bajji.. These are regional suggestions, not restaurant endorsements; check current menus, location and opening hours.",
@@ -6247,7 +6310,10 @@ const districts = [
                     "a": "Not necessarily. The stops are grouped as a planning guide, not a confirmed driving itinerary. Check actual distances and allow for walking, meals, weather and local conditions."
                 }
             ],
-            "sources": []
+            "sources": [
+                "https://karnatakatourism.org/en/destinations/raichur/",
+                "https://karnatakatourism.org/en/destinations/"
+            ]
         }
     },
     {
@@ -6343,6 +6409,11 @@ const districts = [
                     "note": "Planning itinerary based on the district's published attraction groupings. Time blocks are suggestions only; this is not a verified road-optimised route. Confirm current access, permits, opening arrangements and local transport.",
                     "schedule": [
                         {
+                            "time": "Late afternoon",
+                            "activity": "Return and buffer time",
+                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
+                        },
+                        {
                             "time": "08:30–09:00",
                             "activity": "Start the day's circuit",
                             "detail": "Begin from Ramanagara's main town or your confirmed accommodation. Check the day's road conditions, site access and transport before setting out."
@@ -6353,24 +6424,19 @@ const districts = [
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
                         },
                         {
-                            "time": "11:15–13:00",
+                            "time": "11:15–12:30",
                             "activity": "Janapada Loka Folk Museum",
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
+                        },
+                        {
+                            "time": "12:30–13:30",
+                            "activity": "Meal and rest break",
+                            "detail": "Plan this break around the actual route. Use the district's local food suggestions (Maddur Vada, Thatte Idli, Ragi Mudde.) and confirm restaurant opening and location in advance."
                         },
                         {
                             "time": "14:00–16:00",
                             "activity": "Channapatna Toy Town",
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
-                        },
-                        {
-                            "time": "13:00–14:00",
-                            "activity": "Meal and rest break",
-                            "detail": "Plan this break around the actual route. Use the district's local food suggestions (Maddur Vada, Thatte Idli, Ragi Mudde.) and confirm restaurant opening and location in advance."
-                        },
-                        {
-                            "time": "Late afternoon",
-                            "activity": "Return and buffer time",
-                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
                         }
                     ],
                     "food": "Local food ideas: Maddur Vada, Thatte Idli, Ragi Mudde.. These are regional suggestions, not restaurant endorsements; check current menus, location and opening hours.",
@@ -6395,6 +6461,11 @@ const districts = [
                     "note": "Planning itinerary based on the district's published attraction groupings. Time blocks are suggestions only; this is not a verified road-optimised route. Confirm current access, permits, opening arrangements and local transport.",
                     "schedule": [
                         {
+                            "time": "Late afternoon",
+                            "activity": "Return and buffer time",
+                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
+                        },
+                        {
                             "time": "08:30–09:00",
                             "activity": "Start the day's circuit",
                             "detail": "Begin from Ramanagara's main town or your confirmed accommodation. Check the day's road conditions, site access and transport before setting out."
@@ -6405,24 +6476,19 @@ const districts = [
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
                         },
                         {
-                            "time": "11:15–13:00",
+                            "time": "11:15–12:30",
                             "activity": "Savandurga",
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
+                        },
+                        {
+                            "time": "12:30–13:30",
+                            "activity": "Meal and rest break",
+                            "detail": "Plan this break around the actual route. Use the district's local food suggestions (Maddur Vada, Thatte Idli, Ragi Mudde.) and confirm restaurant opening and location in advance."
                         },
                         {
                             "time": "14:00–16:00",
                             "activity": "Chunchi Falls",
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
-                        },
-                        {
-                            "time": "13:00–14:00",
-                            "activity": "Meal and rest break",
-                            "detail": "Plan this break around the actual route. Use the district's local food suggestions (Maddur Vada, Thatte Idli, Ragi Mudde.) and confirm restaurant opening and location in advance."
-                        },
-                        {
-                            "time": "Late afternoon",
-                            "activity": "Return and buffer time",
-                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
                         }
                     ],
                     "food": "Local food ideas: Maddur Vada, Thatte Idli, Ragi Mudde.. These are regional suggestions, not restaurant endorsements; check current menus, location and opening hours.",
@@ -6445,6 +6511,11 @@ const districts = [
                     "note": "Planning itinerary based on the district's published attraction groupings. Time blocks are suggestions only; this is not a verified road-optimised route. Confirm current access, permits, opening arrangements and local transport.",
                     "schedule": [
                         {
+                            "time": "Late afternoon",
+                            "activity": "Return and buffer time",
+                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
+                        },
+                        {
                             "time": "08:30–09:00",
                             "activity": "Start the day's circuit",
                             "detail": "Begin from Ramanagara's main town or your confirmed accommodation. Check the day's road conditions, site access and transport before setting out."
@@ -6455,14 +6526,9 @@ const districts = [
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
                         },
                         {
-                            "time": "13:00–14:00",
+                            "time": "12:30–13:30",
                             "activity": "Meal and rest break",
                             "detail": "Plan this break around the actual route. Use the district's local food suggestions (Maddur Vada, Thatte Idli, Ragi Mudde.) and confirm restaurant opening and location in advance."
-                        },
-                        {
-                            "time": "Late afternoon",
-                            "activity": "Return and buffer time",
-                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
                         }
                     ],
                     "food": "Local food ideas: Maddur Vada, Thatte Idli, Ragi Mudde.. These are regional suggestions, not restaurant endorsements; check current menus, location and opening hours.",
@@ -6520,7 +6586,10 @@ const districts = [
                     "a": "Not necessarily. The stops are grouped as a planning guide, not a confirmed driving itinerary. Check actual distances and allow for walking, meals, weather and local conditions."
                 }
             ],
-            "sources": []
+            "sources": [
+                "https://karnatakatourism.org/en/destinations/ramanagara/",
+                "https://karnatakatourism.org/en/destinations/"
+            ]
         }
     },
     {
@@ -6617,6 +6686,11 @@ const districts = [
                     "note": "Planning itinerary based on the district's published attraction groupings. Time blocks are suggestions only; this is not a verified road-optimised route. Confirm current access, permits, opening arrangements and local transport.",
                     "schedule": [
                         {
+                            "time": "Late afternoon",
+                            "activity": "Return and buffer time",
+                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
+                        },
+                        {
                             "time": "08:30–09:00",
                             "activity": "Start the day's circuit",
                             "detail": "Begin from Shivamogga (Shimoga)'s main town or your confirmed accommodation. Check the day's road conditions, site access and transport before setting out."
@@ -6627,24 +6701,19 @@ const districts = [
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
                         },
                         {
-                            "time": "11:15–13:00",
+                            "time": "11:15–12:30",
                             "activity": "Gajanur Dam",
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
+                        },
+                        {
+                            "time": "12:30–13:30",
+                            "activity": "Meal and rest break",
+                            "detail": "Plan this break around the actual route. Use the district's local food suggestions (Malanadu Thali, Midigayi Pickles, Jackfruit Chips.) and confirm restaurant opening and location in advance."
                         },
                         {
                             "time": "14:00–16:00",
                             "activity": "Sakrebyle Elephant Camp",
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
-                        },
-                        {
-                            "time": "13:00–14:00",
-                            "activity": "Meal and rest break",
-                            "detail": "Plan this break around the actual route. Use the district's local food suggestions (Malanadu Thali, Midigayi Pickles, Jackfruit Chips.) and confirm restaurant opening and location in advance."
-                        },
-                        {
-                            "time": "Late afternoon",
-                            "activity": "Return and buffer time",
-                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
                         }
                     ],
                     "food": "Local food ideas: Malanadu Thali, Midigayi Pickles, Jackfruit Chips.. These are regional suggestions, not restaurant endorsements; check current menus, location and opening hours.",
@@ -6669,6 +6738,11 @@ const districts = [
                     "note": "Planning itinerary based on the district's published attraction groupings. Time blocks are suggestions only; this is not a verified road-optimised route. Confirm current access, permits, opening arrangements and local transport.",
                     "schedule": [
                         {
+                            "time": "Late afternoon",
+                            "activity": "Return and buffer time",
+                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
+                        },
+                        {
                             "time": "08:30–09:00",
                             "activity": "Start the day's circuit",
                             "detail": "Begin from Shivamogga (Shimoga)'s main town or your confirmed accommodation. Check the day's road conditions, site access and transport before setting out."
@@ -6679,24 +6753,19 @@ const districts = [
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
                         },
                         {
-                            "time": "11:15–13:00",
+                            "time": "11:15–12:30",
                             "activity": "Honnemaradu",
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
+                        },
+                        {
+                            "time": "12:30–13:30",
+                            "activity": "Meal and rest break",
+                            "detail": "Plan this break around the actual route. Use the district's local food suggestions (Malanadu Thali, Midigayi Pickles, Jackfruit Chips.) and confirm restaurant opening and location in advance."
                         },
                         {
                             "time": "14:00–16:00",
                             "activity": "Agumbe",
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
-                        },
-                        {
-                            "time": "13:00–14:00",
-                            "activity": "Meal and rest break",
-                            "detail": "Plan this break around the actual route. Use the district's local food suggestions (Malanadu Thali, Midigayi Pickles, Jackfruit Chips.) and confirm restaurant opening and location in advance."
-                        },
-                        {
-                            "time": "Late afternoon",
-                            "activity": "Return and buffer time",
-                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
                         }
                     ],
                     "food": "Local food ideas: Malanadu Thali, Midigayi Pickles, Jackfruit Chips.. These are regional suggestions, not restaurant endorsements; check current menus, location and opening hours.",
@@ -6720,6 +6789,11 @@ const districts = [
                     "note": "Planning itinerary based on the district's published attraction groupings. Time blocks are suggestions only; this is not a verified road-optimised route. Confirm current access, permits, opening arrangements and local transport.",
                     "schedule": [
                         {
+                            "time": "Late afternoon",
+                            "activity": "Return and buffer time",
+                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
+                        },
+                        {
                             "time": "08:30–09:00",
                             "activity": "Start the day's circuit",
                             "detail": "Begin from Shivamogga (Shimoga)'s main town or your confirmed accommodation. Check the day's road conditions, site access and transport before setting out."
@@ -6730,19 +6804,14 @@ const districts = [
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
                         },
                         {
-                            "time": "12:00–15:00",
-                            "activity": "Kodachadri",
-                            "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
-                        },
-                        {
-                            "time": "13:00–14:00",
+                            "time": "12:30–13:30",
                             "activity": "Meal and rest break",
                             "detail": "Plan this break around the actual route. Use the district's local food suggestions (Malanadu Thali, Midigayi Pickles, Jackfruit Chips.) and confirm restaurant opening and location in advance."
                         },
                         {
-                            "time": "Late afternoon",
-                            "activity": "Return and buffer time",
-                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
+                            "time": "14:00–16:00",
+                            "activity": "Kodachadri",
+                            "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
                         }
                     ],
                     "food": "Local food ideas: Malanadu Thali, Midigayi Pickles, Jackfruit Chips.. These are regional suggestions, not restaurant endorsements; check current menus, location and opening hours.",
@@ -6800,7 +6869,10 @@ const districts = [
                     "a": "Not necessarily. The stops are grouped as a planning guide, not a confirmed driving itinerary. Check actual distances and allow for walking, meals, weather and local conditions."
                 }
             ],
-            "sources": []
+            "sources": [
+                "https://karnatakatourism.org/en/destinations/shivamogga/",
+                "https://karnatakatourism.org/en/destinations/"
+            ]
         }
     },
     {
@@ -6896,6 +6968,11 @@ const districts = [
                     "note": "Planning itinerary based on the district's published attraction groupings. Time blocks are suggestions only; this is not a verified road-optimised route. Confirm current access, permits, opening arrangements and local transport.",
                     "schedule": [
                         {
+                            "time": "Late afternoon",
+                            "activity": "Return and buffer time",
+                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
+                        },
+                        {
                             "time": "08:30–09:00",
                             "activity": "Start the day's circuit",
                             "detail": "Begin from Tumakuru (Tumkur)'s main town or your confirmed accommodation. Check the day's road conditions, site access and transport before setting out."
@@ -6906,24 +6983,19 @@ const districts = [
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
                         },
                         {
-                            "time": "11:15–13:00",
+                            "time": "11:15–12:30",
                             "activity": "Namada Chilume",
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
+                        },
+                        {
+                            "time": "12:30–13:30",
+                            "activity": "Meal and rest break",
+                            "detail": "Plan this break around the actual route. Use the district's local food suggestions (Tumakuru Thatte Idli, Benne Dosa.) and confirm restaurant opening and location in advance."
                         },
                         {
                             "time": "14:00–16:00",
                             "activity": "Devarayanadurga",
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
-                        },
-                        {
-                            "time": "13:00–14:00",
-                            "activity": "Meal and rest break",
-                            "detail": "Plan this break around the actual route. Use the district's local food suggestions (Tumakuru Thatte Idli, Benne Dosa.) and confirm restaurant opening and location in advance."
-                        },
-                        {
-                            "time": "Late afternoon",
-                            "activity": "Return and buffer time",
-                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
                         }
                     ],
                     "food": "Local food ideas: Tumakuru Thatte Idli, Benne Dosa.. These are regional suggestions, not restaurant endorsements; check current menus, location and opening hours.",
@@ -6948,6 +7020,11 @@ const districts = [
                     "note": "Planning itinerary based on the district's published attraction groupings. Time blocks are suggestions only; this is not a verified road-optimised route. Confirm current access, permits, opening arrangements and local transport.",
                     "schedule": [
                         {
+                            "time": "Late afternoon",
+                            "activity": "Return and buffer time",
+                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
+                        },
+                        {
                             "time": "08:30–09:00",
                             "activity": "Start the day's circuit",
                             "detail": "Begin from Tumakuru (Tumkur)'s main town or your confirmed accommodation. Check the day's road conditions, site access and transport before setting out."
@@ -6958,24 +7035,19 @@ const districts = [
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
                         },
                         {
-                            "time": "11:15–13:00",
+                            "time": "11:15–12:30",
                             "activity": "Goravanahalli Mahalakshmi Temple",
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
+                        },
+                        {
+                            "time": "12:30–13:30",
+                            "activity": "Meal and rest break",
+                            "detail": "Plan this break around the actual route. Use the district's local food suggestions (Tumakuru Thatte Idli, Benne Dosa.) and confirm restaurant opening and location in advance."
                         },
                         {
                             "time": "14:00–16:00",
                             "activity": "Madhugiri Fort",
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
-                        },
-                        {
-                            "time": "13:00–14:00",
-                            "activity": "Meal and rest break",
-                            "detail": "Plan this break around the actual route. Use the district's local food suggestions (Tumakuru Thatte Idli, Benne Dosa.) and confirm restaurant opening and location in advance."
-                        },
-                        {
-                            "time": "Late afternoon",
-                            "activity": "Return and buffer time",
-                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
                         }
                     ],
                     "food": "Local food ideas: Tumakuru Thatte Idli, Benne Dosa.. These are regional suggestions, not restaurant endorsements; check current menus, location and opening hours.",
@@ -6998,6 +7070,11 @@ const districts = [
                     "note": "Planning itinerary based on the district's published attraction groupings. Time blocks are suggestions only; this is not a verified road-optimised route. Confirm current access, permits, opening arrangements and local transport.",
                     "schedule": [
                         {
+                            "time": "Late afternoon",
+                            "activity": "Return and buffer time",
+                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
+                        },
+                        {
                             "time": "08:30–09:00",
                             "activity": "Start the day's circuit",
                             "detail": "Begin from Tumakuru (Tumkur)'s main town or your confirmed accommodation. Check the day's road conditions, site access and transport before setting out."
@@ -7008,14 +7085,9 @@ const districts = [
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
                         },
                         {
-                            "time": "13:00–14:00",
+                            "time": "12:30–13:30",
                             "activity": "Meal and rest break",
                             "detail": "Plan this break around the actual route. Use the district's local food suggestions (Tumakuru Thatte Idli, Benne Dosa.) and confirm restaurant opening and location in advance."
-                        },
-                        {
-                            "time": "Late afternoon",
-                            "activity": "Return and buffer time",
-                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
                         }
                     ],
                     "food": "Local food ideas: Tumakuru Thatte Idli, Benne Dosa.. These are regional suggestions, not restaurant endorsements; check current menus, location and opening hours.",
@@ -7073,7 +7145,10 @@ const districts = [
                     "a": "Not necessarily. The stops are grouped as a planning guide, not a confirmed driving itinerary. Check actual distances and allow for walking, meals, weather and local conditions."
                 }
             ],
-            "sources": []
+            "sources": [
+                "https://karnatakatourism.org/en/destinations/tumakuru/",
+                "https://karnatakatourism.org/en/destinations/"
+            ]
         }
     },
     {
@@ -7171,6 +7246,11 @@ const districts = [
                     "note": "Planning itinerary based on the district's published attraction groupings. Time blocks are suggestions only; this is not a verified road-optimised route. Confirm current access, permits, opening arrangements and local transport.",
                     "schedule": [
                         {
+                            "time": "Late afternoon",
+                            "activity": "Return and buffer time",
+                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
+                        },
+                        {
                             "time": "08:30–09:00",
                             "activity": "Start the day's circuit",
                             "detail": "Begin from Udupi's main town or your confirmed accommodation. Check the day's road conditions, site access and transport before setting out."
@@ -7181,24 +7261,19 @@ const districts = [
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
                         },
                         {
-                            "time": "11:15–13:00",
+                            "time": "11:15–12:30",
                             "activity": "Malpe Beach",
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
+                        },
+                        {
+                            "time": "12:30–13:30",
+                            "activity": "Meal and rest break",
+                            "detail": "Plan this break around the actual route. Use the district's local food suggestions (Udupi Masala Dosa, Neer Dosa, Gadbad Ice Cream.) and confirm restaurant opening and location in advance."
                         },
                         {
                             "time": "14:00–16:00",
                             "activity": "St. Mary's Island",
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
-                        },
-                        {
-                            "time": "13:00–14:00",
-                            "activity": "Meal and rest break",
-                            "detail": "Plan this break around the actual route. Use the district's local food suggestions (Udupi Masala Dosa, Neer Dosa, Gadbad Ice Cream.) and confirm restaurant opening and location in advance."
-                        },
-                        {
-                            "time": "Late afternoon",
-                            "activity": "Return and buffer time",
-                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
                         }
                     ],
                     "food": "Local food ideas: Udupi Masala Dosa, Neer Dosa, Gadbad Ice Cream.. These are regional suggestions, not restaurant endorsements; check current menus, location and opening hours.",
@@ -7223,6 +7298,11 @@ const districts = [
                     "note": "Planning itinerary based on the district's published attraction groupings. Time blocks are suggestions only; this is not a verified road-optimised route. Confirm current access, permits, opening arrangements and local transport.",
                     "schedule": [
                         {
+                            "time": "Late afternoon",
+                            "activity": "Return and buffer time",
+                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
+                        },
+                        {
                             "time": "08:30–09:00",
                             "activity": "Start the day's circuit",
                             "detail": "Begin from Udupi's main town or your confirmed accommodation. Check the day's road conditions, site access and transport before setting out."
@@ -7233,24 +7313,19 @@ const districts = [
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
                         },
                         {
-                            "time": "11:15–13:00",
+                            "time": "11:15–12:30",
                             "activity": "Anegudde Vinayaka Temple, Kumbashi",
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
+                        },
+                        {
+                            "time": "12:30–13:30",
+                            "activity": "Meal and rest break",
+                            "detail": "Plan this break around the actual route. Use the district's local food suggestions (Udupi Masala Dosa, Neer Dosa, Gadbad Ice Cream.) and confirm restaurant opening and location in advance."
                         },
                         {
                             "time": "14:00–16:00",
                             "activity": "Varanga Jain Basadi (Kere Basadi)",
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
-                        },
-                        {
-                            "time": "13:00–14:00",
-                            "activity": "Meal and rest break",
-                            "detail": "Plan this break around the actual route. Use the district's local food suggestions (Udupi Masala Dosa, Neer Dosa, Gadbad Ice Cream.) and confirm restaurant opening and location in advance."
-                        },
-                        {
-                            "time": "Late afternoon",
-                            "activity": "Return and buffer time",
-                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
                         }
                     ],
                     "food": "Local food ideas: Udupi Masala Dosa, Neer Dosa, Gadbad Ice Cream.. These are regional suggestions, not restaurant endorsements; check current menus, location and opening hours.",
@@ -7274,6 +7349,11 @@ const districts = [
                     "note": "Planning itinerary based on the district's published attraction groupings. Time blocks are suggestions only; this is not a verified road-optimised route. Confirm current access, permits, opening arrangements and local transport.",
                     "schedule": [
                         {
+                            "time": "Late afternoon",
+                            "activity": "Return and buffer time",
+                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
+                        },
+                        {
                             "time": "08:30–09:00",
                             "activity": "Start the day's circuit",
                             "detail": "Begin from Udupi's main town or your confirmed accommodation. Check the day's road conditions, site access and transport before setting out."
@@ -7284,19 +7364,14 @@ const districts = [
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
                         },
                         {
-                            "time": "12:00–15:00",
-                            "activity": "Maravanthe Beach",
-                            "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
-                        },
-                        {
-                            "time": "13:00–14:00",
+                            "time": "12:30–13:30",
                             "activity": "Meal and rest break",
                             "detail": "Plan this break around the actual route. Use the district's local food suggestions (Udupi Masala Dosa, Neer Dosa, Gadbad Ice Cream.) and confirm restaurant opening and location in advance."
                         },
                         {
-                            "time": "Late afternoon",
-                            "activity": "Return and buffer time",
-                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
+                            "time": "14:00–16:00",
+                            "activity": "Maravanthe Beach",
+                            "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
                         }
                     ],
                     "food": "Local food ideas: Udupi Masala Dosa, Neer Dosa, Gadbad Ice Cream.. These are regional suggestions, not restaurant endorsements; check current menus, location and opening hours.",
@@ -7354,7 +7429,10 @@ const districts = [
                     "a": "Not necessarily. The stops are grouped as a planning guide, not a confirmed driving itinerary. Check actual distances and allow for walking, meals, weather and local conditions."
                 }
             ],
-            "sources": []
+            "sources": [
+                "https://karnatakatourism.org/en/destinations/udupi-2/",
+                "https://karnatakatourism.org/en/destinations/"
+            ]
         }
     },
     {
@@ -7452,6 +7530,11 @@ const districts = [
                     "note": "Planning itinerary based on the district's published attraction groupings. Time blocks are suggestions only; this is not a verified road-optimised route. Confirm current access, permits, opening arrangements and local transport.",
                     "schedule": [
                         {
+                            "time": "Late afternoon",
+                            "activity": "Return and buffer time",
+                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
+                        },
+                        {
                             "time": "08:30–09:00",
                             "activity": "Start the day's circuit",
                             "detail": "Begin from Uttara Kannada (Karwar)'s main town or your confirmed accommodation. Check the day's road conditions, site access and transport before setting out."
@@ -7462,24 +7545,19 @@ const districts = [
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
                         },
                         {
-                            "time": "11:15–13:00",
+                            "time": "11:15–12:30",
                             "activity": "Sadashivgad Fort",
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
+                        },
+                        {
+                            "time": "12:30–13:30",
+                            "activity": "Meal and rest break",
+                            "detail": "Plan this break around the actual route. Use the district's local food suggestions (Karwar Fish Curry, Banana Pancakes.) and confirm restaurant opening and location in advance."
                         },
                         {
                             "time": "14:00–16:00",
                             "activity": "Mirjan Fort",
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
-                        },
-                        {
-                            "time": "13:00–14:00",
-                            "activity": "Meal and rest break",
-                            "detail": "Plan this break around the actual route. Use the district's local food suggestions (Karwar Fish Curry, Banana Pancakes.) and confirm restaurant opening and location in advance."
-                        },
-                        {
-                            "time": "Late afternoon",
-                            "activity": "Return and buffer time",
-                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
                         }
                     ],
                     "food": "Local food ideas: Karwar Fish Curry, Banana Pancakes.. These are regional suggestions, not restaurant endorsements; check current menus, location and opening hours.",
@@ -7504,6 +7582,11 @@ const districts = [
                     "note": "Planning itinerary based on the district's published attraction groupings. Time blocks are suggestions only; this is not a verified road-optimised route. Confirm current access, permits, opening arrangements and local transport.",
                     "schedule": [
                         {
+                            "time": "Late afternoon",
+                            "activity": "Return and buffer time",
+                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
+                        },
+                        {
                             "time": "08:30–09:00",
                             "activity": "Start the day's circuit",
                             "detail": "Begin from Uttara Kannada (Karwar)'s main town or your confirmed accommodation. Check the day's road conditions, site access and transport before setting out."
@@ -7514,24 +7597,19 @@ const districts = [
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
                         },
                         {
-                            "time": "11:15–13:00",
+                            "time": "11:15–12:30",
                             "activity": "Yana Rocks",
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
+                        },
+                        {
+                            "time": "12:30–13:30",
+                            "activity": "Meal and rest break",
+                            "detail": "Plan this break around the actual route. Use the district's local food suggestions (Karwar Fish Curry, Banana Pancakes.) and confirm restaurant opening and location in advance."
                         },
                         {
                             "time": "14:00–16:00",
                             "activity": "Sirsi Marikamba Temple",
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
-                        },
-                        {
-                            "time": "13:00–14:00",
-                            "activity": "Meal and rest break",
-                            "detail": "Plan this break around the actual route. Use the district's local food suggestions (Karwar Fish Curry, Banana Pancakes.) and confirm restaurant opening and location in advance."
-                        },
-                        {
-                            "time": "Late afternoon",
-                            "activity": "Return and buffer time",
-                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
                         }
                     ],
                     "food": "Local food ideas: Karwar Fish Curry, Banana Pancakes.. These are regional suggestions, not restaurant endorsements; check current menus, location and opening hours.",
@@ -7555,6 +7633,11 @@ const districts = [
                     "note": "Planning itinerary based on the district's published attraction groupings. Time blocks are suggestions only; this is not a verified road-optimised route. Confirm current access, permits, opening arrangements and local transport.",
                     "schedule": [
                         {
+                            "time": "Late afternoon",
+                            "activity": "Return and buffer time",
+                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
+                        },
+                        {
                             "time": "08:30–09:00",
                             "activity": "Start the day's circuit",
                             "detail": "Begin from Uttara Kannada (Karwar)'s main town or your confirmed accommodation. Check the day's road conditions, site access and transport before setting out."
@@ -7565,19 +7648,14 @@ const districts = [
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
                         },
                         {
-                            "time": "12:00–15:00",
-                            "activity": "Dandeli Wildlife & River Rafting",
-                            "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
-                        },
-                        {
-                            "time": "13:00–14:00",
+                            "time": "12:30–13:30",
                             "activity": "Meal and rest break",
                             "detail": "Plan this break around the actual route. Use the district's local food suggestions (Karwar Fish Curry, Banana Pancakes.) and confirm restaurant opening and location in advance."
                         },
                         {
-                            "time": "Late afternoon",
-                            "activity": "Return and buffer time",
-                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
+                            "time": "14:00–16:00",
+                            "activity": "Dandeli Wildlife & River Rafting",
+                            "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
                         }
                     ],
                     "food": "Local food ideas: Karwar Fish Curry, Banana Pancakes.. These are regional suggestions, not restaurant endorsements; check current menus, location and opening hours.",
@@ -7635,7 +7713,10 @@ const districts = [
                     "a": "Not necessarily. The stops are grouped as a planning guide, not a confirmed driving itinerary. Check actual distances and allow for walking, meals, weather and local conditions."
                 }
             ],
-            "sources": []
+            "sources": [
+                "https://karnatakatourism.org/en/destinations/uttara-kannada/",
+                "https://karnatakatourism.org/en/destinations/"
+            ]
         }
     },
     {
@@ -7757,6 +7838,11 @@ const districts = [
                     "note": "Planning itinerary based on the district's published attraction groupings. Time blocks are suggestions only; this is not a verified road-optimised route. Confirm current access, permits, opening arrangements and local transport.",
                     "schedule": [
                         {
+                            "time": "Late afternoon",
+                            "activity": "Return and buffer time",
+                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
+                        },
+                        {
                             "time": "08:30–09:00",
                             "activity": "Start the day's circuit",
                             "detail": "Begin from Vijayanagara's main town or your confirmed accommodation. Check the day's road conditions, site access and transport before setting out."
@@ -7767,9 +7853,14 @@ const districts = [
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
                         },
                         {
-                            "time": "11:15–13:00",
+                            "time": "11:15–12:30",
                             "activity": "Hemakuta Hill and Sasivekalu Ganesha",
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
+                        },
+                        {
+                            "time": "12:30–13:30",
+                            "activity": "Meal and rest break",
+                            "detail": "Plan this break around the actual route. Use the district's local food suggestions (South Indian Thali, Fresh Coconut Water.) and confirm restaurant opening and location in advance."
                         },
                         {
                             "time": "14:00–16:00",
@@ -7790,16 +7881,6 @@ const districts = [
                             "time": "14:00–16:00",
                             "activity": "Matanga Hill or Hemakuta for sunset",
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
-                        },
-                        {
-                            "time": "13:00–14:00",
-                            "activity": "Meal and rest break",
-                            "detail": "Plan this break around the actual route. Use the district's local food suggestions (South Indian Thali, Fresh Coconut Water.) and confirm restaurant opening and location in advance."
-                        },
-                        {
-                            "time": "Late afternoon",
-                            "activity": "Return and buffer time",
-                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
                         }
                     ],
                     "food": "Local food ideas: South Indian Thali, Fresh Coconut Water.. These are regional suggestions, not restaurant endorsements; check current menus, location and opening hours.",
@@ -7827,6 +7908,11 @@ const districts = [
                     "note": "Planning itinerary based on the district's published attraction groupings. Time blocks are suggestions only; this is not a verified road-optimised route. Confirm current access, permits, opening arrangements and local transport.",
                     "schedule": [
                         {
+                            "time": "Late afternoon",
+                            "activity": "Return and buffer time",
+                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
+                        },
+                        {
                             "time": "08:30–09:00",
                             "activity": "Start the day's circuit",
                             "detail": "Begin from Vijayanagara's main town or your confirmed accommodation. Check the day's road conditions, site access and transport before setting out."
@@ -7837,9 +7923,14 @@ const districts = [
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
                         },
                         {
-                            "time": "11:15–13:00",
+                            "time": "11:15–12:30",
                             "activity": "Royal Enclosure and Mahanavami Dibba",
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
+                        },
+                        {
+                            "time": "12:30–13:30",
+                            "activity": "Meal and rest break",
+                            "detail": "Plan this break around the actual route. Use the district's local food suggestions (South Indian Thali, Fresh Coconut Water.) and confirm restaurant opening and location in advance."
                         },
                         {
                             "time": "14:00–16:00",
@@ -7860,16 +7951,6 @@ const districts = [
                             "time": "14:00–16:00",
                             "activity": "Elephant Stables",
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
-                        },
-                        {
-                            "time": "13:00–14:00",
-                            "activity": "Meal and rest break",
-                            "detail": "Plan this break around the actual route. Use the district's local food suggestions (South Indian Thali, Fresh Coconut Water.) and confirm restaurant opening and location in advance."
-                        },
-                        {
-                            "time": "Late afternoon",
-                            "activity": "Return and buffer time",
-                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
                         }
                     ],
                     "food": "Local food ideas: South Indian Thali, Fresh Coconut Water.. These are regional suggestions, not restaurant endorsements; check current menus, location and opening hours.",
@@ -7895,6 +7976,11 @@ const districts = [
                     "note": "Planning itinerary based on the district's published attraction groupings. Time blocks are suggestions only; this is not a verified road-optimised route. Confirm current access, permits, opening arrangements and local transport.",
                     "schedule": [
                         {
+                            "time": "Late afternoon",
+                            "activity": "Return and buffer time",
+                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
+                        },
+                        {
                             "time": "08:30–09:00",
                             "activity": "Start the day's circuit",
                             "detail": "Begin from Vijayanagara's main town or your confirmed accommodation. Check the day's road conditions, site access and transport before setting out."
@@ -7905,9 +7991,14 @@ const districts = [
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
                         },
                         {
-                            "time": "11:15–13:00",
+                            "time": "11:15–12:30",
                             "activity": "Stone Chariot and Kalyana Mandapa",
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
+                        },
+                        {
+                            "time": "12:30–13:30",
+                            "activity": "Meal and rest break",
+                            "detail": "Plan this break around the actual route. Use the district's local food suggestions (South Indian Thali, Fresh Coconut Water.) and confirm restaurant opening and location in advance."
                         },
                         {
                             "time": "14:00–16:00",
@@ -7918,16 +8009,6 @@ const districts = [
                             "time": "14:00–16:00",
                             "activity": "Optional Anegundi / Anjanadri Hill",
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
-                        },
-                        {
-                            "time": "13:00–14:00",
-                            "activity": "Meal and rest break",
-                            "detail": "Plan this break around the actual route. Use the district's local food suggestions (South Indian Thali, Fresh Coconut Water.) and confirm restaurant opening and location in advance."
-                        },
-                        {
-                            "time": "Late afternoon",
-                            "activity": "Return and buffer time",
-                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
                         }
                     ],
                     "food": "Local food ideas: South Indian Thali, Fresh Coconut Water.. These are regional suggestions, not restaurant endorsements; check current menus, location and opening hours.",
@@ -8005,7 +8086,17 @@ const districts = [
                     "a": "Not necessarily. The stops are grouped as a planning guide, not a confirmed driving itinerary. Check actual distances and allow for walking, meals, weather and local conditions."
                 }
             ],
-            "sources": []
+            "sources": [
+                "https://karnatakatourism.org/en/destinations/hampi/",
+                "https://karnatakatourism.org/en/attractions/virupaksha-temple/",
+                "https://karnatakatourism.org/en/attractions/stone-chariot/",
+                "https://karnatakatourism.org/en/attractions/lotus-mahal/",
+                "https://asi.gov.in/pages/WorldHeritageHampi",
+                "https://whc.unesco.org/en/list/241/",
+                "https://swr.indianrailways.gov.in/",
+                "https://karnatakatourism.org/en/destinations/anegundi/",
+                "https://karnatakatourism.org/en/destinations/"
+            ]
         },
         "gallery": [
             {
@@ -8125,6 +8216,11 @@ const districts = [
                     "note": "Planning itinerary based on the district's published attraction groupings. Time blocks are suggestions only; this is not a verified road-optimised route. Confirm current access, permits, opening arrangements and local transport.",
                     "schedule": [
                         {
+                            "time": "Late afternoon",
+                            "activity": "Return and buffer time",
+                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
+                        },
+                        {
                             "time": "08:30–09:00",
                             "activity": "Start the day's circuit",
                             "detail": "Begin from Vijayapura (Bijapur)'s main town or your confirmed accommodation. Check the day's road conditions, site access and transport before setting out."
@@ -8135,24 +8231,19 @@ const districts = [
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
                         },
                         {
-                            "time": "11:15–13:00",
+                            "time": "11:15–12:30",
                             "activity": "Ibrahim Rauza",
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
+                        },
+                        {
+                            "time": "12:30–13:30",
+                            "activity": "Meal and rest break",
+                            "detail": "Plan this break around the actual route. Use the district's local food suggestions (Jolada Rotti Oota, Shenga Chutney, Badanekayi Yennegai.) and confirm restaurant opening and location in advance."
                         },
                         {
                             "time": "14:00–16:00",
                             "activity": "Jama Masjid, Vijayapura",
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
-                        },
-                        {
-                            "time": "13:00–14:00",
-                            "activity": "Meal and rest break",
-                            "detail": "Plan this break around the actual route. Use the district's local food suggestions (Jolada Rotti Oota, Shenga Chutney, Badanekayi Yennegai.) and confirm restaurant opening and location in advance."
-                        },
-                        {
-                            "time": "Late afternoon",
-                            "activity": "Return and buffer time",
-                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
                         }
                     ],
                     "food": "Local food ideas: Jolada Rotti Oota, Shenga Chutney, Badanekayi Yennegai.. These are regional suggestions, not restaurant endorsements; check current menus, location and opening hours.",
@@ -8177,6 +8268,11 @@ const districts = [
                     "note": "Planning itinerary based on the district's published attraction groupings. Time blocks are suggestions only; this is not a verified road-optimised route. Confirm current access, permits, opening arrangements and local transport.",
                     "schedule": [
                         {
+                            "time": "Late afternoon",
+                            "activity": "Return and buffer time",
+                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
+                        },
+                        {
                             "time": "08:30–09:00",
                             "activity": "Start the day's circuit",
                             "detail": "Begin from Vijayapura (Bijapur)'s main town or your confirmed accommodation. Check the day's road conditions, site access and transport before setting out."
@@ -8187,24 +8283,19 @@ const districts = [
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
                         },
                         {
-                            "time": "11:15–13:00",
+                            "time": "11:15–12:30",
                             "activity": "Malik-e-Maidan Cannon & Upari Buruj",
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
+                        },
+                        {
+                            "time": "12:30–13:30",
+                            "activity": "Meal and rest break",
+                            "detail": "Plan this break around the actual route. Use the district's local food suggestions (Jolada Rotti Oota, Shenga Chutney, Badanekayi Yennegai.) and confirm restaurant opening and location in advance."
                         },
                         {
                             "time": "14:00–16:00",
                             "activity": "Shivagiri Shiva Statue",
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
-                        },
-                        {
-                            "time": "13:00–14:00",
-                            "activity": "Meal and rest break",
-                            "detail": "Plan this break around the actual route. Use the district's local food suggestions (Jolada Rotti Oota, Shenga Chutney, Badanekayi Yennegai.) and confirm restaurant opening and location in advance."
-                        },
-                        {
-                            "time": "Late afternoon",
-                            "activity": "Return and buffer time",
-                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
                         }
                     ],
                     "food": "Local food ideas: Jolada Rotti Oota, Shenga Chutney, Badanekayi Yennegai.. These are regional suggestions, not restaurant endorsements; check current menus, location and opening hours.",
@@ -8228,6 +8319,11 @@ const districts = [
                     "note": "Planning itinerary based on the district's published attraction groupings. Time blocks are suggestions only; this is not a verified road-optimised route. Confirm current access, permits, opening arrangements and local transport.",
                     "schedule": [
                         {
+                            "time": "Late afternoon",
+                            "activity": "Return and buffer time",
+                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
+                        },
+                        {
                             "time": "08:30–09:00",
                             "activity": "Start the day's circuit",
                             "detail": "Begin from Vijayapura (Bijapur)'s main town or your confirmed accommodation. Check the day's road conditions, site access and transport before setting out."
@@ -8238,19 +8334,14 @@ const districts = [
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
                         },
                         {
-                            "time": "12:00–15:00",
-                            "activity": "Almatti Dam",
-                            "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
-                        },
-                        {
-                            "time": "13:00–14:00",
+                            "time": "12:30–13:30",
                             "activity": "Meal and rest break",
                             "detail": "Plan this break around the actual route. Use the district's local food suggestions (Jolada Rotti Oota, Shenga Chutney, Badanekayi Yennegai.) and confirm restaurant opening and location in advance."
                         },
                         {
-                            "time": "Late afternoon",
-                            "activity": "Return and buffer time",
-                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
+                            "time": "14:00–16:00",
+                            "activity": "Almatti Dam",
+                            "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
                         }
                     ],
                     "food": "Local food ideas: Jolada Rotti Oota, Shenga Chutney, Badanekayi Yennegai.. These are regional suggestions, not restaurant endorsements; check current menus, location and opening hours.",
@@ -8308,7 +8399,10 @@ const districts = [
                     "a": "Not necessarily. The stops are grouped as a planning guide, not a confirmed driving itinerary. Check actual distances and allow for walking, meals, weather and local conditions."
                 }
             ],
-            "sources": []
+            "sources": [
+                "https://karnatakatourism.org/en/destinations/vijayapura/",
+                "https://karnatakatourism.org/en/destinations/"
+            ]
         }
     },
     {
@@ -8392,6 +8486,11 @@ const districts = [
                     "note": "Planning itinerary based on the district's published attraction groupings. Time blocks are suggestions only; this is not a verified road-optimised route. Confirm current access, permits, opening arrangements and local transport.",
                     "schedule": [
                         {
+                            "time": "Late afternoon",
+                            "activity": "Return and buffer time",
+                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
+                        },
+                        {
                             "time": "08:30–09:00",
                             "activity": "Start the day's circuit",
                             "detail": "Begin from Yadgir's main town or your confirmed accommodation. Check the day's road conditions, site access and transport before setting out."
@@ -8402,14 +8501,9 @@ const districts = [
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
                         },
                         {
-                            "time": "13:00–14:00",
+                            "time": "12:30–13:30",
                             "activity": "Meal and rest break",
                             "detail": "Plan this break around the actual route. Use the district's local food suggestions (Jolada Rotti, Shenga Pudi, Badanekayi Curry.) and confirm restaurant opening and location in advance."
-                        },
-                        {
-                            "time": "Late afternoon",
-                            "activity": "Return and buffer time",
-                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
                         }
                     ],
                     "food": "Local food ideas: Jolada Rotti, Shenga Pudi, Badanekayi Curry.. These are regional suggestions, not restaurant endorsements; check current menus, location and opening hours.",
@@ -8433,6 +8527,11 @@ const districts = [
                     "note": "Planning itinerary based on the district's published attraction groupings. Time blocks are suggestions only; this is not a verified road-optimised route. Confirm current access, permits, opening arrangements and local transport.",
                     "schedule": [
                         {
+                            "time": "Late afternoon",
+                            "activity": "Return and buffer time",
+                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
+                        },
+                        {
                             "time": "08:30–09:00",
                             "activity": "Start the day's circuit",
                             "detail": "Begin from Yadgir's main town or your confirmed accommodation. Check the day's road conditions, site access and transport before setting out."
@@ -8443,19 +8542,14 @@ const districts = [
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
                         },
                         {
-                            "time": "12:00–15:00",
-                            "activity": "Shorapur Fort",
-                            "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
-                        },
-                        {
-                            "time": "13:00–14:00",
+                            "time": "12:30–13:30",
                             "activity": "Meal and rest break",
                             "detail": "Plan this break around the actual route. Use the district's local food suggestions (Jolada Rotti, Shenga Pudi, Badanekayi Curry.) and confirm restaurant opening and location in advance."
                         },
                         {
-                            "time": "Late afternoon",
-                            "activity": "Return and buffer time",
-                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
+                            "time": "14:00–16:00",
+                            "activity": "Shorapur Fort",
+                            "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
                         }
                     ],
                     "food": "Local food ideas: Jolada Rotti, Shenga Pudi, Badanekayi Curry.. These are regional suggestions, not restaurant endorsements; check current menus, location and opening hours.",
@@ -8479,6 +8573,11 @@ const districts = [
                     "note": "Planning itinerary based on the district's published attraction groupings. Time blocks are suggestions only; this is not a verified road-optimised route. Confirm current access, permits, opening arrangements and local transport.",
                     "schedule": [
                         {
+                            "time": "Late afternoon",
+                            "activity": "Return and buffer time",
+                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
+                        },
+                        {
                             "time": "08:30–09:00",
                             "activity": "Start the day's circuit",
                             "detail": "Begin from Yadgir's main town or your confirmed accommodation. Check the day's road conditions, site access and transport before setting out."
@@ -8489,19 +8588,14 @@ const districts = [
                             "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
                         },
                         {
-                            "time": "12:00–15:00",
-                            "activity": "Chaya Bhagavathi Temple",
-                            "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
-                        },
-                        {
-                            "time": "13:00–14:00",
+                            "time": "12:30–13:30",
                             "activity": "Meal and rest break",
                             "detail": "Plan this break around the actual route. Use the district's local food suggestions (Jolada Rotti, Shenga Pudi, Badanekayi Curry.) and confirm restaurant opening and location in advance."
                         },
                         {
-                            "time": "Late afternoon",
-                            "activity": "Return and buffer time",
-                            "detail": "Keep a buffer for road conditions, queues, weather and the return journey. Do not add a distant attraction unless the route and daylight allow it."
+                            "time": "14:00–16:00",
+                            "activity": "Chaya Bhagavathi Temple",
+                            "detail": "Allow this as a flexible visit window, not a confirmed opening slot. Explore the main visitor areas and interpretive features where accessible. Confirm current entry, permitted activities, photography rules and local conditions with the responsible authority before travel."
                         }
                     ],
                     "food": "Local food ideas: Jolada Rotti, Shenga Pudi, Badanekayi Curry.. These are regional suggestions, not restaurant endorsements; check current menus, location and opening hours.",
@@ -8559,7 +8653,10 @@ const districts = [
                     "a": "Not necessarily. The stops are grouped as a planning guide, not a confirmed driving itinerary. Check actual distances and allow for walking, meals, weather and local conditions."
                 }
             ],
-            "sources": []
+            "sources": [
+                "https://karnatakatourism.org/en/destinations/yadgiri/",
+                "https://karnatakatourism.org/en/destinations/"
+            ]
         }
     }
 ];
