@@ -550,14 +550,14 @@ const districts = [
         "shortDesc": "The second capital of Karnataka, featuring horseshoe waterfalls, historic forts, and Western Ghat foothills.",
         "overview": "Belagavi lies along the Western Ghats. The district is celebrated for Gokak Falls, where the Ghataprabha River plunges 52 meters down a sandstone cliff.",
         "season": "July to January",
-        "timings": "Opening hours vary by site. Confirm current timings with the official temple, monument or site operator before visiting.",
-        "fee": "Entry fees vary by attraction and visitor category. Confirm current charges with the official ticketing authority before visiting.",
+        "timings": "Gokak Falls: open during daylight hours; Karnataka Tourism advises leaving before sunset. The viewing paths and hanging bridge may be affected by water levels or local safety restrictions; check on arrival.",
+        "fee": "Gokak Falls: no entry fee is listed by Karnataka Tourism; nominal parking or camera charges may apply locally. Confirm at the entrance.",
         "attractions": [
             "Gokak Falls & Suspension Bridge",
             "Belagavi Fort & Kamal Basti",
             "Kittur Fort"
         ],
-        "reach": "Airport: Belagavi Airport. Rail: Belagavi Railway Station.",
+        "reach": "Gokak Falls is about 6.5 km from Gokak town and approximately 62 km from Belagavi. From the parking area, it is a short walk to the viewpoints and hanging bridge. Bengaluru is about 500–522 km away by road. Local buses, taxis and private cars serve the falls.",
         "food": "Belagavi Kunda, Mandige, Sol Kadi, and Butter Dosa.",
         "map": "https://maps.google.com/?q=Gokak+Falls",
         "highlights": [
@@ -570,10 +570,11 @@ const districts = [
             "Sural Falls — ~55 km from Belagavi · taxis via Khanapur, a monsoon trek"
         ],
         "bestTime": "Jul – Jan",
-        "howToReach": "Confirm current train schedules with Indian Railways, bus services with KSRTC, and airport routes with the relevant airport operator. Check the road route and last-mile transport for each attraction before departure.",
+        "howToReach": "Gokak Falls is about 6.5 km from Gokak town and approximately 62 km from Belagavi. From the parking area, it is a short walk to the viewpoints and hanging bridge. Bengaluru is about 500–522 km away by road. Local buses, taxis and private cars serve the falls.",
         "about": "Belagavi, Karnataka's second capital, mixes Western Ghats greenery with the horseshoe-shaped Gokak Falls, where the Ghataprabha River pours over a sandstone cliff. The district's proudest chapter is Kittur, whose queen Rani Chennamma took up arms against the East India Company in 1824 after it refused to recognise her adopted heir. Her forces won the first battle and killed the Company's political agent — one of India's earliest armed revolts against the British, more than three decades before 1857.",
         "sources": [
-            "https://karnatakatourism.org/en/destinations/belagavi/"
+            "https://karnatakatourism.org/en/attractions/gokak-falls/",
+            "https://karnatakatourism.org/en/experiences/gokak-falls-the-niagara-of-karnataka/"
         ],
         "gallery": [
             {
@@ -814,7 +815,8 @@ const districts = [
                 "https://karnatakatourism.org/en/destinations/belagavi/",
                 "https://karnatakatourism.org/en/destinations/"
             ]
-        }
+        },
+        "checkedOn": "2026-12-25"
     },
     {
         "id": "bengaluru-rural",
@@ -1642,14 +1644,14 @@ const districts = [
         "shortDesc": "A wilderness haven featuring tiger reserves, dense elephant corridors, and sacred mountain ranges.",
         "overview": "Chamarajanagar shelters Bandipur National Park and Biligirirangana Hills (BR Hills) Wildlife Sanctuary.",
         "season": "October to May",
-        "timings": "Opening hours vary by site. Confirm current timings with the official temple, monument or site operator before visiting.",
-        "fee": "Entry fees vary by attraction and visitor category. Confirm current charges with the official ticketing authority before visiting.",
+        "timings": "Bandipur Forest Department bus safari: 6:15 AM–9:00 AM and 2:15 PM–5:00 PM, according to Karnataka Tourism. Safari operations are subject to permits, availability, weather and forest-department restrictions; confirm the current slot before travelling.",
+        "fee": "Bandipur Forest Department bus safari: ₹350 per person according to Karnataka Tourism. Jeep safari is separately operated and priced; confirm current availability and price with Jungle Lodges & Resorts or the Forest Department. Entry to the wider reserve is not a self-drive sightseeing ticket.",
         "attractions": [
             "Bandipur Tiger Reserve",
             "BR Hills Sanctuary",
             "Male Mahadeshwara Betta"
         ],
-        "reach": "Airport: Mysore Airport (~70 km). Road: Mysuru-Ooty Highway.",
+        "reach": "Bandipur is reached by road via Mysuru and Gundlupet; Chamarajanagar is about 190 km from Bengaluru via Mysuru. Chamarajanagar Railway Station is in the town. Kempegowda International Airport, Bengaluru, is about 160 km away. Avoid night driving through forest stretches and use authorised safari transport.",
         "food": "Banana Leaf Thali, Naati Koli Saaru, Wild Forest Honey.",
         "map": "https://maps.google.com/?q=Bandipur+National+Park",
         "highlights": [
@@ -1661,10 +1663,11 @@ const districts = [
             "Chamarajeshwara Temple — in Chamarajanagar · walk or auto in the town centre"
         ],
         "bestTime": "Oct – May",
-        "howToReach": "Confirm current train schedules with Indian Railways, bus services with KSRTC, and airport routes with the relevant airport operator. Check the road route and last-mile transport for each attraction before departure.",
+        "howToReach": "Bandipur is reached by road via Mysuru and Gundlupet; Chamarajanagar is about 190 km from Bengaluru via Mysuru. Chamarajanagar Railway Station is in the town. Kempegowda International Airport, Bengaluru, is about 160 km away. Avoid night driving through forest stretches and use authorised safari transport.",
         "about": "Chamarajanagar is Karnataka's wild southern frontier, where Bandipur's dry forests roll into the Nilgiri hills alongside the BR Hills and Male Mahadeshwara Hills. Bandipur began in 1931 as the Maharaja of Mysore's Venugopala Wildlife Park, a private hunting reserve, before becoming one of the first nine reserves chosen for Project Tiger in 1973. Today it forms part of the Nilgiri Biosphere Reserve, India's first, and shelters one of the largest wild populations of Asian elephants in South Asia.",
         "sources": [
-            "https://karnatakatourism.org/en/destinations/chamarajanagar/"
+            "https://karnatakatourism.org/en/destinations/chamarajanagar/",
+            "https://karnatakatourism.org/en/attractions/bandipura-national-park/"
         ],
         "gallery": [
             {
@@ -1899,7 +1902,8 @@ const districts = [
                 "https://karnatakatourism.org/en/destinations/chamarajanagar/",
                 "https://karnatakatourism.org/en/destinations/"
             ]
-        }
+        },
+        "checkedOn": "2026-12-25"
     },
     {
         "id": "chikkaballapura",
@@ -3841,14 +3845,14 @@ const districts = [
         "shortDesc": "The epicenter of Hoysala stone carving art and home to the world's tallest monolithic Jain statue.",
         "overview": "Hassan contains UNESCO-recognized Hoysala temples at Belur and Halebeedu, and the 57-ft Gommateshwara monolith at Shravanabelagola.",
         "season": "October to March",
-        "timings": "Opening hours vary by site. Confirm current timings with the official temple, monument or site operator before visiting.",
-        "fee": "Entry fees vary by attraction and visitor category. Confirm current charges with the official ticketing authority before visiting.",
+        "timings": "Belur and Halebidu temple complexes: Karnataka Tourism does not publish a single confirmed daily visitor timetable on its current circuit guide. Check temple access and any worship-related restrictions locally before departure.",
+        "fee": "Belur and Halebidu temples: no entry ticket is listed in Karnataka Tourism's circuit guide. Government-approved guides are listed at approximately ₹300–₹400; agree the fee and duration before the tour.",
         "attractions": [
             "Belur Chennakeshava Temple",
             "Halebeedu Hoysaleswara Temple",
             "Shravanabelagola Gommateshwara"
         ],
-        "reach": "Rail: Hassan Junction. Highway: NH-75.",
+        "reach": "Hassan is about 180 km from Bengaluru and is connected by road and rail. Belur is about 24 km from Hassan; Halebidu is another short regional transfer. Mangaluru Airport is about 175 km away and Bengaluru about 220 km. KSRTC buses and taxis connect Hassan with Belur and Halebidu.",
         "food": "Ragi Mudde with Soppu Saaru, Akki Roti.",
         "map": "https://maps.google.com/?q=Belur+Temple",
         "highlights": [
@@ -3861,10 +3865,10 @@ const districts = [
             "Bisle Ghat Viewpoint — ~75 km from Hassan · taxis via Sakleshpur & Bisle village"
         ],
         "bestTime": "Oct – Mar",
-        "howToReach": "Confirm current train schedules with Indian Railways, bus services with KSRTC, and airport routes with the relevant airport operator. Check the road route and last-mile transport for each attraction before departure.",
+        "howToReach": "Hassan is about 180 km from Bengaluru and is connected by road and rail. Belur is about 24 km from Hassan; Halebidu is another short regional transfer. Mangaluru Airport is about 175 km away and Bengaluru about 220 km. KSRTC buses and taxis connect Hassan with Belur and Halebidu.",
         "about": "Hassan is the heartland of the Hoysalas, whose soapstone temples reached a level of carving detail rarely matched anywhere in India. King Vishnuvardhana commissioned the Chennakeshava Temple at Belur in 1117 CE, and together with Halebeedu it was inscribed in 2023 as a UNESCO World Heritage Site, the 'Sacred Ensembles of the Hoysalas'. The district also holds Shravanabelagola, where the 57-foot Gommateshwara statue — carved from a single block of granite around 981 CE — is ritually bathed in milk and saffron once every twelve years.",
         "sources": [
-            "https://karnatakatourism.org/en/destinations/hassan/"
+            "https://karnatakatourism.org/en/experiences/belur-halebeedu-shravanabelagola/"
         ],
         "gallery": [
             {
@@ -4105,7 +4109,8 @@ const districts = [
                 "https://karnatakatourism.org/en/destinations/hassan/",
                 "https://karnatakatourism.org/en/destinations/"
             ]
-        }
+        },
+        "checkedOn": "2026-12-25"
     },
     {
         "id": "haveri",
@@ -6612,14 +6617,14 @@ const districts = [
         "shortDesc": "The Gateway to the Malnad region, featuring India's famous Jog Falls and dense tropical rainforests.",
         "overview": "Shivamogga features the 253m Jog Falls and Agumbe rainforest, known for high rainfall and sunsets.",
         "season": "July to December",
-        "timings": "Opening hours vary by site. Confirm current timings with the official temple, monument or site operator before visiting.",
-        "fee": "Entry fees vary by attraction and visitor category. Confirm current charges with the official ticketing authority before visiting.",
+        "timings": "Jog Falls visitor area: 7:30 AM–9:30 PM daily, according to Karnataka Tourism. The 1,400-step trek to the base is frequently restricted for safety; confirm its status on arrival and do not assume it is open.",
+        "fee": "Jog Falls: ₹20 per Indian visitor, ₹100 for foreign visitors and ₹10 for students aged 6–16, according to Karnataka Tourism. Parking and camera charges are separate; verify current charges at the site.",
         "attractions": [
             "Jog Waterfalls",
             "Agumbe Rainforest",
             "Sakrebyle Elephant Camp"
         ],
-        "reach": "Airport: Shivamogga Airport. Rail: Shivamogga Town Station.",
+        "reach": "Jog Falls is about 106 km from Shivamogga and 30 km from Sagara, the practical base for visiting. Talaguppa railway station is about 13–18 km away; local autos and taxis connect to the falls. Bengaluru is about 400 km by road; KSRTC and private buses serve the route.",
         "food": "Malanadu Thali, Midigayi Pickles, Jackfruit Chips.",
         "map": "https://maps.google.com/?q=Jog+Falls",
         "highlights": [
@@ -6633,10 +6638,10 @@ const districts = [
             "Kodachadri — ~115 km from Shivamogga · buses via Hosanagara; jeeps up from the Nittur side"
         ],
         "bestTime": "Jul – Dec",
-        "howToReach": "Confirm current train schedules with Indian Railways, bus services with KSRTC, and airport routes with the relevant airport operator. Check the road route and last-mile transport for each attraction before departure.",
+        "howToReach": "Jog Falls is about 106 km from Shivamogga and 30 km from Sagara, the practical base for visiting. Talaguppa railway station is about 13–18 km away; local autos and taxis connect to the falls. Bengaluru is about 400 km by road; KSRTC and private buses serve the route.",
         "about": "Shivamogga is the gateway to the Malnad, Karnataka's rain-drenched hill country, and home to its most spectacular waterfall. At Jog Falls, the Sharavati River throws itself 253 metres off a cliff in a single unbroken drop — among the tallest plunge waterfalls in India — splitting into four named cascades: Raja, Rani, Roarer and Rocket. The district's other extreme is Agumbe, a rainforest village famous for some of the heaviest monsoon rainfall in the country and for its sunset views over the Ghats.",
         "sources": [
-            "https://karnatakatourism.org/en/destinations/shivamogga/"
+            "https://karnatakatourism.org/en/attractions/jog-falls/"
         ],
         "gallery": [
             {
@@ -6883,7 +6888,8 @@ const districts = [
                 "https://karnatakatourism.org/en/destinations/shivamogga/",
                 "https://karnatakatourism.org/en/destinations/"
             ]
-        }
+        },
+        "checkedOn": "2026-12-25"
     },
     {
         "id": "tumakuru",
@@ -7458,15 +7464,15 @@ const districts = [
         "shortDesc": "A district offering Gokarna beach treks, Murudeshwar's Shiva statue, and river rafting in Dandeli.",
         "overview": "Uttara Kannada offers Om Beach in Gokarna, 123-ft Shiva statue in Murudeshwar, and rafting in Dandeli.",
         "season": "October to March",
-        "timings": "Opening hours vary by site. Confirm current timings with the official temple, monument or site operator before visiting.",
-        "fee": "Entry fees vary by attraction and visitor category. Confirm current charges with the official ticketing authority before visiting.",
+        "timings": "Gokarna Mahabaleshwar Temple: 6:00 AM–12:30 PM and 5:00 PM–8:00 PM. Murudeshwar Temple: 6:00 AM–8:30 PM, with morning darshan until 1:00 PM and evening darshan from 3:00 PM. Festival and ritual schedules can vary.",
+        "fee": "Both Gokarna Mahabaleshwar Temple and Murudeshwar Temple list free entry. Murudeshwar Raja Gopuram lift is approximately ₹10–₹20. Donations and optional activities are separate; confirm current charges locally.",
         "attractions": [
             "Gokarna Om Beach",
             "Murudeshwar Shiva Statue",
             "Dandeli River Rafting",
             "Yana Caves"
         ],
-        "reach": "Airport: Goa Dabolim. Rail: Gokarna Road / Murdeshwar.",
+        "reach": "Gokarna is about 485 km from Bengaluru; Gokarna Road railway station is about 10 km from town, with Ankola and Kumta as alternatives. Murudeshwar has its own Konkan Railway station and is about 500 km from Bengaluru and 165 km from Mangaluru. NH66 connects the coastal towns; local buses, autos and taxis serve last-mile journeys.",
         "food": "Karwar Fish Curry, Banana Pancakes.",
         "map": "https://maps.google.com/?q=Om+Beach+Gokarna",
         "highlights": [
@@ -7480,10 +7486,11 @@ const districts = [
             "Dandeli Wildlife & River Rafting — ~115 km from Karwar · buses & taxis inland via the Yellapur side"
         ],
         "bestTime": "Oct – Mar",
-        "howToReach": "Confirm current train schedules with Indian Railways, bus services with KSRTC, and airport routes with the relevant airport operator. Check the road route and last-mile transport for each attraction before departure.",
+        "howToReach": "Gokarna is about 485 km from Bengaluru; Gokarna Road railway station is about 10 km from town, with Ankola and Kumta as alternatives. Murudeshwar has its own Konkan Railway station and is about 500 km from Bengaluru and 165 km from Mangaluru. NH66 connects the coastal towns; local buses, autos and taxis serve last-mile journeys.",
         "about": "Uttara Kannada is Karnataka's long green coastline, running from the temple beaches of Gokarna to the river forests of Dandeli. At Murudeshwar, a temple town wrapped on three sides by the Arabian Sea, a seated Shiva rises 123 feet above Kanduka Hill beside a twenty-storey gopuram — among the tallest Shiva statues in the world, positioned to catch the first and last light of the day. Inland, the mood flips to white water: the Kali River at Dandeli is South India's best-known rafting run.",
         "sources": [
-            "https://karnatakatourism.org/en/destinations/uttara-kannada/"
+            "https://karnatakatourism.org/en/destinations/gokarna/",
+            "https://karnatakatourism.org/en/destinations/murudeshwara/"
         ],
         "gallery": [
             {
@@ -7730,7 +7737,8 @@ const districts = [
                 "https://karnatakatourism.org/en/destinations/uttara-kannada/",
                 "https://karnatakatourism.org/en/destinations/"
             ]
-        }
+        },
+        "checkedOn": "2026-12-25"
     },
     {
         "id": "vijayanagara",
