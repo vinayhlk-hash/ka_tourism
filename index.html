@@ -884,6 +884,133 @@
         }
 
         .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    
+        /* ---- Karnataka editorial redesign ---- */
+        :root {
+            --primary: #7b2d26;
+            --primary-dark: #4b1f1b;
+            --primary-light: #f7eee7;
+            --accent: #d7ad62;
+            --accent-dark: #8a642e;
+            --dark: #29251f;
+            --gray: #746d64;
+            --light-bg: #faf8f4;
+            --white: #fffefa;
+            --shadow: 0 12px 32px rgba(48, 34, 24, .09);
+            --radius: 18px;
+        }
+        html { scroll-behavior: smooth; }
+        body { font-family: Inter, ui-sans-serif, system-ui, -apple-system, sans-serif; background: var(--light-bg); color: var(--dark); }
+        header {
+            background: rgba(57, 31, 27, .97);
+            border-bottom: 1px solid rgba(215,173,98,.72);
+            padding: .8rem 1.25rem;
+            box-shadow: 0 8px 24px rgba(30,18,14,.12);
+            backdrop-filter: blur(14px);
+        }
+        .header-title { letter-spacing: -.4px; font-size: 1.18rem; }
+        .header-tagline { color: #e7c98f; letter-spacing: 1.15px; text-transform: uppercase; font-size: .66rem; }
+        .hero {
+            min-height: 430px;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            padding: 5.2rem 1.5rem 6rem;
+            background-image: linear-gradient(90deg, rgba(28,20,17,.68), rgba(38,23,17,.28), rgba(28,20,17,.56)), linear-gradient(0deg, rgba(35,20,15,.55), transparent 58%), url('https://upload.wikimedia.org/wikipedia/commons/thumb/7/76/Galigopuram_of_Virupaksha_Temple%2C_Hampi_%2803%29.jpg/960px-Galigopuram_of_Virupaksha_Temple%2C_Hampi_%2803%29.jpg');
+            background-position: center 48%;
+        }
+        .hero-title { font-size: clamp(2.8rem, 8vw, 5.3rem); letter-spacing: -1.8px; text-wrap: balance; }
+        .hero-sub { letter-spacing: 2.2px; font-size: .76rem; font-weight: 650; }
+        .hero-swoosh { margin-top: .75rem; }
+        .search-wrap { max-width: 720px; margin-top: -2.15rem; }
+        .search-box {
+            padding: 8px 8px 8px 1.25rem;
+            border: 1px solid rgba(123,45,38,.10);
+            border-radius: 16px;
+            box-shadow: 0 16px 38px rgba(38,25,18,.17);
+        }
+        .search-box input { padding: .8rem .35rem; }
+        .search-btn { border-radius: 11px; padding: .8rem 1.45rem; background: var(--primary); }
+        .search-hint { color: #81776c; font-size: .82rem; }
+        .container { max-width: 1280px; margin: 2.6rem auto; padding: 0 1.5rem; }
+        .tiles { gap: .9rem; margin-bottom: 2.5rem; }
+        .tile {
+            border: 1px solid #eee6dc; border-radius: 16px; padding: 1.15rem .5rem .95rem;
+            box-shadow: 0 5px 18px rgba(48,34,24,.045); transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+        }
+        .tile:hover { transform: translateY(-4px); box-shadow: var(--shadow); border-color: #dfc79f; }
+        .section-heading { margin: 0 0 1.4rem; }
+        .section-heading::before, .section-heading::after { height: 1px; background: #d9c6a5; }
+        .section-heading h2 { color: var(--primary-dark); font-size: clamp(1.7rem, 4vw, 2.25rem); letter-spacing: -.6px; }
+        .filter-group { gap: .55rem; margin-bottom: 1.5rem; }
+        .filter-btn { border: 1px solid #e8dfd3; border-radius: 999px; padding: .55rem 1.05rem; color: #5e554b; transition: .18s ease; }
+        .filter-btn:hover { border-color: var(--accent); color: var(--primary-dark); }
+        .filter-btn.active { background: var(--primary); border-color: var(--primary); box-shadow: 0 5px 14px rgba(123,45,38,.18); }
+        .grid { grid-template-columns: repeat(auto-fill, minmax(255px, 1fr)); gap: 1.25rem; }
+        .card {
+            border: 1px solid #eee7de; border-radius: 17px; box-shadow: 0 5px 20px rgba(48,34,24,.055);
+            transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+        }
+        .card:hover { transform: translateY(-5px); box-shadow: 0 16px 34px rgba(48,34,24,.13); border-color: #dfc79f; }
+        .card-img { height: 205px; transition: transform .45s ease; }
+        .card:hover .card-img { transform: scale(1.025); }
+        .card-body { padding: 1.2rem 1.2rem 1.25rem; }
+        .card-title { font-size: 1.08rem; line-height: 1.35; color: #352720; }
+        .card-desc { line-height: 1.55; color: #766d63; }
+        .card-btn { background: #f0e2c8; color: #573b24; border-radius: 10px; padding: .72rem; transition: background .18s ease; }
+        .card-btn:hover { background: #e4c995; }
+        .featured { margin: 1.6rem 0 2.7rem; }
+        .featured-viewport { border-radius: 20px; box-shadow: 0 18px 40px rgba(39,25,18,.15); }
+        .featured-card img { height: 390px; }
+        .featured-overlay { padding: 4rem 1.7rem 1.5rem; background: linear-gradient(transparent, rgba(30,19,15,.9)); }
+        .featured-place { font-size: clamp(1.65rem, 4vw, 2.15rem); }
+        .featured-explore { background: #e5c27e; border-radius: 10px; }
+        .featured-explore:hover { background: #d8b36b; }
+        .fav-btn { color: var(--primary); }
+        .featured-dots button.active { background: var(--primary); }
+        .modal { background: rgba(25,19,16,.72); backdrop-filter: blur(5px); }
+        .modal-content { border: 1px solid #eee4d6; border-radius: 20px; box-shadow: 0 24px 70px rgba(0,0,0,.25); }
+        .detail-item { background: #f6efe5; border: 1px solid #eee2d1; }
+        .detail-item strong { color: var(--primary-dark); }
+        .attraction-list a, .sources-line a, #modalMapLink { color: var(--accent-dark) !important; }
+        button, a { -webkit-tap-highlight-color: transparent; }
+        button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid #d7ad62; outline-offset: 3px; }
+        footer { color: #80766b; padding-top: 2.5rem; }
+        .share-wa { background: var(--primary); }
+        .share-fb { background: #ead9b9; color: #4a3523; }
+        @media (min-width: 1100px) {
+            .hero { min-height: 480px; }
+            .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        }
+        @media (max-width: 767px) {
+            header { padding: .7rem .9rem; }
+            .hero { min-height: 350px; padding: 4.3rem 1rem 5.3rem; }
+            .hero-title { letter-spacing: -1px; }
+            .hero-sub { max-width: 320px; line-height: 1.8; letter-spacing: 1.35px; }
+            .container { margin: 2rem auto; padding: 0 1rem; }
+            .tiles { display: flex; overflow-x: auto; padding: 2px 2px .8rem; scroll-snap-type: x mandatory; }
+            .tile { flex: 0 0 108px; scroll-snap-align: start; }
+            .filter-group { overflow-x: auto; flex-wrap: nowrap; padding: 2px 1px .65rem; scrollbar-width: none; }
+            .filter-group::-webkit-scrollbar { display: none; }
+            .filter-btn { flex: 0 0 auto; }
+            .featured-card img { height: 310px; }
+            .featured-overlay { padding: 3rem 1rem 1rem; }
+            .featured-desc { max-width: 100%; }
+            .featured-explore { display: inline-block; margin-top: .5rem; }
+            .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; }
+            .card-img { height: 142px; }
+            .card-body { padding: .85rem; }
+            .card-title { font-size: .94rem; }
+            .card-desc { font-size: .78rem; margin: .4rem 0 .75rem; }
+            .card-btn { padding: .58rem; font-size: .82rem; }
+            .modal { padding: .65rem; }
+            .modal-content { margin: .7rem auto; padding: 1rem; max-height: 92vh; }
+            .bottom-nav { background: rgba(255,254,250,.97); backdrop-filter: blur(12px); border-top-color: #e9e0d5; }
+        }
+        @media (max-width: 370px) {
+            .grid { grid-template-columns: 1fr; }
+            .card-img { height: 190px; }
+            .search-btn { padding: .75rem .9rem; }
+        }
+
     </style>
     <!-- Load content dataset file -->
     <script src="data.js"></script>
