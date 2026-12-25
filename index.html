@@ -1350,13 +1350,18 @@
             const grid = document.getElementById('districtGrid');
             const query = document.getElementById('searchInput').value.trim().toLowerCase();
 
-            const filtered = districts.filter(d => {
-                const matchesCat = activeCategory === 'all' || d.category === activeCategory;
+            const categoryMatches = districts.filter(d => activeCategory === 'all' || d.category === activeCategory);
+            // If the query identifies a district or its featured destination, show those
+            // direct matches only. Fall back to full-content search for attraction/topic queries.
+            const directMatches = query ? categoryMatches.filter(d =>
+                [d.name, d.spot].filter(Boolean).some(value => value.toLowerCase().includes(query))
+            ) : [];
+            const filtered = query && directMatches.length ? directMatches : categoryMatches.filter(d => {
                 const searchable = [
                     d.name, d.spot, d.region, d.category, d.shortDesc, d.overview, d.about, d.food,
                     ...(d.attractions || []), ...(d.highlights || [])
                 ].filter(Boolean).join(' ').toLowerCase();
-                return matchesCat && (!query || searchable.includes(query));
+                return !query || searchable.includes(query);
             });
 
             const summary = document.getElementById('resultsSummary');
