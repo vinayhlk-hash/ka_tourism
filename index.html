@@ -978,6 +978,8 @@
         .weather-live-label { display:inline-flex; align-items:center; gap:.35rem; white-space:nowrap; color:#287548; font-size:.72rem; font-weight:750; }
         .weather-live-label span { width:7px; height:7px; border-radius:50%; background:#24a05a; box-shadow:0 0 0 3px #24a05a20; }
         .weather-status { color:var(--gray); font-size:.86rem; margin:.35rem 0 .75rem; }
+        .weather-retry-btn,.hampi-map-error button { display:inline-block; margin:.5rem 0; border:1px solid #8a3d32; border-radius:8px; padding:.45rem .8rem; background:#fff; color:#8a3d32; font:inherit; font-weight:700; cursor:pointer; }
+        .hampi-map-error { padding:1.2rem; color:#65382d; text-align:center; line-height:1.6; }
 .weather-location-label { margin:.6rem 0 .45rem; color:var(--gray); font-size:.78rem; font-weight:700; }
         .weather-location-picker { display:flex; flex-wrap:wrap; gap:.4rem; margin-bottom:.8rem; }
         .weather-location-btn { border:1px solid #e2d7d2; background:#fff; color:#7d1720; border-radius:999px; padding:.45rem .7rem; font-size:.74rem; font-weight:700; cursor:pointer; }
@@ -1297,12 +1299,12 @@
             <section id="destinationGuide" class="destination-guide" style="display:none" aria-label="Detailed visitor guide"></section>
             <p class="travel-info-notice" role="note">Travel information can change. Opening hours, entry fees, ferry services and access conditions are indicative only—confirm with the attraction or official operator before travelling.</p>
             <div class="detail-grid">
-                <div class="detail-item"><strong>Best season</strong><span id="modalSeason"></span></div>
-                <div class="detail-item"><strong>Timings</strong><span id="modalTimings"></span></div>
-                <div class="detail-item"><strong>Entry fee</strong><span id="modalFee"></span></div>
+                <div class="detail-item" id="modalSeasonWrap"><strong>Best season</strong><span id="modalSeason"></span></div>
+                <div class="detail-item" id="modalTimingsWrap"><strong>Timings</strong><span id="modalTimings"></span></div>
+                <div class="detail-item" id="modalFeeWrap"><strong>Entry fee</strong><span id="modalFee"></span></div>
             </div>
-            <strong>Top attractions</strong>
-            <ul class="attraction-list" id="modalAttractions"></ul>
+            <div id="modalAttractionsWrap"><strong>Top attractions</strong>
+            <ul class="attraction-list" id="modalAttractions"></ul></div>
             <section id="hampiMapSection" class="hampi-map-section" style="display:none" aria-label="Interactive Hampi attractions map">
                 <h3 class="guide-section-title">Explore Hampi on the map</h3>
                 <p class="hampi-map-intro">Choose a zone to focus the map, then tap a pin for details and Google Maps directions.</p>
@@ -1311,8 +1313,8 @@
                 <div id="hampiMapLegend" class="hampi-map-legend"></div>
                 <p class="hampi-map-credit">Map data © OpenStreetMap contributors. Pin locations are visitor reference points; follow on-site signs and access rules.</p>
             </section>
-            <p><strong>How to reach:</strong> <span id="modalReach" style="white-space: pre-line;"></span></p>
-            <p style="margin-top: 1rem;"><strong>Food:</strong> <span id="modalFood"></span></p>
+            <p id="modalReachWrap"><strong>How to reach:</strong> <span id="modalReach" style="white-space: pre-line;"></span></p>
+            <p id="modalFoodWrap" style="margin-top: 1rem;"><strong>Food:</strong> <span id="modalFood"></span></p>
             <div class="share-row">
                 <span class="share-label">Share this place</span>
                 <a id="modalShareWa" class="share-btn share-wa" href="#" target="_blank" rel="noopener">WhatsApp</a>
@@ -1569,8 +1571,18 @@
                     }).join('\\n');
                 status.textContent = placeLabel + ' · Daily high / low · Rain probability · ' + (forecast.timezone || 'local time');
             } catch (error) {
-                status.textContent = 'Weather is temporarily unavailable. Please try again later.';
+                status.innerHTML = 'Weather could not be loaded. Check your connection and try again. <button type="button" class="weather-retry-btn" onclick="retryDestinationWeather()">Retry forecast</button>';
+                daysEl.innerHTML = '';
             }
+        }
+
+        function retryDestinationWeather() {
+            if (!activeWeatherItem) return;
+            const selectedId = document.querySelector('#weatherLocationPicker .weather-location-btn.active')?.dataset.attraction;
+            const attraction = selectedId && activeWeatherItem.weatherAttractions
+                ? activeWeatherItem.weatherAttractions.find(a => a.id === selectedId) : null;
+            weatherCache.delete(activeWeatherItem.id + ':' + (attraction ? attraction.id : 'district'));
+            loadDestinationWeather(activeWeatherItem, attraction || null);
         }
 
         function chooseWeatherAttraction(attractionId) {
@@ -1673,9 +1685,20 @@
                 document.getElementById('modalAbout').textContent = item.about;
                 const sourcesEl = document.getElementById('modalSources');
                 if (item.sources && item.sources.length) {
-                    sourcesEl.innerHTML = 'Sources: ' + item.sources.map((s, i) =>
-                        `<a href="${s}" target="_blank" rel="noopener">Source ${i + 1}</a>`
-                    ).join(' · ');
+                    const sourceLabels = {
+                        'karnatakatourism.org/en/destinations/hampi': 'Karnataka Tourism — Hampi',
+                        'karnatakatourism.org/en/attractions/virupaksha-temple': 'Karnataka Tourism — Virupaksha Temple',
+                        'karnatakatourism.org/en/attractions/stone-chariot': 'Karnataka Tourism — Stone Chariot',
+                        'karnatakatourism.org/en/attractions/lotus-mahal': 'Karnataka Tourism — Lotus Mahal',
+                        'asi.gov.in/pages/WorldHeritageHampi': 'Archaeological Survey of India — Hampi',
+                        'whc.unesco.org/en/list/241': 'UNESCO — Group of Monuments at Hampi',
+                        'swr.indianrailways.gov.in': 'South Western Railway'
+                    };
+                    sourcesEl.innerHTML = 'Sources: ' + item.sources.map(s => {
+                        const key = s.replace(/^https?:\/\//, '').replace(/\/$/, '');
+                        const label = Object.entries(sourceLabels).find(([path]) => key.startsWith(path))?.[1] || new URL(s).hostname.replace(/^www\./, '');
+                        return `<a href="${s}" target="_blank" rel="noopener">${label}</a>`;
+                    }).join(' · ');
                 } else {
                     sourcesEl.innerHTML = '';
                 }
@@ -1683,21 +1706,30 @@
             } else {
                 aboutWrap.style.display = 'none';
             }
-            document.getElementById('modalSeason').textContent = item.bestTime || item.season;
-            document.getElementById('modalTimings').textContent = item.timings;
-            document.getElementById('modalFee').textContent = item.fee;
+            const setOptionalField = (id, value) => {
+                const wrap = document.getElementById(id + 'Wrap');
+                const target = document.getElementById(id);
+                const clean = value == null ? '' : String(value).trim();
+                target.textContent = clean;
+                wrap.style.display = clean ? '' : 'none';
+            };
+            setOptionalField('modalSeason', item.bestTime || item.season);
+            setOptionalField('modalTimings', item.timings);
+            setOptionalField('modalFee', item.fee);
             const districtName = item.name.replace(/\s*\(.*?\)\s*/g, '').trim();
-            document.getElementById('modalAttractions').innerHTML = (item.highlights || item.attractions).map(attraction => {
+            const attractionItems = (item.highlights || item.attractions || []).filter(Boolean);
+            document.getElementById('modalAttractionsWrap').style.display = attractionItems.length ? '' : 'none';
+            document.getElementById('modalAttractions').innerHTML = attractionItems.map(attraction => {
                 const placeName = attraction.split(' — ')[0].trim();
                 const rest = attraction.slice(placeName.length);
                 const mapsUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(`${placeName}, ${districtName}, Karnataka, India`);
                 return `<li><span>${placeName}</span>${rest} <a class="attraction-map-link" href="${mapsUrl}" target="_blank" rel="noopener" aria-label="View ${placeName} on Google Maps">↗ Map</a></li>`;
             }).join('');
-            document.getElementById('modalReach').textContent = item.howToReach || item.reach;
-            document.getElementById('modalFood').textContent = item.food;
-            const siteUrl = 'https://vinayhlk-hash.github.io/ka_tourism/';
-            document.getElementById('modalShareWa').href = 'https://wa.me/?text=' + encodeURIComponent(`Check out ${item.name} in Karnataka: ${siteUrl}`);
-            document.getElementById('modalShareFb').href = 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(siteUrl);
+            setOptionalField('modalReach', item.howToReach || item.reach);
+            setOptionalField('modalFood', item.food);
+            const shareUrl = 'https://vinayhlk-hash.github.io/ka_tourism/?place=' + encodeURIComponent(item.id);
+            document.getElementById('modalShareWa').href = 'https://wa.me/?text=' + encodeURIComponent('Explore ' + item.spot + ' in ' + item.name + ', Karnataka: ' + shareUrl);
+            document.getElementById('modalShareFb').href = 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(shareUrl);
 
             const modal = document.getElementById('detailsModal');
             window.lastModalTrigger = document.activeElement;
@@ -1907,6 +1939,8 @@
 
         initializeWeatherSelector();
         renderCards();
+        const sharedPlace = new URLSearchParams(window.location.search).get('place');
+        if (sharedPlace && districts.some(d => d.id === sharedPlace)) setTimeout(() => openModal(sharedPlace), 250);
     </script>
 
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
@@ -1927,14 +1961,46 @@
     let hampiMapInstance=null, hampiMapMarkers=[];
     function initHampiMap(){
       const section=document.getElementById('hampiMapSection');
-      if(!section || typeof L==='undefined') return;
+      if(!section) return;
       section.style.display='block';
+      if(typeof L==='undefined'){
+        document.getElementById('hampiAttractionsMap').innerHTML='<div class="hampi-map-error" role="alert">The interactive map could not load. Check your connection and try again. <button type="button" onclick="retryHampiMap()">Retry map</button></div>';
+        return;
+      }
       if(!hampiMapInstance){
         hampiMapInstance=L.map('hampiAttractionsMap').setView([15.331,76.466],13);
-        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'}).addTo(hampiMapInstance);
+        const tileLayer=L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'});
+        let tileErrorShown=false;
+        tileLayer.on('tileerror',()=>{
+          if(tileErrorShown) return;
+          tileErrorShown=true;
+          const mapEl=document.getElementById('hampiAttractionsMap');
+          if(mapEl && !mapEl.querySelector('.hampi-map-error')){
+            const notice=document.createElement('div');
+            notice.className='hampi-map-error';
+            notice.setAttribute('role','alert');
+            notice.innerHTML='Map tiles are unavailable. Check your connection and retry. <button type="button" onclick="retryHampiMap()">Retry map</button>';
+            mapEl.appendChild(notice);
+          }
+        });
+        tileLayer.addTo(hampiMapInstance);
       }
       renderHampiMap('All');
       setTimeout(()=>hampiMapInstance.invalidateSize(),180);
+    }
+    function retryHampiMap(){
+      const mapEl=document.getElementById('hampiAttractionsMap');
+      if(hampiMapInstance){hampiMapInstance.remove();hampiMapInstance=null;}
+      hampiMapMarkers=[];
+      if(mapEl) mapEl.innerHTML='';
+      if(typeof L==='undefined'){
+        const script=document.createElement('script');
+        script.src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+        script.crossOrigin='';
+        script.onload=()=>{hampiMapInstance=null;initHampiMap();};
+        script.onerror=()=>{if(mapEl)mapEl.innerHTML='<div class="hampi-map-error" role="alert">Map is still unavailable. Please try again later.</div>';};
+        document.head.appendChild(script);
+      } else {hampiMapInstance=null;initHampiMap();}
     }
     function renderHampiMap(zone){
       if(!hampiMapInstance)return;
