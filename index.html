@@ -911,6 +911,20 @@
         }
         #modalAbout { line-height: 1.8; color: #51483f; }
         .travel-info-notice { border-radius: 0 12px 12px 0; margin: 1.1rem 0; }
+        .destination-guide { margin:1.2rem 0; color:#51483f; }
+        .guide-intro { padding:1rem 1.1rem; border-radius:15px; background:#f7f0e5; border:1px solid #eadbc5; line-height:1.75; }
+        .guide-section-title { margin:1.35rem 0 .7rem; color:#4b1f1b; font:700 1.35rem Georgia,serif; }
+        .guide-zone-grid,.guide-day-grid,.guide-practical-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.75rem; }
+        .guide-card { min-width:0; padding:1rem; border:1px solid #eadfd1; border-radius:14px; background:#fff; }
+        .guide-card h4 { margin:0 0 .4rem; color:#6b3027; font-size:1rem; }
+        .guide-card p { margin:.35rem 0; font-size:.9rem; line-height:1.65; }
+        .guide-card .guide-meta { color:#8a672f; font-size:.75rem; font-weight:800; letter-spacing:.07em; text-transform:uppercase; }
+        .guide-stops { padding-left:1.15rem; margin:.45rem 0; font-size:.88rem; line-height:1.65; }
+        .guide-faq { border-top:1px solid #eadfd1; padding:.75rem 0; }
+        .guide-faq summary { color:#5b2b24; font-weight:750; cursor:pointer; }
+        .guide-faq p { margin:.45rem 0 0; line-height:1.65; font-size:.9rem; }
+        .guide-source-note { margin-top:.8rem; font-size:.78rem; color:#756b61; line-height:1.6; }
+        @media(max-width:600px) { .guide-zone-grid,.guide-day-grid,.guide-practical-grid { grid-template-columns:1fr; } .guide-card { padding:.85rem; } }
         .detail-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem; margin: 1.1rem 0 1.4rem; }
         .detail-item { min-width: 0; border-radius: 13px; padding: .9rem; }
         .detail-item strong { font-size: .78rem; text-transform: uppercase; letter-spacing: .06em; }
@@ -1257,6 +1271,7 @@
                 <p id="modalAbout" style="margin-top: 0.25rem;"></p>
                 <p class="sources-line" id="modalSources"></p>
             </div>
+            <section id="destinationGuide" class="destination-guide" style="display:none" aria-label="Detailed visitor guide"></section>
             <p class="travel-info-notice" role="note">Travel information can change. Opening hours, entry fees, ferry services and access conditions are indicative only—confirm with the attraction or official operator before travelling.</p>
             <div class="detail-grid">
                 <div class="detail-item"><strong>Best season</strong><span id="modalSeason"></span></div>
@@ -1530,6 +1545,22 @@
                 galleryEl.innerHTML = '';
                 galleryEl.style.display = 'none';
             }
+
+            const guideEl = document.getElementById('destinationGuide');
+            if (item.travelGuide) {
+                const guide = item.travelGuide;
+                const renderCards = (items, kind) => items.map((entry, index) => {
+                    if (kind === 'day') return `<article class="guide-card"><p class="guide-meta">${escapeHtml(entry.day)} · ${escapeHtml(entry.duration)}</p><h4>${escapeHtml(entry.title)}</h4><ol class="guide-stops">${entry.stops.map(stop => `<li>${escapeHtml(stop)}</li>`).join('')}</ol><p>${escapeHtml(entry.note)}</p></article>`;
+                    return `<article class="guide-card"><h4>${escapeHtml(entry.title)}</h4><p>${escapeHtml(entry.detail)}</p>${entry.places ? `<p><strong>Key places:</strong> ${escapeHtml(entry.places)}</p>` : ''}</article>`;
+                }).join('');
+                guideEl.innerHTML = `<h3 class="guide-section-title">Understand Hampi before you explore</h3><p class="guide-intro">${escapeHtml(guide.intro)}</p>
+                    <h3 class="guide-section-title">Explore by zone</h3><div class="guide-zone-grid">${renderCards(guide.zones,'zone')}</div>
+                    <h3 class="guide-section-title">A practical 3-day itinerary</h3><div class="guide-day-grid">${renderCards(guide.itinerary,'day')}</div>
+                    <h3 class="guide-section-title">Visitor essentials</h3><div class="guide-practical-grid">${renderCards(guide.practical,'practical')}</div>
+                    <h3 class="guide-section-title">Hampi travel FAQs</h3>${guide.faqs.map(f => `<details class="guide-faq"><summary>${escapeHtml(f.q)}</summary><p>${escapeHtml(f.a)}</p></details>`).join('')}
+                    <p class="guide-source-note">Research basis: UNESCO World Heritage Centre, Archaeological Survey of India and Karnataka Tourism. Always confirm live ticketing, opening hours, transport and river access locally.</p>`;
+                guideEl.style.display = 'block';
+            } else { guideEl.innerHTML = ''; guideEl.style.display = 'none'; }
 
             const aboutWrap = document.getElementById('modalAboutWrap');
             if (item.about) {
