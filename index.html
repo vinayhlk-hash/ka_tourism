@@ -1763,7 +1763,7 @@
                 if (entries.length) {
                     entries.forEach(entry => {
                         const stops = Array.isArray(entry.stops) ? entry.stops : [];
-                        if (stops.length) itineraryItems.push({ district:d, title:entry.title || entry.day || 'Suggested area', stops, note:entry.note || 'Suggested grouping from this district guide. Confirm local access and transport.' });
+                        if (stops.length) itineraryItems.push({ district:d, title:entry.title || entry.day || 'Suggested area', stops, note:entry.note || 'Suggested grouping from this district guide. Confirm local access and transport.', schedule:entry.schedule || [], tips:entry.tips || [], food:entry.food || '', stay:entry.stay || '', map:entry.map || '' });
                     });
                 } else {
                     const raw = d.highlights && d.highlights.length ? d.highlights : (d.attractions || []);
@@ -1783,7 +1783,7 @@
                 const heading = items.length ? items.map(item=>escapeHtml(item.district.name)).filter((name,index,arr)=>arr.indexOf(name)===index).join(' + ') : 'Flexible time / local exploration';
                 const content = items.map(item => {
                     const map='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(item.district.spot+', '+item.district.name+', Karnataka, India');
-                    return '<p><strong>'+escapeHtml(item.district.spot)+' · '+escapeHtml(item.title)+'</strong></p><ol>'+item.stops.map(p=>'<li>'+escapeHtml(p)+'</li>').join('')+'</ol><small>'+escapeHtml(item.note)+'</small><a class="trip-map-link" href="'+map+'" target="_blank" rel="noopener">Open destination in Google Maps ↗</a>';
+                    return '<p><strong>'+escapeHtml(item.district.spot)+' · '+escapeHtml(item.title)+'</strong></p><ol>'+item.stops.map(p=>'<li>'+escapeHtml(p)+'</li>').join('')+'</ol>'+(item.schedule.length?'<h4>Suggested day schedule</h4>'+item.schedule.map(slot=>'<p><strong>'+escapeHtml(slot.time)+' · '+escapeHtml(slot.activity)+'</strong><br>'+escapeHtml(slot.detail)+'</p>').join(''):'')+(item.food?'<p><strong>Food:</strong> '+escapeHtml(item.food)+'</p>':'')+(item.stay?'<p><strong>Where to stay:</strong> '+escapeHtml(item.stay)+'</p>':'')+(item.tips.length?'<p><strong>Visitor tips</strong></p><ul>'+item.tips.map(t=>'<li>'+escapeHtml(t)+'</li>').join('')+'</ul>':'')+'<small>'+escapeHtml(item.note)+'</small><a class="trip-map-link" href="'+(item.map||map)+'" target="_blank" rel="noopener">Open this day route in Google Maps ↗</a>';
                 }).join('');
                 return '<section class="trip-day"><h3>Day '+(i+1)+' · '+heading+'</h3>'+(content || '<p>Keep this day flexible for local travel, rest or additional visits. Check nearby attractions and current access with official operators.</p>')+'</section>';
             }).join('');
