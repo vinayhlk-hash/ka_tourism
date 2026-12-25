@@ -575,7 +575,7 @@ const districts = [
         spot: "Hampi UNESCO World Heritage Site",
         region: "North Interior",
         category: "Heritage",
-        image: "https://images.unsplash.com/photo-1620766182966-c6eb5ed2b788?auto=format&fit=crop&w=800&q=80",
+        image: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/76/Galigopuram_of_Virupaksha_Temple%2C_Hampi_%2803%29.jpg/960px-Galigopuram_of_Virupaksha_Temple%2C_Hampi_%2803%29.jpg",
         shortDesc: "The capital of the Vijayanagara Empire, featuring stone chariots, royal baths, and boulder landscapes.",
         overview: "Vijayanagara houses Hampi, a UNESCO World Heritage site with over 1,600 monuments including the Stone Chariot.",
         season: "November to February",
@@ -587,7 +587,16 @@ const districts = [
         map: "https://maps.google.com/?q=Hampi+Karnataka",
         highlights: ["Vittala Temple & Stone Chariot, Hampi", "Virupaksha Temple, Hampi", "Elephant Stables, Hampi"],
         bestTime: "Nov – Feb",
-        howToReach: "Nearest airport: Jindal Vijaynagar (~35 km) · Rail: Hosapete Junction (13 km from Hampi)"
+        howToReach: "Nearest airport: Jindal Vijaynagar (~35 km) · Rail: Hosapete Junction (13 km from Hampi)",
+        about: "Vijayanagara district holds Hampi, the ruined capital of the Vijayanagara Empire, founded in 1336 on the banks of the Tungabhadra amid a surreal landscape of granite boulders. Around 1500 it was among the largest and richest cities on Earth; after the empire's defeat at Talikota in 1565 the capital was sacked and abandoned, and its ruins survive today as a UNESCO World Heritage Site. In the Vittala Temple, slender granite pillars ring with musical notes when tapped — and its stone chariot is the one pictured on India's ₹50 note.",
+        sources: ["https://upsc.wiki/study-materials/historyart-culturearchitecturehampi-vijayanagara?lang=hi", "https://www.devalayam.org/temple/vittala-hampi/"],
+        gallery: [
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/15th-16th_century_ruins_of_market_and_Vaishnavism_Vitthala_temple,_Hampi_Hindu_monuments_Karnataka.jpg?width=960", caption: "Vittala Temple Bazaar, Hampi" },
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/15th_century_aqua_duct_to_Mahanavami_platform_Pushkarani_step_well,_Hampi_Hindu_monuments_Karnataka_3.jpg?width=960", caption: "Stepped Tank, Hampi" },
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Complex_of_Virupaksha_Temple,_Hampi_(04).jpg?width=960", caption: "Virupaksha Temple, Hampi" },
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Ugranarasimha_statue_at_Hampi_dtv.JPG?width=960", caption: "Ugra Narasimha, Hampi" },
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/View_of_the_Virupaksha_temple_complex_from_Hemakuta_hill.JPG?width=960", caption: "Virupaksha Temple, Hampi" }
+        ]
     },
     {
         id: "vijayapura",
