@@ -357,7 +357,17 @@ const districts = [
         map: "https://maps.google.com/?q=Madikeri+Coorg",
         highlights: ["Abbey Falls", "Raja's Seat, Madikeri", "Dubare Elephant Camp"],
         bestTime: "Oct – Mar",
-        howToReach: "Nearest airport: Kannur (~95 km) · Rail: Mysuru, then road to Madikeri"
+        howToReach: "Nearest airport: Kannur (~95 km) · Rail: Mysuru, then road to Madikeri",
+        about: "Kodagu, better known as Coorg, is a misty Western Ghats district of coffee estates, waterfalls and the proud Kodava culture, ruled for over two centuries by the Haleri dynasty. At Talakaveri, high on the Brahmagiri hills at 1,276 metres, a small sacred tank marks the traditional source of the river Kaveri, one of South India's holiest rivers. In Madikeri, the garden called Raja's Seat earned its name honestly — Coorg's kings came here simply to sit and watch the sun go down over the valleys.",
+        sources: ["https://en.wikipedia.org/wiki/Talakaveri", "https://karnatakatourism.org/en/destinations/tala-kaveri/"],
+        gallery: [
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/A_hanging_bridge_constructed_to_enjoy_the_view_of_Abbey_Falls,_Madikeri_(Panorama).jpg?width=960", caption: "Abbey Falls" },
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Raja%27s_Seat_View_Point.jpg?width=960", caption: "Raja's Seat, Madikeri" },
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Irupu_falls,_Coorg_02.jpg?width=960", caption: "Irupu Falls" },
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Elephant_Herd_Nagarhole_Karnataka_Apr22_D72_23799.jpg?width=960", caption: "Nagarhole National Park" },
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Gaddige,_Raja%E2%80%99s_tomb,_Madikeri,_Coorg.jpg?width=960", caption: "Gaddige (Raja's Tomb), Madikeri" },
+            { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Madikeri_Place.jpg?width=960", caption: "Madikeri Palace" }
+        ]
     },
     {
         id: "kolar",
