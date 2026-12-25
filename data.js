@@ -1090,8 +1090,8 @@ const districts = [
         "shortDesc": "The Silicon Valley of Asia, seamlessly blending 19th-century royal palaces with urban greenery and tech hubs.",
         "overview": "Bengaluru Urban is the capital city of Karnataka. Major highlights include Bengaluru Palace, Lalbagh Botanical Garden, and Cubbon Park.",
         "season": "Year-Round",
-        "timings": "Opening hours vary by site. Confirm current timings with the official temple, monument or site operator before visiting.",
-        "fee": "Entry fees vary by attraction and visitor category. Confirm current charges with the official ticketing authority before visiting.",
+        "timings": "Bangalore Palace: 10:00 AM–5:30 PM (last entry usually 5:00 PM). Lalbagh Botanical Garden: free morning walk 6:00–9:00 AM, paid visitor hours 9:00 AM–6:00 PM, and free evening walk 6:00–7:00 PM. Flower Show dates use separate hours and tickets.",
+        "fee": "Bangalore Palace: approximately ₹240 Indian adult / ₹460 foreign visitor; camera and audio-guide charges are extra. Lalbagh: ₹30 adult entry during paid hours; morning and evening walking windows are free. Flower Show tickets are separate and vary by event.",
         "attractions": [
             "Bengaluru Palace",
             "Lalbagh Botanical Garden",
@@ -1099,7 +1099,7 @@ const districts = [
             "Cubbon Park",
             "ISKCON Temple"
         ],
-        "reach": "Airport: Kempegowda Int'l Airport. Metro: Namma Metro.",
+        "reach": "Bangalore Palace is in Vasanth Nagar, central Bengaluru; use city buses, Metro plus a short auto/taxi ride, or app-based cabs. Lalbagh has its own Green Line Metro station. Bengaluru is served by Kempegowda International Airport and KSR Bengaluru City Junction; allow extra time for city traffic.",
         "food": "Crispy Benne Masala Dosa, Filter Coffee, Mysore Pak.",
         "map": "https://maps.google.com/?q=Bangalore+Palace",
         "highlights": [
@@ -1112,9 +1112,11 @@ const districts = [
             "Bannerghatta National Park — ~22 km from the city centre · BMTC buses & cabs from Majestic"
         ],
         "bestTime": "Oct – Feb",
-        "howToReach": "Confirm current train schedules with Indian Railways, bus services with KSRTC, and airport routes with the relevant airport operator. Check the road route and last-mile transport for each attraction before departure.",
+        "howToReach": "Bangalore Palace is in Vasanth Nagar, central Bengaluru; use city buses, Metro plus a short auto/taxi ride, or app-based cabs. Lalbagh has its own Green Line Metro station. Bengaluru is served by Kempegowda International Airport and KSR Bengaluru City Junction; allow extra time for city traffic.",
         "about": "Bengaluru, India's tech capital, began as a planned market town founded in 1537 by Kempe Gowda I, a chieftain of the Vijayanagara Empire, who ringed it with a mud fort and watchtowers. Layers of Mysore, British cantonment and IT-era history sit between green anchors like Lalbagh and Cubbon Park. Its grandest civic monument, the granite Vidhana Soudha, was completed in 1956 as the seat of the state legislature. Kempe Gowda's four watchtowers, built to mark the city's limits, now stand deep inside the sprawling metropolis.",
         "sources": [
+            "https://karnatakatourism.org/en/attractions/bangalore-palace/",
+            "https://karnatakatourism.org/en/attractions/lalbagh-botanical-garden/",
             "https://karnatakatourism.org/en/destinations/bengaluru/"
         ],
         "gallery": [
@@ -1356,7 +1358,8 @@ const districts = [
                 "https://karnatakatourism.org/en/destinations/bengaluru/",
                 "https://karnatakatourism.org/en/destinations/"
             ]
-        }
+        },
+        "checkedOn": "2026-12-25"
     },
     {
         "id": "bidar",
@@ -1915,14 +1918,14 @@ const districts = [
         "shortDesc": "Famous hill station for cloud-sea sunrises, adventure night treks, and ancient Dravidian stone temples.",
         "overview": "Chikkaballapura is famous for Nandi Hills (Nandidurga), offering cloud vistas and Bhoga Nandeeshwara Temple.",
         "season": "September to March",
-        "timings": "Opening hours vary by site. Confirm current timings with the official temple, monument or site operator before visiting.",
-        "fee": "Entry fees vary by attraction and visitor category. Confirm current charges with the official ticketing authority before visiting.",
+        "timings": "Nandi Hills: 6:00 AM–6:00 PM. Entry is controlled and may be restricted during heavy crowding or adverse weather; check the local gate notice before driving up.",
+        "fee": "Nandi Hills: approximately ₹10–₹20 per person; vehicle parking is charged separately and varies by vehicle type and weekday/weekend. Confirm the current amount at the entry gate.",
         "attractions": [
             "Nandi Hills Viewpoint",
             "Bhoga Nandeeshwara Temple",
             "Skandagiri Night Trek"
         ],
-        "reach": "Airport: Kempegowda Int'l Airport (35 km).",
+        "reach": "Nandi Hills is about 60 km from Bengaluru by road. Chikkaballapur Railway Station is about 9 km from the hill; local buses, taxis and private vehicles serve the last stretch. Start early for sunrise and expect weekend traffic controls.",
         "food": "Fresh Grape Juices, Crispy Masala Dosa, Filter Coffee.",
         "map": "https://maps.google.com/?q=Nandi+Hills",
         "highlights": [
@@ -1935,10 +1938,11 @@ const districts = [
             "Avalabetta — ~35 km from Chikkaballapura · taxis via Peresandra, short climb to the hanging rock"
         ],
         "bestTime": "Sep – Mar",
-        "howToReach": "Confirm current train schedules with Indian Railways, bus services with KSRTC, and airport routes with the relevant airport operator. Check the road route and last-mile transport for each attraction before departure.",
+        "howToReach": "Nandi Hills is about 60 km from Bengaluru by road. Chikkaballapur Railway Station is about 9 km from the hill; local buses, taxis and private vehicles serve the last stretch. Start early for sunrise and expect weekend traffic controls.",
         "about": "Chikkaballapura is Bengaluru's sunrise district, famous for Nandi Hills and the dawn sea of clouds that forms below its summit. At the hill's foot stands the Bhoga Nandeeshwara Temple, among Karnataka's oldest temples, with inscriptions going back to about 806–810 CE and additions by five successive dynasties — Nolamba, Ganga, Chola, Hoysala and Vijayanagara. Unusually, its shrines map Shiva's whole life: childhood and youth in the village temples, his marriage in the wedding hall, and renunciation in the quiet hilltop shrine.",
         "sources": [
-            "https://karnatakatourism.org/en/destinations/chikkaballapur/"
+            "https://karnatakatourism.org/en/attractions/nandi-hills/",
+            "https://karnatakatourism.org/en/experiences/nandi-hills-bengaluru/"
         ],
         "gallery": [
             {
@@ -2179,7 +2183,8 @@ const districts = [
                 "https://karnatakatourism.org/en/destinations/chikkaballapur/",
                 "https://karnatakatourism.org/en/destinations/"
             ]
-        }
+        },
+        "checkedOn": "2026-12-25"
     },
     {
         "id": "chikkamagaluru",
@@ -2477,16 +2482,16 @@ const districts = [
         "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/73/1_of_7_concentric_walled_layers_of_Chitradurga_fort.jpg/960px-1_of_7_concentric_walled_layers_of_Chitradurga_fort.jpg",
         "shortDesc": "An impregnable stone fortress featuring seven concentric wall rings, secret passages, and rock legends.",
         "overview": "Chitradurga is famous for 'Kallina Kote' (Stone Fort), a massive military stronghold with seven concentric rings of defensive stone walls and Obavana Kindi.",
-        "season": "October to March",
-        "timings": "Opening hours vary by site. Confirm current timings with the official temple, monument or site operator before visiting.",
-        "fee": "Entry fees vary by attraction and visitor category. Confirm current charges with the official ticketing authority before visiting.",
+        "season": "October to February is the most comfortable period for climbing the exposed fort and walking the rocky landscape.",
+        "timings": "Chitradurga Fort: approximately 10:00 AM–5:30 PM daily, according to Karnataka Tourism's Kannada destination page. Murugha Vana: 9:00 AM–7:30 PM; verify before visiting. Allow several hours for the fort's steep steps and spread-out sections.",
+        "fee": "Chitradurga Fort: approximately ₹20 for Indian visitors and ₹250 for foreign visitors, as listed on Karnataka Tourism's Kannada destination page. Murugha Vana has a separate approximate ₹30–₹50 entry charge. Confirm current prices at the gates.",
         "attractions": [
             "Chitradurga Fort",
             "Obavana Kindi Crevice",
             "Hidimbeshwara Temple",
             "Chandravalli Caves"
         ],
-        "reach": "Rail: Chitradurga Station. Highway: Located on NH-48.",
+        "reach": "Chitradurga is about 200 km from Bengaluru by road via NH48. Chitradurga Railway Station is in the town; Davanagere is about 60 km away and has broader rail connections. Bengaluru Airport is about 200 km away. Local autos and taxis serve the fort and Chandravalli area.",
         "food": "Davanagere-style Benne Dosa, Groundnut Chutney, Jolada Rotti.",
         "map": "https://maps.google.com/?q=Chitradurga+Fort",
         "highlights": [
@@ -2497,11 +2502,14 @@ const districts = [
             "Vani Vilas Sagar Dam (Marikanive) — ~55 km from Chitradurga · buses via Hiriyur",
             "Nayakanahatti Thipperudra Swamy Temple — ~50 km from Chitradurga · KSRTC buses via the Challakere side"
         ],
-        "bestTime": "Oct – Mar",
-        "howToReach": "Confirm current train schedules with Indian Railways, bus services with KSRTC, and airport routes with the relevant airport operator. Check the road route and last-mile transport for each attraction before departure.",
+        "bestTime": "October to February is the most comfortable period for climbing the exposed fort and walking the rocky landscape.",
+        "howToReach": "Chitradurga is about 200 km from Bengaluru by road via NH48. Chitradurga Railway Station is in the town; Davanagere is about 60 km away and has broader rail connections. Bengaluru Airport is about 200 km away. Local autos and taxis serve the fort and Chandravalli area.",
         "about": "Chitradurga is built around Kallina Kote, the 'stone fort', a maze of granite boulders wrapped in seven concentric rings of wall. Successive rulers added to it over centuries, but the Nayaka chieftains expanded it most between the 15th and 18th centuries, until Hyder Ali captured it in 1779. Local legend tells of Onake Obavva, a soldier's wife who, armed only with a wooden pestle, silently felled enemy soldiers one by one as they squeezed through a crack in the rock — the crevice still bears her name.",
         "sources": [
-            "https://karnatakatourism.org/en/destinations/chitradurga/"
+            "https://karnatakatourism.org/en/destinations/chitradurga/",
+            "https://karnatakatourism.org/kn/destinations/chitradurga/",
+            "https://karnatakatourism.org/en/attractions/chitradurga-fort/",
+            "https://karnatakatourism.org/en/attractions/murugha-vana/"
         ],
         "gallery": [
             {
@@ -2736,7 +2744,8 @@ const districts = [
                 "https://karnatakatourism.org/en/destinations/chitradurga/",
                 "https://karnatakatourism.org/en/destinations/"
             ]
-        }
+        },
+        "checkedOn": "2026-12-25"
     },
     {
         "id": "dakshina-kannada",
@@ -2748,15 +2757,15 @@ const districts = [
         "shortDesc": "A coastal destination renowned for golden beaches, Tulunadu culture, seafood, and pilgrimage centers.",
         "overview": "Headquartered in Mangaluru, Dakshina Kannada offers Panambur beach and temples like Dharmasthala and Kukke Subramanya.",
         "season": "October to March",
-        "timings": "Opening hours vary by site. Confirm current timings with the official temple, monument or site operator before visiting.",
-        "fee": "Entry fees vary by attraction and visitor category. Confirm current charges with the official ticketing authority before visiting.",
+        "timings": "Panambur Beach: 8:00 AM–7:00 PM for day visitors. Water sports and other activities operate on separate operator schedules and may stop due to sea conditions; confirm locally.",
+        "fee": "The Karnataka Tourism Panambur Beach page does not publish a fixed beach-entry ticket price. Budget separately for parking, food and operator-run activities, and confirm any charges at the beach.",
         "attractions": [
             "Panambur Beach",
             "Kadri Temple",
             "Kukke Subramanya",
             "Dharmasthala Temple"
         ],
-        "reach": "Airport: Mangaluru Int'l Airport. Rail: Mangaluru Central.",
+        "reach": "Panambur Beach is about 9 km from Mangaluru city and can be reached by local bus, auto-rickshaw or taxi. Mangaluru is about 350 km from Bengaluru and is connected by air, rail and road. Use Mangaluru as the transport base for Kadri Temple, Panambur and nearby coastal attractions; Kukke Subramanya is a separate inland excursion.",
         "food": "Mangalorean Fish Curry, Kori Rotti, Neer Dosa.",
         "map": "https://maps.google.com/?q=Panambur+Beach",
         "highlights": [
@@ -2770,9 +2779,10 @@ const districts = [
             "Kukke Subramanya Temple — ~105 km from Mangaluru · KSRTC buses & trains (Subrahmanya Road station)"
         ],
         "bestTime": "Oct – Mar",
-        "howToReach": "Confirm current train schedules with Indian Railways, bus services with KSRTC, and airport routes with the relevant airport operator. Check the road route and last-mile transport for each attraction before departure.",
+        "howToReach": "Panambur Beach is about 9 km from Mangaluru city and can be reached by local bus, auto-rickshaw or taxi. Mangaluru is about 350 km from Bengaluru and is connected by air, rail and road. Use Mangaluru as the transport base for Kadri Temple, Panambur and nearby coastal attractions; Kukke Subramanya is a separate inland excursion.",
         "about": "Dakshina Kannada, headquartered at Mangaluru, is Tulunadu's coastal heartland of beaches, seafood and great pilgrimage towns like Dharmasthala and Kukke Subramanya. Dharmasthala's Manjunatha temple runs on an arrangement found almost nowhere else: the deity is Shiva, the priests are Vaishnava Brahmins, and hereditary administration rests with the Jain Heggade family, as it has for centuries. Temple tradition traces its founding to a Jain chieftain about 800 years ago, and its kitchen still feeds every pilgrim who arrives, free of charge.",
         "sources": [
+            "https://karnatakatourism.org/en/attractions/panambur-beach/",
             "https://karnatakatourism.org/en/destinations/dakshina-kannada/"
         ],
         "gallery": [
@@ -3020,7 +3030,8 @@ const districts = [
                 "https://karnatakatourism.org/en/destinations/dakshina-kannada/",
                 "https://karnatakatourism.org/en/destinations/"
             ]
-        }
+        },
+        "checkedOn": "2026-12-25"
     },
     {
         "id": "davanagere",
@@ -5511,15 +5522,15 @@ const districts = [
         "shortDesc": "The sugar city of Karnataka, featuring riverine bird sanctuaries, island fortresses, and royal dams.",
         "overview": "Mandya houses Ranganathittu Bird Sanctuary, Tipu Sultan's island fortress Srirangapatna, and Brindavan Gardens.",
         "season": "September to March",
-        "timings": "Opening hours vary by site. Confirm current timings with the official temple, monument or site operator before visiting.",
-        "fee": "Entry fees vary by attraction and visitor category. Confirm current charges with the official ticketing authority before visiting.",
+        "timings": "Ranganathittu Bird Sanctuary: about 6:00 AM–5:30 PM daily. Srirangapatna Fort: 8:30 AM–5:30 PM; Sri Ranganathaswamy Temple: 7:00 AM–1:30 PM and 4:00 PM–8:30 PM. Brindavan Gardens: 6:30 AM–8:00 PM; musical fountain schedules vary by weekday/weekend.",
+        "fee": "Ranganathittu: about ₹80 Indian adult / ₹40 child; foreign visitor about ₹600. Boat rides are extra (about ₹120 adult / ₹40 child for Indian visitors). Brindavan Gardens: ₹50 adult / ₹15 child; foreign visitor ₹100. Reconfirm current rates and boat availability at the ticket counter.",
         "attractions": [
             "Ranganathittu Bird Sanctuary",
             "Srirangapatna Fort",
             "Brindavan Gardens KRS",
             "Shivanasamudra Falls"
         ],
-        "reach": "Rail: Mandya Station. Highway: Bengaluru-Mysuru Expressway.",
+        "reach": "Ranganathittu is about 18 km from Mysuru Junction and 5 km from Srirangapatna; Bengaluru is about 133 km away. Srirangapatna has its own railway station and is about 15–20 km from Mysuru. Brindavan Gardens is near the KRS dam, around 20 km from Mysuru; use a taxi or local bus and allow time for return transport after the evening fountain.",
         "food": "Maddur Vada, Ragi Mudde with Naati Koli Curry.",
         "map": "https://maps.google.com/?q=Ranganathittu+Bird+Sanctuary",
         "highlights": [
@@ -5532,10 +5543,13 @@ const districts = [
             "Shivanasamudra Falls (Gaganachukki) — ~65 km from Mandya · KSRTC buses via Malavalli"
         ],
         "bestTime": "Sep – Mar",
-        "howToReach": "Confirm current train schedules with Indian Railways, bus services with KSRTC, and airport routes with the relevant airport operator. Check the road route and last-mile transport for each attraction before departure.",
+        "howToReach": "Ranganathittu is about 18 km from Mysuru Junction and 5 km from Srirangapatna; Bengaluru is about 133 km away. Srirangapatna has its own railway station and is about 15–20 km from Mysuru. Brindavan Gardens is near the KRS dam, around 20 km from Mysuru; use a taxi or local bus and allow time for return transport after the evening fountain.",
         "about": "Mandya, Karnataka's sugar country, holds one of history's most dramatic island fortresses: Srirangapatna, ringed by the Kaveri river. It was the capital from which Tipu Sultan, the 'Tiger of Mysore', defied the British, and here he was killed on 4 May 1799 when the fort fell in the Fourth Anglo-Mysore War — a turning point in India's colonial history. The same district softens the story with the terraced Brindavan Gardens below the KRS dam and the pelican-filled islets of Ranganathittu Bird Sanctuary.",
         "sources": [
-            "https://karnatakatourism.org/en/destinations/mandya/"
+            "https://karnatakatourism.org/en/experiences/ranganathittu-bird-sanctuary/",
+            "https://karnatakatourism.org/en/destinations/srirangapatna/",
+            "https://karnatakatourism.org/en/attractions/srirangapatna-fort/",
+            "https://karnatakatourism.org/en/attractions/brindavan-gardens/"
         ],
         "gallery": [
             {
@@ -5776,7 +5790,8 @@ const districts = [
                 "https://karnatakatourism.org/en/destinations/mandya/",
                 "https://karnatakatourism.org/en/destinations/"
             ]
-        }
+        },
+        "checkedOn": "2026-12-25"
     },
     {
         "id": "mysuru",
