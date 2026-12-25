@@ -1758,7 +1758,21 @@
             const meta = labels.find(label=>label.key===part.key) || {label:'Travel information',icon:'ℹ️'};
             return '<article class="reach-info-card"><span aria-hidden="true">'+meta.icon+'</span><div><strong>'+meta.label+'</strong><p>'+escapeHtml(part.text)+'</p></div></article>';
         }).join('');
-        const links = districtId === 'vijayanagara' ? '<div class="reach-provider-links"><strong>Check transport with official providers</strong><a href="https://www.starair.in/FaresAndRules/FlightSchedule" target="_blank" rel="noopener noreferrer">Star Air · flight timetable ↗</a><a href="https://enquiry.indianrail.gov.in/mntes/" target="_blank" rel="noopener noreferrer">Indian Railways · train search ↗</a><a href="https://ksrtc.in/" target="_blank" rel="noopener noreferrer">KSRTC · bus search and booking ↗</a><small>For Hampi, use Vidyanagar (VDY) for the nearby airport and Hosapete Junction for rail. Hampi itself has no railway station. Check your exact date with the operator; the published Star Air service in the facts above is date-limited.</small></div>' : '';
+        const providerLinks = [
+            '<a href="https://enquiry.indianrail.gov.in/mntes/" target="_blank" rel="noopener noreferrer">NTES · train timings and running status ↗</a>',
+            '<a href="https://www.irctc.co.in/" target="_blank" rel="noopener noreferrer">IRCTC · train availability and booking ↗</a>',
+            '<a href="https://ksrtc.in/" target="_blank" rel="noopener noreferrer">KSRTC · bus search and booking ↗</a>'
+        ];
+        if (/bengaluru|bangalore|bmtc/i.test(raw)) {
+            providerLinks.push('<a href="https://mybmtc.karnataka.gov.in/" target="_blank" rel="noopener noreferrer">BMTC · Bengaluru city buses ↗</a>');
+        }
+        if (districtId === 'vijayanagara') {
+            providerLinks.unshift('<a href="https://www.starair.in/FaresAndRules/FlightSchedule" target="_blank" rel="noopener noreferrer">Star Air · flight timetable ↗</a>');
+        }
+        const note = districtId === 'vijayanagara'
+            ? 'For Hampi, use Vidyanagar (VDY) for the nearby airport and Hosapete Junction for rail; Hampi itself has no railway station. Star Air services are date-limited, so verify your travel date directly.'
+            : 'These are official provider links, not live results from this site. Search using the nearest practical station, bus terminal or airport. Schedules and availability change; confirm your travel date directly with the operator.';
+        const links = '<div class="reach-provider-links"><strong>Check transport with official providers</strong>' + providerLinks.join('') + '<small>' + note + '</small></div>';
         return '<div class="reach-info-grid">'+cards+'</div>'+links;
     }
 
