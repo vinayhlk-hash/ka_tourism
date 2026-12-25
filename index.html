@@ -1389,6 +1389,25 @@
             document.getElementById('modalPhotoCaption').textContent = caption;
         }
 
+        function chooseDestinationVisitDuration(destinationId, days) {
+            const item = districts.find(d => d.id === destinationId);
+            const planEl = document.getElementById('hampiChosenPlan');
+            if (!item || !item.travelGuide || !planEl) return;
+            const itinerary = item.travelGuide.itinerary || [];
+            const selected = days === 4 ? itinerary : itinerary.slice(0, Math.min(days, itinerary.length));
+            document.querySelectorAll('.guide-duration-btn').forEach(button => {
+                button.setAttribute('aria-pressed', Number(button.dataset.days) === days ? 'true' : 'false');
+            });
+            if (!selected.length) {
+                planEl.innerHTML = '<div class="guide-plan-empty">No day-by-day route has been verified for this destination yet. Use the area guide and confirm distances locally.</div>';
+                return;
+            }
+            planEl.innerHTML = '<div class="guide-day-grid">' + selected.map(entry =>
+                '<article class="guide-card"><p class="guide-meta">' + escapeHtml(entry.day || '') + ' · ' + escapeHtml(entry.duration || 'Flexible visit') + '</p><h4>' + escapeHtml(entry.title || item.name) + '</h4><ol class="guide-stops">' +
+                (entry.stops || []).map(stop => '<li>' + escapeHtml(stop) + '</li>').join('') +
+                '</ol><p>' + escapeHtml(entry.note || 'Confirm distances, access and opening times before travelling.') + '</p></article>'
+            ).join('') + '</div>';
+        }
         function chooseHampiVisitDuration(days) {
             const planEl = document.getElementById('hampiChosenPlan');
             if (!planEl) return;
@@ -1453,19 +1472,19 @@
                     if (kind === 'day') return `<article class="guide-card"><p class="guide-meta">${escapeHtml(entry.day)} · ${escapeHtml(entry.duration)}</p><h4>${escapeHtml(entry.title)}</h4><ol class="guide-stops">${entry.stops.map(stop => `<li>${escapeHtml(stop)}</li>`).join('')}</ol><p>${escapeHtml(entry.note)}</p></article>`;
                     return `<article class="guide-card"><h4>${escapeHtml(entry.title)}</h4><p>${escapeHtml(entry.detail)}</p>${entry.places ? `<p><strong>Key places:</strong> ${escapeHtml(entry.places)}</p>` : ''}</article>`;
                 }).join('');
-                guideEl.innerHTML = `<h3 class="guide-section-title">Plan your Hampi visit</h3><p class="guide-intro">How much time would you like to spend? Choose your available days to see a suggested route. You can skip places or take a slower pace.</p>
-                    <div class="guide-duration-choices" role="group" aria-label="Choose how many days to visit Hampi">
-                        <button type="button" class="guide-duration-btn" data-days="1" aria-pressed="false" onclick="chooseHampiVisitDuration(1)">1 day</button>
-                        <button type="button" class="guide-duration-btn" data-days="2" aria-pressed="false" onclick="chooseHampiVisitDuration(2)">2 days</button>
-                        <button type="button" class="guide-duration-btn" data-days="3" aria-pressed="false" onclick="chooseHampiVisitDuration(3)">3 days</button>
-                        <button type="button" class="guide-duration-btn" data-days="4" aria-pressed="false" onclick="chooseHampiVisitDuration(4)">4+ days</button>
+                guideEl.innerHTML = `<h3 class="guide-section-title">Plan your ${escapeHtml(item.name)} visit</h3><p class="guide-intro">${escapeHtml(guide.intro || "Use this guide to organise the main visitor areas, practical details and suggested itinerary.")}</p>
+                    <div class="guide-duration-choices" role="group" aria-label="Choose how many days to visit this destination">
+                        <button type="button" class="guide-duration-btn" data-days="1" aria-pressed="false" onclick="chooseDestinationVisitDuration('${item.id}',1)">1 day</button>
+                        <button type="button" class="guide-duration-btn" data-days="2" aria-pressed="false" onclick="chooseDestinationVisitDuration('${item.id}',2)">2 days</button>
+                        <button type="button" class="guide-duration-btn" data-days="3" aria-pressed="false" onclick="chooseDestinationVisitDuration('${item.id}',3)">3 days</button>
+                        <button type="button" class="guide-duration-btn" data-days="4" aria-pressed="false" onclick="chooseDestinationVisitDuration('${item.id}',4)">4+ days</button>
                     </div>
                     <p class="guide-plan-hint">This is a suggestion, not a fixed schedule. Adjust it to your pace, interests and local conditions.</p>
-                    <div id="hampiChosenPlan" aria-live="polite"><div class="guide-plan-empty">Choose the number of days that suits you to see your suggested itinerary.</div></div>
-                    <h3 class="guide-section-title">Explore Hampi by zone</h3><div class="guide-zone-grid">${renderCards(guide.zones,'zone')}</div>
+                    <div id="hampiChosenPlan" aria-live="polite"><div class="guide-plan-empty">Choose the number of days that suits you to see a suggested itinerary.</div></div>
+                    <h3 class="guide-section-title">Explore by area</h3><div class="guide-zone-grid">${renderCards(guide.zones,'zone')}</div>
                     <h3 class="guide-section-title">Visitor essentials</h3><div class="guide-practical-grid">${renderCards(guide.practical,'practical')}</div>
-                    <h3 class="guide-section-title">Hampi travel FAQs</h3>${guide.faqs.map(f => `<details class="guide-faq"><summary>${escapeHtml(f.q)}</summary><p>${escapeHtml(f.a)}</p></details>`).join('')}
-                    <p class="guide-source-note">Research basis: UNESCO World Heritage Centre, Archaeological Survey of India and Karnataka Tourism. Always confirm live ticketing, opening hours, transport and river access locally.</p>`;
+                    <h3 class="guide-section-title">${escapeHtml(item.name)} travel FAQs</h3>${guide.faqs.map(f => `<details class="guide-faq"><summary>${escapeHtml(f.q)}</summary><p>${escapeHtml(f.a)}</p></details>`).join('')}
+                    <p class="guide-source-note">Research basis: official Karnataka Tourism and destination-specific sources linked below. Confirm changeable ticketing, opening hours, transport, access and safety notices with the responsible operator before travelling.</p>`;
                 guideEl.style.display = 'block';
             } else { guideEl.innerHTML = ''; guideEl.style.display = 'none'; }
 
