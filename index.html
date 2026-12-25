@@ -930,6 +930,11 @@
         .guide-intro { padding:1rem 1.1rem; border-radius:15px; background:#f7f0e5; border:1px solid #eadbc5; line-height:1.75; }
         .guide-section-title { margin:1.35rem 0 .7rem; color:#4b1f1b; font:700 1.35rem Georgia,serif; }
         .guide-zone-grid,.guide-day-grid,.guide-practical-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.75rem; }
+        .guide-duration-choices { display:flex; flex-wrap:wrap; gap:.5rem; margin:.75rem 0; }
+        .guide-duration-btn { border:1px solid #d9c8b3; border-radius:999px; padding:.58rem .9rem; background:#fff; color:#65382b; font-size:.84rem; font-weight:750; cursor:pointer; }
+        .guide-duration-btn[aria-pressed="true"] { color:#fff; background:#65382b; border-color:#65382b; }
+        .guide-plan-hint { color:#756b61; font-size:.85rem; line-height:1.55; margin:.35rem 0 .75rem; }
+        .guide-plan-empty { padding:1rem; border:1px dashed #d9c8b3; border-radius:14px; color:#756b61; background:#fffdf9; font-size:.9rem; }
         .guide-card { min-width:0; padding:1rem; border:1px solid #eadfd1; border-radius:14px; background:#fff; }
         .guide-card h4 { margin:0 0 .4rem; color:#6b3027; font-size:1rem; }
         .guide-card p { margin:.35rem 0; font-size:.9rem; line-height:1.65; }
@@ -1545,6 +1550,41 @@
             loadDestinationWeather(item, attraction);
         }
 
+        function chooseHampiVisitDuration(days) {
+            const planEl = document.getElementById('hampiChosenPlan');
+            if (!planEl) return;
+            const plans = {
+                1: [
+                    {day:'Day 1',title:'Hampi highlights',duration:'Full day · fast-paced',stops:['Virupaksha Temple and Hampi Bazaar','Hemakuta Hill and Sasivekalu Ganesha','Lakshmi Narasimha and Badavilinga','Vijaya Vittala Temple and Stone Chariot'],note:'This is a highlights-only day. It leaves out the Royal Centre and involves travel between separate areas. Start early and drop a stop if time, heat or walking pace requires it.'}
+                ],
+                2: [
+                    {day:'Day 1',title:'Sacred Centre and boulder landscape',duration:'Full day · walking-focused',stops:['Virupaksha Temple and Hampi Bazaar','Hemakuta Hill and Sasivekalu Ganesha','Kadalekalu Ganesha','Lakshmi Narasimha and Badavilinga','Achyutaraya Temple / Courtesan’s Street'],note:'Start early and explore this cluster on foot. Add Matanga Hill only if you are comfortable with a steep, uneven climb.'},
+                    {day:'Day 2',title:'Royal Centre and Vittala Temple',duration:'Full day · vehicle transfers plus walking',stops:['Queen’s Bath and Royal Enclosure','Mahanavami Dibba and Stepped Tank','Hazara Rama Temple','Lotus Mahal and Elephant Stables','Vijaya Vittala Temple and Stone Chariot'],note:'This is a full day with several transfers. Prioritise the monuments that interest you most and check current opening times.'}
+                ],
+                3: [
+                    {day:'Day 1',title:'Sacred Centre and boulder viewpoints',duration:'Full day · walking-focused',stops:['Virupaksha Temple and Hampi Bazaar','Hemakuta Hill and Sasivekalu Ganesha','Kadalekalu Ganesha','Lakshmi Narasimha and Badavilinga','Achyutaraya Temple / Courtesan’s Street','Matanga Hill or Hemakuta for sunset'],note:'Start early. Matanga Hill involves a steep, uneven climb; choose Hemakuta for a gentler viewpoint.'},
+                    {day:'Day 2',title:'Royal Centre and Kamalapura',duration:'Full day · short vehicle hops plus walking',stops:['Queen’s Bath','Royal Enclosure and Mahanavami Dibba','Stepped Tank and public water structures','Hazara Rama Temple','Lotus Mahal','Elephant Stables'],note:'Group the royal compounds together. Respect barriers and check museum opening days and hours before including it.'},
+                    {day:'Day 3',title:'Vittala Temple and Tungabhadra landscape',duration:'Full day · allow extra time for access and walking',stops:['Vijaya Vittala Temple complex','Stone Chariot and Kalyana Mandapa','King’s Balance and riverside remains'],note:'Use the official visitor access and follow on-site instructions for the last-mile approach.'}
+                ],
+                4: [
+                    {day:'Day 1',title:'Sacred Centre and boulder viewpoints',duration:'Full day · walking-focused',stops:['Virupaksha Temple and Hampi Bazaar','Hemakuta Hill and Sasivekalu Ganesha','Kadalekalu Ganesha','Lakshmi Narasimha and Badavilinga','Achyutaraya Temple / Courtesan’s Street'],note:'Explore at an unhurried pace and leave time for photography.'},
+                    {day:'Day 2',title:'Royal Centre and Kamalapura',duration:'Full day · short vehicle hops plus walking',stops:['Queen’s Bath','Royal Enclosure and Mahanavami Dibba','Stepped Tank','Hazara Rama Temple','Lotus Mahal','Elephant Stables'],note:'Group nearby monuments and take a midday break.'},
+                    {day:'Day 3',title:'Vittala Temple and riverside',duration:'Full day · walking and visitor access',stops:['Vijaya Vittala Temple complex','Stone Chariot and Kalyana Mandapa','King’s Balance','Riverside ruins'],note:'Allow extra time for the designated visitor access and walking inside the protected precinct.'},
+                    {day:'Day 4',title:'Anegundi and the north bank',duration:'Full day · check transport before setting out',stops:['Anegundi village','Anjanadri Hill','Pampa Sarovar','Gagan Mahal'],note:'River crossings can stop or change. Check local conditions and use the road route as a fallback. Anjanadri Hill has a substantial stair climb.'}
+                ]
+            };
+            const selected = plans[days] || plans[4];
+            document.querySelectorAll('.guide-duration-btn').forEach(button => {
+                const active = Number(button.dataset.days) === days;
+                button.setAttribute('aria-pressed', active ? 'true' : 'false');
+            });
+            planEl.innerHTML = '<div class="guide-day-grid">' + selected.map(entry =>
+                '<article class="guide-card"><p class="guide-meta">' + escapeHtml(entry.day) + ' · ' + escapeHtml(entry.duration) + '</p><h4>' + escapeHtml(entry.title) + '</h4><ol class="guide-stops">' +
+                entry.stops.map(stop => '<li>' + escapeHtml(stop) + '</li>').join('') +
+                '</ol><p>' + escapeHtml(entry.note) + '</p></article>'
+            ).join('') + '</div>';
+        }
+
         function openModal(id) {
             const item = districts.find(d => d.id === id);
             if (!item) return;
@@ -1583,13 +1623,20 @@
             const guideEl = document.getElementById('destinationGuide');
             if (item.travelGuide) {
                 const guide = item.travelGuide;
-                const renderCards = (items, kind) => items.map((entry, index) => {
+                const renderCards = (items, kind) => items.map((entry) => {
                     if (kind === 'day') return `<article class="guide-card"><p class="guide-meta">${escapeHtml(entry.day)} · ${escapeHtml(entry.duration)}</p><h4>${escapeHtml(entry.title)}</h4><ol class="guide-stops">${entry.stops.map(stop => `<li>${escapeHtml(stop)}</li>`).join('')}</ol><p>${escapeHtml(entry.note)}</p></article>`;
                     return `<article class="guide-card"><h4>${escapeHtml(entry.title)}</h4><p>${escapeHtml(entry.detail)}</p>${entry.places ? `<p><strong>Key places:</strong> ${escapeHtml(entry.places)}</p>` : ''}</article>`;
                 }).join('');
-                guideEl.innerHTML = `<h3 class="guide-section-title">Understand Hampi before you explore</h3><p class="guide-intro">${escapeHtml(guide.intro)}</p>
-                    <h3 class="guide-section-title">Explore by zone</h3><div class="guide-zone-grid">${renderCards(guide.zones,'zone')}</div>
-                    <h3 class="guide-section-title">A practical 3-day itinerary</h3><div class="guide-day-grid">${renderCards(guide.itinerary,'day')}</div>
+                guideEl.innerHTML = `<h3 class="guide-section-title">Plan your Hampi visit</h3><p class="guide-intro">How much time would you like to spend? Choose your available days to see a suggested route. You can skip places or take a slower pace.</p>
+                    <div class="guide-duration-choices" role="group" aria-label="Choose how many days to visit Hampi">
+                        <button type="button" class="guide-duration-btn" data-days="1" aria-pressed="false" onclick="chooseHampiVisitDuration(1)">1 day</button>
+                        <button type="button" class="guide-duration-btn" data-days="2" aria-pressed="false" onclick="chooseHampiVisitDuration(2)">2 days</button>
+                        <button type="button" class="guide-duration-btn" data-days="3" aria-pressed="false" onclick="chooseHampiVisitDuration(3)">3 days</button>
+                        <button type="button" class="guide-duration-btn" data-days="4" aria-pressed="false" onclick="chooseHampiVisitDuration(4)">4+ days</button>
+                    </div>
+                    <p class="guide-plan-hint">This is a suggestion, not a fixed schedule. Adjust it to your pace, interests and local conditions.</p>
+                    <div id="hampiChosenPlan" aria-live="polite"><div class="guide-plan-empty">Choose the number of days that suits you to see your suggested itinerary.</div></div>
+                    <h3 class="guide-section-title">Explore Hampi by zone</h3><div class="guide-zone-grid">${renderCards(guide.zones,'zone')}</div>
                     <h3 class="guide-section-title">Visitor essentials</h3><div class="guide-practical-grid">${renderCards(guide.practical,'practical')}</div>
                     <h3 class="guide-section-title">Hampi travel FAQs</h3>${guide.faqs.map(f => `<details class="guide-faq"><summary>${escapeHtml(f.q)}</summary><p>${escapeHtml(f.a)}</p></details>`).join('')}
                     <p class="guide-source-note">Research basis: UNESCO World Heritage Centre, Archaeological Survey of India and Karnataka Tourism. Always confirm live ticketing, opening hours, transport and river access locally.</p>`;
