@@ -2293,7 +2293,7 @@ return _close.apply(this,arguments);
 window.addEventListener('popstate',function(){
 var id=idFromHash();
 if(id){suppress=true;pushed=true;_open(id);suppress=false;}
-else if(isOpen()){suppress=true;pushed=false;_close();}
+else if(isOpen()){suppress=true;pushed=false;_close();suppress=false;}
 });
 var hid=idFromHash();
 if(hid){try{history.replaceState(null,'',location.pathname+location.search);history.pushState({district:hid},'',hashFor(hid));pushed=true;}catch(e){}
