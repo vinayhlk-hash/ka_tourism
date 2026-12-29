@@ -1800,6 +1800,10 @@
         #tripPlannerModal .wizard-day-chip { flex:0 0 auto; padding:.3rem .6rem; border-radius:999px; background:#fbf0df; color:#6b3927; font-size:.74rem; font-weight:750; }
         #tripPlannerModal .wizard-day-cost { flex:0 0 auto; color:#7b382c; font-size:.85rem; font-weight:800; }
         #tripPlannerModal .wizard-day-toggle { flex:0 0 auto; color:#a8783e; font-weight:800; }
+        @media (max-width: 540px) {
+            #tripPlannerModal .wizard-day-head { flex-wrap:wrap; }
+            #tripPlannerModal .wizard-day-head h3 { flex:1 1 100%; min-width:0; overflow-wrap:normal; word-break:normal; }
+        }
         #tripPlannerModal .wizard-timeline { list-style:none; margin:.7rem 0 .4rem; padding:0; }
         #tripPlannerModal .wizard-timeline li { position:relative; display:flex; gap:.75rem; padding:.5rem 0 .5rem .2rem; }
         #tripPlannerModal .wizard-timeline li:not(.wizard-gap-row)::before { content:''; position:absolute; left:calc(.2rem + 5px); top:2.1rem; bottom:-.4rem; width:2px; background:#eee2c8; }
