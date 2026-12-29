@@ -1296,7 +1296,7 @@
 
     <div class="planner-hero-cta trip-path-cta">
         <button type="button" class="trip-path-btn trip-path-ready" onclick="openTripPlanner('ready')"><strong>★ Ready-made trips</strong><small>We planned it for you — just pick and go</small></button>
-        <button type="button" class="trip-path-btn trip-path-build" onclick="openTripPlanner('build')"><strong>✦ Build your own trip</strong><small>Your places, your days — build it yourself</small></button>
+        <a class="trip-path-btn trip-path-build" href="planner.html"><strong>✦ Build your own trip</strong><small>Your places, your days — build it yourself</small></a>
     </div>
     
 
@@ -2935,7 +2935,7 @@
             if (!list || list.dataset.ready === 'true') return;
             list.innerHTML = Object.keys(READY_CIRCUITS).map(id => {
                 const c = READY_CIRCUITS[id];
-                return '<button type="button" class="trip-place-result ready-trip-card" onclick="openReadyCircuit(\'' + id + '\')">' +
+                return '<a class="trip-place-result ready-trip-card" href="trip-' + id + '.html">' +
                     '<span><strong>' + escapeHtml(c.cardTitle || c.title) + '</strong><small>' + escapeHtml(c.cardBlurb || '') + '</small></span>' +
                     '<span class="trip-place-result-mark">View plan →</span></a>';
             }).join('');
