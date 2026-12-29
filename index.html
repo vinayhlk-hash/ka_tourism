@@ -1240,7 +1240,109 @@
         .guide-extension{margin:1rem 0;padding:1rem;border:1px solid #e8ddce;border-radius:16px;background:#fffaf2}
         .guide-extension>h4{margin:0 0 .4rem;color:#4b1f1b}
         .guide-duration-btn.active{background:#65382b;color:#fff;border-color:#65382b}
-</style>
+
+        /* Ready-made trips on the homepage: these cards sit outside .planner-shell,
+           so they need their own styles rather than relying on planner-only rules. */
+        .ready-trips-home {
+            width: min(1120px, calc(100% - 2rem));
+            margin: 1.25rem auto 1.5rem;
+            min-width: 0;
+        }
+        .ready-trips-home .trip-path-card {
+            min-width: 0;
+            padding: clamp(1rem, 3vw, 1.5rem);
+            border: 1px solid #eadfd1;
+            border-radius: 18px;
+            background: linear-gradient(145deg, #fff 0%, #fcf8f2 100%);
+            box-shadow: 0 5px 18px rgba(67, 39, 25, .07);
+        }
+        .ready-trips-home .trip-path-card h2 {
+            margin: 0 0 .35rem;
+            color: #54251f;
+            font: 700 clamp(1.2rem, 3vw, 1.55rem)/1.25 Georgia, 'Times New Roman', serif;
+        }
+        .ready-trips-home .trip-path-card > p {
+            margin: 0 0 1rem;
+            color: #74675f;
+            font-size: .94rem;
+        }
+        .ready-trips-home .ready-trip-list {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: .75rem;
+        }
+        .ready-trips-home .ready-trip-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: .9rem;
+            min-width: 0;
+            min-height: 92px;
+            padding: 1rem 1.05rem;
+            border: 1px solid #e9dfd4;
+            border-radius: 14px;
+            background: #fff;
+            color: #4f211d;
+            text-decoration: none;
+            text-align: left;
+            box-shadow: 0 2px 7px rgba(67, 39, 25, .04);
+            transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease;
+        }
+        .ready-trips-home .ready-trip-card:hover {
+            border-color: #b98550;
+            box-shadow: 0 6px 16px rgba(67, 39, 25, .10);
+            transform: translateY(-1px);
+        }
+        .ready-trips-home .ready-trip-card:focus-visible {
+            outline: 3px solid #b91c1c;
+            outline-offset: 3px;
+        }
+        .ready-trips-home .ready-trip-card > span:first-child {
+            display: block;
+            flex: 1 1 auto;
+            min-width: 0;
+        }
+        .ready-trips-home .ready-trip-card strong {
+            display: block;
+            color: #54251f;
+            font-size: 1rem;
+            line-height: 1.35;
+            overflow-wrap: anywhere;
+        }
+        .ready-trips-home .ready-trip-card small {
+            display: block;
+            margin-top: .35rem;
+            color: #74675f;
+            font-size: .84rem;
+            line-height: 1.45;
+            overflow-wrap: anywhere;
+        }
+        .ready-trips-home .ready-trip-card .trip-place-result-mark {
+            display: block;
+            flex: 0 0 auto;
+            color: #8a4b20;
+            font-size: .84rem;
+            font-weight: 750;
+            white-space: nowrap;
+        }
+        @media (max-width: 680px) {
+            .ready-trips-home {
+                width: calc(100% - 1.25rem);
+                margin: .9rem auto 1.2rem;
+            }
+            .ready-trips-home .ready-trip-list { grid-template-columns: 1fr; gap: .65rem; }
+            .ready-trips-home .ready-trip-card { min-height: 0; padding: .9rem; }
+        }
+        @media (max-width: 380px) {
+            .ready-trips-home .ready-trip-card { align-items: flex-start; gap: .55rem; }
+            .ready-trips-home .ready-trip-card .trip-place-result-mark {
+                max-width: 5.2rem;
+                white-space: normal;
+                text-align: right;
+            }
+        }
+
+    </style>
     <!-- Load content dataset file -->
     <script src="data.js"></script>
     <script src="circuits.js"></script>
