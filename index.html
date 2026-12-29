@@ -1756,7 +1756,6 @@
             document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
             btn.classList.add('active');
             renderCards();
-        renderReadyTripLinks('readyTripList');
         }
 
         function thumbUrl(url) {
@@ -2179,6 +2178,7 @@
         showcase.addEventListener('pointerdown', stopCarousel);
 
         renderCards();
+        renderReadyTripLinks('readyTripList');
         const sharedPlace = new URLSearchParams(window.location.search).get('place');
         if (sharedPlace && districts.some(d => d.id === sharedPlace)) setTimeout(() => openModal(sharedPlace), 250);
     </script>
