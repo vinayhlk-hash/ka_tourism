@@ -1,7 +1,16 @@
-const CACHE_NAME = 'explore-karnataka-v11';
+const CACHE_NAME = 'explore-karnataka-v12';
 const APP_SHELL = [
   './',
   './index.html',
+'./planner.html','./circuits.js',
+'./trip-mysuru-coorg.html',
+'./trip-hampi-badami-pattadakal.html',
+'./trip-coastal-karnataka.html',
+'./trip-malnad-chikkamagaluru-jog.html',
+'./trip-bengaluru-nandi-lepakshi.html',
+'./trip-mysuru-bandipur.html',
+'./trip-hassan-heritage.html',
+'./trip-bidar-kalaburagi.html',
   './data.js',
   './manifest.webmanifest',
   './icon.svg'
