@@ -4362,7 +4362,8 @@
             if (packing) {
                 packing.start = wizard.start;
                 packing.dayCount = wizard.days;
-                packing.dayList.forEach(d => d.placeKeys.forEach(key => {
+                packing.dayList.forEach(d => d.placeKeys.forEach(item => {
+                    const key = typeof item === 'string' ? item : item.key;
                     const place = getTripPlaceByKey(key);
                     if (place && !wizard.places.has(place.key)) wizard.places.set(place.key, place);
                 }));
