@@ -3371,7 +3371,16 @@
             const midFreeDays = [];
             dayUnits.forEach((u, i) => { if (!u && i < planDays) midFreeDays.push(i); });
             const daysHtml = dayUnits.map((unit, i) => {
-                if (!unit) return ''; // spare days get one slim note, not an empty card
+                if (!unit) {
+                    // A free/overflow day inside the active trip can still
+                    // carry a charged overnight. Render its stay rather than
+                    // silently billing a night on a day with no detail card.
+                    if (!stayByDay[i]) return '';
+                    const town = dayTowns[i].town;
+                    return '<section class="trip-day wizard-day"><div class="wizard-day-body">' +
+                        stayCardHtml(stayByDay[i].key, stayByDay[i].label, stayByDay[i].town, stayByDay[i].roomRate) +
+                        '</div></section>';
+                }
                 const isLast = i === lastUnitIdx;
                 let html = '';
                 {
