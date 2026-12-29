@@ -47,9 +47,9 @@ self.addEventListener('fetch', event => {
       event.respondWith(
         fetch(request).then(async response => {
           const cache = await caches.open(CACHE_NAME);
-          await cache.put('./index.html', response.clone());
+          await cache.put(request, response.clone());
           return response;
-        }).catch(() => caches.match('./index.html'))
+        }).catch(async () => (await caches.match(request)) || caches.match('./index.html'))
       );
       return;
     }
