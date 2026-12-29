@@ -1627,5 +1627,16 @@ if(circuitId&&READY_CIRCUITS[circuitId]){
 }
 if('serviceWorker' in navigator&&location.protocol==='https:'){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(()=>{}));}
 </script>
-</body>
+<style>
+/* Item 2: one slim bottom action bar in the generated plan view (and for a ready-made trip shown in the planner). */
+.wizard-actions{position:sticky;bottom:0;z-index:30;background:#fff;border-top:1px solid #e5e7eb;padding:8px 12px;box-shadow:0 -2px 8px rgba(0,0,0,.06);display:flex;gap:8px;flex-wrap:nowrap;align-items:center}
+.wizard-actions .btn{flex:1 1 0;min-height:40px;white-space:nowrap}
+.wizard-content{padding-bottom:96px}
+#planView{padding-bottom:8px}
+</style>
+<script>
+/* Item 2: never show a Next button in a generated plan view. */
+(function(){var n=document.getElementById('wizardNextBtn');if(!n)return;var hide=function(){var p=document.getElementById('planView');if(p&&p.style.display!=='none'){n.style.display='none';}else{n.style.display='';}};new MutationObserver(hide).observe(document.body,{attributes:true,subtree:true,attributeFilter:['style','hidden']});hide();})();
+</script>
+</body>>
 </html>
