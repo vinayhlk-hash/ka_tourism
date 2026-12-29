@@ -1296,7 +1296,7 @@
     </div>
 
     <div class="planner-hero-cta trip-path-cta">
-        <a class="trip-path-btn trip-path-ready" href="#readyTrips"><strong>★ Ready-made trips</strong><small>We planned it for you — just pick and go</small></a>
+        <a class="trip-path-btn trip-path-ready" href="trips.html"><strong>★ Ready-made trips</strong><small>We planned it for you — just pick and go</small></a>
         <a class="trip-path-btn trip-path-build" href="planner.html"><strong>✦ Build your own trip</strong><small>Your places, your days — build it yourself</small></a>
     </div>
     <section id="readyTrips" class="ready-trips-home" aria-label="Ready-made Karnataka trip circuits">
@@ -2266,5 +2266,39 @@
         });
       }
     </script>
+<script>
+/* Item 1: Back button + shareable district links. The district popup is openModal(id)/closeModal() on #detailsModal; it is the only popup-style view on index.html (the rest is a non-modal toast). */
+(function(){
+var modal=document.getElementById('detailsModal');
+var pushed=false,suppress=false;
+function isOpen(){return modal&&modal.style.display==='block';}
+function hashFor(id){return '#district-'+id;}
+function idFromHash(){var m=location.hash.match(/^#district-([a-z0-9-]+)$/);return m?m[1]:null;}
+var _open=window.openModal,_close=window.closeModal;
+if(typeof _open!=='function')return;
+window.openModal=function(id){
+if(!id)return _open.apply(this,arguments);
+if(suppress){suppress=false;return _open.apply(this,arguments);}
+var r=_open.apply(this,arguments);
+if(location.hash!==hashFor(id)){try{history.pushState({district:id},'',hashFor(id));pushed=true;}catch(e){}}
+return r;
+};
+window.closeModal=function(){
+if(suppress){suppress=false;return _close.apply(this,arguments);}
+var wasPushed=pushed;pushed=false;
+if(wasPushed&&/^#district-/.test(location.hash)){history.back();setTimeout(function(){if(isOpen()){suppress=true;_close();}},400);return;}
+if(/^#district-/.test(location.hash)){try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}}
+return _close.apply(this,arguments);
+};
+window.addEventListener('popstate',function(){
+var id=idFromHash();
+if(id){suppress=true;pushed=true;_open(id);suppress=false;}
+else if(isOpen()){suppress=true;pushed=false;_close();suppress=false;}
+});
+var hid=idFromHash();
+if(hid){try{history.replaceState(null,'',location.pathname+location.search);history.pushState({district:hid},'',hashFor(hid));pushed=true;}catch(e){}
+setTimeout(function(){suppress=true;_open(hid);suppress=false;},250);}
+})();
+</script>
 </body>
 </html>
