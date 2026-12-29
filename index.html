@@ -3114,11 +3114,17 @@
                 (day.stops || []).forEach(stop => {
                     if (!stop.name || stop.drive) return;
                     const pick = matchCircuitStop(stop.name, options, wantedDistricts);
-                    if (pick && !placeKeys.includes(pick.key)) placeKeys.push(pick.key);
+                    if (pick && !placeKeys.some(item => (typeof item === 'string' ? item : item.key) === pick.key)) {
+                        placeKeys.push({
+                            key: pick.key,
+                            startMin: Number.isFinite(stop.wizardStartMin) ? stop.wizardStartMin : pick.startMin,
+                            visitMin: Number.isFinite(stop.wizardVisitMin) ? stop.wizardVisitMin : pick.visitMin
+                        });
+                    }
                 });
                 total += placeKeys.length;
                 const base = circuitBaseTown(day.base);
-                dayList.push({ town: base.town, stayKey: base.stayKey, placeKeys });
+                dayList.push({ town: base.town, stayKey: base.stayKey, skipTravel: !!day.wizardNoTravel, placeKeys });
             });
             if (!total) return null;
             return {
@@ -3135,7 +3141,7 @@
             for (const packing of candidates) {
                 if (wizard.start !== packing.start || wizard.days !== packing.dayCount) continue;
                 const wanted = new Set();
-                packing.dayList.forEach(d => d.placeKeys.forEach(k => wanted.add(k)));
+                packing.dayList.forEach(d => d.placeKeys.forEach(item => wanted.add(typeof item === 'string' ? item : item.key)));
                 if (wanted.size === selected.length && selected.every(p => wanted.has(p.key))) return packing;
             }
             return null;
@@ -3152,7 +3158,13 @@
             const dayUnits = [];
             let prevBase = { town: wizard.start, coords: tripStartCoords(wizard.start) };
             packing.dayList.forEach(day => {
-                const places = day.placeKeys.map(getTripPlaceByKey).filter(Boolean);
+                const places = day.placeKeys.map(item => {
+                    const key = typeof item === 'string' ? item : item.key;
+                    const place = getTripPlaceByKey(key);
+                    return place && typeof item === 'object'
+                        ? { ...place, startMin: item.startMin, visitMin: item.visitMin }
+                        : place;
+                }).filter(Boolean);
                 if (!places.length) { dayUnits.push(null); return; }
                 const district = districts.find(d => d.id === places[places.length - 1].districtId) ||
                     districts.find(d => d.id === places[0].districtId);
@@ -3161,7 +3173,7 @@
                     packingBase: { town: day.town, stayKey: day.stayKey }
                 };
                 const destCoords = tripStartCoords(day.town) || (district ? tripDistrictCenters[district.id] : null);
-                if (day.town !== prevBase.town) {
+                if (!day.skipTravel && day.town !== prevBase.town) {
                     const leg = wizardDriveLeg(prevBase.coords, destCoords);
                     if (leg && leg.driveMin >= 45) {
                         unit.travel = { fromLabel: prevBase.town, km: leg.km, driveMin: leg.driveMin, departMin: WIZARD_DEPART_MIN, arriveMin: WIZARD_DEPART_MIN + leg.driveMin };
@@ -3663,7 +3675,7 @@
                             {
                                 "time": "16:00–17:30",
                                 "name": "Matanga Hill",
-                                "detail": "A steep, uneven climb. Attempt only in safe daylight and suitable weather; check local access and avoid the climb if conditions are wet or visibility is poor."
+                                "detail": "A steep, uneven climb. Optional: skip this climb if you are tired after Hemakuta - the day works without it. Attempt only in safe daylight and suitable weather; check local access and avoid the climb if conditions are wet or visibility is poor."
                             }
                         ],
                         "food": "Look for a local Karnataka thali or jolada rotti meal around Hospete; restaurant availability and menus vary.",
@@ -3770,6 +3782,11 @@
                                 "time": "12:00–13:00",
                                 "name": "Lunch break",
                                 "detail": "Choose a currently open local restaurant in Gokarna; check menus and availability on the day."
+                            },
+                            {
+                                "time": "16:30–18:00",
+                                "name": "Optional sunset at Gokarna Om Beach",
+                                "detail": "Return to the same beach for a relaxed late-afternoon shoreline visit if you have the energy; this is optional downtime, not a new attraction or a promised sunset time."
                             }
                         ],
                         "food": "Day 1 is intentionally a relaxed Gokarna arrival day: settle in, enjoy Om Beach without rushing, and keep the afternoon free. Coastal Karnataka fish meals and vegetarian local thalis are common choices; confirm the menu and ingredients at the restaurant.",
@@ -3780,6 +3797,7 @@
                     {
                         "title": "Gokarna → Mirjan → Murudeshwar → Maravanthe → Udupi",
                         "base": "Udupi",
+                        "wizardNoTravel": true,
                         "stops": [
                             {
                                 "drive": "🚗 ~22 km · ~35–45 min from Gokarna to Mirjan Fort"
@@ -3787,6 +3805,8 @@
                             {
                                 "time": "08:30–10:00",
                                 "name": "Mirjan Fort",
+                                "wizardStartMin": 510,
+                                "wizardVisitMin": 90,
                                 "detail": "Explore the fort grounds in daylight. Site opening arrangements and any entry or parking charge are not confirmed in the site data; check at the entrance."
                             },
                             {
@@ -3795,6 +3815,8 @@
                             {
                                 "time": "11:30–13:00",
                                 "name": "Murudeshwar Shiva Statue",
+                                "wizardStartMin": 690,
+                                "wizardVisitMin": 90,
                                 "detail": "Visit the temple and statue precinct respectfully. Temple access, lift arrangements and any charges may vary; confirm locally. Keep lunch flexible around the visit."
                             },
                             {
@@ -3808,6 +3830,8 @@
                             {
                                 "time": "15:00–15:45",
                                 "name": "Maravanthe Beach",
+                                "wizardStartMin": 900,
+                                "wizardVisitMin": 45,
                                 "detail": "Short scenic stop beside the coastal highway. Use designated safe stopping areas and do not cross the highway casually to reach the shore."
                             },
                             {
