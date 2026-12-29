@@ -3536,8 +3536,8 @@
             const genericRate = Number(roomRate) || 0;
             const tiers = curated ? curated.tiers : [
                 { tier: 'Budget', price: genericRate ? ('Your plan estimate: ₹' + Math.round(genericRate).toLocaleString('en-IN') + ' / room / night') : 'No trip-specific room estimate — compare current listings.', area: 'Compare simple hotels and guesthouses in ' + town + ' using current listings and reviews.' },
-                { tier: 'Mid', price: 'Your plan estimate: ₹' + Math.round(genericRate).toLocaleString('en-IN') + ' / room / night', area: 'Compare standard hotels and homestays in ' + town + '; check location and transport access.' },
-                { tier: 'Comfort', price: 'Your plan estimate: ₹' + Math.round(genericRate).toLocaleString('en-IN') + ' / room / night', area: 'Compare higher-comfort stays in ' + town + '; confirm facilities and cancellation terms.' }
+                { tier: 'Mid', price: genericRate ? ('Your plan estimate: ₹' + Math.round(genericRate).toLocaleString('en-IN') + ' / room / night') : 'No trip-specific room estimate — compare current listings.', area: 'Compare standard hotels and homestays in ' + town + '; check location and transport access.' },
+                { tier: 'Comfort', price: genericRate ? ('Your plan estimate: ₹' + Math.round(genericRate).toLocaleString('en-IN') + ' / room / night') : 'No trip-specific room estimate — compare current listings.', area: 'Compare higher-comfort stays in ' + town + '; confirm facilities and cancellation terms.' }
             ];
             const tiersHtml = tiers.map(t =>
                 '<div class="stay-tier"><strong>' + escapeHtml(t.tier) + '</strong><span class="stay-price">' + escapeHtml(t.price) + '</span><p>' + escapeHtml(t.area) + '</p></div>'
@@ -3553,15 +3553,15 @@
                 cardTitle: 'Mysuru–Coorg · 4 days',
                 cardBlurb: 'Mysore Palace & Chamundi Hill → Srirangapatna & Ranganathittu → Bylakuppe & Dubare → Abbey Falls & coffee country. Timed days, drive times, costs and where to stay each night.',
                 form: { start: 'Mysuru', days: 4, districts: ['mysuru', 'kodagu'] },
-                summary: 'Start: Mysuru · Bases: Mysuru (2 nights) → Madikeri, Coorg (1 night) · Best season: October to March for Mysuru; Coorg sightseeing October to May (Abbey Falls is fullest July–December). Attraction facts follow this site’s district guides, checked 25 Dec 2026.',
-                assumptions: 'Costs are planning estimates per person, based on 2 travellers sharing one room, local autos/taxis for sightseeing and meals at local restaurants. Stay is extra — see the stay cards. Drive distances and times are road-planning estimates, not live traffic. Fees marked “not officially confirmed” could not be verified from an official source — check at the counter.',
+                summary: 'Start: Mysuru · Bases: Mysuru (2 nights) → Madikeri, Coorg (1 night) · Best season: October to March for Mysuru; Coorg sightseeing October to May (Abbey Falls is fullest July–December). Attraction facts follow this site\u2019s district guides, checked 25 Dec 2026.',
+                assumptions: 'Costs are planning estimates per person, based on 2 travellers sharing one room, local autos/taxis for sightseeing and meals at local restaurants. Stay is extra — see the stay cards. Drive distances and times are road-planning estimates, not live traffic. Fees marked \u201cnot officially confirmed\u201d could not be verified from an official source — check at the counter.',
                 days: [
                     {
                         title: 'Mysuru — Chamundi Hill, the Palace & the old city', base: 'Mysuru',
                         stops: [
                             { time: '08:30–10:00', name: 'Chamundeshwari Temple, Chamundi Hill', detail: 'Go early, before the heat and queues build. The temple sits on Chamundi Hill, ~13 km from the city centre; city buses and taxis run up the hill.' },
                             { drive: '🚗 ~13 km · ~30 min back down into the city' },
-                            { time: '10:30–13:00', name: 'Mysore Palace', detail: 'Open 10:00 AM–5:30 PM daily, last entry 5:00 PM. Entry fee: NOT OFFICIALLY CONFIRMED — the Palace Board’s own pages currently conflict, so check the live amount at the counter or official booking page.' },
+                            { time: '10:30–13:00', name: 'Mysore Palace', detail: 'Open 10:00 AM–5:30 PM daily, last entry 5:00 PM. Entry fee: NOT OFFICIALLY CONFIRMED — the Palace Board\u2019s own pages currently conflict, so check the live amount at the counter or official booking page.' },
                             { time: '13:00–14:00', name: 'Lunch break', detail: 'Eat near the palace / Devaraja Market side of town before the afternoon stop.' },
                             { time: '14:30–15:30', name: 'Jaganmohan Palace & Art Gallery', detail: 'Open 10:00 AM–5:00 PM. CLOSED MONDAYS — if today is a Monday, swap this with the Day 2 morning in Srirangapatna. Entry ₹40 Indian visitor / ₹100 foreign visitor (confirm before travel).' },
                             { time: '17:00–18:30', name: 'Devaraja Market & food walk', detail: 'End the day in the old market lanes — flowers, spices and sweet shops at their liveliest in the evening.' }
@@ -3575,7 +3575,7 @@
                         stops: [
                             { time: '07:30–09:30', name: 'Ranganathittu Bird Sanctuary', detail: 'Early morning is best for birds and the sanctuary boat ride. ~18 km from Mysuru. Entry and boat charges apply — confirm at the gate.' },
                             { drive: '🚗 ~3 km · ~10 min to Srirangapatna' },
-                            { time: '10:00–12:30', name: 'Srirangapatna', detail: 'Daria Daulat Bagh (Tipu Sultan’s summer palace) and the Sri Ranganathaswamy Temple. Site entry fees apply — confirm at each counter.' },
+                            { time: '10:00–12:30', name: 'Srirangapatna', detail: 'Daria Daulat Bagh (Tipu Sultan\u2019s summer palace) and the Sri Ranganathaswamy Temple. Site entry fees apply — confirm at each counter.' },
                             { drive: '🚗 ~15 km · ~35 min back to Mysuru for lunch and a rest' },
                             { time: '16:30–19:30', name: 'Brindavan Gardens (KRS)', detail: '~21 km from Mysuru. Go for the evening musical fountain — fountain timings vary by season, so confirm on the day. Return drive ~45 min after dark; keep the pace easy.' }
                         ],
@@ -3592,7 +3592,7 @@
                             { drive: '🚗 ~12 km · ~25 min via Kushalnagar to Dubare' },
                             { time: '12:00–14:00', name: 'Dubare Elephant Camp', detail: 'Cross the Kaveri by boat to the camp. Camp activities run in set sessions and operator charges apply — verify the session timing and price before paying (this site could not confirm a fixed fee).' },
                             { drive: '🚗 ~30 km · ~1 hr uphill to Madikeri' },
-                            { time: '17:30–18:30', name: 'Raja’s Seat, Madikeri', detail: 'The town’s sunset point — an easy walk from most town stays. Settle in and rest after the drive.' }
+                            { time: '17:30–18:30', name: 'Raja\u2019s Seat, Madikeri', detail: 'The town\u2019s sunset point — an easy walk from most town stays. Settle in and rest after the drive.' }
                         ],
                         food: 'The classic Coorg plate for dinner in Madikeri: Pandi Curry with Akki Oti (rice roti); Kadambuttu (rice dumplings) is the other local staple.',
                         cost: '₹2,700–3,100 per person for the day (hired car Mysuru→Madikeri with both stops, food, Dubare boat/activity charges). Stay extra — see the Madikeri stay card below.',
