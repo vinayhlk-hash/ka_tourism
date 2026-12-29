@@ -1,0 +1,15 @@
+{
+  "name": "ka-tourism-quality-auditor",
+  "private": true,
+  "scripts": {
+    "test:ui": "playwright test",
+    "test:ui:report": "playwright show-report",
+    "audit:lighthouse": "lhci autorun",
+    "audit": "npm run test:ui && npm run audit:lighthouse"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.10.2",
+    "@lhci/cli": "^0.15.1",
+    "@playwright/test": "^1.57.0"
+  }
+}
