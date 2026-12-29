@@ -2292,12 +2292,12 @@ return _close.apply(this,arguments);
 };
 window.addEventListener('popstate',function(){
 var id=idFromHash();
-if(id){suppress=true;pushed=true;_open(id);}
+if(id){suppress=true;pushed=true;_open(id);suppress=false;}
 else if(isOpen()){suppress=true;pushed=false;_close();}
 });
 var hid=idFromHash();
 if(hid){try{history.replaceState(null,'',location.pathname+location.search);history.pushState({district:hid},'',hashFor(hid));pushed=true;}catch(e){}
-setTimeout(function(){suppress=true;_open(hid);},250);}
+setTimeout(function(){suppress=true;_open(hid);suppress=false;},250);}
 })();
 </script>
 </body>
