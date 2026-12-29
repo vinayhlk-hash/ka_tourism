@@ -1553,6 +1553,7 @@
                     <button type="button" class="planner-primary wizard-next" id="wizardNextBtn" onclick="wizardNext()"><span id="wizardNextLabel">Next →</span></button>
                 </div>
             </div>
+            <div id="wizardStep4" hidden>
             <div class="wizard-budget-bar" id="wizardBudgetBar" hidden>
                 <span class="wizard-budget-label">Budget style</span>
                 <div class="wizard-chips" role="group" aria-label="Budget style">
@@ -1579,6 +1580,7 @@
                 <button type="button" class="planner-primary wizard-save" onclick="saveTripOnDevice()"><span>Save trip</span></button>
                 <button type="button" class="planner-secondary" onclick="exportTripPdf()">Share / Export PDF</button>
                 <button type="button" class="planner-secondary" id="wizardEditPlacesBtn" onclick="wizardEditPlaces()">✎ Edit places</button>
+            </div>
             </div>
             <p class="planner-disclaimer">Times are suggestions — check opening hours before you go.</p>
         </div>
@@ -1738,14 +1740,20 @@
         #tripPlannerModal .wizard-inline-hint { margin:.6rem 0 0; color:#9a3b2e; font-size:.86rem; font-weight:650; }
         #tripPlannerModal .wizard-inline-hint:empty { display:none; }
         #tripPlannerModal .wizard-place-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:.6rem; margin-top:.65rem; }
-        #tripPlannerModal .wizard-place-card { display:flex; align-items:center; gap:.7rem; width:100%; min-width:0; padding:.6rem .7rem; border:1px solid #e9dfd4; border-radius:13px; background:#fff; color:#4f211d; font:inherit; text-align:left; cursor:pointer; }
+        #tripPlannerModal .wizard-place-card { display:flex; align-items:center; gap:.7rem; width:100%; min-width:0; padding:.6rem .7rem; border:1px solid #e9dfd4; border-radius:13px; background:#fff; color:#4f211d; font:inherit; text-align:left; cursor:pointer; touch-action:manipulation; }
         #tripPlannerModal .wizard-place-card img { flex:0 0 58px; width:58px; height:58px; border-radius:10px; object-fit:cover; background:#f1e8dc; }
         #tripPlannerModal .wizard-place-card .wizard-place-text { flex:1 1 auto; min-width:0; }
-        #tripPlannerModal .wizard-place-card strong { display:block; font-size:.92rem; line-height:1.3; overflow-wrap:anywhere; }
+        #tripPlannerModal .wizard-place-card strong { display:block; font-size:.9rem; line-height:1.35; overflow-wrap:normal; word-break:normal; hyphens:none; }
         #tripPlannerModal .wizard-place-card small { display:block; margin-top:.15rem; color:#81736a; font-size:.76rem; }
         #tripPlannerModal .wizard-place-card .wizard-place-mark { flex:0 0 auto; color:#8a5a25; font-size:.8rem; font-weight:750; white-space:nowrap; }
         #tripPlannerModal .wizard-place-card.is-selected { border-color:#a8783e; background:#fbf2e5; }
-        #tripPlannerModal .wizard-tray { position:sticky; bottom:0; z-index:2; margin-top:.9rem; padding:.7rem .8rem; border:1px solid #e4c69d; border-radius:13px; background:#fffdf7; box-shadow:0 -4px 18px rgba(90,50,20,.08); }
+        #tripPlannerModal .wizard-tray { position:sticky; bottom:.35rem; z-index:2; margin-top:.9rem; padding:.7rem .8rem; border:1px solid #e4c69d; border-radius:13px; background:#fffdf7; box-shadow:0 -4px 18px rgba(90,50,20,.08); }
+        /* Sticky bars (tray on Step 3, actions on Step 4) must never cover
+           content: the scrollable dialog keeps bottom padding at least as
+           tall as the bars, plus the device safe-area inset. */
+        #tripPlannerModal .planner-content { padding-bottom:calc(6.5rem + env(safe-area-inset-bottom)); scroll-padding-bottom:calc(6.5rem + env(safe-area-inset-bottom)); }
+        #tripPlannerModal #wizardStep3 { padding-bottom:1.25rem; }
+        #tripPlannerModal #wizardStep4 { padding-bottom:.5rem; }
         #tripPlannerModal .wizard-tray-chips { display:flex; flex-wrap:wrap; gap:.45rem; }
         #tripPlannerModal .wizard-tray-chips:empty { display:none; }
         #tripPlannerModal .wizard-tray-chip { display:inline-flex; align-items:center; gap:.45rem; padding:.42rem .5rem .42rem .8rem; border:1px solid #e4c69d; border-radius:999px; background:#fbf0df; color:#6b3927; font-size:.84rem; font-weight:650; }
@@ -1760,7 +1768,7 @@
         #tripPlannerModal .wizard-change-budget { border:0; background:none; color:#7b382c; font:inherit; font-size:.86rem; font-weight:750; text-decoration:underline; text-underline-offset:3px; cursor:pointer; padding:.4rem .2rem; }
         #tripPlannerModal .wizard-more-options { margin-top:1rem; }
         #tripPlannerModal .wizard-more-actions { margin:0 1.1rem 1.1rem; }
-        #tripPlannerModal .wizard-actions { position:sticky; bottom:0; z-index:3; display:flex; gap:.6rem; flex-wrap:wrap; margin-top:1.1rem; padding:.7rem; border:1px solid #eadfd1; border-radius:14px; background:#fffdf9; box-shadow:0 -6px 22px rgba(90,50,20,.10); }
+        #tripPlannerModal .wizard-actions { position:sticky; bottom:.35rem; z-index:3; display:flex; gap:.6rem; flex-wrap:wrap; margin-top:1.1rem; padding:.7rem; border:1px solid #eadfd1; border-radius:14px; background:#fffdf9; box-shadow:0 -6px 22px rgba(90,50,20,.10); }
         #tripPlannerModal .wizard-actions[hidden] { display:none; }
         #tripPlannerModal .wizard-actions .wizard-save { flex:1 1 160px; margin:0; }
         #tripPlannerModal .wizard-route-chips { display:flex; flex-wrap:wrap; align-items:center; gap:.35rem; margin:.55rem 0; }
@@ -2381,8 +2389,15 @@
         const wizard = {
             step: 1, start: 'Bengaluru', date: '', flexible: true, days: 3, travellers: 2,
             pace: 'balanced', budgetStyle: 'comfort', interests: [], surprise: false,
-            places: new Map(), planActive: false, initialised: false
+            places: new Map(), planActive: false, planDirty: true, circuitView: false, initialised: false
         };
+        // Any change to the Step 1–3 inputs marks the plan dirty. The plan is
+        // only ever shown on Step 4, and entering Step 4 always regenerates it
+        // fresh from the current state — a stale plan can never be displayed.
+        function wizardMarkPlanDirty() { wizard.planDirty = true; }
+        function wizardRefreshPlanIfVisible() {
+            if (wizard.step === 4 && wizard.planActive && !wizard.circuitView) generateTripPlan();
+        }
         function wizardInit() {
             if (wizard.initialised) { wizardRender(); return; }
             wizard.initialised = true;
@@ -2398,6 +2413,26 @@
                     '<button type="button" class="wizard-interest-card" data-interest="' + item.value + '" onclick="wizardToggleInterest(\'' + item.value + '\')">' +
                     '<span class="wizard-interest-icon" aria-hidden="true">' + item.icon + '</span><strong>' + item.value + '</strong><small>' + item.blurb + '</small></button>'
                 ).join('');
+            }
+            // Place add/remove is state-driven via delegation: one listener on
+            // each container (which is never re-created) resolves the place key
+            // from the clicked card at dispatch time, so rapid taps can never
+            // be lost to a list re-render wiping the node that was tapped.
+            const placeGrid = document.getElementById('wizardPlaceCards');
+            if (placeGrid && !placeGrid.dataset.delegated) {
+                placeGrid.dataset.delegated = 'true';
+                placeGrid.addEventListener('click', event => {
+                    const card = event.target.closest('[data-place-key]');
+                    if (card && placeGrid.contains(card)) wizardTogglePlace(card.dataset.placeKey);
+                });
+            }
+            const trayChips = document.getElementById('wizardTrayChips');
+            if (trayChips && !trayChips.dataset.delegated) {
+                trayChips.dataset.delegated = 'true';
+                trayChips.addEventListener('click', event => {
+                    const btn = event.target.closest('[data-remove-key]');
+                    if (btn && trayChips.contains(btn)) wizardTogglePlace(btn.dataset.removeKey);
+                });
             }
             wizardRender();
         }
@@ -2440,6 +2475,8 @@
                 const panel = document.getElementById('wizardStep' + n);
                 if (panel) panel.hidden = wizard.step !== n;
             });
+            const step4Panel = document.getElementById('wizardStep4');
+            if (step4Panel) step4Panel.hidden = !(wizard.step === 4 || wizard.circuitView);
             const nav = document.getElementById('wizardNav');
             if (nav) nav.hidden = wizard.step === 4;
             const back = document.getElementById('wizardBackBtn');
@@ -2480,7 +2517,15 @@
             if (wizard.step === 3) { wizardRenderPlaceCards(); wizardRenderTray(); }
         }
         function wizardGoToStep(n) {
-            wizard.step = Math.max(1, Math.min(4, n));
+            n = Math.max(1, Math.min(4, n));
+            if (n === 4) {
+                // Always build the plan fresh from the current Step 1–3 state.
+                if (wizard.places.size) { generateTripPlan(); return; }
+                wizard.step = 4;
+            } else {
+                wizard.step = n;
+                wizard.circuitView = false;
+            }
             wizardRender();
             scrollToPlannerEl(document.getElementById('wizardRoot'));
         }
@@ -2499,37 +2544,43 @@
             }
             if (wizard.step === 3) {
                 if (!wizard.places.size) return;
-                generateTripPlan();
-                scrollToPlannerEl(document.getElementById('wizardBudgetBar'));
+                wizardGoToStep(4);
+                scrollToPlannerEl(document.getElementById('tripPlanOutput'));
             }
         }
         function wizardSetStart(city) {
             wizard.start = city;
+            wizardMarkPlanDirty();
             wizardRender();
         }
         function wizardCustomStart() {
             const input = document.getElementById('tripStart');
             wizard.start = (input.value || '').trim() || 'Bengaluru';
+            wizardMarkPlanDirty();
             wizardRender();
         }
         function wizardSetDays(n) {
             wizard.days = Math.max(1, Math.min(10, n));
+            wizardMarkPlanDirty();
             wizardRender();
         }
         function wizardSetPace(pace) {
             wizard.pace = pace;
+            wizardMarkPlanDirty();
             wizardRender();
         }
         function wizardTravellersStep(delta) {
             wizard.travellers = Math.max(1, Math.min(30, wizard.travellers + delta));
+            wizardMarkPlanDirty();
             wizardRender();
-            if (wizard.planActive) generateTripPlan();
+            wizardRefreshPlanIfVisible();
         }
         function wizardTravellersInput() {
             const input = document.getElementById('tripTravellers');
             wizard.travellers = Math.max(1, Math.min(30, Number(input.value) || 1));
+            wizardMarkPlanDirty();
             wizardRender();
-            if (wizard.planActive) generateTripPlan();
+            wizardRefreshPlanIfVisible();
         }
         function wizardSetDate() {
             const input = document.getElementById('wizardDate');
@@ -2539,6 +2590,7 @@
                 const flex = document.getElementById('wizardFlexible');
                 if (flex) flex.checked = false;
             }
+            wizardMarkPlanDirty();
             wizardRender();
         }
         function wizardSetFlexible() {
@@ -2549,6 +2601,7 @@
                 const input = document.getElementById('wizardDate');
                 if (input) input.value = '';
             }
+            wizardMarkPlanDirty();
             wizardRender();
         }
         function wizardToggleInterest(value) {
@@ -2609,7 +2662,7 @@
         }
         function wizardPlaceCardHtml(place) {
             const selected = wizard.places.has(place.key);
-            return '<button type="button" class="wizard-place-card' + (selected ? ' is-selected' : '') + '" onclick="wizardTogglePlace(\'' + place.key + '\')">' +
+            return '<button type="button" class="wizard-place-card' + (selected ? ' is-selected' : '') + '" data-place-key="' + escapeHtml(place.key) + '">' +
                 (place.photo ? '<img src="' + escapeHtml(thumbUrl(place.photo)) + '" alt="" loading="lazy">' : '') +
                 '<span class="wizard-place-text"><strong>' + escapeHtml(place.name) + '</strong><small>' + escapeHtml(place.districtName) + ' · ≈ ' + (place.size === 'full' ? 'full day' : 'half day') + '</small></span>' +
                 '<span class="wizard-place-mark">' + (selected ? '✓ Added' : '+ Add') + '</span></button>';
@@ -2638,14 +2691,20 @@
             if (!chips || !count || !fit) return;
             const places = [...wizard.places.values()];
             chips.innerHTML = places.map(p =>
-                '<span class="wizard-tray-chip">' + escapeHtml(p.name) + '<button type="button" aria-label="Remove ' + escapeHtml(p.name) + '" onclick="wizardTogglePlace(\'' + p.key + '\')">×</button></span>'
+                '<span class="wizard-tray-chip">' + escapeHtml(p.name) + '<button type="button" aria-label="Remove ' + escapeHtml(p.name) + '" data-remove-key="' + escapeHtml(p.key) + '">×</button></span>'
             ).join('');
             count.textContent = 'Your places (' + places.length + ')';
             if (!places.length) fit.textContent = 'Add at least 1 place to continue';
             else {
-                const units = wizardTotalUnits(), capacityTotal = wizard.days * wizardCapacity();
-                if (units > capacityTotal) fit.textContent = 'That\'s a lot for ' + wizard.days + ' days — some places may not fit';
-                else if (units >= Math.ceil(capacityTotal / 2)) fit.textContent = 'About right for ' + wizard.days + ' days';
+                // The fit hint and the plan generator share ONE fit function
+                // (buildWizardDays, which sequences inter-city drives and
+                // travel days), so the hint can never promise a fit the plan
+                // then fails to deliver.
+                const assessment = buildWizardDays(places, wizard.days);
+                const totalEntries = buildWizardDays(places, 99).totalEntries;
+                if (assessment.dropped.length) fit.textContent = 'That\'s a lot for ' + wizard.days + ' days — some places may not fit';
+                else if (totalEntries >= wizard.days) fit.textContent = 'About right for ' + wizard.days + ' days';
+                else if (totalEntries >= Math.ceil(wizard.days / 2)) fit.textContent = 'About right for ' + wizard.days + ' days — with breathing room';
                 else fit.textContent = 'Room for more — or keep it relaxed';
             }
         }
@@ -2654,6 +2713,7 @@
             if (!place) return;
             if (wizard.places.has(key)) wizard.places.delete(key);
             else wizard.places.set(key, place);
+            wizardMarkPlanDirty();
             if (!wizard.places.size && wizard.planActive) {
                 // Clearing every place clears the plan — no stale itineraries.
                 const output = document.getElementById('tripPlanOutput');
@@ -2727,11 +2787,13 @@
         }
         function wizardSetBudgetStyle(style) {
             wizardApplyBudgetStyle(style, false);
+            wizardMarkPlanDirty();
             wizardRender();
-            if (wizard.planActive) generateTripPlan();
+            wizardRefreshPlanIfVisible();
         }
         function wizardRatesChanged() {
-            if (wizard.planActive) generateTripPlan();
+            wizardMarkPlanDirty();
+            wizardRefreshPlanIfVisible();
         }
         function wizardOpenMoreOptions() {
             const more = document.getElementById('tripMoreOptions');
@@ -2797,7 +2859,9 @@
             if (el && typeof el.scrollIntoView === 'function') el.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
         function showBuildForm() {
+            wizard.circuitView = false;
             if (wizard.step === 4) wizardGoToStep(3);
+            else wizardRender();
             scrollToPlannerEl(document.getElementById('wizardRoot'));
             const first = document.querySelector('#wizardStep' + wizard.step + ' .wizard-chip, #wizardStep' + wizard.step + ' input');
             if (first && first.focus) first.focus({ preventScroll: true });
@@ -2852,12 +2916,30 @@
             }
             return {ordered,optimized:true};
         }
-        // Build day units from the per-place selection: places are grouped by
+        // Inter-city drive between two points, using the same road estimate
+        // as the plan's travel rows (straight-line km × 1.2, ≈45 km/h).
+        function wizardDriveLeg(fromCoords, toCoords) {
+            if (!fromCoords || !toCoords) return null;
+            const km = Math.round(tripDistanceKm(fromCoords, toCoords) * 1.2);
+            if (km < 15) return null;
+            return { km, driveMin: Math.round(km / 45 * 60) };
+        }
+        const WIZARD_LONG_DRIVE_MIN = 360; // ≈6 hrs: the day becomes a travel day
+        const WIZARD_DEPART_MIN = 8 * 60;  // travel days start with an 08:00 departure
+        // Build day entries from the per-place selection: places are grouped by
         // district, districts are road-ordered from the start (nearest first),
         // and each district's places are split into days by pace capacity.
         // Because days are filled district by district, a district's days are
         // always consecutive — the plan can never leave a district and return.
-        function buildWizardDays(selected) {
+        // Inter-city travel is sequenced INTO the days: reaching a district
+        // after a ≈6 hr+ drive first inserts a dedicated travel day (departure
+        // row, the drive, arrival, evening at leisure — sightseeing starts the
+        // next day); a shorter drive is attached to the arrival day, whose
+        // timeline starts with the departure and whose visits are shifted to
+        // begin only after the arrival time. This one function backs BOTH the
+        // Step 3 fit hint and the generated plan, so they can never disagree.
+        function buildWizardDays(selected, dayLimit) {
+            const limit = dayLimit == null ? wizard.days : dayLimit;
             const capacity = wizardCapacity();
             const byDistrict = new Map();
             selected.forEach(p => {
@@ -2891,13 +2973,35 @@
                     if (chunk.length) units.push({ district: d, entryIndex: g.entryIndex, places: chunk });
                 });
             });
-            const dayUnits = [], dropped = [];
-            units.forEach((unit, i) => {
-                if (i < wizard.days) dayUnits.push(unit);
-                else dropped.push(...unit.places);
+            const entries = [];
+            let prevCoords = tripStartCoords(wizard.start);
+            let prevLabel = wizard.start;
+            let prevDistrictId = null;
+            units.forEach(unit => {
+                unit.type = 'sight';
+                if (unit.district.id !== prevDistrictId) {
+                    const coords = tripDistrictCenters[unit.district.id];
+                    const leg = wizardDriveLeg(prevCoords, coords);
+                    if (leg && leg.driveMin >= WIZARD_LONG_DRIVE_MIN) {
+                        entries.push({
+                            type: 'travel', district: unit.district, entryIndex: -1, places: [],
+                            travel: { fromLabel: prevLabel, km: leg.km, driveMin: leg.driveMin, departMin: WIZARD_DEPART_MIN, arriveMin: WIZARD_DEPART_MIN + leg.driveMin }
+                        });
+                    } else if (leg && leg.driveMin >= 45) {
+                        unit.travel = { fromLabel: prevLabel, km: leg.km, driveMin: leg.driveMin, departMin: WIZARD_DEPART_MIN, arriveMin: WIZARD_DEPART_MIN + leg.driveMin };
+                    }
+                    if (coords) { prevCoords = coords; prevLabel = wizardBaseTown(unit.district.id).town; }
+                    prevDistrictId = unit.district.id;
+                }
+                entries.push(unit);
             });
-            while (dayUnits.length < wizard.days) dayUnits.push(null);
-            return { dayUnits, dropped, orderedDistricts: ordered };
+            const dayUnits = [], dropped = [];
+            entries.forEach((entry, i) => {
+                if (i < limit) dayUnits.push(entry);
+                else dropped.push(...entry.places);
+            });
+            while (dayUnits.length < limit) dayUnits.push(null);
+            return { dayUnits, dropped, orderedDistricts: ordered, totalEntries: entries.length };
         }
         function wizardFmtTime(mins) {
             let h = Math.floor(mins / 60); const m = mins % 60;
@@ -2912,11 +3016,19 @@
         function wizardDayTimeline(unit) {
             const items = unit.places.map(p => ({ place: p, startMin: p.startMin, visitMin: p.visitMin, slotTime: p.slotTime }));
             items.sort((a, b) => (a.startMin == null ? 9999 : a.startMin) - (b.startMin == null ? 9999 : b.startMin));
-            let cursor = 9 * 60;
+            // On an arrival day the whole schedule shifts by the drive: the
+            // first visit can only start once the traveller has arrived.
+            let shift = 0;
+            if (unit.travel && items.length) {
+                const earliest = items[0].startMin != null ? items[0].startMin : 9 * 60;
+                shift = Math.max(0, unit.travel.arriveMin - earliest);
+            }
+            let cursor = 9 * 60 + shift;
             items.forEach(it => {
-                if (it.startMin != null) { it.from = it.startMin; cursor = Math.max(cursor, it.startMin + it.visitMin); }
+                if (it.startMin != null) { it.from = it.startMin + shift; cursor = Math.max(cursor, it.from + it.visitMin); }
                 else { it.from = cursor; cursor = it.from + it.visitMin + 30; }
                 it.to = it.from + it.visitMin;
+                it.shifted = shift > 0;
             });
             return items;
         }
@@ -2941,6 +3053,7 @@
             const budgetBar = document.getElementById('wizardBudgetBar');
             const moreOptions = document.getElementById('tripMoreOptions');
             if (!output) return;
+            wizard.circuitView = false;
             const selected = [...wizard.places.values()];
             if (!selected.length) {
                 output.innerHTML = '';
@@ -2963,8 +3076,14 @@
             const money = value => '₹' + Math.round(value).toLocaleString('en-IN');
             const dayCost = i => rates.travellers * rates.foodRate + rates.localRate +
                 (i < days - 1 ? rates.rooms * rates.roomRate : 0) + (i === 0 ? rates.intercityRate : 0);
-            const totalCost = Array.from({ length: days }, (_, i) => dayCost(i)).reduce((a, b) => a + b, 0);
-            const perPerson = totalCost / Math.max(1, rates.travellers);
+            const travellersN = Math.max(1, rates.travellers);
+            const dayCosts = Array.from({ length: days }, (_, i) => dayCost(i));
+            const totalCost = dayCosts.reduce((a, b) => a + b, 0);
+            // Day costs are labelled per person, on the same basis as the
+            // header — and the header per-person figure is exactly the sum of
+            // the labelled day figures, so the two always reconcile.
+            const dayPerPerson = dayCosts.map(c => Math.round(c / travellersN));
+            const perPerson = dayPerPerson.reduce((a, b) => a + b, 0);
             // Overnight town per day + stay-card runs (first day of each run).
             const dayTowns = [];
             dayUnits.forEach((unit, i) => {
@@ -3011,6 +3130,10 @@
                 if (district.id.indexOf('bengaluru') === 0) links += ' · <a href="https://mybmtc.karnataka.gov.in/" target="_blank" rel="noopener">BMTC city buses</a>';
                 return '<p class="wizard-day-line">🚌 <strong>Getting around:</strong> ' + links + '</p>';
             };
+            const travelLegRow = (t, town) => '<li class="wizard-travel-leg"><span class="wizard-dot" aria-hidden="true"></span>' +
+                '<span class="wizard-stop-text"><span class="wizard-stop-time">' + wizardFmtTime(t.departMin) + '</span>' +
+                '<span class="wizard-stop-name">Leave ' + escapeHtml(t.fromLabel) + '</span>' +
+                '<span class="wizard-stop-meta">🚗 Drive to ' + escapeHtml(town) + ' · ≈' + t.km + ' km · ' + wizardFmtDur(t.driveMin) + ' · arrive ≈ ' + wizardFmtTime(t.arriveMin) + '</span></span></li>';
             let prevCoords = tripStartCoords(wizard.start);
             let prevLabel = wizard.start;
             const daysHtml = dayUnits.map((unit, i) => {
@@ -3018,7 +3141,9 @@
                 let html = '';
                 if (unit) {
                     const coords = tripDistrictCenters[unit.district.id];
-                    html += travelRow(prevLabel, prevCoords, wizardBaseTown(unit.district.id).town, coords);
+                    // Units carrying a sequenced drive show it inside their
+                    // timeline instead of as a detached row above the card.
+                    if (!unit.travel) html += travelRow(prevLabel, prevCoords, wizardBaseTown(unit.district.id).town, coords);
                     if (coords) { prevCoords = coords; prevLabel = wizardBaseTown(unit.district.id).town; }
                 }
                 const town = dayTowns[i].town;
@@ -3026,17 +3151,24 @@
                 let body = '';
                 if (!unit) {
                     body = '<p class="wizard-day-line">No places scheduled for this day. Add more places in Step 3, or keep the day slow for local exploring and rest.</p>';
+                } else if (unit.type === 'travel') {
+                    const t = unit.travel;
+                    body += '<ol class="wizard-timeline">' + travelLegRow(t, town) +
+                        '<li class="wizard-gap-row">🛬 Arrive in ' + escapeHtml(town) + ' ≈ ' + wizardFmtTime(t.arriveMin) + ' · rest of the day at leisure</li></ol>';
+                    body += '<p class="wizard-day-line">🚗 <strong>Travel day:</strong> this drive takes most of the day, so sightseeing in ' + escapeHtml(town) + ' starts tomorrow — settle in, rest and explore near your stay this evening.</p>';
+                    body += transportLine(unit.district);
+                    if (stayByDay[i]) body += stayCardHtml(stayByDay[i].key, stayByDay[i].label);
                 } else {
                     const entry = unit.entryIndex >= 0 && unit.district.travelGuide && Array.isArray(unit.district.travelGuide.itinerary)
                         ? unit.district.travelGuide.itinerary[unit.entryIndex] : null;
                     const items = wizardDayTimeline(unit);
-                    let rows = '';
+                    let rows = unit.travel ? travelLegRow(unit.travel, town) : '';
                     items.forEach((it, idx) => {
                         if (idx > 0) {
                             const gap = it.from - items[idx - 1].to;
                             if (gap >= 45) rows += '<li class="wizard-gap-row">🚗 Travel &amp; buffer · ≈' + Math.round(gap / 5) * 5 + ' min</li>';
                         }
-                        const timeLabel = it.slotTime || (wizardFmtTime(it.from) + '–' + wizardFmtTime(it.to));
+                        const timeLabel = (it.slotTime && !it.shifted) ? it.slotTime : (wizardFmtTime(it.from) + '–' + wizardFmtTime(it.to));
                         const dirUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(it.place.name + ', ' + it.place.districtName + ', Karnataka, India');
                         rows += '<li><span class="wizard-dot" aria-hidden="true"></span>' +
                             (it.place.photo ? '<img src="' + escapeHtml(thumbUrl(it.place.photo)) + '" alt="" loading="lazy">' : '') +
@@ -3064,7 +3196,7 @@
                 html += '<section class="trip-day wizard-day"><button type="button" class="wizard-day-head" onclick="wizardToggleDay(this)">' +
                     '<h3>Day ' + (i + 1) + dayDateLabel(i) + ' — ' + escapeHtml(town) + '</h3>' +
                     '<span class="wizard-day-chip">' + escapeHtml(chip) + '</span>' +
-                    '<span class="wizard-day-cost">' + money(dayCost(i)) + '</span>' +
+                    '<span class="wizard-day-cost">≈ ' + money(dayPerPerson[i]) + ' per person</span>' +
                     '<span class="wizard-day-toggle" aria-hidden="true">' + (i === 0 ? '▾' : '▸') + '</span></button>' +
                     '<div class="wizard-day-body"' + (i === 0 ? '' : ' hidden') + '>' + body + '</div></section>';
                 return html;
@@ -3087,6 +3219,7 @@
             window.tripRoadRoutePoints = [wizard.start].concat(orderedDistricts.map(d => d.name + ' district centre, Karnataka'));
             window.tripRoadRouteDistrictIds = orderedDistricts.map(d => d.id);
             wizard.planActive = true;
+            wizard.planDirty = false;
             wizard.step = 4;
             if (actions) actions.hidden = false;
             if (budgetBar) budgetBar.hidden = false;
@@ -3252,6 +3385,8 @@
             // road-order check all work against the same trip.
             applyCircuitForm(circuit);
             wizard.planActive = false;
+            wizard.circuitView = true;
+            wizardRender();
             const budgetBarEl = document.getElementById('wizardBudgetBar');
             if (budgetBarEl) budgetBarEl.hidden = true;
             const moreOptionsEl = document.getElementById('tripMoreOptions');
