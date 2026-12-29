@@ -1,329 +1,12 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#7f1d1d">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <link rel="manifest" href="manifest.webmanifest">
-    <link rel="icon" type="image/svg+xml" href="icon.svg">
-    <link rel="apple-touch-icon" href="icon.svg">
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
-    <title>Plan Your Karnataka Trip | Explore 31 Districts</title>
-    <meta name="description" content="Plan a Karnataka trip across 31 districts. Discover attractions, build a day-by-day itinerary from your starting point, choose your travel interests and open destinations in Google Maps.">
-    <meta name="keywords" content="Karnataka tourism, Karnataka districts, places to visit in Karnataka, Karnataka travel guide, Hampi, Mysore Palace, Coorg, best time to visit Karnataka, how to reach Karnataka">
-    <meta name="robots" content="index, follow">
-    <link rel="canonical" href="https://vinayhlk-hash.github.io/ka_tourism/">
-    <meta property="og:title" content="Plan Your Karnataka Trip | Explore Karnataka">
-    <meta property="og:description" content="Plan a Karnataka trip across 31 districts. Discover attractions, build a day-by-day itinerary from your starting point, choose your travel interests and open destinations in Google Maps.">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://vinayhlk-hash.github.io/ka_tourism/">
-    <meta property="og:image" content="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Mysore_Palace_Morning.jpg/960px-Mysore_Palace_Morning.jpg">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Plan Your Karnataka Trip | Explore Karnataka">
-    <meta name="twitter:description" content="Plan a Karnataka trip across 31 districts. Discover attractions, build a day-by-day itinerary from your starting point, choose your travel interests and open destinations in Google Maps.">
-    <meta name="twitter:image" content="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Mysore_Palace_Morning.jpg/960px-Mysore_Palace_Morning.jpg">
-    <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "WebSite",
-      "name": "Explore Karnataka",
-      "alternateName": "Karnataka Trip Planner",
-      "description": "Plan a Karnataka trip across 31 districts. Discover attractions, build a day-by-day itinerary from your starting point, choose your travel interests and open destinations in Google Maps."
-    },
-    {
-      "@type": "ItemList",
-      "name": "Karnataka Districts",
-      "numberOfItems": 31,
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "item": {
-            "@type": "TouristDestination",
-            "name": "Bagalkote, Karnataka",
-            "description": "The cradle of Indian temple architecture featuring ancient sandstone rock-cut caves and UNESCO World Heritage monuments."
-          }
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "item": {
-            "@type": "TouristDestination",
-            "name": "Ballari (Bellary), Karnataka",
-            "description": "A historic fortress city anchored by a massive granite monolith hill fort and the lush, mineral-rich Sandur valley."
-          }
-        },
-        {
-          "@type": "ListItem",
-          "position": 3,
-          "item": {
-            "@type": "TouristDestination",
-            "name": "Belagavi (Belgaum), Karnataka",
-            "description": "The second capital of Karnataka, featuring horseshoe waterfalls, historic forts, and Western Ghat foothills."
-          }
-        },
-        {
-          "@type": "ListItem",
-          "position": 4,
-          "item": {
-            "@type": "TouristDestination",
-            "name": "Bengaluru Rural, Karnataka",
-            "description": "A serene getaway surrounding the state capital, offering trekking peaks, silk production hubs, and ancient shrines."
-          }
-        },
-        {
-          "@type": "ListItem",
-          "position": 5,
-          "item": {
-            "@type": "TouristDestination",
-            "name": "Bengaluru Urban, Karnataka",
-            "description": "The Silicon Valley of Asia, seamlessly blending 19th-century royal palaces with urban greenery and tech hubs."
-          }
-        },
-        {
-          "@type": "ListItem",
-          "position": 6,
-          "item": {
-            "@type": "TouristDestination",
-            "name": "Bidar, Karnataka",
-            "description": "Karnataka's northern crown, packed with medieval Islamic architecture, Bahmani forts, and Bidriware metal craft."
-          }
-        },
-        {
-          "@type": "ListItem",
-          "position": 7,
-          "item": {
-            "@type": "TouristDestination",
-            "name": "Chamarajanagar, Karnataka",
-            "description": "A wilderness haven featuring tiger reserves, dense elephant corridors, and sacred mountain ranges."
-          }
-        },
-        {
-          "@type": "ListItem",
-          "position": 8,
-          "item": {
-            "@type": "TouristDestination",
-            "name": "Chikkaballapura, Karnataka",
-            "description": "Famous hill station for cloud-sea sunrises, adventure night treks, and ancient Dravidian stone temples."
-          }
-        },
-        {
-          "@type": "ListItem",
-          "position": 9,
-          "item": {
-            "@type": "TouristDestination",
-            "name": "Chikkamagaluru, Karnataka",
-            "description": "The Coffee Land of Karnataka, offering mountain peaks, cascading waterfalls, and heritage homestays."
-          }
-        },
-        {
-          "@type": "ListItem",
-          "position": 10,
-          "item": {
-            "@type": "TouristDestination",
-            "name": "Chitradurga, Karnataka",
-            "description": "An impregnable stone fortress featuring seven concentric wall rings, secret passages, and rock legends."
-          }
-        },
-        {
-          "@type": "ListItem",
-          "position": 11,
-          "item": {
-            "@type": "TouristDestination",
-            "name": "Dakshina Kannada (Mangaluru), Karnataka",
-            "description": "A coastal destination renowned for golden beaches, Tulunadu culture, seafood, and pilgrimage centers."
-          }
-        },
-        {
-          "@type": "ListItem",
-          "position": 12,
-          "item": {
-            "@type": "TouristDestination",
-            "name": "Davanagere, Karnataka",
-            "description": "The butter dosa capital of Karnataka, combining Hoysala temple heritage with serene lakes."
-          }
-        },
-        {
-          "@type": "ListItem",
-          "position": 13,
-          "item": {
-            "@type": "TouristDestination",
-            "name": "Dharwad, Karnataka",
-            "description": "The cultural hub of North Karnataka, famous for Badami Chalukyan stone temples and Dharwad Pedha."
-          }
-        },
-        {
-          "@type": "ListItem",
-          "position": 14,
-          "item": {
-            "@type": "TouristDestination",
-            "name": "Gadag, Karnataka",
-            "description": "An architectural landmark showcasing Kalyani Chalukya stone temples, ornate stepwells, and wind farms."
-          }
-        },
-        {
-          "@type": "ListItem",
-          "position": 15,
-          "item": {
-            "@type": "TouristDestination",
-            "name": "Hassan, Karnataka",
-            "description": "The epicenter of Hoysala stone carving art and home to the world's tallest monolithic Jain statue."
-          }
-        },
-        {
-          "@type": "ListItem",
-          "position": 16,
-          "item": {
-            "@type": "TouristDestination",
-            "name": "Haveri, Karnataka",
-            "description": "Land of saints, Western Chalukya temples, world-famous red chillies, and peacock sanctuaries."
-          }
-        },
-        {
-          "@type": "ListItem",
-          "position": 17,
-          "item": {
-            "@type": "TouristDestination",
-            "name": "Kalaburagi (Gulbarga), Karnataka",
-            "description": "The historic Bahmani capital featuring medieval forts, vaulted mosques, and Sufi heritage."
-          }
-        },
-        {
-          "@type": "ListItem",
-          "position": 18,
-          "item": {
-            "@type": "TouristDestination",
-            "name": "Kodagu (Coorg), Karnataka",
-            "description": "The Scotland of India, world-renowned for coffee estates, misty valleys, elephant camps, and Kodava culture."
-          }
-        },
-        {
-          "@type": "ListItem",
-          "position": 19,
-          "item": {
-            "@type": "TouristDestination",
-            "name": "Kolar, Karnataka",
-            "description": "The Land of Gold, featuring a temple with 10 million Shiva Lingas and historic Chola-era architecture."
-          }
-        },
-        {
-          "@type": "ListItem",
-          "position": 20,
-          "item": {
-            "@type": "TouristDestination",
-            "name": "Koppal, Karnataka",
-            "description": "The ancient Ramayana kingdom of Kishkindha at Anegundi and Western Chalukyan architectural gems."
-          }
-        },
-        {
-          "@type": "ListItem",
-          "position": 21,
-          "item": {
-            "@type": "TouristDestination",
-            "name": "Mandya, Karnataka",
-            "description": "The sugar city of Karnataka, featuring riverine bird sanctuaries, island fortresses, and royal dams."
-          }
-        },
-        {
-          "@type": "ListItem",
-          "position": 22,
-          "item": {
-            "@type": "TouristDestination",
-            "name": "Mysuru (Mysore), Karnataka",
-            "description": "The Cultural Capital of Karnataka, world-renowned for Mysore Palace, royal Dasara processions, and silk."
-          }
-        },
-        {
-          "@type": "ListItem",
-          "position": 23,
-          "item": {
-            "@type": "TouristDestination",
-            "name": "Raichur, Karnataka",
-            "description": "A historic fortress region sandwiched between the Krishna and Tungabhadra rivers."
-          }
-        },
-        {
-          "@type": "ListItem",
-          "position": 24,
-          "item": {
-            "@type": "TouristDestination",
-            "name": "Ramanagara, Karnataka",
-            "description": "The Silk City, surrounded by granite monoliths, vulture conservation sanctuaries, and folk art museums."
-          }
-        },
-        {
-          "@type": "ListItem",
-          "position": 25,
-          "item": {
-            "@type": "TouristDestination",
-            "name": "Shivamogga (Shimoga), Karnataka",
-            "description": "The Gateway to the Malnad region, featuring India's famous Jog Falls and dense tropical rainforests."
-          }
-        },
-        {
-          "@type": "ListItem",
-          "position": 26,
-          "item": {
-            "@type": "TouristDestination",
-            "name": "Tumakuru (Tumkur), Karnataka",
-            "description": "An industrial and educational city surrounded by sacred hill ranges, natural springs, and temples."
-          }
-        },
-        {
-          "@type": "ListItem",
-          "position": 27,
-          "item": {
-            "@type": "TouristDestination",
-            "name": "Udupi, Karnataka",
-            "description": "Coastal destination famous for basalt rock islands, Malpe sea walk, and Sri Krishna Temple."
-          }
-        },
-        {
-          "@type": "ListItem",
-          "position": 28,
-          "item": {
-            "@type": "TouristDestination",
-            "name": "Uttara Kannada (Karwar), Karnataka",
-            "description": "A district offering Gokarna beach treks, Murudeshwar's Shiva statue, and river rafting in Dandeli."
-          }
-        },
-        {
-          "@type": "ListItem",
-          "position": 29,
-          "item": {
-            "@type": "TouristDestination",
-            "name": "Vijayanagara, Karnataka",
-            "description": "The capital of the Vijayanagara Empire, featuring stone chariots, royal baths, and boulder landscapes."
-          }
-        },
-        {
-          "@type": "ListItem",
-          "position": 30,
-          "item": {
-            "@type": "TouristDestination",
-            "name": "Vijayapura (Bijapur), Karnataka",
-            "description": "The Deccan Sultanate capital famous for the world's second-largest dome and its acoustic Whispering Gallery."
-          }
-        },
-        {
-          "@type": "ListItem",
-          "position": 31,
-          "item": {
-            "@type": "TouristDestination",
-            "name": "Yadgir, Karnataka",
-            "description": "A hill fort region featuring a monolithic boulder citadel and hill ranges shaped like a resting Buddha."
-          }
-        }
-      ]
-    }
-  ]
-}
-    </script>
-    <style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#4f211d">
+<title>Build Your Karnataka Trip | Explore Karnataka</title>
+<link rel="icon" href="icon.svg">
+<style>
         :root {
             --primary: #b91c1c;
             --primary-dark: #7f1d1d;
@@ -564,7 +247,7 @@
             outline-offset: 3px;
         }
 
-        .modal-content {
+        .planner-content {
             background: var(--white);
             max-width: 700px;
             margin: 2rem auto;
@@ -901,12 +584,12 @@
     
         /* ---- Unified destination detail experience ---- */
         .modal { padding: clamp(.5rem, 2.5vw, 1.5rem); }
-        .modal-content {
+        .planner-content {
             width: min(100%, 900px); max-width: 900px; margin: 0 auto;
             padding: clamp(1rem, 3vw, 2rem); max-height: 94vh;
             border-radius: 24px; background: #fffdf9;
         }
-        .modal-content > h2 {
+        .planner-content > h2 {
             clear: none; padding: .35rem 3rem .2rem 0;
             font: 700 clamp(1.65rem, 4vw, 2.45rem)/1.15 Georgia, 'Times New Roman', serif;
             letter-spacing: -.5px; color: #4b1f1b;
@@ -930,7 +613,7 @@
             background: #f8f2e9; border: 1px solid #eee2d1; border-radius: 16px;
             padding: 1.1rem 1.2rem; margin: 1.1rem 0 !important;
         }
-        #modalAboutWrap > strong, .modal-content > strong {
+        #modalAboutWrap > strong, .planner-content > strong {
             display: block; color: #4b1f1b; font: 700 1.22rem Georgia, 'Times New Roman', serif;
             margin: 1.2rem 0 .55rem;
         }
@@ -978,11 +661,11 @@
         .attraction-map-link { display:inline-flex; align-items:center; gap:.25rem; margin-left:.45rem; padding:.16rem .52rem; border:1px solid #dfc79f; border-radius:999px; color:#6b3d19 !important; background:#fffaf1; font-size:.72rem; font-weight:750; text-decoration:none !important; white-space:nowrap; vertical-align:middle; }
         .attraction-map-link:hover { background:#f4eadc; border-color:#c69a5c; }
         .attraction-map-link:focus-visible { outline:2px solid var(--accent-dark); outline-offset:2px; }
-        .modal-content > p:not(#modalDesc):not(.travel-info-notice) { line-height: 1.75; margin-top: .75rem; }
+        .planner-content > p:not(#modalDesc):not(.travel-info-notice) { line-height: 1.75; margin-top: .75rem; }
         .close-btn { position: sticky; top: 0; z-index: 4; float: right; width: 40px; height: 40px; border-radius: 50%; background: #f4eadc; color: #4b1f1b; }
         @media (max-width: 600px) {
             .modal { padding: .35rem; }
-            .modal-content { max-height: 96vh; border-radius: 18px; padding: .9rem; }
+            .planner-content { max-height: 96vh; border-radius: 18px; padding: .9rem; }
             #modalImg { height: 235px !important; border-radius: 13px !important; }
             #modalGallery .strip-thumb { flex-basis: 118px; }
             #modalGallery .strip-thumb img { height: 78px; }
@@ -1104,22 +787,22 @@
         @media print {
             @page { size: A4; margin: 16mm 14mm; }
             body * { visibility: hidden !important; }
-            #tripPlannerModal, #tripPlannerModal * { visibility: visible !important; }
-            #tripPlannerModal { display: block !important; position: absolute; inset: 0; background: white; padding: 0; overflow: visible; }
-            #tripPlannerModal .modal-content { max-height: none; overflow: visible; box-shadow: none; margin: 0; width: 100%; border: 0; padding: 0; }
-            #tripPlannerModal .close-btn, #tripPlannerModal .planner-fields, #tripPlannerModal .planner-actions, #tripPlannerModal .planner-disclaimer { display: none !important; }
+            .planner-shell, .planner-shell * { visibility: visible !important; }
+            .planner-shell { display: block !important; position: absolute; inset: 0; background: white; padding: 0; overflow: visible; }
+            .planner-shell .planner-content { max-height: none; overflow: visible; box-shadow: none; margin: 0; width: 100%; border: 0; padding: 0; }
+            .planner-shell .close-btn, .planner-shell .planner-fields, .planner-shell .planner-actions, .planner-shell .planner-disclaimer { display: none !important; }
             #tripPlannerTitle { font-size: 24pt; }
             #tripPlanOutput { margin-top: 8mm; }
             .trip-summary, .trip-day { break-inside: avoid; page-break-inside: avoid; box-shadow: none; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
             .trip-day { margin: 5mm 0; }
-            #tripPlannerModal .trip-day details:not([open]) > :not(summary) { display:block !important; }
-            #tripPlannerModal .trip-day details > summary { display:none !important; }
-            #tripPlannerModal .trip-day details { display:block !important; }
+            .planner-shell .trip-day details:not([open]) > :not(summary) { display:block !important; }
+            .planner-shell .trip-day details > summary { display:none !important; }
+            .planner-shell .trip-day details { display:block !important; }
             .trip-map-link { overflow-wrap: anywhere; }
             a { color: #7f1d1d !important; text-decoration: underline !important; }
         }
         @media (max-width: 600px) {
-            .planner-modal { padding: .5rem; }
+            .planner-shell { padding: .5rem; }
             .planner-content { margin: .5rem auto; padding: 1rem; max-height: 92vh; }
         }
 
@@ -1133,7 +816,7 @@
         .card-img { width: 100%; aspect-ratio: 16 / 10; height: auto; object-fit: cover; }
         .card-body { min-width: 0; }
         .card-title { line-height: 1.35; }
-        .modal-content { width: min(100%, 980px); }
+        .planner-content { width: min(100%, 980px); }
         .detail-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
         .search-box { min-width: 0; }
         .search-box input { min-width: 0; }
@@ -1240,231 +923,19 @@
         .guide-extension{margin:1rem 0;padding:1rem;border:1px solid #e8ddce;border-radius:16px;background:#fffaf2}
         .guide-extension>h4{margin:0 0 .4rem;color:#4b1f1b}
         .guide-duration-btn.active{background:#65382b;color:#fff;border-color:#65382b}
+
+body{margin:0;background:#fbf8f2;color:#33251f;font-family:inherit}
+.planner-shell{display:block;position:static;background:transparent;padding:1rem 0}
+.planner-content{width:min(100% - 24px,1100px);max-height:none;height:auto;margin:24px auto;overflow:visible}
+.planner-scroll{overflow:visible;max-height:none}
+.close-btn{position:static;text-decoration:none}
 </style>
-    <!-- Load content dataset file -->
-    <script src="data.js"></script>
-    <script src="circuits.js"></script>
-<style>body.planner-page>*:not(#tripPlannerModal):not(script){display:none!important}#tripPlannerModal.planner-full-page{display:block!important;position:static!important;inset:auto!important;overflow:visible!important;background:transparent!important;padding:0!important}#tripPlannerModal .modal-content.planner-content{width:min(100% - 24px,1100px)!important;max-height:none!important;height:auto!important;margin:24px auto!important;overflow:visible!important}#tripPlannerModal .planner-scroll{overflow:visible!important;max-height:none!important}#tripPlannerModal .close-btn{position:static;text-decoration:none}</style></head>
+<script src="data.js"></script>
+<script src="circuits.js"></script>
+</head>
 <body class="planner-page">
-
-    <header>
-        <div class="header-inner">
-            <div class="header-brand">
-                <svg class="header-logo" width="46" height="34" viewBox="0 0 64 44" aria-hidden="true">
-                <g fill="#facc15">
-                    <path d="M32 1c1 1.6 1.6 3 1.8 4.5h-3.6C30.4 4 31 2.6 32 1z"/>
-                    <path d="M32 6c3.2 3 5 5.8 5 9.5H27c0-3.7 1.8-6.5 5-9.5z"/>
-                    <rect x="24" y="16" width="16" height="18"/>
-                    <path d="M14 15c2.4 1.8 3.8 3.6 3.8 6.5H10.2c0-2.9 1.4-4.7 3.8-6.5z"/>
-                    <rect x="10" y="22" width="8" height="12"/>
-                    <path d="M50 15c2.4 1.8 3.8 3.6 3.8 6.5h-7.6c0-2.9 1.4-4.7 3.8-6.5z"/>
-                    <rect x="46" y="22" width="8" height="12"/>
-                    <rect x="5" y="34" width="54" height="4" rx="1.5"/>
-                    <rect x="5" y="39" width="54" height="3" rx="1.5"/>
-                </g>
-                <path d="M29 34v-6.5a3 3 0 0 1 6 0V34z" fill="#7f1d1d"/>
-            </svg>
-                <div>
-                    <div class="header-title">Explore Karnataka</div>
-                    <div class="header-tagline">One State. Many Worlds.</div>
-                </div>
-            </div>
-            <div class="header-actions">
-                <button class="icon-btn" onclick="focusSearch()" aria-label="Search">
-                    <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>
-                </button>
-                <button class="icon-btn" onclick="toggleMenu(event)" aria-label="Menu" style="font-size: 1.35rem; line-height: 1;">&#9776;</button>
-            </div>
-        </div>
-        <nav class="menu-dropdown" id="menuDropdown">
-            <button onclick="applyCategory('all')">All Districts</button>
-            <button onclick="applyCategory('Heritage')">Heritage</button>
-            <button onclick="applyCategory('Nature')">Nature</button>
-            <button onclick="applyCategory('Beach')">Beach</button>
-            <button onclick="applyCategory('Wildlife')">Wildlife</button>
-            <button onclick="applyCategory('Pilgrimage')">Pilgrimage</button>
-            <button onclick="openTripPlanner()">Plan Your Karnataka Trip</button>
-        </nav>
-    </header>
-
-    <div class="hero">
-        <h1 class="hero-title"><em>Plan your trip.</em> <strong>Discover Karnataka.</strong></h1>
-        <svg class="hero-swoosh" viewBox="0 0 300 14" preserveAspectRatio="none" aria-hidden="true"><path d="M4 10 C 80 2, 220 2, 296 8" fill="none" stroke="#facc15" stroke-width="5" stroke-linecap="round"/></svg>
-        <p class="hero-sub">Explore 31 districts · Find places to visit · Build your day-by-day trip</p>
-            
-    </div>
-
-    <div class="planner-hero-cta trip-path-cta">
-        <button type="button" class="trip-path-btn trip-path-ready" onclick="openTripPlanner('ready')"><strong>★ Ready-made trips</strong><small>We planned it for you — just pick and go</small></button>
-        <button type="button" class="trip-path-btn trip-path-build" onclick="openTripPlanner('build')"><strong>✦ Build your own trip</strong><small>Your places, your days — build it yourself</small></button>
-    </div>
-    
-
-    <div class="search-wrap">
-        <div class="search-box">
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#6b7280" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>
-            <input type="text" id="searchInput" placeholder="Search districts or places..." oninput="renderCards()">
-            <button class="search-btn" onclick="submitSearch()">Search</button>
-        </div>
-        <p class="search-hint">Search districts and places across Karnataka.</p>
-    </div>
-
-    <div class="container">
-        <div class="tiles">
-            <button class="tile" onclick="tileFilter('Heritage')">
-                <svg viewBox="0 0 64 64" aria-hidden="true">
-<g fill="#8f101b" stroke="#8f101b" stroke-linejoin="round">
-<path d="M7 52h50v4H7zM11 47h42v5H11z"/>
-<path d="M16 46V33h8v13zM26 46V26h12v20zM40 46V33h8v13z"/>
-<path d="M13 34h14l-2-5H15zM25 27h14l-2-5H27zM37 34h14l-2-5H39z"/>
-<path d="M28 22h8v-7h-8zM30 15V9h4v6zM31 9V5h2v4z"/>
-<path d="M8 46V36h7v10zM49 46V36h7v10z"/>
-<path d="M5 36h13l-2-4H7zM46 36h13l-2-4h-9z"/>
-</g>
-<g fill="#fff4e8"><path d="M30 36h4v10h-4zM18 37h3v4h-3zM43 37h3v4h-3zM28 27h2v3h-2zM34 27h2v3h-2zM10 39h2v3h-2zM52 39h2v3h-2z"/></g>
-<path d="M5 57h54" stroke="#c89b2c" stroke-width="1.8"/>
-</svg>
-                <span>Heritage</span>
-            </button>
-            <button class="tile" onclick="tileFilter('Nature')">
-                <svg viewBox="0 0 64 64" aria-hidden="true">
-<path d="M5 48 22 21q2-3 5 0l11 15 7-10q3-4 6 0l10 22z" fill="#218b43"/>
-<path d="m18 27 7-10q2-3 5 0l8 11-7-4-7 8z" fill="#36a852"/>
-<path d="m37 38 8-11q3-4 6 0l7 11-8-4-6 7z" fill="#18783a"/>
-<path d="m17 29 8-8 7 11-8-4-5 5zM42 34l4-6 7 9-7-3z" fill="#d9f1d8"/>
-<path d="M4 49q10-4 20 0t20 0 16 0" fill="none" stroke="#218b43" stroke-width="3" stroke-linecap="round"/>
-</svg>
-                <span>Nature</span>
-            </button>
-            <button class="tile" onclick="tileFilter('Beach')">
-                <svg viewBox="0 0 64 64" aria-hidden="true">
-<g fill="none" stroke="#0787a5" stroke-width="4" stroke-linecap="round">
-<path d="M31 50q0-15 4-28"/>
-<path d="M35 23Q23 10 12 16M35 23Q28 8 19 7M35 23Q39 7 51 9M35 23Q49 15 57 20M35 23Q35 8 42 4"/>
-</g>
-<path d="M5 48q8-7 16 0t16 0 16 0 8 0" fill="#16a6c1"/>
-<path d="M7 54q8-5 16 0t16 0 16 0 6 0" fill="none" stroke="#0787a5" stroke-width="3" stroke-linecap="round"/>
-<path d="M33 25q-2 12-2 25" stroke="#a66b25" stroke-width="3" fill="none" stroke-linecap="round"/>
-</svg>
-                <span>Beach</span>
-            </button>
-            <button class="tile" onclick="tileFilter('Wildlife')">
-                <svg viewBox="0 0 64 64" aria-hidden="true">
-<g fill="#43550b">
-<path d="M12 23c0-9 9-14 21-14 11 0 19 5 20 15l-1 12c-1 7-7 11-15 11H24c-9 0-14-5-14-13z"/>
-<path d="M15 22C7 17 4 22 5 31c1 8 7 12 14 9 5-2 6-10 2-15z"/>
-<path d="M46 21c7-6 14-2 15 6 1 7-4 11-12 10l-6-4z"/>
-<path d="M16 42h7v13h-7zM38 43h7v12h-7z"/>
-<path d="M56 32c-2 8-1 13 4 16 2 1 4-1 2-4l-2-5 1-7z"/>
-</g>
-<path d="M48 34q-3 3-6 1" stroke="#f8f6e8" stroke-width="2.5" stroke-linecap="round" fill="none"/>
-<circle cx="49" cy="21" r="1.5" fill="#f8f6e8"/>
-</svg>
-                <span>Wildlife</span>
-            </button>
-            <button class="tile" onclick="tileFilter('Pilgrimage')">
-                <svg viewBox="0 0 64 64" aria-hidden="true">
-<g fill="#e1a51b">
-<path d="M6 54h52v4H6zM10 48h44v6H10z"/>
-<path d="M14 47V37h36v10zM18 37V28h28v9zM22 28V20h20v8zM26 20V13h12v7zM29 13V8h6v5zM31 8V4h2v4z"/>
-<path d="M8 37h48l-4-5H12zM13 28h38l-4-5H17zM19 20h26l-4-5H23z"/>
-</g>
-<g fill="#fff5d5"><path d="M29 39h6v15h-6zM17 39h4v5h-4zM43 39h4v5h-4zM23 29h4v5h-4zM37 29h4v5h-4zM27 21h3v5h-3zM34 21h3v5h-3z"/></g>
-<path d="M4 59h56" stroke="#b77c13" stroke-width="2"/>
-</svg>
-                <span>Pilgrimage</span>
-            </button>
-        </div>
-
-        <div class="section-heading"><h2>Explore Karnataka</h2></div>
-
-        <div class="featured" id="featuredShowcase">
-            <div class="featured-viewport">
-                <div class="featured-track" id="featuredTrack"></div>
-            </div>
-            <div class="featured-dots" id="featuredDots"></div>
-        </div>
-        
-
-        <div class="results-summary" id="resultsSummary" aria-live="polite"></div>
-        <div class="grid" id="districtGrid"></div>
-    </div>
-
-    <footer>
-        <p>Explore Karnataka · Trip planner &amp; guides to 31 districts · One State, Many Worlds</p>
-        <div class="share-row">
-            <span class="share-label">Share this site</span>
-            <a class="share-btn share-wa" href="https://wa.me/?text=Explore%20Karnataka%20%E2%80%94%20One%20State.%20Many%20Worlds.%20https%3A//vinayhlk-hash.github.io/ka_tourism/" target="_blank" rel="noopener">WhatsApp</a>
-            <a class="share-btn share-fb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fvinayhlk-hash.github.io%2Fka_tourism%2F" target="_blank" rel="noopener">Facebook</a>
-        </div>
-    </footer>
-
-    <div class="modal" id="detailsModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalDesc" tabindex="-1">
-        <div class="modal-content">
-            <button class="close-btn" type="button" aria-label="Close destination details" onclick="closeModal()">&times;</button>
-            <h2 id="modalTitle"></h2>
-            <p id="modalSubtitle" style="color: var(--gray);"></p>
-            <div class="destination-tab-nav" role="tablist" aria-label="Destination information" onkeydown="handleDestinationTabKey(event)">
-                <button type="button" class="destination-tab active" id="destinationTabButtonOverview" role="tab" aria-selected="true" aria-controls="destinationTabOverview" tabindex="0" onclick="switchDestinationTab('overview')">Overview</button>
-                <button type="button" class="destination-tab" id="destinationTabButtonPlan" role="tab" aria-selected="false" aria-controls="destinationTabPlan" tabindex="-1" onclick="switchDestinationTab('plan')">Plan</button>
-                <button type="button" class="destination-tab" id="destinationTabButtonMap" role="tab" aria-selected="false" aria-controls="destinationTabMap" tabindex="-1" onclick="switchDestinationTab('map')">Map</button>
-                <button type="button" class="destination-tab" id="destinationTabButtonInfo" role="tab" aria-selected="false" aria-controls="destinationTabInfo" tabindex="-1" onclick="switchDestinationTab('info')">Info</button>
-            </div>
-            <section id="destinationTabOverview" class="destination-tab-panel" role="tabpanel" aria-labelledby="destinationTabButtonOverview">
-                <p id="modalPhotoCaption" class="modal-photo-caption" aria-live="polite"></p>
-                <img id="modalImg" alt="" style="width: 100%; height: 250px; object-fit: cover; border-radius: 8px; margin: 1rem 0;">
-                <div class="gallery-strip" id="modalGallery"></div>
-                <p id="modalDesc"></p>
-                <div id="modalAboutWrap" style="display: none; margin-top: 1rem;">
-                    <strong>About</strong>
-                    <p id="modalAbout" style="margin-top: 0.25rem;"></p>
-                    <p class="sources-line" id="modalSources"></p>
-                </div>
-            </section>
-            <section id="destinationTabPlan" class="destination-tab-panel" role="tabpanel" aria-labelledby="destinationTabButtonPlan" hidden>
-                <section id="destinationGuide" class="destination-guide" style="display:none" aria-label="Detailed visitor guide"></section>
-            </section>
-            <section id="destinationTabMap" class="destination-tab-panel" role="tabpanel" aria-labelledby="destinationTabButtonMap" hidden>
-                <h3 class="guide-section-title">Explore this destination</h3>
-                <p class="guide-intro">Map pins are opened as named-place searches. Confirm the exact entrance and current access locally; this page does not claim independently surveyed coordinates.</p>
-                <div class="destination-map-frame-wrap"><iframe id="destinationMapFrame" title="Destination map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
-                <div id="destinationMapPlaces" class="destination-map-places"></div>
-                <section id="hampiMapSection" class="hampi-map-section" style="display:none" aria-label="Interactive Hampi attractions map">
-                    <h3 class="guide-section-title">Explore Hampi on the map</h3>
-                    <p class="hampi-map-intro">Choose a zone to focus the map, then tap a pin for details and Google Maps directions.</p>
-                    <div id="hampiMapFilters" class="hampi-map-filters" aria-label="Filter map by Hampi zone"></div>
-                    <div id="hampiAttractionsMap" class="hampi-attractions-map"></div>
-                    <div id="hampiMapLegend" class="hampi-map-legend"></div>
-                    <p class="hampi-map-credit">Map data © OpenStreetMap contributors. Pin locations are visitor reference points; follow on-site signs and access rules.</p>
-                </section>
-            </section>
-            <section id="destinationTabInfo" class="destination-tab-panel" role="tabpanel" aria-labelledby="destinationTabButtonInfo" hidden>
-                <p class="travel-info-notice" role="note">Travel information can change. Opening hours, entry fees, ferry services and access conditions are indicative only—confirm with the attraction or official operator before travelling.</p>
-                <div class="detail-grid">
-                    <div class="detail-item" id="modalSeasonWrap"><strong>Best season</strong><span id="modalSeason"></span></div>
-                    <div class="detail-item" id="modalTimingsWrap"><strong>Timings</strong><span id="modalTimings"></span></div>
-                    <div class="detail-item" id="modalFeeWrap"><strong>Entry fee</strong><span id="modalFee"></span></div>
-                </div>
-                <section id="modalFactChecksWrap" class="destination-fact-checks" style="display:none" aria-label="Verified visitor facts">
-                    <h3 class="guide-section-title">Practical facts and sources</h3>
-                    <div id="modalFactChecks"></div>
-                </section>
-                <div id="modalAttractionsWrap"><strong>Top attractions</strong>
-                    <ul class="attraction-list" id="modalAttractions"></ul>
-                </div>
-                <section id="modalReachWrap" class="destination-reach-wrap" aria-label="Getting there"><h3 class="guide-section-title">Getting There</h3><div id="modalReach" class="destination-reach-options"></div></section>
-                <p id="modalFoodWrap" style="margin-top: 1rem;"><strong>Food:</strong> <span id="modalFood"></span></p>
-            </section>
-            <div class="share-row">
-                <span class="share-label">Share this place</span>
-                <a id="modalShareWa" class="share-btn share-wa" href="#" target="_blank" rel="noopener">WhatsApp</a>
-                <a id="modalShareFb" class="share-btn share-fb" href="#" target="_blank" rel="noopener">Facebook</a>
-            </div>
-        </div>
-    </div>
-
-    <main class="modal planner-modal planner-full-page" id="tripPlannerModal">
-        <div class="modal-content planner-content">
+<main class="planner-shell">
+        <div class="planner-content">
             <div class="planner-head">
             <a class="close-btn" href="./" aria-label="Back to home">← Home</a>
             <p class="planner-kicker">YOUR KARNATAKA JOURNEY</p>
@@ -1597,705 +1068,10 @@
             </div>
         </div>
     </main>
-
-    <nav class="bottom-nav" id="bottomNav" aria-label="Main navigation">
-        <button class="nav-active" onclick="navHome()" aria-label="Home">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3l9 8h-3v9h-4.5v-6h-3v6H6v-9H3z"/></svg>
-            <span>Home</span>
-        </button>
-        <span class="nav-divider" aria-hidden="true"></span>
-        <button onclick="navExplore()" aria-label="Explore">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><path d="M15.5 8.5l-2 5-5 2 2-5z" fill="currentColor" stroke="none"/></svg>
-            <span>Explore</span>
-        </button>
-        <span class="nav-divider" aria-hidden="true"></span>
-        <button onclick="navPlanTrip()" aria-label="Plan Trip">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>
-            <span>Plan Trip</span>
-        </button>
-        
-    </nav>
-
-    <div class="toast" id="toast"></div>
-
-    <style>
-        .destination-reach-wrap { margin: 1.25rem 0; }
-        .destination-reach-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: .7rem; }
-        .destination-reach-option { display: grid; grid-template-columns: 2rem minmax(0, 1fr); align-items: start; gap: .65rem; padding: .85rem .9rem; border: 1px solid var(--border, #e5e0dc); border-radius: 12px; background: var(--surface, #fff); min-width: 0; }
-        .destination-reach-icon { font-size: 1.25rem; line-height: 1.5; }
-        .destination-reach-option strong { display: block; margin-bottom: .2rem; }
-        .destination-reach-option p { margin: 0; color: var(--text-secondary, #666); font-size: .92rem; line-height: 1.5; overflow-wrap: anywhere; }
-        .destination-reach-links { grid-column: 1 / -1; display: grid; gap: .55rem; margin-top: .25rem; padding: .9rem 1rem; border: 1px solid var(--border, #e5e0dc); border-radius: 12px; background: var(--surface, #fff); }
-        .destination-reach-links p { margin: 0 0 .1rem; }
-        .destination-reach-links a { color: var(--accent, #7f1d1d); font-weight: 650; text-decoration: underline; text-underline-offset: 3px; }
-        .destination-reach-links small { color: var(--text-secondary, #666); line-height: 1.5; }
-        @media (max-width: 520px) { .destination-reach-options { grid-template-columns: minmax(0, 1fr); } }
-            /* Premium trip-planner refresh */
-        #tripPlannerModal { padding:1.25rem; background:rgba(25,18,16,.68); backdrop-filter:blur(8px); }
-        #tripPlannerModal .planner-content { width:min(100%,900px); max-height:min(92vh,980px); display:flex; flex-direction:column; overflow:hidden; overscroll-behavior:contain; margin:2vh auto; padding:clamp(1.15rem,3vw,2.4rem); border:1px solid #eadfd1; border-radius:24px; background:#fffdf9; box-shadow:0 28px 90px rgba(30,18,12,.32); }
-        /* Flex-column dialog: fixed head, ONE scrolling content area, and the
-           wizard bars (Step 3 tray, nav, Step 4 actions) as a footer in normal
-           flow. The bars are never positioned over the scroll area, so it is
-           geometrically impossible for them to cover content. */
-        #tripPlannerModal .planner-head { flex:0 0 auto; }
-        #tripPlannerModal .planner-scroll { flex:1 1 auto; min-height:0; overflow-y:auto; overscroll-behavior:contain; scroll-padding-bottom:1rem; }
-        #tripPlannerModal .planner-foot { flex:0 0 auto; display:flex; flex-direction:column; gap:.7rem; margin-top:1rem; }
-        #tripPlannerModal .planner-foot[hidden] { display:none; }
-        #tripPlannerModal .planner-foot > [hidden] { display:none !important; }
-        #tripPlannerModal .planner-foot .planner-primary { position:static; box-shadow:none; }
-        #tripPlannerModal .close-btn { position:sticky; top:0; float:right; z-index:3; width:40px; height:40px; border:1px solid #eadfd1; border-radius:50%; background:#fff; color:#5b2b24; font-size:1.5rem; box-shadow:0 4px 14px #2b160f12; }
-        #tripPlannerModal .planner-kicker { color:#9a6a2f; font-size:.7rem; letter-spacing:.19em; }
-        #tripPlannerModal #tripPlannerTitle { margin:.2rem 0 .55rem; color:#4f211d; font-size:clamp(2rem,5vw,2.8rem); letter-spacing:-.035em; }
-        #tripPlannerModal .planner-intro { max-width:62ch; margin-bottom:1.5rem; color:#74675f; font-size:.96rem; line-height:1.65; }
-        #tripPlannerModal .planner-form { display:grid; grid-template-columns:1fr; gap:1rem; }
-        #tripPlannerModal .planner-section { min-width:0; padding:1.15rem; border:1px solid #eee5da; border-radius:18px; background:linear-gradient(145deg,#fff 0%,#fcf8f2 100%); }
-        #tripPlannerModal .planner-section-heading { display:flex; align-items:flex-start; gap:.8rem; margin-bottom:1rem; }
-        #tripPlannerModal .trip-place-results { display:grid; gap:.5rem; margin-top:.65rem; }
-        #tripPlannerModal .planner-place-prompt { margin:.25rem 0; padding:.85rem 1rem; border:1px dashed #dfd2c2; border-radius:12px; color:#786b61; background:#fff; font-size:.9rem; }
-        #tripPlannerModal .trip-place-result { display:flex; align-items:center; justify-content:space-between; gap:.75rem; width:100%; min-width:0; padding:.8rem .9rem; border:1px solid #e9dfd4; border-radius:12px; background:#fff; color:#4f211d; text-align:left; cursor:pointer; font:inherit; }
-        #tripPlannerModal .trip-place-result strong,#tripPlannerModal .trip-place-result small { display:block; }
-        #tripPlannerModal .trip-place-result small { margin-top:.15rem; color:#81736a; font-size:.78rem; }
-        #tripPlannerModal .trip-place-result-mark { flex:0 0 auto; color:#8a5a25; font-size:.82rem; font-weight:750; }
-        #tripPlannerModal .trip-place-result.is-selected { border-color:#a8783e; background:#fbf2e5; }
-        #tripPlannerModal #tripDistrictList[hidden] { display:none !important; }
-        #tripPlannerModal .planner-step { display:grid; place-items:center; flex:0 0 34px; width:34px; height:34px; border-radius:11px; background:#7f2925; color:#fff; font-size:.76rem; font-weight:800; letter-spacing:.04em; }
-        #tripPlannerModal .planner-section-heading h3 { margin:0 0 .2rem; color:#54251f; font:700 1.18rem/1.3 Georgia,serif; }
-        #tripPlannerModal .planner-section-heading p { margin:0; color:#81756c; font-size:.86rem; line-height:1.45; }
-        #tripPlannerModal .planner-input-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.9rem; }
-        #tripPlannerModal .planner-field { min-width:0; }
-        #tripPlannerModal .planner-field-wide { grid-column:1/-1; }
-        #tripPlannerModal .planner-field label { display:block; margin:0 0 .38rem; color:#57443b; font-size:.83rem; font-weight:750; }
-        #tripPlannerModal .planner-field label span { color:#94877d; font-weight:500; }
-        #tripPlannerModal .planner-field input,#tripPlannerModal .planner-field select { display:block; width:100%; min-width:0; min-height:49px; margin:0; padding:.72rem .85rem; border:1px solid #dfd5c9; border-radius:11px; background:#fff; color:#302720; font:inherit; font-size:.95rem; outline:none; transition:border-color .18s,box-shadow .18s; }
-        #tripPlannerModal .planner-field input:focus,#tripPlannerModal .planner-field select:focus,#tripPlannerModal #tripDistrictSearch:focus { border-color:#9c5546; box-shadow:0 0 0 3px rgba(156,85,70,.13); }
-        #tripPlannerModal .planner-checks { display:flex; flex-wrap:wrap; gap:.55rem; }
-        #tripPlannerModal .planner-checks label { display:inline-flex; align-items:center; gap:.5rem; min-height:44px; margin:0; padding:.58rem .85rem; border:1px solid #e6dcd0; border-radius:999px; background:#fff; color:#5c4b40; font-size:.87rem; font-weight:650; cursor:pointer; transition:background .18s,border-color .18s; }
-        #tripPlannerModal .planner-checks label:has(input:checked) { border-color:#b77a45; background:#fbf0df; color:#6b3927; }
-        #tripPlannerModal .planner-checks input { width:16px; height:16px; min-height:0; margin:0; accent-color:#87352d; }
-        #tripPlannerModal .planner-district-tools { display:flex; align-items:center; gap:.8rem; flex-wrap:wrap; margin-bottom:.55rem; }
-        #tripPlannerModal #tripDistrictSearch { flex:1 1 220px; width:100%; min-height:47px; border:1px solid #dfd5c9; border-radius:11px; padding:.7rem .85rem; background:#fff; color:#302720; font:inherit; }
-        #tripPlannerModal .trip-selection-count { flex:0 0 auto; margin:0; color:#7b382c; font-size:.82rem; font-weight:750; }
-        #tripPlannerModal .trip-district-list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.35rem; max-height:310px; padding:.55rem; border:1px solid #e8dfd4; border-radius:13px; background:#fff; }
-        #tripPlannerModal .planner-fields .trip-district-option { min-height:44px; padding:.55rem .65rem; border:1px solid transparent; border-radius:9px; color:#51443a; font-size:.87rem; }
-        #tripPlannerModal .trip-district-option:has(input:checked) { border-color:#e4c69d; background:#fbf1e2; color:#693c2d; }
-        #tripPlannerModal .planner-hint { display:block; margin-top:.6rem; color:#887b71; font-size:.79rem; }
-        #tripPlannerModal .planner-cost-inputs { margin:0; padding:0; border:1px solid #e9dfd3; border-radius:16px; background:#faf6f0; }
-        #tripPlannerModal .planner-cost-inputs summary { display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:1rem 1.1rem; color:#5a3328; list-style:none; cursor:pointer; }
-        #tripPlannerModal .planner-cost-inputs summary::-webkit-details-marker { display:none; }
-        #tripPlannerModal .planner-cost-inputs summary strong,#tripPlannerModal .planner-cost-inputs summary small { display:block; }
-        #tripPlannerModal .planner-cost-inputs summary strong { font-size:.92rem; }
-        #tripPlannerModal .planner-cost-inputs summary small { margin-top:.15rem; color:#897d72; font-size:.78rem; font-weight:450; }
-        #tripPlannerModal .planner-details-icon { display:grid; place-items:center; width:30px; height:30px; border-radius:50%; background:#efe3d5; font-size:1.1rem; }
-        #tripPlannerModal .planner-cost-inputs[open] .planner-details-icon { transform:rotate(45deg); }
-        #tripPlannerModal .planner-field-note { margin:0 1.1rem .8rem; color:#897d72; font-size:.8rem; }
-        #tripPlannerModal .planner-cost-grid { padding:0 1.1rem 1.1rem; }
-        #tripPlannerModal .planner-primary { display:flex; align-items:center; justify-content:center; gap:.7rem; width:100%; min-height:56px; margin:.2rem 0 0; padding:.9rem 1.25rem; border-radius:13px; background:linear-gradient(110deg,#762923,#a94735); box-shadow:0 8px 20px rgba(127,41,35,.2); color:#fff; font-size:1rem; letter-spacing:.01em; }
-        #tripPlannerModal .planner-primary:hover { background:linear-gradient(110deg,#64211d,#91382d); transform:translateY(-1px); }
-        #tripPlannerModal .planner-primary span:last-child { font-size:1.25rem; }
-        #tripPlannerModal .planner-disclaimer { margin-top:1.2rem; padding-top:.9rem; border-top:1px solid #eee5da; color:#887d73; font-size:.76rem; }
-        @media(max-width:600px) {
-            #tripPlannerModal { padding:0; }
-            #tripPlannerModal .planner-content { width:100%; max-height:100dvh; min-height:100dvh; margin:0; padding:1.15rem 1rem calc(1.4rem + env(safe-area-inset-bottom)); border:0; border-radius:0; }
-            #tripPlannerModal .planner-section { padding:.95rem; border-radius:15px; }
-            #tripPlannerModal .planner-input-grid { grid-template-columns:1fr 1fr; gap:.75rem; }
-            #tripPlannerModal .planner-field-wide { grid-column:1/-1; }
-            #tripPlannerModal .trip-district-list { grid-template-columns:1fr; max-height:34vh; }
-            #tripPlannerModal .planner-district-tools { align-items:stretch; flex-direction:column; gap:.4rem; }
-            #tripPlannerModal .trip-selection-count { align-self:flex-start; }
-            #tripPlannerModal .planner-primary { position:sticky; bottom:0; z-index:2; box-shadow:0 6px 24px rgba(127,41,35,.25); }
-        }
-        /* Ready-made circuit + stay cards */
-        #tripPlannerModal .ready-trip-section { margin-bottom:1rem; }
-        #tripPlannerModal .ready-trip-card { margin-top:.2rem; }
-        #tripPlannerModal .circuit-base { margin:.1rem 0 .5rem; color:#7b382c; font-weight:650; }
-        #tripPlannerModal .circuit-stops { list-style:none; margin:.4rem 0 .6rem; padding:0; }
-        #tripPlannerModal .circuit-stops li { padding:.5rem 0; border-bottom:1px dashed #eee2c8; }
-        #tripPlannerModal .circuit-stops li:last-child { border-bottom:0; }
-        #tripPlannerModal .circuit-stops .circuit-drive { color:#81736a; font-size:.88rem; font-weight:650; border-bottom:0; padding:.3rem 0 .3rem .2rem; }
-        #tripPlannerModal .circuit-cost { background:#fdf6ec; border:1px solid #eee2c8; border-radius:10px; padding:.6rem .8rem; }
-        #tripPlannerModal .stay-card { margin-top:.8rem; border:1px solid #e4c69d; border-radius:14px; background:linear-gradient(145deg,#fff 0%,#fbf2e5 100%); padding:.9rem 1rem; }
-        #tripPlannerModal .stay-card h4 { margin:0 0 .55rem; color:#54251f; font:700 1.02rem/1.3 Georgia,serif; }
-        #tripPlannerModal .stay-tiers { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.6rem; }
-        #tripPlannerModal .stay-tier { border:1px solid #eadfd1; border-radius:11px; background:#fff; padding:.6rem .7rem; }
-        #tripPlannerModal .stay-tier strong { display:block; color:#7b382c; font-size:.85rem; }
-        #tripPlannerModal .stay-tier .stay-price { display:block; margin:.15rem 0 .3rem; font-weight:800; color:#4f211d; font-size:.92rem; }
-        #tripPlannerModal .stay-tier p { margin:0; color:#74675f; font-size:.8rem; line-height:1.45; }
-        #tripPlannerModal .stay-book-btn { display:inline-flex; align-items:center; justify-content:center; margin-top:.7rem; min-height:46px; padding:.6rem 1.1rem; border-radius:11px; background:linear-gradient(110deg,#762923,#a94735); color:#fff; font-weight:750; text-decoration:none; }
-        #tripPlannerModal .stay-note { display:block; margin-top:.5rem; color:#887b71; font-size:.76rem; line-height:1.5; }
-        @media(max-width:600px) { #tripPlannerModal .stay-tiers { grid-template-columns:1fr; } }
-        #tripPlannerModal .trip-path-grid { display:grid; grid-template-columns:1fr 1fr; gap:.8rem; }
-        #tripPlannerModal .trip-path-card { border:1px solid #eadfd1; border-radius:14px; background:#fff; padding:.9rem 1rem; }
-        #tripPlannerModal .trip-path-card h4 { margin:0 0 .3rem; color:#4f211d; font:700 1.05rem/1.3 Georgia,serif; }
-        #tripPlannerModal .trip-path-desc { margin:0 0 .7rem; color:#74675f; font-size:.9rem; line-height:1.5; }
-        #tripPlannerModal .ready-trip-list { display:grid; gap:.5rem; }
-        #tripPlannerModal .ready-trip-list .ready-trip-card { margin-top:0; }
-        #tripPlannerModal .trip-path-build-btn { margin-top:0; width:100%; }
-        #tripPlannerModal .circuit-customise-row { margin:.85rem 0; }
-        #tripPlannerModal .circuit-customise-btn { border:1px solid #d8c6a8; background:#fdf6ec; color:#7b382c; font-weight:750; }
-        @media(max-width:600px) { #tripPlannerModal .trip-path-grid { grid-template-columns:1fr; } }
-        @media(max-width:380px) { #tripPlannerModal .planner-input-grid { grid-template-columns:1fr; } }
-        /* 4-step build wizard */
-        #tripPlannerModal .wizard-chrome { display:flex; align-items:center; justify-content:space-between; gap:.8rem; flex-wrap:wrap; margin-bottom:1rem; padding:.7rem .9rem; border:1px solid #eadfd1; border-radius:13px; background:#fdf6ec; }
-        #tripPlannerModal .wizard-progress { color:#7b382c; font-weight:800; font-size:.85rem; letter-spacing:.03em; }
-        #tripPlannerModal .wizard-summary { color:#57443b; font-size:.88rem; font-weight:650; overflow-wrap:anywhere; }
-        #tripPlannerModal .wizard-label { margin:1rem 0 .45rem; color:#57443b; font-size:.83rem; font-weight:750; }
-        #tripPlannerModal .wizard-label:first-of-type { margin-top:0; }
-        #tripPlannerModal .wizard-chips { display:flex; flex-wrap:wrap; gap:.5rem; }
-        #tripPlannerModal .wizard-chip { min-height:46px; padding:.6rem 1rem; border:1px solid #dfd5c9; border-radius:999px; background:#fff; color:#5c4b40; font:inherit; font-size:.9rem; font-weight:650; cursor:pointer; }
-        #tripPlannerModal .wizard-chip.is-selected { border-color:#a8783e; background:#fbf0df; color:#6b3927; box-shadow:inset 0 0 0 1px #a8783e; }
-        #tripPlannerModal .wizard-custom-start { margin-top:.8rem; }
-        #tripPlannerModal .wizard-stepper { display:flex; align-items:stretch; gap:.45rem; }
-        #tripPlannerModal .wizard-stepper button { flex:0 0 49px; border:1px solid #dfd5c9; border-radius:11px; background:#fff; color:#7b382c; font-size:1.25rem; font-weight:800; cursor:pointer; }
-        #tripPlannerModal .wizard-stepper input { text-align:center; }
-        #tripPlannerModal .wizard-flexible { display:inline-flex; align-items:center; gap:.5rem; margin-top:.85rem; color:#57443b; font-size:.9rem; font-weight:650; cursor:pointer; }
-        #tripPlannerModal .wizard-flexible input { width:18px; height:18px; accent-color:#87352d; }
-        #tripPlannerModal .wizard-echo { margin:.45rem 0 0; color:#7b382c; font-weight:700; font-size:.92rem; }
-        #tripPlannerModal .wizard-echo:empty { display:none; }
-        #tripPlannerModal .wizard-interest-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(140px,1fr)); gap:.6rem; }
-        #tripPlannerModal .wizard-interest-card { display:flex; flex-direction:column; align-items:flex-start; gap:.25rem; min-height:74px; padding:.8rem .9rem; border:1px solid #e6dcd0; border-radius:14px; background:#fff; color:#4f211d; font:inherit; text-align:left; cursor:pointer; }
-        #tripPlannerModal .wizard-interest-card .wizard-interest-icon { font-size:1.35rem; }
-        #tripPlannerModal .wizard-interest-card strong { font-size:.95rem; }
-        #tripPlannerModal .wizard-interest-card small { color:#81736a; font-size:.76rem; line-height:1.4; }
-        #tripPlannerModal .wizard-interest-card.is-selected { border-color:#a8783e; background:#fbf0df; box-shadow:inset 0 0 0 1px #a8783e; }
-        #tripPlannerModal .wizard-surprise { margin-top:.8rem; }
-        #tripPlannerModal .wizard-surprise.is-selected { border-color:#a8783e; background:#fbf0df; color:#6b3927; }
-        #tripPlannerModal .wizard-inline-hint { margin:.6rem 0 0; color:#9a3b2e; font-size:.86rem; font-weight:650; }
-        #tripPlannerModal .wizard-inline-hint:empty { display:none; }
-        #tripPlannerModal .wizard-place-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:.6rem; margin-top:.65rem; }
-        #tripPlannerModal .wizard-place-card { display:flex; flex-direction:column; align-items:stretch; gap:.5rem; width:100%; min-width:0; padding:.65rem .75rem; border:1px solid #e9dfd4; border-radius:13px; background:#fff; color:#4f211d; font:inherit; text-align:left; cursor:pointer; touch-action:manipulation; }
-        #tripPlannerModal .wizard-place-card .wizard-place-name { display:block; width:100%; font-size:.92rem; font-weight:700; line-height:1.35; overflow-wrap:normal; word-break:normal; hyphens:none; }
-        #tripPlannerModal .wizard-place-card .wizard-place-row { display:flex; align-items:center; gap:.7rem; width:100%; min-width:0; }
-        #tripPlannerModal .wizard-place-card img { flex:0 0 58px; width:58px; height:58px; border-radius:10px; object-fit:cover; background:#f1e8dc; }
-        #tripPlannerModal .wizard-place-card .wizard-place-meta { flex:1 1 auto; min-width:0; color:#81736a; font-size:.76rem; }
-        #tripPlannerModal .wizard-place-card .wizard-place-mark { flex:0 0 auto; margin-left:auto; color:#8a5a25; font-size:.8rem; font-weight:750; white-space:nowrap; }
-        #tripPlannerModal .wizard-place-card.is-selected { border-color:#a8783e; background:#fbf2e5; }
-        #tripPlannerModal .wizard-tray { position:static; margin-top:0; padding:.7rem .8rem; border:1px solid #e4c69d; border-radius:13px; background:#fffdf7; box-shadow:0 -4px 18px rgba(90,50,20,.08); }
-        #tripPlannerModal #wizardStep3 { padding-bottom:.25rem; }
-        #tripPlannerModal #wizardStep4 { padding-bottom:.25rem; }
-        #tripPlannerModal .wizard-tray-chips { display:flex; flex-wrap:wrap; gap:.45rem; }
-        #tripPlannerModal .wizard-tray-chips:empty { display:none; }
-        #tripPlannerModal .wizard-tray-chip { display:inline-flex; align-items:center; gap:.45rem; padding:.42rem .5rem .42rem .8rem; border:1px solid #e4c69d; border-radius:999px; background:#fbf0df; color:#6b3927; font-size:.84rem; font-weight:650; }
-        #tripPlannerModal .wizard-tray-chip button { display:grid; place-items:center; width:24px; height:24px; border:0; border-radius:50%; background:#7f2925; color:#fff; font-size:.85rem; line-height:1; cursor:pointer; }
-        #tripPlannerModal .wizard-tray-meta { margin:.5rem 0 0; color:#57443b; font-size:.85rem; }
-        #tripPlannerModal .wizard-nav { display:flex; gap:.7rem; margin-top:0; }
-        #tripPlannerModal .wizard-nav .wizard-back { flex:0 0 auto; }
-        #tripPlannerModal .wizard-nav .wizard-next { flex:1 1 auto; margin:0; }
-        #tripPlannerModal .wizard-next[disabled] { opacity:.45; cursor:not-allowed; transform:none; }
-        #tripPlannerModal .wizard-budget-bar { display:flex; align-items:center; gap:.7rem; flex-wrap:wrap; margin-top:1.25rem; padding:.75rem .9rem; border:1px solid #e4c69d; border-radius:13px; background:#fdf6ec; }
-        #tripPlannerModal .wizard-budget-label { color:#57443b; font-size:.85rem; font-weight:800; }
-        #tripPlannerModal .wizard-change-budget { border:0; background:none; color:#7b382c; font:inherit; font-size:.86rem; font-weight:750; text-decoration:underline; text-underline-offset:3px; cursor:pointer; padding:.4rem .2rem; }
-        #tripPlannerModal .wizard-more-options { margin-top:1rem; }
-        #tripPlannerModal .wizard-more-actions { margin:0 1.1rem 1.1rem; }
-        #tripPlannerModal .wizard-actions { position:static; display:flex; gap:.6rem; flex-wrap:wrap; margin-top:0; padding:.7rem; border:1px solid #eadfd1; border-radius:14px; background:#fffdf9; box-shadow:0 -6px 22px rgba(90,50,20,.10); }
-        #tripPlannerModal .wizard-actions[hidden] { display:none; }
-        #tripPlannerModal .wizard-actions .wizard-save { flex:1 1 160px; margin:0; }
-        #tripPlannerModal .wizard-route-chips { display:flex; flex-wrap:wrap; align-items:center; gap:.35rem; margin:.55rem 0; }
-        #tripPlannerModal .wizard-route-chip { padding:.35rem .7rem; border-radius:999px; background:#fbf0df; border:1px solid #e4c69d; color:#6b3927; font-size:.84rem; font-weight:700; }
-        #tripPlannerModal .wizard-route-arrow { color:#a8783e; font-weight:800; }
-        #tripPlannerModal .wizard-cost-strip { display:flex; align-items:baseline; gap:.7rem; flex-wrap:wrap; margin:.7rem 0; padding:.85rem 1rem; border:1px solid #e4c69d; border-radius:13px; background:linear-gradient(145deg,#fff 0%,#fbf2e5 100%); }
-        #tripPlannerModal .wizard-cost-strip strong { color:#4f211d; font-size:1.45rem; font-weight:800; }
-        #tripPlannerModal .wizard-cost-strip span { color:#74675f; font-size:.88rem; }
-        #tripPlannerModal .wizard-travel-row { display:flex; align-items:center; gap:.5rem; margin:.55rem 0; padding:.55rem .8rem; border-left:3px solid #a8783e; border-radius:8px; background:#fffbeb; color:#6b4a1f; font-size:.88rem; font-weight:650; }
-        #tripPlannerModal .wizard-day-head { display:flex; align-items:center; gap:.6rem; width:100%; padding:0; border:0; background:none; font:inherit; text-align:left; cursor:pointer; }
-        #tripPlannerModal .wizard-day-head h3 { flex:1 1 auto; margin:0; }
-        #tripPlannerModal .wizard-day-chip { flex:0 0 auto; padding:.3rem .6rem; border-radius:999px; background:#fbf0df; color:#6b3927; font-size:.74rem; font-weight:750; }
-        #tripPlannerModal .wizard-day-cost { flex:0 0 auto; color:#7b382c; font-size:.85rem; font-weight:800; }
-        #tripPlannerModal .wizard-day-toggle { flex:0 0 auto; color:#a8783e; font-weight:800; }
-        @media (max-width: 540px) {
-            #tripPlannerModal .wizard-day-head { flex-wrap:wrap; }
-            #tripPlannerModal .wizard-day-head h3 { flex:1 1 100%; min-width:0; overflow-wrap:normal; word-break:normal; }
-        }
-        #tripPlannerModal .wizard-timeline { list-style:none; margin:.7rem 0 .4rem; padding:0; }
-        #tripPlannerModal .wizard-timeline li { position:relative; display:flex; gap:.75rem; padding:.5rem 0 .5rem .2rem; }
-        #tripPlannerModal .wizard-timeline li:not(.wizard-gap-row)::before { content:''; position:absolute; left:calc(.2rem + 5px); top:2.1rem; bottom:-.4rem; width:2px; background:#eee2c8; }
-        #tripPlannerModal .wizard-timeline li:last-child::before { display:none; }
-        #tripPlannerModal .wizard-timeline .wizard-dot { flex:0 0 12px; width:12px; height:12px; margin-top:.3rem; border-radius:50%; background:#a94735; box-shadow:0 0 0 3px #fbf0df; z-index:1; }
-        #tripPlannerModal .wizard-timeline img { flex:0 0 52px; width:52px; height:52px; border-radius:9px; object-fit:cover; background:#f1e8dc; }
-        #tripPlannerModal .wizard-timeline .wizard-stop-text { flex:1 1 auto; min-width:0; }
-        #tripPlannerModal .wizard-timeline .wizard-stop-time { color:#7b382c; font-size:.8rem; font-weight:800; }
-        #tripPlannerModal .wizard-timeline .wizard-stop-name { display:block; color:#4f211d; font-weight:700; line-height:1.35; overflow-wrap:anywhere; }
-        #tripPlannerModal .wizard-timeline .wizard-stop-meta { color:#81736a; font-size:.8rem; }
-        #tripPlannerModal .wizard-timeline .wizard-stop-meta a { color:#7b382c; font-weight:700; }
-        #tripPlannerModal .wizard-gap-row { color:#81736a; font-size:.82rem; font-weight:650; padding:.15rem 0 .15rem 1.6rem; }
-        #tripPlannerModal .wizard-day-line { margin:.45rem 0 0; color:#57443b; font-size:.9rem; line-height:1.55; }
-        #tripPlannerModal .wizard-day-line a { color:#7b382c; font-weight:700; }
-        #tripPlannerModal .wizard-didntfit { margin:.9rem 0; padding:.9rem 1rem; border:1px solid #e8b4a0; border-radius:13px; background:#fdf1ec; }
-        #tripPlannerModal .wizard-didntfit h4 { margin:0 0 .35rem; color:#7c2d22; font:700 1.02rem/1.3 Georgia,serif; }
-        #tripPlannerModal .wizard-didntfit p { margin:0 0 .7rem; color:#6d4a41; font-size:.9rem; line-height:1.55; }
-        #tripPlannerModal .wizard-didntfit .wizard-didntfit-actions { display:flex; gap:.6rem; flex-wrap:wrap; }
-        #tripPlannerModal .wizard-spare-note { margin:.9rem 0 0; padding:.7rem .9rem; border:1px dashed #d8c6a8; border-radius:13px; background:#fffdf7; color:#6d5a41; font-size:.9rem; line-height:1.55; }
-        @media(max-width:600px) {
-            #tripPlannerModal .wizard-place-grid { grid-template-columns:1fr; }
-            #tripPlannerModal .wizard-nav .wizard-next { position:static; box-shadow:none; }
-        }
-        @media print {
-            #wizardBudgetBar, #tripMoreOptions, #wizardChrome, #wizardNav { display:none !important; }
-            #tripPlannerModal .planner-content { display:block; max-height:none; overflow:visible; }
-            #tripPlannerModal .planner-scroll { overflow:visible; }
-            #tripPlannerModal .planner-foot { display:none !important; }
-            #tripPlannerModal .wizard-day-body[hidden] { display:block !important; }
-        }
-</style>
-    <script>
-        let activeCategory = 'all';
-
-        function renderCards() {
-            const grid = document.getElementById('districtGrid');
-            const query = document.getElementById('searchInput').value.trim().toLowerCase();
-
-            const categoryMatches = districts.filter(d => activeCategory === 'all' || d.category === activeCategory);
-            // Hampi is a destination within Vijayanagara district: resolve the place name
-            // to its single district guide rather than returning every text mention.
-            const destinationAliases = { hampi: 'vijayanagara' };
-            const aliasId = destinationAliases[query];
-            // Prefer a destination alias, then direct district/featured-destination matches.
-            // Only attraction/topic searches should fall back to full-content matching.
-            const directMatches = query ? categoryMatches.filter(d =>
-                [d.name, d.spot].filter(Boolean).some(value => value.toLowerCase().includes(query))
-            ) : [];
-            const filtered = aliasId
-                ? categoryMatches.filter(d => d.id === aliasId)
-                : query && directMatches.length ? directMatches : categoryMatches.filter(d => {
-                    const searchable = [
-                        d.name, d.spot, d.region, d.category, d.shortDesc, d.overview, d.about, d.food,
-                        ...(d.attractions || []), ...(d.highlights || [])
-                    ].filter(Boolean).join(' ').toLowerCase();
-                    return !query || searchable.includes(query);
-                });
-
-            const summary = document.getElementById('resultsSummary');
-            if (summary) summary.textContent = `Showing ${filtered.length} of ${districts.length} district guides · Search by district, attraction, region or local food.`;
-
-            grid.innerHTML = filtered.map(item => `
-                <article class="card district-photo-card" id="district-${item.id}" role="button" tabindex="0" aria-label="Explore ${item.name}: ${item.spot}" onclick="openModal('${item.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openModal('${item.id}')}">
-                    <div class="district-photo-wrap">
-                        <img src="${item.image}" alt="${item.spot}" class="card-img" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('image-unavailable')">
-                        <span class="district-photo-placeholder" aria-hidden="true">${item.spot}</span>
-                    </div>
-                    <div class="card-body">
-                        <div class="card-title">${item.spot}</div>
-                        <p class="card-desc">${item.shortDesc}</p>
-                    </div>
-                </article>
-            `).join('') || '<p class="empty-state">No destinations match your search.</p>';
-        }
-
-        function setFilter(category, btn) {
-            activeCategory = category;
-            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-            renderCards();
-        }
-
-        function thumbUrl(url) {
-            // Wikimedia only serves standard thumbnail widths (250, 500, 960, ...).
-            // 320px is NOT one of them: direct upload.wikimedia.org thumb URLs at
-            // 320px return HTTP 400 (broken image). 250px is a valid standard width.
-            return url.replace('width=960', 'width=250').replace('/960px-', '/250px-');
-        }
-
-        function showStripPhoto(btn) {
-            // In-page only: swap the modal hero image and show its caption.
-            const image = document.getElementById('modalImg');
-            const caption = btn.querySelector('.caption-chip')?.textContent?.trim() || btn.title || 'Gallery photo';
-            image.src = btn.getAttribute('data-full');
-            image.alt = caption;
-            document.getElementById('modalPhotoCaption').textContent = caption;
-        }
-
-        function chooseVisitDuration(days) {
-            const planEl = document.getElementById('destinationChosenPlan');
-            const guide = window.activeDestinationGuide;
-            if (!planEl || !guide) return;
-            const itinerary = Array.isArray(guide.itinerary) ? guide.itinerary : [];
-            const entries = itinerary.slice(0, Math.min(days, itinerary.length));
-            const cards = entries.map(entry => '<article class="guide-card"><p class="guide-meta">' + escapeHtml(entry.day || '') + ' · ' + escapeHtml(entry.duration || 'Flexible day') + '</p><h4>' + escapeHtml(entry.title || 'Suggested route') + '</h4><ol class="guide-stops">' + (entry.stops || []).map(stop => '<li>' + escapeHtml(stop) + '</li>').join('') + '</ol><p>' + escapeHtml(entry.note || 'Suggested grouping only. Confirm access and opening information before travelling.') + '</p></article>').join('');
-            const nearby = Array.isArray(window.activeDestinationNearby) ? window.activeDestinationNearby : [];
-            const missingDays = Math.max(0, days - entries.length);
-            let extension = '';
-            if (missingDays > 0) {
-                extension = '<section class="guide-extension" aria-label="Nearby district options"><h4>Need more than ' + entries.length + ' days?</h4><p>Only ' + entries.length + ' day plan(s) are currently available for this district. We will not invent extra stops. Choose a nearby district to extend your journey, or keep the remaining days flexible.</p>' +
-                    (nearby.length ? '<div class="guide-zone-grid">' + nearby.map(place => '<article class="guide-card"><h4>' + escapeHtml(place.name) + '</h4><p>' + escapeHtml(place.note || 'Nearby regional extension. Check route distance and access before combining.') + '</p><button type="button" class="guide-duration-btn" onclick="openModal(\'' + escapeHtml(place.id) + '\')">Explore ' + escapeHtml(place.name) + '</button></article>').join('') + '</div>' : '<p>Nearby district options are not yet verified for this destination. Keep the remaining days flexible.</p>') +
-                    '</section>';
-            }
-            const status = entries.length ? '<p class="guide-plan-hint">Showing ' + entries.length + ' available day plan(s) for a ' + days + '-day request. Unplanned days are not filled with invented attractions.</p>' : '<div class="guide-plan-empty">A verified day-by-day route is not yet available. Use the area groupings below to plan.</div>';
-            planEl.innerHTML = status + (cards ? '<div class="guide-day-grid">' + cards + '</div>' : '') + extension;
-            document.querySelectorAll('.guide-duration-btn[data-days]').forEach(button => {
-                const active = Number(button.dataset.days) === days;
-                button.setAttribute('aria-pressed', active ? 'true' : 'false');
-                button.classList.toggle('active', active);
-            });
-        }
-
-        function switchDestinationTab(tab) {
-            const tabs = ['overview', 'plan', 'map', 'info'];
-            if (!tabs.includes(tab)) return;
-            tabs.forEach(name => {
-                const button = document.getElementById('destinationTabButton' + name[0].toUpperCase() + name.slice(1));
-                const panel = document.getElementById('destinationTab' + name[0].toUpperCase() + name.slice(1));
-                const active = name === tab;
-                if (button) {
-                    button.classList.toggle('active', active);
-                    button.setAttribute('aria-selected', active ? 'true' : 'false');
-                    button.tabIndex = active ? 0 : -1;
-                }
-                if (panel) panel.hidden = !active;
-            });
-            if (tab === 'map' && typeof hampiMapInstance !== 'undefined' && hampiMapInstance && typeof hampiMapInstance.invalidateSize === 'function') {
-                setTimeout(() => hampiMapInstance.invalidateSize(), 120);
-            }
-        }
-
-        function handleDestinationTabKey(event) {
-            const tabs = ['overview', 'plan', 'map', 'info'];
-            const current = tabs.findIndex(name => document.getElementById('destinationTabButton' + name[0].toUpperCase() + name.slice(1)) === event.target);
-            if (current < 0) return;
-            let next = current;
-            if (event.key === 'ArrowRight') next = (current + 1) % tabs.length;
-            else if (event.key === 'ArrowLeft') next = (current + tabs.length - 1) % tabs.length;
-            else if (event.key === 'Home') next = 0;
-            else if (event.key === 'End') next = tabs.length - 1;
-            else return;
-            event.preventDefault();
-            const name = tabs[next];
-            switchDestinationTab(name);
-            document.getElementById('destinationTabButton' + name[0].toUpperCase() + name.slice(1)).focus();
-        }
-
-        function renderReachCardsHtml(value, districtId) {
-            const raw = value == null ? '' : String(value).trim();
-            if (!raw) return '<p>Check current transport options with the relevant operator.</p>';
-            const labels = [
-                { key:'air', label:'Air', icon:'✈️' },
-                { key:'rail', label:'Rail', icon:'🚆' },
-                { key:'bus', label:'Bus', icon:'🚌' },
-                { key:'road', label:'Road', icon:'🚗' }
-            ];
-            const parts = [];
-            const pattern = /(?:^|\s)(Air|Rail|Bus|Road):\s*/ig;
-            const matches = [...raw.matchAll(pattern)];
-            if (matches.length) {
-                matches.forEach((match,index) => {
-                    const valueStart = match.index + match[0].length;
-                    const valueEnd = index+1<matches.length ? matches[index+1].index : raw.length;
-                    parts.push({key:match[1].toLowerCase(), text:raw.slice(valueStart,valueEnd).trim().replace(/[;.]\s*$/,'')});
-                });
-            } else parts.push({key:'info',text:raw});
-            const cards = parts.map(part => {
-                const meta = labels.find(label=>label.key===part.key) || {label:'Travel information',icon:'ℹ️'};
-                return '<article class="reach-info-card"><span aria-hidden="true">'+meta.icon+'</span><div><strong>'+meta.label+'</strong><p>'+escapeHtml(part.text)+'</p></div></article>';
-            }).join('');
-            const providerLinks = [
-                '<a href="https://enquiry.indianrail.gov.in/mntes/" target="_blank" rel="noopener noreferrer">NTES · train timings and running status ↗</a>',
-                '<a href="https://www.irctc.co.in/" target="_blank" rel="noopener noreferrer">IRCTC · train availability and booking ↗</a>',
-                '<a href="https://ksrtc.in/" target="_blank" rel="noopener noreferrer">KSRTC · bus search and booking ↗</a>'
-            ];
-            if (/bengaluru|bangalore|bmtc/i.test(raw)) {
-                providerLinks.push('<a href="https://mybmtc.karnataka.gov.in/" target="_blank" rel="noopener noreferrer">BMTC · Bengaluru city buses ↗</a>');
-            }
-            if (districtId === 'vijayanagara') {
-                providerLinks.unshift('<a href="https://www.starair.in/FaresAndRules/FlightSchedule" target="_blank" rel="noopener noreferrer">Star Air · flight timetable ↗</a>');
-            }
-            const note = districtId === 'vijayanagara'
-                ? 'For Hampi, use Vidyanagar (VDY) for the nearby airport and Hosapete Junction for rail; Hampi itself has no railway station. Star Air services are date-limited, so verify your travel date directly.'
-                : 'These are official provider links, not live results from this site. Search using the nearest practical station, bus terminal or airport. Schedules and availability change; confirm your travel date directly with the operator.';
-            const links = '<div class="reach-provider-links"><strong>Check transport with official providers</strong>' + providerLinks.join('') + '<small>' + note + '</small></div>';
-            return '<div class="reach-info-grid">'+cards+'</div>'+links;
-        }
-
-        function renderGettingThere(value, districtId) {
-            const wrap = document.getElementById('modalReachWrap');
-            const target = document.getElementById('modalReach');
-            const raw = value == null ? '' : String(value).trim();
-            if (!wrap || !target) return;
-            wrap.style.display = raw ? '' : 'none';
-            target.innerHTML = raw ? renderReachCardsHtml(raw, districtId) : '';
-        }
-
-        function openModal(id) {
-            const item = districts.find(d => d.id === id);
-            if (!item) return;
-
-            document.getElementById('modalTitle').textContent = item.spot;
-            document.getElementById('modalSubtitle').textContent = `${item.name} District • ${item.category}${item.checkedOn ? ' • Selected attraction facts checked ' + item.checkedOn : ''}`;
-            document.getElementById('modalImg').src = item.image;
-            document.getElementById('modalImg').alt = item.spot + ', ' + item.name + ' District';
-            document.getElementById('modalPhotoCaption').textContent = item.spot;
-            document.getElementById('modalDesc').textContent = item.overview;
-            const galleryEl = document.getElementById('modalGallery');
-            if (item.gallery && item.gallery.length) {
-                const photos = [{ url: item.image, caption: item.spot }].concat(item.gallery);
-                galleryEl.innerHTML = photos.map(p =>
-                    `<button type="button" class="strip-thumb" data-full="${p.url}" onclick="showStripPhoto(this)" title="${p.caption}"><img src="${thumbUrl(p.url)}" alt="${p.caption}" loading="lazy"><span class="caption-chip">${p.caption}</span></button>`
-                ).join('');
-                galleryEl.style.display = 'flex';
-            } else {
-                galleryEl.innerHTML = '';
-                galleryEl.style.display = 'none';
-            }
-
-            const guideEl = document.getElementById('destinationGuide');
-            if (item.travelGuide) {
-                const guide = item.travelGuide;
-                window.activeDestinationGuide = guide;
-                window.activeDestinationNearby = Array.isArray(item.nearbyDistricts) ? item.nearbyDistricts : [];
-                const renderCards = (items, kind) => items.map((entry) => {
-                    if (kind === 'day') return `<article class="guide-card"><p class="guide-meta">${escapeHtml(entry.day)} · ${escapeHtml(entry.duration)}</p><h4>${escapeHtml(entry.title)}</h4><ol class="guide-stops">${entry.stops.map(stop => `<li>${escapeHtml(stop)}</li>`).join('')}</ol><p>${escapeHtml(entry.note)}</p></article>`;
-                    return `<article class="guide-card"><h4>${escapeHtml(entry.title)}</h4><p>${escapeHtml(entry.detail)}</p>${entry.places ? `<p><strong>Key places:</strong> ${escapeHtml(entry.places)}</p>` : ''}</article>`;
-                }).join('');
-                guideEl.innerHTML = `<h3 class="guide-section-title">Plan your destination visit</h3><p class="guide-intro">How much time would you like to spend? Choose your available days to see a suggested route. You can skip places or take a slower pace.</p>
-                    <div class="guide-duration-choices" role="group" aria-label="Choose how many days to visit this destination">
-                        <button type="button" class="guide-duration-btn" data-days="1" aria-pressed="false" onclick="chooseVisitDuration(1)">1 day</button>
-                        <button type="button" class="guide-duration-btn" data-days="2" aria-pressed="false" onclick="chooseVisitDuration(2)">2 days</button>
-                        <button type="button" class="guide-duration-btn" data-days="3" aria-pressed="false" onclick="chooseVisitDuration(3)">3 days</button>
-                        <button type="button" class="guide-duration-btn" data-days="5" aria-pressed="false" onclick="chooseVisitDuration(5)">5 days</button>
-                        <button type="button" class="guide-duration-btn" data-days="10" aria-pressed="false" onclick="chooseVisitDuration(10)">10 days</button>
-                    </div>
-                    <p class="guide-plan-hint">This is a suggestion, not a fixed schedule. Adjust it to your pace, interests and local conditions.</p>
-                    <div id="destinationChosenPlan" aria-live="polite"><div class="guide-plan-empty">Choose the number of days that suits you to see your suggested itinerary.</div></div>
-                    <h3 class="guide-section-title">Explore by area and theme</h3><div class="guide-zone-grid">${renderCards(guide.zones,'zone')}</div>
-                    <h3 class="guide-section-title">Visitor essentials</h3><div class="guide-practical-grid">${renderCards(guide.practical,'practical')}</div>
-                    <h3 class="guide-section-title">${escapeHtml(item.name)} travel FAQs</h3>${guide.faqs.map(f => `<details class="guide-faq"><summary>${escapeHtml(f.q)}</summary><p>${escapeHtml(f.a)}</p></details>`).join('')}
-                    <p class="guide-source-note">${item.checkedOn ? `Selected attraction facts checked: ${escapeHtml(item.checkedOn)}. ` : ''}Research basis: Karnataka Tourism and destination-specific references linked below. Confirm current ticketing, opening hours, permits, transport and seasonal access with the responsible authority before travelling.</p>`;
-                guideEl.style.display = 'block';
-            } else { guideEl.innerHTML = ''; guideEl.style.display = 'none'; }
-
-            const hampiMap = document.getElementById('hampiMapSection');
-            if (item.id === 'vijayanagara') initHampiMap();
-            else if (hampiMap) hampiMap.style.display = 'none';
-            const aboutWrap = document.getElementById('modalAboutWrap');
-            if (item.about) {
-                document.getElementById('modalAbout').textContent = item.about;
-                const sourcesEl = document.getElementById('modalSources');
-                if (item.sources && item.sources.length) {
-                    const sourceLabels = {
-                        'karnatakatourism.org/en/destinations/hampi': 'Karnataka Tourism — Hampi',
-                        'karnatakatourism.org/en/attractions/virupaksha-temple': 'Karnataka Tourism — Virupaksha Temple',
-                        'karnatakatourism.org/en/attractions/stone-chariot': 'Karnataka Tourism — Stone Chariot',
-                        'karnatakatourism.org/en/attractions/lotus-mahal': 'Karnataka Tourism — Lotus Mahal',
-                        'asi.gov.in/pages/WorldHeritageHampi': 'Archaeological Survey of India — Hampi',
-                        'whc.unesco.org/en/list/241': 'UNESCO — Group of Monuments at Hampi',
-                        'swr.indianrailways.gov.in': 'South Western Railway'
-                    };
-                    sourcesEl.innerHTML = 'Sources: ' + item.sources.map(s => {
-                        const key = s.replace(/^https?:\/\//, '').replace(/\/$/, '');
-                        const label = Object.entries(sourceLabels).find(([path]) => key.startsWith(path))?.[1] || new URL(s).hostname.replace(/^www\./, '');
-                        return `<a href="${s}" target="_blank" rel="noopener">${label}</a>`;
-                    }).join(' · ');
-                } else {
-                    sourcesEl.innerHTML = '';
-                }
-                aboutWrap.style.display = 'block';
-            } else {
-                aboutWrap.style.display = 'none';
-            }
-            const setOptionalField = (id, value) => {
-                const wrap = document.getElementById(id + 'Wrap');
-                const target = document.getElementById(id);
-                const clean = value == null ? '' : String(value).trim();
-                target.textContent = clean;
-                wrap.style.display = clean ? '' : 'none';
-            };
-            setOptionalField('modalSeason', item.bestTime || item.season);
-            setOptionalField('modalTimings', item.timings);
-            setOptionalField('modalFee', item.fee);
-            const districtName = item.name.replace(/\s*\(.*?\)\s*/g, '').trim();
-            const attractionItems = (item.highlights || item.attractions || []).filter(Boolean);
-            document.getElementById('modalAttractionsWrap').style.display = attractionItems.length ? '' : 'none';
-            document.getElementById('modalAttractions').innerHTML = attractionItems.map(attraction => {
-                const placeName = attraction.split(' — ')[0].trim();
-                const rest = attraction.slice(placeName.length);
-                const mapsUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(`${placeName}, ${districtName}, Karnataka, India`);
-                return `<li><span>${placeName}</span>${rest} <a class="attraction-map-link" href="${mapsUrl}" target="_blank" rel="noopener" aria-label="View ${placeName} on Google Maps">↗ Map</a></li>`;
-            }).join('');
-            renderGettingThere(item.howToReach || item.reach, item.id);
-
-            setOptionalField('modalFood', item.food);
-            const mapQuery = [item.spot, item.name, 'Karnataka', 'India'].filter(Boolean).join(', ');
-            const mapFrame = document.getElementById('destinationMapFrame');
-            if (mapFrame) mapFrame.src = 'https://www.google.com/maps?q=' + encodeURIComponent(mapQuery) + '&output=embed';
-            const mapPlaces = document.getElementById('destinationMapPlaces');
-            const mapItems = (item.highlights || item.attractions || []).filter(Boolean);
-            if (mapPlaces) {
-                mapPlaces.innerHTML = mapItems.map(entry => {
-                    const placeName = entry.split(' — ')[0].trim();
-                    const query = encodeURIComponent(placeName + ', ' + districtName + ', Karnataka, India');
-                    return '<div class="destination-map-place"><span>' + escapeHtml(placeName) + '</span><a href="https://www.google.com/maps/search/?api=1&query=' + query + '" target="_blank" rel="noopener">Open map ↗</a></div>';
-                }).join('');
-            }
-            const factWrap = document.getElementById('modalFactChecksWrap');
-            const factTarget = document.getElementById('modalFactChecks');
-            const factChecks = Array.isArray(item.factChecks) ? item.factChecks : [];
-            if (factWrap && factTarget) {
-                factTarget.innerHTML = factChecks.map(fact => {
-                    const links = (fact.sources || []).filter(url => url.startsWith('https://') || url.startsWith('http://')).map(url => '<a href="' + escapeHtml(url) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(new URL(url).hostname.replace('www.', '')) + ' ↗</a>').join('');
-                    return '<article class="destination-fact-card"><h4>' + escapeHtml(fact.attraction || 'Attraction') + '</h4>' +
-                        '<p><strong>Timings</strong><br>' + escapeHtml(fact.timings || 'Check with the official operator.') + '</p>' +
-                        '<p><strong>Entry fee</strong><br>' + escapeHtml(fact.entryFee || 'Check with the official operator.') + '</p>' +
-                        '<div class="fact-reach-block"><strong>How to reach</strong>' + renderReachCardsHtml(fact.howToReach, item.id) + '</div>' +
-                        '<p><strong>Map verification</strong><br>' + escapeHtml(fact.mapCheck || 'Independent map check pending.') + '</p>' +
-                        '<p class="destination-fact-sources"><strong>Sources · checked ' + escapeHtml(item.checkedOn || 'date not recorded') + ':</strong> ' + links + '</p></article>';
-                }).join('');
-                factWrap.style.display = factChecks.length ? '' : 'none';
-            }
-            switchDestinationTab('overview');
-
-            const shareUrl = 'https://vinayhlk-hash.github.io/ka_tourism/?place=' + encodeURIComponent(item.id);
-            document.getElementById('modalShareWa').href = 'https://wa.me/?text=' + encodeURIComponent('Explore ' + item.spot + ' in ' + item.name + ', Karnataka: ' + shareUrl);
-            document.getElementById('modalShareFb').href = 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(shareUrl);
-
-            const modal = document.getElementById('detailsModal');
-            window.lastModalTrigger = document.activeElement;
-            modal.style.display = 'block';
-            document.body.style.overflow = 'hidden';
-            modal.querySelector('.close-btn').focus();
-        }
-
-        function closeModal() {
-            const modal = document.getElementById('detailsModal');
-            modal.style.display = 'none';
-            document.body.style.overflow = '';
-            if (window.lastModalTrigger && typeof window.lastModalTrigger.focus === 'function') window.lastModalTrigger.focus();
-        }
-
-        document.addEventListener('keydown', function (event) {
-            const modal = document.getElementById('detailsModal');
-            if (!modal || modal.style.display !== 'block') return;
-            if (event.key === 'Escape') { closeModal(); return; }
-            if (event.key === 'Tab') {
-                const focusable = Array.from(modal.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])')).filter(el => el.offsetParent !== null);
-                if (!focusable.length) { event.preventDefault(); modal.focus(); return; }
-                const first = focusable[0], last = focusable[focusable.length - 1];
-                if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
-                else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
-            }
-        });
-
-        document.getElementById('detailsModal').addEventListener('click', function (event) {
-            if (event.target === this) closeModal();
-        });
-
-        // ---- Header menu / search helpers ----
-        function toggleMenu(event) {
-            if (event) event.stopPropagation();
-            document.getElementById('menuDropdown').classList.toggle('open');
-        }
-
-        document.addEventListener('click', function (e) {
-            const dd = document.getElementById('menuDropdown');
-            if (dd && dd.classList.contains('open') && !dd.contains(e.target)) dd.classList.remove('open');
-        });
-
-        function focusSearch() {
-            const input = document.getElementById('searchInput');
-            input.scrollIntoView({ behavior: 'smooth', block: 'center' });
-            setTimeout(() => input.focus(), 350);
-        }
-
-        function submitSearch() {
-            renderCards();
-            document.getElementById('districtGrid').scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
-
-        function applyCategory(category) {
-            activeCategory = category;
-            renderCards();
-            document.querySelectorAll('.tile').forEach(tile => {
-                const label = tile.querySelector('span')?.textContent?.trim();
-                const selected = category !== 'all' && label === category;
-                tile.classList.toggle('active', selected);
-                tile.setAttribute('aria-pressed', selected ? 'true' : 'false');
-            });
-            document.getElementById('menuDropdown').classList.remove('open');
-        }
-
-        function tileFilter(category) {
-            applyCategory(category);
-            document.getElementById('districtGrid').scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
-
-        // ---- Featured showcase carousel ----
-        const FEATURED = [
-            { id: 'bagalkote', place: 'Badami Cave Temples' },
-            { id: 'vijayanagara', place: 'Hampi' },
-            { id: 'mysuru', place: 'Mysore Palace' }
-        ];
-        let featuredIndex = 0;
-        let featuredTimer = null;
-
-        function getFavs() {
-            try { return JSON.parse(localStorage.getItem('kaFavs') || '[]'); } catch (e) { return []; }
-        }
-
-        function toggleFav(id, btn) {
-            let favs = getFavs();
-            if (favs.includes(id)) { favs = favs.filter(f => f !== id); } else { favs.push(id); }
-            try { localStorage.setItem('kaFavs', JSON.stringify(favs)); } catch (e) {}
-            btn.innerHTML = favs.includes(id) ? '&#10084;' : '&#9825;';
-        }
-
-        function buildFeatured() {
-            const track = document.getElementById('featuredTrack');
-            const dots = document.getElementById('featuredDots');
-            const favs = getFavs();
-            track.innerHTML = FEATURED.map((f, i) => {
-                const d = districts.find(x => x.id === f.id);
-                if (!d) return '';
-                const districtName = d.name.replace(/\s*\(.*?\)\s*/g, '').trim();
-                return `
-                <div class="featured-card">
-                    <img src="${d.image}" alt="${f.place}" ${i > 0 ? 'loading="lazy"' : ''}>
-                    <button class="fav-btn" onclick="toggleFav('${f.id}', this)" aria-label="Save ${f.place} as favourite">${favs.includes(f.id) ? '&#10084;' : '&#9825;'}</button>
-                    <div class="featured-overlay">
-                        <div class="featured-place">${f.place}</div>
-                        <p class="featured-desc">${d.shortDesc}</p>
-                        <div class="featured-loc">&#128205; ${districtName} District</div>
-                        <button class="featured-explore" onclick="openModal('${f.id}')">Explore &#8594;</button>
-                    </div>
-                </div>`;
-            }).join('');
-            dots.innerHTML = FEATURED.map((f, i) =>
-                `<button onclick="goToSlide(${i})" aria-label="Show featured ${i + 1}"></button>`
-            ).join('');
-            updateDots();
-        }
-
-        function updateDots() {
-            document.querySelectorAll('#featuredDots button').forEach((b, i) =>
-                b.classList.toggle('active', i === featuredIndex));
-        }
-
-        function goToSlide(i) {
-            featuredIndex = (i + FEATURED.length) % FEATURED.length;
-            document.getElementById('featuredTrack').style.transform = `translateX(-${featuredIndex * 100}%)`;
-            updateDots();
-            restartCarousel();
-        }
-
-        function startCarousel() {
-            stopCarousel();
-            featuredTimer = setInterval(() => goToSlide(featuredIndex + 1), 6000);
-        }
-
-        function stopCarousel() { if (featuredTimer) clearInterval(featuredTimer); featuredTimer = null; }
-        function restartCarousel() { stopCarousel(); startCarousel(); }
-
-        // ---- Bottom nav / toast ----
-        let toastTimer = null;
-        function showToast(msg) {
-            const t = document.getElementById('toast');
-            t.textContent = msg;
-            t.classList.add('show');
-            if (toastTimer) clearTimeout(toastTimer);
-            toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
-        }
-
-        let lastPlannerFocus = null;
-        // Normalised key so the same place listed under variant names in the
-        // attractions / highlights data collapses to a single search result
-        // (e.g. "Chamundeshwari Temple" vs "Chamundeshwari Temple, Chamundi Hill",
-        // "Raja's Seat Viewpoint" vs "Raja's Seat").
-        function tripPlaceKey(name) {
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script>
+function showToast(message){const t=document.getElementById('toast');if(!t)return;t.textContent=message;t.classList.add('show');clearTimeout(window.__plannerToastTimer);window.__plannerToastTimer=setTimeout(()=>t.classList.remove('show'),2200);}
+function tripPlaceKey(name) {
             let key = String(name).toLowerCase()
                 .replace(/\s*\([^)]*\)\s*/g, ' ')
                 .split(',')[0]
@@ -2904,63 +1680,13 @@
                 showToast('A saved trip could not be restored.');
             }
         }
-        function openTripPlanner(mode) {
-            const modal = document.getElementById('tripPlannerModal');
-            wizardInit();
-            renderReadyTripList();
-            restoreSavedTripOnDevice();
-            lastPlannerFocus = document.activeElement;
-            modal.style.display = 'block';
-            document.body.style.overflow = 'hidden';
-            modal.querySelector('.close-btn').focus();
-            if (mode === 'ready') scrollToPlannerEl(document.getElementById('tripPathsSection'));
-            else if (mode === 'build') showBuildForm();
-        }
+
         function scrollToPlannerEl(el) {
             if (el && typeof el.scrollIntoView === 'function') el.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
-        function showBuildForm() {
-            wizard.circuitView = false;
-            if (wizard.step === 4) wizardGoToStep(3);
-            else wizardRender();
-            scrollToPlannerEl(document.getElementById('wizardRoot'));
-            const first = document.querySelector('#wizardStep' + wizard.step + ' .wizard-chip, #wizardStep' + wizard.step + ' input');
-            if (first && first.focus) first.focus({ preventScroll: true });
-        }
-        // Ready-made trip cards are rendered from READY_CIRCUITS data, so a new
-        // circuit only needs a new data entry (title, cardTitle, cardBlurb,
-        // days, form) — no markup changes.
-        function renderReadyTripList() {
-            const list = document.getElementById('readyTripList');
-            if (!list || list.dataset.ready === 'true') return;
-            list.innerHTML = Object.keys(READY_CIRCUITS).map(id => {
-                const c = READY_CIRCUITS[id];
-                return '<button type="button" class="trip-place-result ready-trip-card" onclick="openReadyCircuit(\'' + id + '\')">' +
-                    '<span><strong>' + escapeHtml(c.cardTitle || c.title) + '</strong><small>' + escapeHtml(c.cardBlurb || '') + '</small></span>' +
-                    '<span class="trip-place-result-mark">View plan →</span></a>';
-            }).join('');
-            list.dataset.ready = 'true';
-        }
-        function closeTripPlanner() {
-            document.getElementById('tripPlannerModal').style.display = 'none';
-            document.body.style.overflow = '';
-            if (lastPlannerFocus && lastPlannerFocus.focus) lastPlannerFocus.focus();
-        }
-        // Approximate district-headquarters coordinates for geographic ordering only.
-        // Final road directions, distances and ETAs are always delegated to Google Maps.
-        const tripDistrictCenters = {
-            'bagalkote':[16.1725,75.6557], 'ballari':[15.1394,76.9214], 'belagavi':[15.8497,74.4977],
-            'bengaluru-rural':[13.2920,77.5400], 'bengaluru-urban':[12.9716,77.5946], 'bidar':[17.9133,77.5301],
-            'chamarajanagar':[11.9230,76.9390], 'chikkaballapura':[13.4350,77.7310], 'chikkamagaluru':[13.3161,75.7720],
-            'chitradurga':[14.2251,76.3980], 'dakshina-kannada':[12.9141,74.8560], 'davanagere':[14.4644,75.9218],
-            'dharwad':[15.4589,75.0078], 'gadag':[15.4166,75.6290], 'hassan':[13.0068,76.0996],
-            'haveri':[14.7951,75.3991], 'kalaburagi':[17.3297,76.8343], 'kodagu':[12.4244,75.7382],
-            'kolar':[13.1367,78.1292], 'koppal':[15.3505,76.1567], 'mandya':[12.5220,76.8950],
-            'mysuru':[12.2958,76.6394], 'raichur':[16.2076,77.3463], 'ramanagara':[12.7150,77.2810],
-            'shivamogga':[13.9299,75.5681], 'tumakuru':[13.3379,77.1173], 'udupi':[13.3409,74.7421],
-            'uttara-kannada':[14.8136,74.1297], 'vijayanagara':[15.2695,76.3871],
-            'vijayapura':[16.8302,75.7100], 'yadgir':[16.7700,77.1400]
-        };
+
+
+
         function tripDistanceKm(a,b) {
             const rad=x=>x*Math.PI/180, dLat=rad(b[0]-a[0]), dLon=rad(b[1]-a[1]);
             const h=Math.sin(dLat/2)**2+Math.cos(rad(a[0]))*Math.cos(rad(b[0]))*Math.sin(dLon/2)**2;
@@ -3516,60 +2242,6 @@
         // Stay search links: plain Booking.com search today. VK's affiliate
         // approval is pending — when it is granted, set STAY_AFFILIATE_ID once
         // here and every stay button gains the affiliate id automatically.
-        const STAY_AFFILIATE_ID = '';
-        const STAY_SEARCH_BASE = 'https://www.booking.com/searchresults.html?ss=';
-        function staySearchUrl(town) {
-            return STAY_SEARCH_BASE + encodeURIComponent(town) + (STAY_AFFILIATE_ID ? '&aid=' + encodeURIComponent(STAY_AFFILIATE_ID) : '');
-        }
-        const STAY_CARDS = {
-            mysuru: {
-                town: 'Mysuru', searchTown: 'Mysuru',
-                tiers: [
-                    { tier: 'Budget', price: '₹800–1,500 / night', area: 'Simple hotels and lodges near the KSRTC suburban bus stand and Devaraja Market — an easy walk or short auto ride to Mysore Palace.' },
-                    { tier: 'Mid', price: '₹1,800–3,500 / night', area: 'Hotels in the Nazarbad and palace-side areas — quieter streets, still only minutes from the main sights.' },
-                    { tier: 'Comfort', price: '₹4,500–9,000 / night', area: 'Heritage and premium hotels near the palace and towards Lalitha Mahal — palace views, gardens and larger rooms.' }
-                ]
-            },
-            madikeri: {
-                town: 'Madikeri (Coorg)', searchTown: 'Madikeri',
-                tiers: [
-                    { tier: 'Budget', price: '₹900–1,800 / night', area: 'Small hotels and homestays in Madikeri town — walk to Raja\u2019s Seat, Madikeri Fort and the bus stand.' },
-                    { tier: 'Mid', price: '₹2,000–4,000 / night', area: 'Coffee-estate homestays and well-kept hotels just outside town, set among the plantations.' },
-                    { tier: 'Comfort', price: '₹5,000–12,000 / night', area: 'Estate resorts around Madikeri with plantation views, on-site dining and arranged estate walks.' }
-                ]
-            }
-        };
-        function stayCardHtml(key, nightsLabel, genericTown, roomRate) {
-            // Preserve the curated Mysuru/Madikeri cards verbatim. Other towns
-            // use generic tiers and only the plan's configured room estimate;
-            // no hotel names, areas or extra rates are invented.
-            const curated = STAY_CARDS[key];
-            const town = curated ? curated.town : (genericTown || '');
-            const searchTown = curated ? curated.searchTown : (genericTown || '');
-            if (!town) return '';
-            const genericRate = Number(roomRate) || 0;
-            const tiers = curated ? curated.tiers : [
-                { tier: 'Budget', price: genericRate ? ('Your plan estimate: ₹' + Math.round(genericRate).toLocaleString('en-IN') + ' / room / night') : 'No trip-specific room estimate — compare current listings.', area: 'Compare simple hotels and guesthouses in ' + town + ' using current listings and reviews.' },
-                { tier: 'Mid', price: genericRate ? ('Your plan estimate: ₹' + Math.round(genericRate).toLocaleString('en-IN') + ' / room / night') : 'No trip-specific room estimate — compare current listings.', area: 'Compare standard hotels and homestays in ' + town + '; check location and transport access.' },
-                { tier: 'Comfort', price: genericRate ? ('Your plan estimate: ₹' + Math.round(genericRate).toLocaleString('en-IN') + ' / room / night') : 'No trip-specific room estimate — compare current listings.', area: 'Compare higher-comfort stays in ' + town + '; confirm facilities and cancellation terms.' }
-            ];
-            const tiersHtml = tiers.map(t =>
-                '<div class="stay-tier"><strong>' + escapeHtml(t.tier) + '</strong><span class="stay-price">' + escapeHtml(t.price) + '</span><p>' + escapeHtml(t.area) + '</p></div>'
-            ).join('');
-            return '<aside class="stay-card"><h4>Stay tonight · ' + escapeHtml(town) + (nightsLabel ? ' · ' + escapeHtml(nightsLabel) : '') + '</h4>' +
-                '<div class="stay-tiers">' + tiersHtml + '</div>' +
-                '<a class="stay-book-btn" href="' + staySearchUrl(searchTown) + '" target="_blank" rel="noopener">Check stays in ' + escapeHtml(searchTown) + ' on Booking.com ↗</a>' +
-                '<small class="stay-note">Prices above are indicative per room, per night — check the live price on the booking page. Stay links open Booking.com search. Prices are indicative.</small></aside>';
-        }
-        const READY_CIRCUITS = window.READY_CIRCUITS;;
-        // Load a ready-made circuit's choices into the editable planner form.
-        // Used when a circuit is opened (so Save / PDF / Copy and the road-order
-        // check all work against the same trip) and by "Customise this trip",
-        // which then scrolls the visitor to the form to edit the trip.
-        // Load a ready-made circuit's choices into the wizard. Used when a
-        // circuit is opened (so Save / PDF / Copy work against the same trip)
-        // and by "Customise this trip", which lands the visitor on wizard
-        // Step 3 with the circuit's own places pre-selected.
         function applyCircuitForm(circuit) {
             const form = circuit.form || {};
             wizardInit();
@@ -3600,37 +2272,8 @@
             window.tripRoadRouteDistrictIds = [...new Set([...wizard.places.values()].map(p => p.districtId))];
             syncWizardControls();
         }
-        function customiseReadyCircuit(id) {
-            const circuit = READY_CIRCUITS[id];
-            if (!circuit) return;
-            applyCircuitForm(circuit);
-            wizardGoToStep(3);
-            showToast(circuit.title + ' is loaded in the builder — its places are picked below. Change places, days or pace, then tap “See my plan”.');
-        }
-        function openReadyCircuit(id) {
-            const circuit = READY_CIRCUITS[id];
-            const output = document.getElementById('tripPlanOutput'), actions = document.getElementById('plannerActions');
-            if (!circuit || !output) return;
-            // Mirror the circuit in the planner form so Save / PDF / Copy and the
-            // road-order check all work against the same trip.
-            applyCircuitForm(circuit);
-            wizard.planActive = false;
-            wizard.circuitView = true;
-            wizardRender();
-            const budgetBarEl = document.getElementById('wizardBudgetBar');
-            if (budgetBarEl) budgetBarEl.hidden = true;
-            const moreOptionsEl = document.getElementById('tripMoreOptions');
-            if (moreOptionsEl) moreOptionsEl.hidden = true;
-            const editBtnEl = document.getElementById('wizardEditPlacesBtn');
-            if (editBtnEl) editBtnEl.hidden = true;
-            output.innerHTML = window.renderCircuitMarkup(circuit,id,(key,label,base)=>stayCardHtml(key,label,base));
-            if (actions) actions.hidden = false;
-            syncPlannerFoot();
-            scrollToPlannerEl(output);
-        }
-        function escapeHtml(value) {
-            return String(value).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
-        }
+
+
         function exportTripPdf() {
             const output = document.getElementById('tripPlanOutput');
             if (!output || !output.textContent.trim()) {
@@ -3666,106 +2309,23 @@
             } else showToast('Copy not available in this browser');
         }
 
-        function navHome() { window.scrollTo({ top: 0, behavior: 'smooth' }); }
-        function navExplore() { document.getElementById('districtGrid').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
-        function navPlanTrip() { openTripPlanner(); }
-        function navMore() { toggleMenu(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
 
-        buildFeatured();
-        startCarousel();
-        const showcase = document.getElementById('featuredShowcase');
-        showcase.addEventListener('mouseenter', stopCarousel);
-        showcase.addEventListener('mouseleave', startCarousel);
-        showcase.addEventListener('pointerdown', stopCarousel);
 
-        renderCards();
-        const sharedPlace = new URLSearchParams(window.location.search).get('place');
-        if (sharedPlace && districts.some(d => d.id === sharedPlace)) setTimeout(() => openModal(sharedPlace), 250);
-        wizardInit(); restoreSavedTripOnDevice(); const circuitId=new URLSearchParams(location.search).get('circuit'); if(circuitId&&READY_CIRCUITS[circuitId]){applyCircuitForm(READY_CIRCUITS[circuitId]);wizard.circuitView=false;wizard.step=3;wizardGoToStep(3);}else showBuildForm();
-    </script>
 
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-    <script>
-    const HAMPI_MAP_POINTS = [
-      {name:"Virupaksha Temple",lat:15.335376,lng:76.460001,zone:"Sacred Centre",note:"Active temple and Hampi Bazaar area."},
-      {name:"Hemakuta Hill & Sasivekalu Ganesha",lat:15.331677,lng:76.459946,zone:"Sacred Centre",note:"Hilltop temples and boulder viewpoints."},
-      {name:"Ugra Narasimha & Badavilinga",lat:15.329309,lng:76.458991,zone:"Sacred Centre",note:"Monolithic Narasimha and nearby Shiva lingam."},
-      {name:"Matanga Hill",lat:15.33164,lng:76.46824,zone:"Sacred Centre",note:"Steep rocky climb; use caution and check local access."},
-      {name:"Vijaya Vittala Temple & Stone Chariot",lat:15.342488,lng:76.475469,zone:"Vittala Riverside",note:"Allow time for the protected temple precinct and visitor approach."},
-      {name:"Royal Enclosure",lat:15.3179,lng:76.4688,zone:"Royal Centre",note:"Ceremonial precinct of the Vijayanagara royal complex."},
-      {name:"Mahanavami Dibba",lat:15.31596,lng:76.47086,zone:"Royal Centre",note:"Ceremonial stone platform within the Royal Centre."},
-      {name:"Hazara Rama Temple",lat:15.318041,lng:76.468852,zone:"Royal Centre",note:"Carved Ramayana panels and royal precinct."},
-      {name:"Lotus Mahal",lat:15.32028,lng:76.4714,zone:"Royal Centre",note:"Located in the Zenana Enclosure."},
-      {name:"Elephant Stables",lat:15.320779,lng:76.472193,zone:"Royal Centre",note:"Monumental arched stable complex."},
-      {name:"Anegundi & Anjanadri Hill",lat:15.3554,lng:76.4685,zone:"Anegundi",note:"North-bank area; verify river crossing or road access."},
-      {name:"Tungabhadra Dam",lat:15.26163,lng:76.33689,zone:"Beyond Hampi",note:"Near Hosapete; a separate excursion from the core heritage zones."}
-    ];
-    let hampiMapInstance=null, hampiMapMarkers=[];
-    function initHampiMap(){
-      const section=document.getElementById('hampiMapSection');
-      if(!section) return;
-      section.style.display='block';
-      if(typeof L==='undefined'){
-        document.getElementById('hampiAttractionsMap').innerHTML='<div class="hampi-map-error" role="alert">The interactive map could not load. Check your connection and try again. <button type="button" onclick="retryHampiMap()">Retry map</button></div>';
-        return;
-      }
-      if(!hampiMapInstance){
-        hampiMapInstance=L.map('hampiAttractionsMap').setView([15.331,76.466],13);
-        const tileLayer=L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'});
-        let tileErrorShown=false;
-        tileLayer.on('tileerror',()=>{
-          if(tileErrorShown) return;
-          tileErrorShown=true;
-          const mapEl=document.getElementById('hampiAttractionsMap');
-          if(mapEl && !mapEl.querySelector('.hampi-map-error')){
-            const notice=document.createElement('div');
-            notice.className='hampi-map-error';
-            notice.setAttribute('role','alert');
-            notice.innerHTML='Map tiles are unavailable. Check your connection and retry. <button type="button" onclick="retryHampiMap()">Retry map</button>';
-            mapEl.appendChild(notice);
-          }
-        });
-        tileLayer.addTo(hampiMapInstance);
-      }
-      renderHampiMap('All');
-      setTimeout(()=>hampiMapInstance.invalidateSize(),180);
-    }
-    function retryHampiMap(){
-      const mapEl=document.getElementById('hampiAttractionsMap');
-      if(hampiMapInstance){hampiMapInstance.remove();hampiMapInstance=null;}
-      hampiMapMarkers=[];
-      if(mapEl) mapEl.innerHTML='';
-      if(typeof L==='undefined'){
-        const script=document.createElement('script');
-        script.src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
-        script.crossOrigin='';
-        script.onload=()=>{hampiMapInstance=null;initHampiMap();};
-        script.onerror=()=>{if(mapEl)mapEl.innerHTML='<div class="hampi-map-error" role="alert">Map is still unavailable. Please try again later.</div>';};
-        document.head.appendChild(script);
-      } else {hampiMapInstance=null;initHampiMap();}
-    }
-    function renderHampiMap(zone){
-      if(!hampiMapInstance)return;
-      hampiMapMarkers.forEach(m=>hampiMapInstance.removeLayer(m)); hampiMapMarkers=[];
-      const colors={"Sacred Centre":"#8a3d32","Royal Centre":"#b27a2d","Vittala Riverside":"#397b74","Anegundi":"#647b42","Beyond Hampi":"#687080"};
-      const points=HAMPI_MAP_POINTS.filter(p=>zone==='All'||p.zone===zone);
-      points.forEach((p,index)=>{
-        const icon=L.divIcon({className:'',html:`<div class="hampi-map-pin" style="background:${colors[p.zone]}"><span>${index+1}</span></div>`,iconSize:[30,30],iconAnchor:[15,30],popupAnchor:[0,-28]});
-        const url='https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(p.name+', Hampi, Karnataka, India')+'&travelmode=driving';
-        const marker=L.marker([p.lat,p.lng],{icon}).addTo(hampiMapInstance).bindPopup(`<div class="hampi-popup-title">${p.name}</div><div>${p.note}</div><a class="hampi-popup-link" href="${url}" target="_blank" rel="noopener">Directions in Google Maps ↗</a>`);
-        hampiMapMarkers.push(marker);
-      });
-      document.getElementById('hampiMapFilters').innerHTML=['All','Sacred Centre','Royal Centre','Vittala Riverside','Anegundi','Beyond Hampi'].map(z=>`<button type="button" class="hampi-map-filter ${zone===z?'active':''}" onclick="renderHampiMap('${z}')">${z}</button>`).join('');
-      document.getElementById('hampiMapLegend').innerHTML=Object.entries(colors).map(([name,color])=>`<span><i style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${color};margin-right:5px"></i>${name}</span>`).join('');
-      if(points.length)hampiMapInstance.fitBounds(L.latLngBounds(points.map(p=>[p.lat,p.lng])).pad(.15),{maxZoom:14});
-    }
-    </script>
-    <script>
-      if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-        window.addEventListener('load', () => {
-          navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => {});
-        });
-      }
-    </script>
+
+wizardInit();
+restoreSavedTripOnDevice();
+const circuitId=new URLSearchParams(location.search).get('circuit');
+if(circuitId&&READY_CIRCUITS[circuitId]){
+ applyCircuitForm(READY_CIRCUITS[circuitId]);
+ wizard.circuitView=false;
+ wizard.step=3;
+ wizardGoToStep(3);
+}else{
+ wizard.step=1;
+ wizardGoToStep(1);
+}
+if('serviceWorker' in navigator&&location.protocol==='https:'){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(()=>{}));}
+</script>
 </body>
 </html>
