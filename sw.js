@@ -1,4 +1,4 @@
-const CACHE_NAME = 'explore-karnataka-v8';
+const CACHE_NAME = 'explore-karnataka-v9';
 const APP_SHELL = [
   './',
   './index.html',
