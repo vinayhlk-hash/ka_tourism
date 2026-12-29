@@ -2611,6 +2611,7 @@
         }
         function wizardSetPace(pace) {
             wizard.pace = pace;
+            wizard.circuitPacking = null;
             wizardMarkPlanDirty();
             wizardRender();
         }
@@ -2766,6 +2767,11 @@
             if (!place) return;
             if (wizard.places.has(key)) wizard.places.delete(key);
             else wizard.places.set(key, place);
+            // EVERY input mutation (place toggle here; days, start and
+            // pace in their setters) clears the circuit packing BEFORE any
+            // re-render, so the Step 3 fit hint is always recomputed from
+            // the same builder inputs the plan will use — never against a
+            // packing left over from an unedited Customise.
             wizard.circuitPacking = null;
             wizardMarkPlanDirty();
             if (!wizard.places.size && wizard.planActive) {
@@ -3174,6 +3180,16 @@
             const hrs = Math.round(mins / 30) / 2;
             return '≈' + (Number.isInteger(hrs) ? hrs : hrs.toFixed(1)) + (hrs === 1 ? ' hr' : ' hrs');
         }
+        // Exact duration for a scheduled stop: the label must agree with
+        // the printed slot times to the minute (a 9:00–10:45 slot is
+        // "1 hr 45 min", never a rounded "≈2 hrs" — the 15-minute
+        // transfer buffer lives between slots, not inside them).
+        function wizardFmtDurExact(mins) {
+            const h = Math.floor(mins / 60), m = mins % 60;
+            if (h && m) return h + (h === 1 ? ' hr ' : ' hrs ') + m + ' min';
+            if (h) return h + (h === 1 ? ' hr' : ' hrs');
+            return m + ' min';
+        }
         function wizardScheduleStartMin(unit) {
             // On an arrival day, sightseeing starts at the arrival time —
             // never before the traveller gets there. Any other day: 09:00.
@@ -3226,6 +3242,7 @@
         function wizardAddDay() {
             if (wizard.days >= 10) { showToast('Trips run up to 10 days — remove a place instead.'); return; }
             wizard.days += 1;
+            wizard.circuitPacking = null;
             generateTripPlan();
             scrollToPlannerEl(document.getElementById('tripPlanOutput'));
         }
@@ -3253,6 +3270,14 @@
             const built = packing ? buildPackingDays(packing) : buildWizardDays(selected);
             const { dayUnits, dropped } = built;
             const days = wizard.days;
+            // Trailing spare days are NOT part of the trip: the plan ends
+            // on its last day that has places (or a genuine travel day).
+            // Costs, hotel nights, the heading and the trip dates all run
+            // to that final plan day only — a spare day after it is never
+            // charged, and the "Trip ends" flag sits on the real last day.
+            const lastUnitIdx = dayUnits.reduce((acc, u, i) => (u ? i : acc), -1);
+            const planDays = Math.max(0, lastUnitIdx + 1);
+            const effDays = planDays > 0 ? planDays : days;
             const rates = {
                 travellers: wizard.travellers,
                 rooms: wizardRateValue('tripRooms'),
@@ -3262,10 +3287,12 @@
                 intercityRate: wizardRateValue('tripIntercityRate')
             };
             const money = value => '₹' + Math.round(value).toLocaleString('en-IN');
+            // Hotel is charged only for nights BETWEEN plan days — never
+            // for a night after the plan's final day.
             const dayCost = i => rates.travellers * rates.foodRate + rates.localRate +
-                (i < days - 1 ? rates.rooms * rates.roomRate : 0) + (i === 0 ? rates.intercityRate : 0);
+                (i < planDays - 1 ? rates.rooms * rates.roomRate : 0) + (i === 0 ? rates.intercityRate : 0);
             const travellersN = Math.max(1, rates.travellers);
-            const dayCosts = Array.from({ length: days }, (_, i) => dayCost(i));
+            const dayCosts = Array.from({ length: planDays }, (_, i) => dayCost(i));
             const totalCost = dayCosts.reduce((a, b) => a + b, 0);
             // Day costs are labelled per person, on the same basis as the
             // header — and the header per-person figure is exactly the sum of
@@ -3279,13 +3306,15 @@
             });
             const stayByDay = {};
             let runStart = 0;
-            for (let i = 1; i <= days; i++) {
-                if (i === days || dayTowns[i].town !== dayTowns[runStart].town) {
+            for (let i = 1; i <= planDays; i++) {
+                if (i === planDays || dayTowns[i].town !== dayTowns[runStart].town) {
                     const runEnd = i - 1, base = dayTowns[runStart];
-                    // Nights follow days 1..days-1. A run covering day indexes
-                    // runStart..runEnd holds nights runStart+1 .. min(runEnd+1, days-1)
-                    // (1-based). No card when the run starts on the final day.
-                    const lastNight = Math.min(runEnd + 1, days - 1);
+                    // Nights follow plan days 1..planDays-1. A run covering
+                    // day indexes runStart..runEnd holds nights runStart+1 ..
+                    // min(runEnd+1, planDays-1) (1-based). No card when the
+                    // run starts on the final plan day, and no night is ever
+                    // counted after it (trailing spare days have no stay).
+                    const lastNight = Math.min(runEnd + 1, planDays - 1);
                     if (base.stayKey && runStart + 1 <= lastNight) {
                         stayByDay[runStart] = { key: base.stayKey, label: lastNight === runStart + 1 ? 'Night ' + (runStart + 1) : 'Nights ' + (runStart + 1) + '–' + lastNight };
                     }
@@ -3328,9 +3357,13 @@
                 '<span class="wizard-stop-meta">🚗 Drive to ' + escapeHtml(town) + ' · ≈' + t.km + ' km · ' + wizardFmtDur(t.driveMin) + ' · arrive ≈ ' + wizardFmtTime(t.arriveMin) + '</span></span></li>';
             let prevCoords = tripStartCoords(wizard.start);
             let prevLabel = wizard.start;
-            const lastUnitIdx = dayUnits.reduce((acc, u, i) => (u ? i : acc), -1);
+            // Spare days AFTER the plan's final day are excluded from the
+            // trip entirely; a free day in the MIDDLE of the plan (a gap
+            // between place days) keeps its place inside the trip.
             const spareDays = [];
-            dayUnits.forEach((u, i) => { if (!u) spareDays.push(i); });
+            dayUnits.forEach((u, i) => { if (!u && i >= planDays) spareDays.push(i); });
+            const midFreeDays = [];
+            dayUnits.forEach((u, i) => { if (!u && i < planDays) midFreeDays.push(i); });
             const daysHtml = dayUnits.map((unit, i) => {
                 if (!unit) return ''; // spare days get one slim note, not an empty card
                 const isLast = i === lastUnitIdx;
@@ -3373,7 +3406,7 @@
                             (it.place.photo ? '<img src="' + escapeHtml(thumbUrl(it.place.photo)) + '" alt="" loading="lazy">' : '') +
                             '<span class="wizard-stop-text"><span class="wizard-stop-time">' + escapeHtml(timeLabel) + '</span>' +
                             '<span class="wizard-stop-name">' + escapeHtml(it.place.name) + '</span>' +
-                            '<span class="wizard-stop-meta">' + wizardFmtDur(it.visitMin) + ' here · <a href="' + dirUrl + '" target="_blank" rel="noopener">Directions ↗</a></span></span></li>';
+                            '<span class="wizard-stop-meta">' + wizardFmtDurExact(it.to - it.from) + ' here · <a href="' + dirUrl + '" target="_blank" rel="noopener">Directions ↗</a></span></span></li>';
                     });
                     body += '<ol class="wizard-timeline">' + rows + '</ol>';
                     let foodText = '';
@@ -3402,24 +3435,35 @@
             }).join('');
             const didntFit = dropped.length
                 ? '<aside class="wizard-didntfit"><h4>Didn\'t fit</h4><p>' + dropped.map(p => escapeHtml(p.name)).join(', ') +
-                    ' — your ' + days + ' days are full at this pace. Add a day, or remove a place in Step 3.</p>' +
+                    ' — your ' + effDays + ' days are full at this pace. Add a day, or remove a place in Step 3.</p>' +
                     '<div class="wizard-didntfit-actions"><button type="button" class="planner-secondary" onclick="wizardAddDay()">Add a day</button>' +
                     '<button type="button" class="planner-secondary" onclick="wizardEditPlaces()">Remove a place</button></div></aside>'
                 : '';
             const dateMeta = startDate && !isNaN(startDate)
-                ? wizardFormatDate(startDate) + ' – ' + (() => { const e = new Date(startDate); e.setDate(e.getDate() + days - 1); return wizardFormatDate(e); })()
+                ? wizardFormatDate(startDate) + ' – ' + (() => { const e = new Date(startDate); e.setDate(e.getDate() + effDays - 1); return wizardFormatDate(e); })()
                 : 'Flexible dates';
-            const spareNote = spareDays.length
-                ? '<p class="wizard-spare-note">🗓️ ' +
+            // Spare days are communicated ONCE, as a slim note under the
+            // header, with NO cost attached — they are not part of the
+            // trip, so nothing is budgeted for them.
+            const spareNoteParts = [];
+            if (spareDays.length) {
+                spareNoteParts.push('Your plan uses ' + planDays + ' of your ' + days + ' days — ' +
                     (spareDays.length === 1
-                        ? 'Day ' + (spareDays[0] + 1) + ' is free'
-                        : 'Days ' + spareDays.map(i => i + 1).join(', ') + ' are free') +
-                    ' — no places scheduled. ≈ ' + money(spareDays.reduce((s, i) => s + dayPerPerson[i], 0)) +
-                    ' per person is still budgeted for food, local travel' + (spareDays.some(i => i < days - 1) ? ' and stay' : '') +
-                    ' on ' + (spareDays.length === 1 ? 'that day' : 'those days') +
-                    '. Add a place in Step 3, or shorten the trip.</p>'
+                        ? 'Day ' + (spareDays[0] + 1) + ' is spare'
+                        : 'Days ' + spareDays.map(i => i + 1).join(', ') + ' are spare') +
+                    '. Add a place in Step 3, or shorten the trip.');
+            }
+            if (midFreeDays.length) {
+                spareNoteParts.push((midFreeDays.length === 1
+                        ? 'Day ' + (midFreeDays[0] + 1) + ' is free'
+                        : 'Days ' + midFreeDays.map(i => i + 1).join(', ') + ' are free') +
+                    ' — no places scheduled. Keep ' + (midFreeDays.length === 1 ? 'it' : 'them') +
+                    ' slow, or add a place in Step 3.');
+            }
+            const spareNote = spareNoteParts.length
+                ? '<p class="wizard-spare-note">🗓️ ' + spareNoteParts.join(' ') + '</p>'
                 : '';
-            output.innerHTML = '<h3>Your ' + days + '-day Karnataka trip</h3>' +
+            output.innerHTML = '<h3>Your ' + effDays + '-day Karnataka trip</h3>' +
                 '<div class="wizard-route-chips">' + routeChips + '</div>' +
                 '<p class="wizard-day-line">' + escapeHtml(dateMeta) + ' · ' + rates.travellers + (rates.travellers === 1 ? ' traveller' : ' travellers') +
                 ' · ' + escapeHtml(wizard.pace.charAt(0).toUpperCase() + wizard.pace.slice(1)) + ' pace · ' + escapeHtml(WIZARD_BUDGET_STYLES[wizard.budgetStyle].label) + ' style</p>' +
