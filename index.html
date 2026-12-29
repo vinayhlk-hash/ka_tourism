@@ -3118,6 +3118,7 @@
                         placeKeys.push({
                             key: pick.key,
                             startMin: Number.isFinite(stop.wizardStartMin) ? stop.wizardStartMin : pick.startMin,
+                            honorStartMin: Number.isFinite(stop.wizardStartMin),
                             visitMin: Number.isFinite(stop.wizardVisitMin) ? stop.wizardVisitMin : pick.visitMin
                         });
                     }
@@ -3162,7 +3163,7 @@
                     const key = typeof item === 'string' ? item : item.key;
                     const place = getTripPlaceByKey(key);
                     return place && typeof item === 'object'
-                        ? { ...place, startMin: item.startMin, visitMin: item.visitMin }
+                        ? { ...place, startMin: item.startMin, packingStartMin: item.honorStartMin ? item.startMin : null, visitMin: item.visitMin }
                         : place;
                 }).filter(Boolean);
                 if (!places.length) { dayUnits.push(null); return; }
@@ -3228,7 +3229,7 @@
             items.sort((a, b) => (a.place.startMin == null ? 9999 : a.place.startMin) - (b.place.startMin == null ? 9999 : b.place.startMin));
             let cursor = wizardScheduleStartMin(unit);
             items.forEach(it => {
-                it.from = cursor;
+                it.from = it.place.packingStartMin != null ? Math.max(cursor, it.place.packingStartMin) : cursor;
                 it.to = it.from + it.visitMin;
                 cursor = it.to + WIZARD_TRANSFER_MIN;
             });
@@ -3803,7 +3804,7 @@
                                 "drive": "🚗 ~22 km · ~35–45 min from Gokarna to Mirjan Fort"
                             },
                             {
-                                "time": "08:30–10:00",
+                                "time": "09:00–10:30",
                                 "name": "Mirjan Fort",
                                 "wizardStartMin": 510,
                                 "wizardVisitMin": 90,
