@@ -1040,6 +1040,10 @@
         .planner-hero-cta button { border:0; border-radius:999px; padding:.8rem 1.35rem; background:var(--accent); color:#292524; font-weight:800; font-size:1rem; box-shadow:0 5px 16px #0003; cursor:pointer; }
         .planner-hero-cta { flex-wrap:wrap; gap:.6rem; }
         .planner-hero-cta .ready-hero-btn { background:#fff; color:var(--primary-dark); border:2px solid var(--accent); font-size:.92rem; }
+        .planner-hero-cta .trip-path-btn { display:flex; flex-direction:column; align-items:center; gap:.15rem; text-align:center; }
+        .planner-hero-cta .trip-path-btn strong { font-size:1rem; line-height:1.25; }
+        .planner-hero-cta .trip-path-btn small { font-weight:600; font-size:.78rem; opacity:.85; }
+        .planner-hero-cta .trip-path-ready { background:#fff; color:var(--primary-dark); border:2px solid var(--accent); }
         .trip-map-link { display:inline-block; margin-top:.6rem; color:var(--primary-dark); font-weight:750; }
         .trip-budget-collapsible { margin:1rem 0; border:1px solid #eadfce; border-radius:12px; background:#fff; overflow:hidden; }
         .trip-budget-collapsible summary { cursor:pointer; padding:.9rem 1rem; color:#65382b; font-weight:800; }
@@ -1289,7 +1293,10 @@
             
     </div>
 
-    <div class="planner-hero-cta"><button type="button" onclick="openTripPlanner()">✦ Build My Trip</button><button type="button" class="ready-hero-btn" onclick="openTripPlanner();openReadyCircuit('mysuru-coorg')">Mysuru–Coorg in 4 days · ready-made →</button></div>
+    <div class="planner-hero-cta trip-path-cta">
+        <button type="button" class="trip-path-btn trip-path-ready" onclick="openTripPlanner('ready')"><strong>★ Ready-made trips</strong><small>We planned it for you — just pick and go</small></button>
+        <button type="button" class="trip-path-btn trip-path-build" onclick="openTripPlanner('build')"><strong>✦ Build your own trip</strong><small>Your places, your days — build it yourself</small></button>
+    </div>
     
 
     <div class="search-wrap">
@@ -1461,15 +1468,23 @@
             <p class="planner-kicker">YOUR KARNATAKA JOURNEY</p>
             <h2 id="tripPlannerTitle">Build your trip</h2>
             <p class="planner-intro">Plan your Karnataka journey with day-by-day attraction ideas, editable cost assumptions and an optional road-distance check. Route results use district-centre coordinates and are planning estimates, not turn-by-turn directions.</p>
-            <section class="planner-section ready-trip-section" aria-labelledby="readyTripTitle">
+            <section class="planner-section ready-trip-section trip-paths-section" id="tripPathsSection" aria-labelledby="tripPathsTitle">
                 <div class="planner-section-heading">
-                    <span class="planner-step">★</span>
-                    <div><h3 id="readyTripTitle">Ready-made trips</h3><p>Complete hand-checked routes — open one and go. No choices needed.</p></div>
+                    <span class="planner-step">✦</span>
+                    <div><h3 id="tripPathsTitle">Two ways to plan your trip</h3><p>Pick a finished trip, or build your own below — you can also customise any ready-made trip.</p></div>
                 </div>
-                <button type="button" class="trip-place-result ready-trip-card" onclick="openReadyCircuit('mysuru-coorg')">
-                    <span><strong>Mysuru–Coorg · 4 days</strong><small>Mysore Palace &amp; Chamundi Hill → Srirangapatna &amp; Ranganathittu → Bylakuppe &amp; Dubare → Abbey Falls &amp; coffee country. Timed days, drive times, costs and where to stay each night.</small></span>
-                    <span class="trip-place-result-mark">View plan →</span>
-                </button>
+                <div class="trip-path-grid">
+                    <div class="trip-path-card">
+                        <h4>★ Ready-made trips</h4>
+                        <p class="trip-path-desc">We planned it for you — just pick and go.</p>
+                        <div id="readyTripList" class="ready-trip-list"></div>
+                    </div>
+                    <div class="trip-path-card">
+                        <h4>✦ Build your own trip</h4>
+                        <p class="trip-path-desc">Your places, your days — build it yourself.</p>
+                        <button type="button" class="planner-primary trip-path-build-btn" onclick="showBuildForm()">Start building ↓</button>
+                    </div>
+                </div>
             </section>
             <div class="planner-fields planner-form">
                 <section class="planner-section planner-basics" aria-labelledby="plannerBasicsTitle">
@@ -1652,6 +1667,16 @@
         #tripPlannerModal .stay-book-btn { display:inline-flex; align-items:center; justify-content:center; margin-top:.7rem; min-height:46px; padding:.6rem 1.1rem; border-radius:11px; background:linear-gradient(110deg,#762923,#a94735); color:#fff; font-weight:750; text-decoration:none; }
         #tripPlannerModal .stay-note { display:block; margin-top:.5rem; color:#887b71; font-size:.76rem; line-height:1.5; }
         @media(max-width:600px) { #tripPlannerModal .stay-tiers { grid-template-columns:1fr; } }
+        #tripPlannerModal .trip-path-grid { display:grid; grid-template-columns:1fr 1fr; gap:.8rem; }
+        #tripPlannerModal .trip-path-card { border:1px solid #eadfd1; border-radius:14px; background:#fff; padding:.9rem 1rem; }
+        #tripPlannerModal .trip-path-card h4 { margin:0 0 .3rem; color:#4f211d; font:700 1.05rem/1.3 Georgia,serif; }
+        #tripPlannerModal .trip-path-desc { margin:0 0 .7rem; color:#74675f; font-size:.9rem; line-height:1.5; }
+        #tripPlannerModal .ready-trip-list { display:grid; gap:.5rem; }
+        #tripPlannerModal .ready-trip-list .ready-trip-card { margin-top:0; }
+        #tripPlannerModal .trip-path-build-btn { margin-top:0; width:100%; }
+        #tripPlannerModal .circuit-customise-row { margin:.85rem 0; }
+        #tripPlannerModal .circuit-customise-btn { border:1px solid #d8c6a8; background:#fdf6ec; color:#7b382c; font-weight:750; }
+        @media(max-width:600px) { #tripPlannerModal .trip-path-grid { grid-template-columns:1fr; } }
         @media(max-width:380px) { #tripPlannerModal .planner-input-grid { grid-template-columns:1fr; } }
 </style>
     <script>
@@ -2237,14 +2262,39 @@
                 showToast('A saved trip could not be restored.');
             }
         }
-        function openTripPlanner() {
+        function openTripPlanner(mode) {
             const modal = document.getElementById('tripPlannerModal');
             renderTripDistricts();
+            renderReadyTripList();
             restoreSavedTripOnDevice();
             lastPlannerFocus = document.activeElement;
             modal.style.display = 'block';
             document.body.style.overflow = 'hidden';
             modal.querySelector('.close-btn').focus();
+            if (mode === 'ready') scrollToPlannerEl(document.getElementById('tripPathsSection'));
+            else if (mode === 'build') showBuildForm();
+        }
+        function scrollToPlannerEl(el) {
+            if (el && typeof el.scrollIntoView === 'function') el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+        function showBuildForm() {
+            scrollToPlannerEl(document.querySelector('#tripPlannerModal .planner-form'));
+            const startEl = document.getElementById('tripStart');
+            if (startEl && startEl.focus) startEl.focus({ preventScroll: true });
+        }
+        // Ready-made trip cards are rendered from READY_CIRCUITS data, so a new
+        // circuit only needs a new data entry (title, cardTitle, cardBlurb,
+        // days, form) — no markup changes.
+        function renderReadyTripList() {
+            const list = document.getElementById('readyTripList');
+            if (!list || list.dataset.ready === 'true') return;
+            list.innerHTML = Object.keys(READY_CIRCUITS).map(id => {
+                const c = READY_CIRCUITS[id];
+                return '<button type="button" class="trip-place-result ready-trip-card" onclick="openReadyCircuit(\'' + id + '\')">' +
+                    '<span><strong>' + escapeHtml(c.cardTitle || c.title) + '</strong><small>' + escapeHtml(c.cardBlurb || '') + '</small></span>' +
+                    '<span class="trip-place-result-mark">View plan →</span></button>';
+            }).join('');
+            list.dataset.ready = 'true';
         }
         function closeTripPlanner() {
             document.getElementById('tripPlannerModal').style.display = 'none';
@@ -2478,6 +2528,9 @@
         const READY_CIRCUITS = {
             'mysuru-coorg': {
                 title: 'Mysuru–Coorg · 4 days',
+                cardTitle: 'Mysuru–Coorg · 4 days',
+                cardBlurb: 'Mysore Palace & Chamundi Hill → Srirangapatna & Ranganathittu → Bylakuppe & Dubare → Abbey Falls & coffee country. Timed days, drive times, costs and where to stay each night.',
+                form: { start: 'Mysuru', days: 4, districts: ['mysuru', 'kodagu'] },
                 summary: 'Start: Mysuru · Bases: Mysuru (2 nights) → Madikeri, Coorg (1 night) · Best season: October to March for Mysuru; Coorg sightseeing October to May (Abbey Falls is fullest July–December). Attraction facts follow this site\u2019s district guides, checked 25 Dec 2026.',
                 assumptions: 'Costs are planning estimates per person, based on 2 travellers sharing one room, local autos/taxis for sightseeing and meals at local restaurants. Stay is extra — see the stay cards. Drive distances and times are road-planning estimates, not live traffic. Fees marked \u201cnot officially confirmed\u201d could not be verified from an official source — check at the counter.',
                 days: [
@@ -2540,18 +2593,37 @@
                 total: 'Rough trip total: ₹7,300–8,900 per person for 4 days, excluding stay and onward travel from Madikeri. Add your stay tier from the cards above (Budget ≈ ₹800–1,800 per room/night · Mid ≈ ₹1,800–4,000 · Comfort ≈ ₹4,500–12,000).'
             }
         };
+        // Load a ready-made circuit's choices into the editable planner form.
+        // Used when a circuit is opened (so Save / PDF / Copy and the road-order
+        // check all work against the same trip) and by "Customise this trip",
+        // which then scrolls the visitor to the form to edit the trip.
+        function applyCircuitForm(circuit) {
+            const form = circuit.form || {};
+            const startEl = document.getElementById('tripStart'); if (startEl && form.start) startEl.value = form.start;
+            const daysEl = document.getElementById('tripDays'); if (daysEl && form.days) daysEl.value = String(form.days);
+            const wanted = Array.isArray(form.districts) ? form.districts : [];
+            document.querySelectorAll('input[name="tripDistrict"]').forEach(box => { box.checked = wanted.includes(box.value); });
+            updateTripDistrictCount();
+            window.tripRoadOptimizedDistrictOrder = null;
+            window.tripRoadOptimizedForStart = null;
+            window.tripRoadRoutePoints = form.start ? [form.start] : [];
+            window.tripRoadRouteDistrictIds = wanted.slice();
+        }
+        function customiseReadyCircuit(id) {
+            const circuit = READY_CIRCUITS[id];
+            if (!circuit) return;
+            renderTripDistricts();
+            applyCircuitForm(circuit);
+            showToast(circuit.title + ' is loaded in the builder below — change places, days or pace, then tap \u201cCreate my itinerary\u201d.');
+            showBuildForm();
+        }
         function openReadyCircuit(id) {
             const circuit = READY_CIRCUITS[id];
             const output = document.getElementById('tripPlanOutput'), actions = document.getElementById('plannerActions');
             if (!circuit || !output) return;
             // Mirror the circuit in the planner form so Save / PDF / Copy and the
             // road-order check all work against the same trip.
-            const startEl = document.getElementById('tripStart'); if (startEl) startEl.value = 'Mysuru';
-            const daysEl = document.getElementById('tripDays'); if (daysEl) daysEl.value = '4';
-            document.querySelectorAll('input[name="tripDistrict"]').forEach(box => { box.checked = (box.value === 'mysuru' || box.value === 'kodagu'); });
-            updateTripDistrictCount();
-            window.tripRoadRoutePoints = ['Mysuru'];
-            window.tripRoadRouteDistrictIds = ['mysuru', 'kodagu'];
+            applyCircuitForm(circuit);
             const daysHtml = circuit.days.map((day, i) => {
                 const stops = day.stops.map(stop => stop.drive
                     ? '<li class="circuit-drive">' + escapeHtml(stop.drive) + '</li>'
@@ -2568,13 +2640,16 @@
             const route = 'https://www.google.com/maps/dir/?api=1&origin=' + encodeURIComponent('Mysuru, Karnataka, India') +
                 '&destination=' + encodeURIComponent('Madikeri, Karnataka, India') +
                 '&waypoints=' + encodeURIComponent('Srirangapatna, Karnataka, India|Bylakuppe, Karnataka, India|Dubare Elephant Camp, Karnataka, India') + '&travelmode=driving';
+            const customiseBtn = '<p class="circuit-customise-row"><button type="button" class="planner-secondary circuit-customise-btn" onclick="customiseReadyCircuit(\'' + id + '\')">✎ Customise this trip — change places, days or pace</button></p>';
             output.innerHTML = '<h3>' + escapeHtml(circuit.title) + ' · ready-made plan</h3>' +
                 '<div class="trip-summary"><p>' + escapeHtml(circuit.summary) + '</p><p>' + escapeHtml(circuit.assumptions) + '</p></div>' +
+                customiseBtn +
                 daysHtml +
                 '<p><strong>' + escapeHtml(circuit.total) + '</strong></p>' +
+                customiseBtn +
                 '<p><a class="trip-map-link" href="' + route + '" target="_blank" rel="noopener">Open the Mysuru–Coorg route in Google Maps ↗</a></p>';
             if (actions) actions.hidden = false;
-            output.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            scrollToPlannerEl(output);
         }
         async function calculateTripRoadRoute() {
             const resultEl = document.getElementById('tripRoadRouteResult');
