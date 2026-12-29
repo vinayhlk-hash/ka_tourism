@@ -1,7 +1,16 @@
-const CACHE_NAME = 'explore-karnataka-v11';
+const CACHE_NAME = 'explore-karnataka-v12';
 const APP_SHELL = [
   './',
   './index.html',
+'./planner.html','./circuits.js',
+'./trip-mysuru-coorg.html',
+'./trip-hampi-badami-pattadakal.html',
+'./trip-coastal-karnataka.html',
+'./trip-malnad-chikkamagaluru-jog.html',
+'./trip-bengaluru-nandi-lepakshi.html',
+'./trip-mysuru-bandipur.html',
+'./trip-hassan-heritage.html',
+'./trip-bidar-kalaburagi.html',
   './data.js',
   './manifest.webmanifest',
   './icon.svg'
@@ -38,9 +47,9 @@ self.addEventListener('fetch', event => {
       event.respondWith(
         fetch(request).then(async response => {
           const cache = await caches.open(CACHE_NAME);
-          await cache.put('./index.html', response.clone());
+          await cache.put(request, response.clone());
           return response;
-        }).catch(() => caches.match('./index.html'))
+        }).catch(async () => (await caches.match(request)) || caches.match('./index.html'))
       );
       return;
     }
