@@ -3706,7 +3706,7 @@
                         stops: [
                             { time: '08:30–09:30', name: 'Malpe Beach', detail: 'Reach Malpe early and check the day’s boat service and sea conditions before planning the island visit.' },
                             { drive: '🚤 Ferry from Malpe · duration, operating window and fare vary with weather and operator; confirm at the authorised ticket counter' },
-                            { time: '10:00–13:00', name: 'St. Mary’s Island', detail: 'Visit only if ferry services are operating and sea conditions are safe. Do not assume a fixed departure timetable or ticket price; confirm directly at the authorised Malpe counter.' },
+                            { time: '10:00–13:00', name: "St. Mary's Island", detail: 'Visit only if ferry services are operating and sea conditions are safe. Do not assume a fixed departure timetable or ticket price; confirm directly at the authorised Malpe counter.' },
                             { time: '14:00–16:00', name: 'Malpe Beach', detail: 'Return to the beach for a relaxed afternoon. Follow lifeguard flags and local safety instructions.' }
                         ],
                         food: 'Udupi vegetarian meals and local coastal snacks; check current restaurant hours and menus.',
@@ -3833,7 +3833,7 @@
                         stay: 'mysuru', stayLabel: 'Night 1'
                     },
                     {
-                        title: 'Mysuru → Himavad Gopalaswamy Betta → Bandipur', base: 'Bandipur side',
+                        title: 'Mysuru → Himavad Gopalaswamy Betta → Bandipur', base: 'Bandipur',
                         stops: [
                             { time: '07:00–09:00', name: 'Himavad Gopalaswamy Betta', detail: 'Travel via Gundlupet; the district guide places the hill about 35 km from Chamarajanagar. Access may depend on forest-department vehicle rules, weather and operating hours; confirm at the authorised checkpoint.' },
                             { drive: '🚗 ~35 km · ~1 hr to the Bandipur safari / stay area' },
@@ -3844,7 +3844,7 @@
                         stay: 'generic', stayLabel: 'Night 2'
                     },
                     {
-                        title: 'Bandipur — morning or evening Forest Department safari', base: 'Bandipur side',
+                        title: 'Bandipur — morning or evening Forest Department safari', base: 'Bandipur',
                         stops: [
                             { time: '06:15–09:00', name: 'Bandipur National Park', detail: 'The district guide lists the Forest Department bus safari in this morning window. Safari seats, route, weather and forest restrictions are subject to availability; check at the gate or through an official Forest Department channel. The guide lists ₹350 per person — reconfirm the live fare and do not treat it as a price guarantee.' },
                             { time: '14:15–17:00', name: 'Bandipur National Park', detail: 'The district guide also lists an afternoon safari window. Choose this instead of, not in addition to, the morning session unless the operator confirms otherwise. No booking URL is provided because none is verified in the site data.' },
@@ -4015,7 +4015,7 @@
                 daysHtml +
                 '<p><strong>' + escapeHtml(circuit.total) + '</strong></p>' +
                 customiseBtn +
-                '<p><a class="trip-map-link" href="' + route + '" target="_blank" rel="noopener">Open the Mysuru–Coorg route in Google Maps ↗</a></p>';
+                '<p><a class="trip-map-link" href="' + route + '" target="_blank" rel="noopener">Open the ' + escapeHtml(circuit.title) + ' route in Google Maps ↗</a></p>';
             if (actions) actions.hidden = false;
             syncPlannerFoot();
             scrollToPlannerEl(output);
