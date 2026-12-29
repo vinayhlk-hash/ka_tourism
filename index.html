@@ -1761,12 +1761,12 @@
         #tripPlannerModal .wizard-inline-hint { margin:.6rem 0 0; color:#9a3b2e; font-size:.86rem; font-weight:650; }
         #tripPlannerModal .wizard-inline-hint:empty { display:none; }
         #tripPlannerModal .wizard-place-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:.6rem; margin-top:.65rem; }
-        #tripPlannerModal .wizard-place-card { display:flex; align-items:center; gap:.7rem; width:100%; min-width:0; padding:.6rem .7rem; border:1px solid #e9dfd4; border-radius:13px; background:#fff; color:#4f211d; font:inherit; text-align:left; cursor:pointer; touch-action:manipulation; }
+        #tripPlannerModal .wizard-place-card { display:flex; flex-direction:column; align-items:stretch; gap:.5rem; width:100%; min-width:0; padding:.65rem .75rem; border:1px solid #e9dfd4; border-radius:13px; background:#fff; color:#4f211d; font:inherit; text-align:left; cursor:pointer; touch-action:manipulation; }
+        #tripPlannerModal .wizard-place-card .wizard-place-name { display:block; width:100%; font-size:.92rem; font-weight:700; line-height:1.35; overflow-wrap:normal; word-break:normal; hyphens:none; }
+        #tripPlannerModal .wizard-place-card .wizard-place-row { display:flex; align-items:center; gap:.7rem; width:100%; min-width:0; }
         #tripPlannerModal .wizard-place-card img { flex:0 0 58px; width:58px; height:58px; border-radius:10px; object-fit:cover; background:#f1e8dc; }
-        #tripPlannerModal .wizard-place-card .wizard-place-text { flex:1 1 auto; min-width:0; }
-        #tripPlannerModal .wizard-place-card strong { display:block; font-size:.9rem; line-height:1.35; overflow-wrap:break-word; word-break:normal; hyphens:none; }
-        #tripPlannerModal .wizard-place-card small { display:block; margin-top:.15rem; color:#81736a; font-size:.76rem; }
-        #tripPlannerModal .wizard-place-card .wizard-place-mark { flex:0 0 auto; color:#8a5a25; font-size:.8rem; font-weight:750; white-space:nowrap; }
+        #tripPlannerModal .wizard-place-card .wizard-place-meta { flex:1 1 auto; min-width:0; color:#81736a; font-size:.76rem; }
+        #tripPlannerModal .wizard-place-card .wizard-place-mark { flex:0 0 auto; margin-left:auto; color:#8a5a25; font-size:.8rem; font-weight:750; white-space:nowrap; }
         #tripPlannerModal .wizard-place-card.is-selected { border-color:#a8783e; background:#fbf2e5; }
         #tripPlannerModal .wizard-tray { position:static; margin-top:0; padding:.7rem .8rem; border:1px solid #e4c69d; border-radius:13px; background:#fffdf7; box-shadow:0 -4px 18px rgba(90,50,20,.08); }
         #tripPlannerModal #wizardStep3 { padding-bottom:.25rem; }
@@ -2513,6 +2513,13 @@
             if (nav) nav.hidden = wizard.step === 4;
             const tray = document.getElementById('wizardTray');
             if (tray) tray.hidden = wizard.step !== 3;
+            // The footer shows ONLY the current step's controls: the Step 4
+            // actions (Save trip / Share / Edit places) belong to the plan
+            // screen and the ready-made circuit view — never to Steps 1–3.
+            // (Going Step 4 → "Edit places" used to leave them stacked under
+            // Step 3's own tray and Back / See-my-plan bar.)
+            const actions = document.getElementById('plannerActions');
+            if (actions) actions.hidden = !((wizard.step === 4 && wizard.planActive) || wizard.circuitView);
             syncPlannerFoot();
             const back = document.getElementById('wizardBackBtn');
             if (back) back.style.visibility = wizard.step === 1 ? 'hidden' : 'visible';
@@ -2700,10 +2707,15 @@
         }
         function wizardPlaceCardHtml(place) {
             const selected = wizard.places.has(place.key);
+            // The name gets its own full-width row; the photo, district meta
+            // and the Add/Added control share the row beneath it — a long
+            // name is never squeezed beside the label into a narrow column.
             return '<button type="button" class="wizard-place-card' + (selected ? ' is-selected' : '') + '" data-place-key="' + escapeHtml(place.key) + '">' +
+                '<span class="wizard-place-name">' + escapeHtml(place.name) + '</span>' +
+                '<span class="wizard-place-row">' +
                 (place.photo ? '<img src="' + escapeHtml(thumbUrl(place.photo)) + '" alt="" loading="lazy">' : '') +
-                '<span class="wizard-place-text"><strong>' + escapeHtml(place.name) + '</strong><small>' + escapeHtml(place.districtName) + ' · ≈ ' + (place.size === 'full' ? 'full day' : 'half day') + '</small></span>' +
-                '<span class="wizard-place-mark">' + (selected ? '✓ Added' : '+ Add') + '</span></button>';
+                '<span class="wizard-place-meta">' + escapeHtml(place.districtName) + ' · ≈ ' + (place.size === 'full' ? 'full day' : 'half day') + '</span>' +
+                '<span class="wizard-place-mark">' + (selected ? '✓ Added' : '+ Add') + '</span></span></button>';
         }
         function wizardRenderPlaceCards() {
             const wrap = document.getElementById('wizardPlaceCards');
@@ -2741,7 +2753,7 @@
                 // assessed by its circuit packing instead, which fits by
                 // construction.
                 const packingNow = matchCircuitPacking(places);
-                const assessment = packingNow ? { dropped: [] } : buildWizardDays(places, wizard.days);
+                const assessment = packingNow ? buildPackingDays(packingNow) : buildWizardDays(places, wizard.days);
                 const totalEntries = packingNow ? wizard.days : buildWizardDays(places, 99).totalEntries;
                 if (assessment.dropped.length) fit.textContent = 'That\'s a lot for ' + wizard.days + ' days — some places may not fit';
                 else if (totalEntries >= wizard.days) fit.textContent = 'About right for ' + wizard.days + ' days';
@@ -2971,6 +2983,9 @@
         }
         const WIZARD_LONG_DRIVE_MIN = 360; // ≈6 hrs: the day becomes a travel day
         const WIZARD_DEPART_MIN = 8 * 60;  // travel days start with an 08:00 departure
+        const WIZARD_DAY_START_MIN = 9 * 60;      // sightseeing days start at 09:00
+        const WIZARD_DAY_END_MIN = 19 * 60 + 30;  // a stop must end by 7:30 PM to fit its day
+        const WIZARD_TRANSFER_MIN = 15;           // transfer buffer between stops in a day
         // Build day entries from the per-place selection: places are grouped by
         // district, districts are road-ordered from the start (nearest first),
         // and each district's places are split into days by pace capacity.
@@ -3058,6 +3073,9 @@
                     if (!followed) dayUnits[i] = null;
                 }
             });
+            // Sequential-layout overflow: a stop that would end after the
+            // day-end cap under the back-to-back layout goes to Didn't fit.
+            wizardApplyDayOverflow(dayUnits, dropped);
             while (dayUnits.length < limit) dayUnits.push(null);
             return { dayUnits, dropped, orderedDistricts: ordered, totalEntries: entries.length };
         }
@@ -3138,7 +3156,13 @@
                 dayUnits.push(unit);
             });
             while (dayUnits.length < wizard.days) dayUnits.push(null);
-            return { dayUnits: dayUnits.slice(0, wizard.days), dropped: [] };
+            const sliced = dayUnits.slice(0, wizard.days);
+            const dropped = [];
+            // Same sequential-layout overflow rule as the normal generator:
+            // a packed stop that would end after the day-end cap is dropped
+            // to Didn't fit rather than shown in an overlapping slot.
+            wizardApplyDayOverflow(sliced, dropped);
+            return { dayUnits: sliced, dropped };
         }
         function wizardFmtTime(mins) {
             let h = Math.floor(mins / 60); const m = mins % 60;
@@ -3150,24 +3174,45 @@
             const hrs = Math.round(mins / 30) / 2;
             return '≈' + (Number.isInteger(hrs) ? hrs : hrs.toFixed(1)) + (hrs === 1 ? ' hr' : ' hrs');
         }
+        function wizardScheduleStartMin(unit) {
+            // On an arrival day, sightseeing starts at the arrival time —
+            // never before the traveller gets there. Any other day: 09:00.
+            return unit && unit.travel ? Math.max(WIZARD_DAY_START_MIN, unit.travel.arriveMin) : WIZARD_DAY_START_MIN;
+        }
         function wizardDayTimeline(unit) {
-            const items = unit.places.map(p => ({ place: p, startMin: p.startMin, visitMin: p.visitMin, slotTime: p.slotTime }));
-            items.sort((a, b) => (a.startMin == null ? 9999 : a.startMin) - (b.startMin == null ? 9999 : b.startMin));
-            // On an arrival day the whole schedule shifts by the drive: the
-            // first visit can only start once the traveller has arrived.
-            let shift = 0;
-            if (unit.travel && items.length) {
-                const earliest = items[0].startMin != null ? items[0].startMin : 9 * 60;
-                shift = Math.max(0, unit.travel.arriveMin - earliest);
-            }
-            let cursor = 9 * 60 + shift;
+            // Sequential layout: stops keep the curated visiting order (by
+            // curated slot start, stable for ties) but are laid out
+            // back-to-back — the first starts at the day start (or at the
+            // arrival time on a travel-arrival day) and each next stop
+            // starts when the previous one ends plus a short transfer
+            // buffer. Curated slot times are NEVER reused as display times,
+            // so no two stops on a day can overlap or share a slot.
+            const items = unit.places.map(p => ({ place: p, visitMin: p.visitMin }));
+            items.sort((a, b) => (a.place.startMin == null ? 9999 : a.place.startMin) - (b.place.startMin == null ? 9999 : b.place.startMin));
+            let cursor = wizardScheduleStartMin(unit);
             items.forEach(it => {
-                if (it.startMin != null) { it.from = it.startMin + shift; cursor = Math.max(cursor, it.from + it.visitMin); }
-                else { it.from = cursor; cursor = it.from + it.visitMin + 30; }
+                it.from = cursor;
                 it.to = it.from + it.visitMin;
-                it.shifted = shift > 0;
+                cursor = it.to + WIZARD_TRANSFER_MIN;
             });
             return items;
+        }
+        function wizardDayOverflow(unit) {
+            // Stops whose sequential slot would end after the day-end cap do
+            // not fit this day at all — the builders move them to Didn't
+            // fit instead of squeezing them into overlapping slots.
+            return wizardDayTimeline(unit).filter(it => it.to > WIZARD_DAY_END_MIN).map(it => it.place);
+        }
+        function wizardApplyDayOverflow(dayUnits, dropped) {
+            dayUnits.forEach((entry, i) => {
+                if (!entry || entry.type !== 'sight' || !entry.places.length) return;
+                const over = wizardDayOverflow(entry);
+                if (!over.length) return;
+                const overSet = new Set(over);
+                entry.places = entry.places.filter(p => !overSet.has(p));
+                dropped.push(...over);
+                if (!entry.places.length) dayUnits[i] = null;
+            });
         }
         function wizardToggleDay(btn) {
             const card = btn.closest('.wizard-day');
@@ -3322,7 +3367,7 @@
                             const gap = it.from - items[idx - 1].to;
                             if (gap >= 45) rows += '<li class="wizard-gap-row">🚗 Travel &amp; buffer · ≈' + Math.round(gap / 5) * 5 + ' min</li>';
                         }
-                        const timeLabel = (it.slotTime && !it.shifted) ? it.slotTime : (wizardFmtTime(it.from) + '–' + wizardFmtTime(it.to));
+                        const timeLabel = wizardFmtTime(it.from) + '–' + wizardFmtTime(it.to);
                         const dirUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(it.place.name + ', ' + it.place.districtName + ', Karnataka, India');
                         rows += '<li><span class="wizard-dot" aria-hidden="true"></span>' +
                             (it.place.photo ? '<img src="' + escapeHtml(thumbUrl(it.place.photo)) + '" alt="" loading="lazy">' : '') +
