@@ -3131,7 +3131,7 @@
             // Resolve curated packing from the selection itself, not from how
             // the visitor entered the wizard. This keeps a fresh selection and
             // an unchanged Customise selection on the exact same plan layout.
-            const candidates = [wizard.circuitPacking, ...Object.values(READY_CIRCUITS).map(buildCircuitPacking)].filter(Boolean);
+            const candidates = Object.values(READY_CIRCUITS).map(buildCircuitPacking).filter(Boolean);
             for (const packing of candidates) {
                 if (wizard.start !== packing.start || wizard.days !== packing.dayCount) continue;
                 const wanted = new Set();
