@@ -1038,6 +1038,8 @@
         .planner-hero-cta { display:flex; justify-content:center; margin:.8rem auto 1.25rem; padding:0 1rem; }
         .planner-cta-caption { max-width:42rem; margin:.65rem auto 0; padding:0 1rem; text-align:center; color:var(--gray); line-height:1.45; }
         .planner-hero-cta button { border:0; border-radius:999px; padding:.8rem 1.35rem; background:var(--accent); color:#292524; font-weight:800; font-size:1rem; box-shadow:0 5px 16px #0003; cursor:pointer; }
+        .planner-hero-cta { flex-wrap:wrap; gap:.6rem; }
+        .planner-hero-cta .ready-hero-btn { background:#fff; color:var(--primary-dark); border:2px solid var(--accent); font-size:.92rem; }
         .trip-map-link { display:inline-block; margin-top:.6rem; color:var(--primary-dark); font-weight:750; }
         .trip-budget-collapsible { margin:1rem 0; border:1px solid #eadfce; border-radius:12px; background:#fff; overflow:hidden; }
         .trip-budget-collapsible summary { cursor:pointer; padding:.9rem 1rem; color:#65382b; font-weight:800; }
@@ -1287,7 +1289,7 @@
             
     </div>
 
-    <div class="planner-hero-cta"><button type="button" onclick="openTripPlanner()">✦ Build My Trip</button></div>
+    <div class="planner-hero-cta"><button type="button" onclick="openTripPlanner()">✦ Build My Trip</button><button type="button" class="ready-hero-btn" onclick="openTripPlanner();openReadyCircuit('mysuru-coorg')">Mysuru–Coorg in 4 days · ready-made →</button></div>
     
 
     <div class="search-wrap">
@@ -1459,6 +1461,16 @@
             <p class="planner-kicker">YOUR KARNATAKA JOURNEY</p>
             <h2 id="tripPlannerTitle">Build your trip</h2>
             <p class="planner-intro">Plan your Karnataka journey with day-by-day attraction ideas, editable cost assumptions and an optional road-distance check. Route results use district-centre coordinates and are planning estimates, not turn-by-turn directions.</p>
+            <section class="planner-section ready-trip-section" aria-labelledby="readyTripTitle">
+                <div class="planner-section-heading">
+                    <span class="planner-step">★</span>
+                    <div><h3 id="readyTripTitle">Ready-made trips</h3><p>Complete hand-checked routes — open one and go. No choices needed.</p></div>
+                </div>
+                <button type="button" class="trip-place-result ready-trip-card" onclick="openReadyCircuit('mysuru-coorg')">
+                    <span><strong>Mysuru–Coorg · 4 days</strong><small>Mysore Palace &amp; Chamundi Hill → Srirangapatna &amp; Ranganathittu → Bylakuppe &amp; Dubare → Abbey Falls &amp; coffee country. Timed days, drive times, costs and where to stay each night.</small></span>
+                    <span class="trip-place-result-mark">View plan →</span>
+                </button>
+            </section>
             <div class="planner-fields planner-form">
                 <section class="planner-section planner-basics" aria-labelledby="plannerBasicsTitle">
                     <div class="planner-section-heading">
@@ -1498,7 +1510,7 @@
                         <p class="planner-place-prompt">Start typing a place name to see matching attractions.</p>
                     </div>
                     <div class="trip-district-list" id="tripDistrictList" hidden aria-hidden="true"></div>
-                    <small class="planner-hint" id="tripSelectHint">Choose a famous place from the search results. The planner will organise your selected places by destination area.</small>
+                    <small class="planner-hint" id="tripSelectHint">Choose a famous place from the search results. The planner will organise your selected places by destination area. Tap a selected place again to remove it.</small>
                 </section>
                 <details class="planner-cost-inputs">
                     <summary><span><strong>Fine-tune your trip budget</strong><small>Optional · Adjust hotel, food and transport estimates</small></span><span class="planner-details-icon" aria-hidden="true">＋</span></summary>
@@ -1621,6 +1633,25 @@
             #tripPlannerModal .trip-selection-count { align-self:flex-start; }
             #tripPlannerModal .planner-primary { position:sticky; bottom:0; z-index:2; box-shadow:0 6px 24px rgba(127,41,35,.25); }
         }
+        /* Ready-made circuit + stay cards */
+        #tripPlannerModal .ready-trip-section { margin-bottom:1rem; }
+        #tripPlannerModal .ready-trip-card { margin-top:.2rem; }
+        #tripPlannerModal .circuit-base { margin:.1rem 0 .5rem; color:#7b382c; font-weight:650; }
+        #tripPlannerModal .circuit-stops { list-style:none; margin:.4rem 0 .6rem; padding:0; }
+        #tripPlannerModal .circuit-stops li { padding:.5rem 0; border-bottom:1px dashed #eee2c8; }
+        #tripPlannerModal .circuit-stops li:last-child { border-bottom:0; }
+        #tripPlannerModal .circuit-stops .circuit-drive { color:#81736a; font-size:.88rem; font-weight:650; border-bottom:0; padding:.3rem 0 .3rem .2rem; }
+        #tripPlannerModal .circuit-cost { background:#fdf6ec; border:1px solid #eee2c8; border-radius:10px; padding:.6rem .8rem; }
+        #tripPlannerModal .stay-card { margin-top:.8rem; border:1px solid #e4c69d; border-radius:14px; background:linear-gradient(145deg,#fff 0%,#fbf2e5 100%); padding:.9rem 1rem; }
+        #tripPlannerModal .stay-card h4 { margin:0 0 .55rem; color:#54251f; font:700 1.02rem/1.3 Georgia,serif; }
+        #tripPlannerModal .stay-tiers { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.6rem; }
+        #tripPlannerModal .stay-tier { border:1px solid #eadfd1; border-radius:11px; background:#fff; padding:.6rem .7rem; }
+        #tripPlannerModal .stay-tier strong { display:block; color:#7b382c; font-size:.85rem; }
+        #tripPlannerModal .stay-tier .stay-price { display:block; margin:.15rem 0 .3rem; font-weight:800; color:#4f211d; font-size:.92rem; }
+        #tripPlannerModal .stay-tier p { margin:0; color:#74675f; font-size:.8rem; line-height:1.45; }
+        #tripPlannerModal .stay-book-btn { display:inline-flex; align-items:center; justify-content:center; margin-top:.7rem; min-height:46px; padding:.6rem 1.1rem; border-radius:11px; background:linear-gradient(110deg,#762923,#a94735); color:#fff; font-weight:750; text-decoration:none; }
+        #tripPlannerModal .stay-note { display:block; margin-top:.5rem; color:#887b71; font-size:.76rem; line-height:1.5; }
+        @media(max-width:600px) { #tripPlannerModal .stay-tiers { grid-template-columns:1fr; } }
         @media(max-width:380px) { #tripPlannerModal .planner-input-grid { grid-template-columns:1fr; } }
 </style>
     <script>
@@ -1749,6 +1780,56 @@
             document.getElementById('destinationTabButton' + name[0].toUpperCase() + name.slice(1)).focus();
         }
 
+        function renderReachCardsHtml(value, districtId) {
+            const raw = value == null ? '' : String(value).trim();
+            if (!raw) return '<p>Check current transport options with the relevant operator.</p>';
+            const labels = [
+                { key:'air', label:'Air', icon:'✈️' },
+                { key:'rail', label:'Rail', icon:'🚆' },
+                { key:'bus', label:'Bus', icon:'🚌' },
+                { key:'road', label:'Road', icon:'🚗' }
+            ];
+            const parts = [];
+            const pattern = /(?:^|\s)(Air|Rail|Bus|Road):\s*/ig;
+            const matches = [...raw.matchAll(pattern)];
+            if (matches.length) {
+                matches.forEach((match,index) => {
+                    const valueStart = match.index + match[0].length;
+                    const valueEnd = index+1<matches.length ? matches[index+1].index : raw.length;
+                    parts.push({key:match[1].toLowerCase(), text:raw.slice(valueStart,valueEnd).trim().replace(/[;.]\s*$/,'')});
+                });
+            } else parts.push({key:'info',text:raw});
+            const cards = parts.map(part => {
+                const meta = labels.find(label=>label.key===part.key) || {label:'Travel information',icon:'ℹ️'};
+                return '<article class="reach-info-card"><span aria-hidden="true">'+meta.icon+'</span><div><strong>'+meta.label+'</strong><p>'+escapeHtml(part.text)+'</p></div></article>';
+            }).join('');
+            const providerLinks = [
+                '<a href="https://enquiry.indianrail.gov.in/mntes/" target="_blank" rel="noopener noreferrer">NTES · train timings and running status ↗</a>',
+                '<a href="https://www.irctc.co.in/" target="_blank" rel="noopener noreferrer">IRCTC · train availability and booking ↗</a>',
+                '<a href="https://ksrtc.in/" target="_blank" rel="noopener noreferrer">KSRTC · bus search and booking ↗</a>'
+            ];
+            if (/bengaluru|bangalore|bmtc/i.test(raw)) {
+                providerLinks.push('<a href="https://mybmtc.karnataka.gov.in/" target="_blank" rel="noopener noreferrer">BMTC · Bengaluru city buses ↗</a>');
+            }
+            if (districtId === 'vijayanagara') {
+                providerLinks.unshift('<a href="https://www.starair.in/FaresAndRules/FlightSchedule" target="_blank" rel="noopener noreferrer">Star Air · flight timetable ↗</a>');
+            }
+            const note = districtId === 'vijayanagara'
+                ? 'For Hampi, use Vidyanagar (VDY) for the nearby airport and Hosapete Junction for rail; Hampi itself has no railway station. Star Air services are date-limited, so verify your travel date directly.'
+                : 'These are official provider links, not live results from this site. Search using the nearest practical station, bus terminal or airport. Schedules and availability change; confirm your travel date directly with the operator.';
+            const links = '<div class="reach-provider-links"><strong>Check transport with official providers</strong>' + providerLinks.join('') + '<small>' + note + '</small></div>';
+            return '<div class="reach-info-grid">'+cards+'</div>'+links;
+        }
+
+        function renderGettingThere(value, districtId) {
+            const wrap = document.getElementById('modalReachWrap');
+            const target = document.getElementById('modalReach');
+            const raw = value == null ? '' : String(value).trim();
+            if (!wrap || !target) return;
+            wrap.style.display = raw ? '' : 'none';
+            target.innerHTML = raw ? renderReachCardsHtml(raw, districtId) : '';
+        }
+
         function openModal(id) {
             const item = districts.find(d => d.id === id);
             if (!item) return;
@@ -1826,56 +1907,6 @@
             } else {
                 aboutWrap.style.display = 'none';
             }
-    function renderReachCardsHtml(value, districtId) {
-        const raw = value == null ? '' : String(value).trim();
-        if (!raw) return '<p>Check current transport options with the relevant operator.</p>';
-        const labels = [
-            { key:'air', label:'Air', icon:'✈️' },
-            { key:'rail', label:'Rail', icon:'🚆' },
-            { key:'bus', label:'Bus', icon:'🚌' },
-            { key:'road', label:'Road', icon:'🚗' }
-        ];
-        const parts = [];
-        const pattern = /(?:^|\s)(Air|Rail|Bus|Road):\s*/ig;
-        const matches = [...raw.matchAll(pattern)];
-        if (matches.length) {
-            matches.forEach((match,index) => {
-                const valueStart = match.index + match[0].length;
-                const valueEnd = index+1<matches.length ? matches[index+1].index : raw.length;
-                parts.push({key:match[1].toLowerCase(), text:raw.slice(valueStart,valueEnd).trim().replace(/[;.]\s*$/,'')});
-            });
-        } else parts.push({key:'info',text:raw});
-        const cards = parts.map(part => {
-            const meta = labels.find(label=>label.key===part.key) || {label:'Travel information',icon:'ℹ️'};
-            return '<article class="reach-info-card"><span aria-hidden="true">'+meta.icon+'</span><div><strong>'+meta.label+'</strong><p>'+escapeHtml(part.text)+'</p></div></article>';
-        }).join('');
-        const providerLinks = [
-            '<a href="https://enquiry.indianrail.gov.in/mntes/" target="_blank" rel="noopener noreferrer">NTES · train timings and running status ↗</a>',
-            '<a href="https://www.irctc.co.in/" target="_blank" rel="noopener noreferrer">IRCTC · train availability and booking ↗</a>',
-            '<a href="https://ksrtc.in/" target="_blank" rel="noopener noreferrer">KSRTC · bus search and booking ↗</a>'
-        ];
-        if (/bengaluru|bangalore|bmtc/i.test(raw)) {
-            providerLinks.push('<a href="https://mybmtc.karnataka.gov.in/" target="_blank" rel="noopener noreferrer">BMTC · Bengaluru city buses ↗</a>');
-        }
-        if (districtId === 'vijayanagara') {
-            providerLinks.unshift('<a href="https://www.starair.in/FaresAndRules/FlightSchedule" target="_blank" rel="noopener noreferrer">Star Air · flight timetable ↗</a>');
-        }
-        const note = districtId === 'vijayanagara'
-            ? 'For Hampi, use Vidyanagar (VDY) for the nearby airport and Hosapete Junction for rail; Hampi itself has no railway station. Star Air services are date-limited, so verify your travel date directly.'
-            : 'These are official provider links, not live results from this site. Search using the nearest practical station, bus terminal or airport. Schedules and availability change; confirm your travel date directly with the operator.';
-        const links = '<div class="reach-provider-links"><strong>Check transport with official providers</strong>' + providerLinks.join('') + '<small>' + note + '</small></div>';
-        return '<div class="reach-info-grid">'+cards+'</div>'+links;
-    }
-
-    function renderGettingThere(value, districtId) {
-        const wrap = document.getElementById('modalReachWrap');
-        const target = document.getElementById('modalReach');
-        const raw = value == null ? '' : String(value).trim();
-        if (!wrap || !target) return;
-        wrap.style.display = raw ? '' : 'none';
-        target.innerHTML = raw ? renderReachCardsHtml(raw, districtId) : '';
-    }
-
             const setOptionalField = (id, value) => {
                 const wrap = document.getElementById(id + 'Wrap');
                 const target = document.getElementById(id);
@@ -2078,12 +2109,29 @@
         }
 
         let lastPlannerFocus = null;
+        // Normalised key so the same place listed under variant names in the
+        // attractions / highlights data collapses to a single search result
+        // (e.g. "Chamundeshwari Temple" vs "Chamundeshwari Temple, Chamundi Hill",
+        // "Raja's Seat Viewpoint" vs "Raja's Seat").
+        function tripPlaceKey(name) {
+            let key = String(name).toLowerCase()
+                .replace(/\s*\([^)]*\)\s*/g, ' ')
+                .split(',')[0]
+                .replace(/\bviewpoint\b/g, '')
+                .replace(/\s+/g, ' ')
+                .trim();
+            const aliases = { 'bylakuppe golden temple': 'namdroling monastery' };
+            return aliases[key] || key;
+        }
         function getTripPlaceOptions() {
             const options = [];
             districts.forEach(d => {
-                const names = [...(Array.isArray(d.attractions) ? d.attractions : []), ...(Array.isArray(d.highlights) ? d.highlights.map(x => String(x).split('—')[0].trim()) : []), d.spot].filter(Boolean);
+                // d.spot is a composite headline ("Badami Cave Temples & Pattadakal"),
+                // not a single place — only offer it when it names one place.
+                const spotName = d.spot && !String(d.spot).includes('&') ? [d.spot] : [];
+                const names = [...(Array.isArray(d.attractions) ? d.attractions : []), ...(Array.isArray(d.highlights) ? d.highlights.map(x => String(x).split('—')[0].trim()) : []), ...spotName].filter(Boolean);
                 [...new Set(names)].forEach(name => {
-                    if (!options.some(x => x.districtId === d.id && x.name.toLowerCase() === String(name).toLowerCase())) {
+                    if (!options.some(x => x.districtId === d.id && tripPlaceKey(x.name) === tripPlaceKey(name))) {
                         options.push({districtId:d.id, districtName:d.name, name:String(name)});
                     }
                 });
@@ -2126,7 +2174,8 @@
         function selectTripSearchResult(districtId) {
             const checkbox = document.querySelector('input[name="tripDistrict"][value="' + districtId + '"]');
             if (!checkbox) return;
-            checkbox.checked = true;
+            // Toggle: tapping a selected place again removes just that destination area.
+            checkbox.checked = !checkbox.checked;
             updateTripDistrictCount();
             filterTripDistricts();
         }
@@ -2387,6 +2436,145 @@
                 (omittedCircuits ? '<p><strong>Planning note:</strong> '+omittedCircuits+' additional matching full-day circuit(s) did not fit into your '+days+' selected day(s); they were not combined with another day.</p>' : '')+
                 (unplanned.length ? '<p><strong>Selected districts without a scheduled day:</strong> '+unplanned.map(d=>escapeHtml(d.name)).join(', ')+'.</p>' : '');
             actions.hidden = false;
+        }
+        // ---- Ready-made circuits ----
+        // Stay search links: plain Booking.com search today. VK's affiliate
+        // approval is pending — when it is granted, set STAY_AFFILIATE_ID once
+        // here and every stay button gains the affiliate id automatically.
+        const STAY_AFFILIATE_ID = '';
+        const STAY_SEARCH_BASE = 'https://www.booking.com/searchresults.html?ss=';
+        function staySearchUrl(town) {
+            return STAY_SEARCH_BASE + encodeURIComponent(town) + (STAY_AFFILIATE_ID ? '&aid=' + encodeURIComponent(STAY_AFFILIATE_ID) : '');
+        }
+        const STAY_CARDS = {
+            mysuru: {
+                town: 'Mysuru', searchTown: 'Mysuru',
+                tiers: [
+                    { tier: 'Budget', price: '₹800–1,500 / night', area: 'Simple hotels and lodges near the KSRTC suburban bus stand and Devaraja Market — an easy walk or short auto ride to Mysore Palace.' },
+                    { tier: 'Mid', price: '₹1,800–3,500 / night', area: 'Hotels in the Nazarbad and palace-side areas — quieter streets, still only minutes from the main sights.' },
+                    { tier: 'Comfort', price: '₹4,500–9,000 / night', area: 'Heritage and premium hotels near the palace and towards Lalitha Mahal — palace views, gardens and larger rooms.' }
+                ]
+            },
+            madikeri: {
+                town: 'Madikeri (Coorg)', searchTown: 'Madikeri',
+                tiers: [
+                    { tier: 'Budget', price: '₹900–1,800 / night', area: 'Small hotels and homestays in Madikeri town — walk to Raja\u2019s Seat, Madikeri Fort and the bus stand.' },
+                    { tier: 'Mid', price: '₹2,000–4,000 / night', area: 'Coffee-estate homestays and well-kept hotels just outside town, set among the plantations.' },
+                    { tier: 'Comfort', price: '₹5,000–12,000 / night', area: 'Estate resorts around Madikeri with plantation views, on-site dining and arranged estate walks.' }
+                ]
+            }
+        };
+        function stayCardHtml(key, nightsLabel) {
+            const card = STAY_CARDS[key];
+            if (!card) return '';
+            const tiers = card.tiers.map(t =>
+                '<div class="stay-tier"><strong>' + escapeHtml(t.tier) + '</strong><span class="stay-price">' + escapeHtml(t.price) + '</span><p>' + escapeHtml(t.area) + '</p></div>'
+            ).join('');
+            return '<aside class="stay-card"><h4>Stay tonight · ' + escapeHtml(card.town) + (nightsLabel ? ' · ' + escapeHtml(nightsLabel) : '') + '</h4>' +
+                '<div class="stay-tiers">' + tiers + '</div>' +
+                '<a class="stay-book-btn" href="' + staySearchUrl(card.searchTown) + '" target="_blank" rel="noopener">Check stays in ' + escapeHtml(card.searchTown) + ' on Booking.com ↗</a>' +
+                '<small class="stay-note">Prices above are indicative per room, per night — check the live price on the booking page. Stay links open Booking.com search. Prices are indicative.</small></aside>';
+        }
+        const READY_CIRCUITS = {
+            'mysuru-coorg': {
+                title: 'Mysuru–Coorg · 4 days',
+                summary: 'Start: Mysuru · Bases: Mysuru (2 nights) → Madikeri, Coorg (1 night) · Best season: October to March for Mysuru; Coorg sightseeing October to May (Abbey Falls is fullest July–December). Attraction facts follow this site\u2019s district guides, checked 25 Dec 2026.',
+                assumptions: 'Costs are planning estimates per person, based on 2 travellers sharing one room, local autos/taxis for sightseeing and meals at local restaurants. Stay is extra — see the stay cards. Drive distances and times are road-planning estimates, not live traffic. Fees marked \u201cnot officially confirmed\u201d could not be verified from an official source — check at the counter.',
+                days: [
+                    {
+                        title: 'Mysuru — Chamundi Hill, the Palace & the old city', base: 'Mysuru',
+                        stops: [
+                            { time: '08:30–10:00', name: 'Chamundeshwari Temple, Chamundi Hill', detail: 'Go early, before the heat and queues build. The temple sits on Chamundi Hill, ~13 km from the city centre; city buses and taxis run up the hill.' },
+                            { drive: '🚗 ~13 km · ~30 min back down into the city' },
+                            { time: '10:30–13:00', name: 'Mysore Palace', detail: 'Open 10:00 AM–5:30 PM daily, last entry 5:00 PM. Entry fee: NOT OFFICIALLY CONFIRMED — the Palace Board\u2019s own pages currently conflict, so check the live amount at the counter or official booking page.' },
+                            { time: '13:00–14:00', name: 'Lunch break', detail: 'Eat near the palace / Devaraja Market side of town before the afternoon stop.' },
+                            { time: '14:30–15:30', name: 'Jaganmohan Palace & Art Gallery', detail: 'Open 10:00 AM–5:00 PM. CLOSED MONDAYS — if today is a Monday, swap this with the Day 2 morning in Srirangapatna. Entry ₹40 Indian visitor / ₹100 foreign visitor (confirm before travel).' },
+                            { time: '17:00–18:30', name: 'Devaraja Market & food walk', detail: 'End the day in the old market lanes — flowers, spices and sweet shops at their liveliest in the evening.' }
+                        ],
+                        food: 'Mysore Pak from a Devaraja Market sweet shop; start the day with a Mysore masala dosa and filter coffee.',
+                        cost: '₹1,200–1,500 per person for the day (local auto/taxi, food and entry fees; palace fee unconfirmed). Stay extra — see the stay card below.',
+                        stay: 'mysuru', stayLabel: 'Nights 1–2'
+                    },
+                    {
+                        title: 'Srirangapatna, Ranganathittu & Brindavan Gardens', base: 'Mysuru',
+                        stops: [
+                            { time: '07:30–09:30', name: 'Ranganathittu Bird Sanctuary', detail: 'Early morning is best for birds and the sanctuary boat ride. ~18 km from Mysuru. Entry and boat charges apply — confirm at the gate.' },
+                            { drive: '🚗 ~3 km · ~10 min to Srirangapatna' },
+                            { time: '10:00–12:30', name: 'Srirangapatna', detail: 'Daria Daulat Bagh (Tipu Sultan\u2019s summer palace) and the Sri Ranganathaswamy Temple. Site entry fees apply — confirm at each counter.' },
+                            { drive: '🚗 ~15 km · ~35 min back to Mysuru for lunch and a rest' },
+                            { time: '16:30–19:30', name: 'Brindavan Gardens (KRS)', detail: '~21 km from Mysuru. Go for the evening musical fountain — fountain timings vary by season, so confirm on the day. Return drive ~45 min after dark; keep the pace easy.' }
+                        ],
+                        food: 'A traditional Karnataka meals (oota) at lunch in Srirangapatna; evening snacks at the KRS gardens.',
+                        cost: '₹1,800–2,200 per person for the day (hired car share, food, sanctuary boat and entry fees). Stay extra — second night in the same Mysuru stay as Day 1.',
+                        stay: null, stayLabel: ''
+                    },
+                    {
+                        title: 'Mysuru → Coorg: Bylakuppe & Dubare on the way', base: 'Madikeri (Coorg)',
+                        stops: [
+                            { time: '08:00', name: 'Leave Mysuru after breakfast', detail: 'Today is a road day with two strong stops on the Mysuru–Madikeri road — no backtracking.' },
+                            { drive: '🚗 ~85 km · ~2 hrs to Bylakuppe' },
+                            { time: '10:00–11:30', name: 'Namdroling Monastery (Golden Temple), Bylakuppe', detail: 'Tibetan Buddhist monastery with striking golden shrines. Dress modestly; visiting hours are set by the monastery — confirm locally on arrival.' },
+                            { drive: '🚗 ~12 km · ~25 min via Kushalnagar to Dubare' },
+                            { time: '12:00–14:00', name: 'Dubare Elephant Camp', detail: 'Cross the Kaveri by boat to the camp. Camp activities run in set sessions and operator charges apply — verify the session timing and price before paying (this site could not confirm a fixed fee).' },
+                            { drive: '🚗 ~30 km · ~1 hr uphill to Madikeri' },
+                            { time: '17:30–18:30', name: 'Raja\u2019s Seat, Madikeri', detail: 'The town\u2019s sunset point — an easy walk from most town stays. Settle in and rest after the drive.' }
+                        ],
+                        food: 'The classic Coorg plate for dinner in Madikeri: Pandi Curry with Akki Oti (rice roti); Kadambuttu (rice dumplings) is the other local staple.',
+                        cost: '₹2,700–3,100 per person for the day (hired car Mysuru→Madikeri with both stops, food, Dubare boat/activity charges). Stay extra — see the Madikeri stay card below.',
+                        stay: 'madikeri', stayLabel: 'Night 3'
+                    },
+                    {
+                        title: 'Madikeri — Abbey Falls & coffee country, then depart', base: 'Madikeri (Coorg)',
+                        stops: [
+                            { time: '09:00–11:00', name: 'Abbey Falls', detail: 'Open 9:00 AM–5:00 PM. ~8 km from Madikeri; you reach the viewpoint by steps down through a coffee plantation. Swimming is not allowed. Karnataka Tourism does not publish an entry fee — confirm any entrance or parking charge at the gate.' },
+                            { drive: '🚗 ~8 km · ~20 min back towards Madikeri' },
+                            { time: '11:30–13:00', name: 'Coffee estate visit', detail: 'A guided walk and tasting at a working estate near Madikeri. Estates set their own charges and timings — confirm when you book the visit.' },
+                            { time: '14:00–15:00', name: 'Madikeri Fort & Omkareshwara Temple (if time allows)', detail: 'Both are in town and easy to combine before departure.' },
+                            { time: 'Departure', name: 'Leaving Madikeri', detail: 'Madikeri → Mysuru ~118 km · ~3 hrs; Madikeri → Bengaluru ~265 km · ~5.5–6 hrs by road. KSRTC buses connect Madikeri with Mysuru, Bengaluru and Mangaluru — check timings on ksrtc.in.' }
+                        ],
+                        food: 'A slow Coorg breakfast and filter coffee; pick up estate coffee and homemade chocolates in Madikeri town before you leave.',
+                        cost: '₹1,600–2,100 per person for the day (local taxi, estate visit, food). Onward bus/car from Madikeri is extra.',
+                        stay: null, stayLabel: ''
+                    }
+                ],
+                total: 'Rough trip total: ₹7,300–8,900 per person for 4 days, excluding stay and onward travel from Madikeri. Add your stay tier from the cards above (Budget ≈ ₹800–1,800 per room/night · Mid ≈ ₹1,800–4,000 · Comfort ≈ ₹4,500–12,000).'
+            }
+        };
+        function openReadyCircuit(id) {
+            const circuit = READY_CIRCUITS[id];
+            const output = document.getElementById('tripPlanOutput'), actions = document.getElementById('plannerActions');
+            if (!circuit || !output) return;
+            // Mirror the circuit in the planner form so Save / PDF / Copy and the
+            // road-order check all work against the same trip.
+            const startEl = document.getElementById('tripStart'); if (startEl) startEl.value = 'Mysuru';
+            const daysEl = document.getElementById('tripDays'); if (daysEl) daysEl.value = '4';
+            document.querySelectorAll('input[name="tripDistrict"]').forEach(box => { box.checked = (box.value === 'mysuru' || box.value === 'kodagu'); });
+            updateTripDistrictCount();
+            window.tripRoadRoutePoints = ['Mysuru'];
+            window.tripRoadRouteDistrictIds = ['mysuru', 'kodagu'];
+            const daysHtml = circuit.days.map((day, i) => {
+                const stops = day.stops.map(stop => stop.drive
+                    ? '<li class="circuit-drive">' + escapeHtml(stop.drive) + '</li>'
+                    : '<li><strong>' + escapeHtml(stop.time) + ' · ' + escapeHtml(stop.name) + '</strong><br>' + escapeHtml(stop.detail) + '</li>'
+                ).join('');
+                return '<section class="trip-day"><h3>Day ' + (i + 1) + ' · ' + escapeHtml(day.title) + '</h3>' +
+                    '<p class="circuit-base">Overnight base: ' + escapeHtml(day.base) + '</p>' +
+                    '<ol class="circuit-stops">' + stops + '</ol>' +
+                    (day.food ? '<p><strong>Food:</strong> ' + escapeHtml(day.food) + '</p>' : '') +
+                    (day.cost ? '<p class="circuit-cost"><strong>Estimated cost:</strong> ' + escapeHtml(day.cost) + '</p>' : '') +
+                    (day.stay ? stayCardHtml(day.stay, day.stayLabel) : '') +
+                    '</section>';
+            }).join('');
+            const route = 'https://www.google.com/maps/dir/?api=1&origin=' + encodeURIComponent('Mysuru, Karnataka, India') +
+                '&destination=' + encodeURIComponent('Madikeri, Karnataka, India') +
+                '&waypoints=' + encodeURIComponent('Srirangapatna, Karnataka, India|Bylakuppe, Karnataka, India|Dubare Elephant Camp, Karnataka, India') + '&travelmode=driving';
+            output.innerHTML = '<h3>' + escapeHtml(circuit.title) + ' · ready-made plan</h3>' +
+                '<div class="trip-summary"><p>' + escapeHtml(circuit.summary) + '</p><p>' + escapeHtml(circuit.assumptions) + '</p></div>' +
+                daysHtml +
+                '<p><strong>' + escapeHtml(circuit.total) + '</strong></p>' +
+                '<p><a class="trip-map-link" href="' + route + '" target="_blank" rel="noopener">Open the Mysuru–Coorg route in Google Maps ↗</a></p>';
+            if (actions) actions.hidden = false;
+            output.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
         async function calculateTripRoadRoute() {
             const resultEl = document.getElementById('tripRoadRouteResult');
