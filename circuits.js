@@ -777,4 +777,53 @@ window.READY_CIRCUITS={
                 ],
                 "total": "Two-day North Karnataka heritage route. Bidar is the single overnight base; Day 2 finishes in Kalaburagi. Verify site access, prayer schedules and all current fees locally."
             }
-        };window.renderCircuitMarkup=function(c,id,stay){const e=v=>String(v==null?'':v).replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));const days=c.days.map((d,i)=>'<section class="trip-day"><h2>Day '+(i+1)+' · '+e(d.title)+'</h2><p>Overnight base: '+e(d.base)+'</p><ol>'+d.stops.map(x=>x.drive?'<li class="circuit-drive">'+e(x.drive)+'</li>':'<li><strong>'+e(x.time)+' · '+e(x.name)+'</strong><br>'+e(x.detail)+'</li>').join('')+'</ol>'+(d.food?'<p><strong>Food:</strong> '+e(d.food)+'</p>':'')+(d.cost?'<p><strong>Estimated cost:</strong> '+e(d.cost)+'</p>':'')+(d.stay&&stay?stay(d.stay,d.stayLabel,d.base):'')+'</section>').join('');const custom='<p><a class="circuit-customise-btn" href="planner.html?circuit='+encodeURIComponent(Object.keys(READY_CIRCUITS).find(k=>READY_CIRCUITS[k]===c)||'')+'">✎ Customise this trip</a></p>';return '<h1>'+e(c.title)+'</h1><section class="trip-summary"><p>'+e(c.summary)+'</p><p>'+e(c.assumptions)+'</p></section>'+custom+days+'<p class="trip-total">'+e(c.total)+'</p>'+custom+'<p><a class="trip-map-link" href="'+e(c.route||'#')+'" target="_blank" rel="noopener">Open route in Google Maps ↗</a></p>';};
+        };function escapeHtml(value) {
+            return String(value).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+        }
+const STAY_AFFILIATE_ID = '';
+        const STAY_SEARCH_BASE = 'https://www.booking.com/searchresults.html?ss=';
+        function staySearchUrl(town) {
+            return STAY_SEARCH_BASE + encodeURIComponent(town) + (STAY_AFFILIATE_ID ? '&aid=' + encodeURIComponent(STAY_AFFILIATE_ID) : '');
+        }
+        const STAY_CARDS = {
+            mysuru: {
+                town: 'Mysuru', searchTown: 'Mysuru',
+                tiers: [
+                    { tier: 'Budget', price: '₹800–1,500 / night', area: 'Simple hotels and lodges near the KSRTC suburban bus stand and Devaraja Market — an easy walk or short auto ride to Mysore Palace.' },
+                    { tier: 'Mid', price: '₹1,800–3,500 / night', area: 'Hotels in the Nazarbad and palace-side areas — quieter streets, still only minutes from the main sights.' },
+                    { tier: 'Comfort', price: '₹4,500–9,000 / night', area: 'Heritage and premium hotels near the palace and towards Lalitha Mahal — palace views, gardens and larger rooms.' }
+                ]
+            },
+            madikeri: {
+                town: 'Madikeri (Coorg)', searchTown: 'Madikeri',
+                tiers: [
+                    { tier: 'Budget', price: '₹900–1,800 / night', area: 'Small hotels and homestays in Madikeri town — walk to Raja\u2019s Seat, Madikeri Fort and the bus stand.' },
+                    { tier: 'Mid', price: '₹2,000–4,000 / night', area: 'Coffee-estate homestays and well-kept hotels just outside town, set among the plantations.' },
+                    { tier: 'Comfort', price: '₹5,000–12,000 / night', area: 'Estate resorts around Madikeri with plantation views, on-site dining and arranged estate walks.' }
+                ]
+            }
+        };
+        function stayCardHtml(key, nightsLabel, genericTown, roomRate) {
+            // Preserve the curated Mysuru/Madikeri cards verbatim. Other towns
+            // use generic tiers and only the plan's configured room estimate;
+            // no hotel names, areas or extra rates are invented.
+            const curated = STAY_CARDS[key];
+            const town = curated ? curated.town : (genericTown || '');
+            const searchTown = curated ? curated.searchTown : (genericTown || '');
+            if (!town) return '';
+            const genericRate = Number(roomRate) || 0;
+            const tiers = curated ? curated.tiers : [
+                { tier: 'Budget', price: genericRate ? ('Your plan estimate: ₹' + Math.round(genericRate).toLocaleString('en-IN') + ' / room / night') : 'No trip-specific room estimate — compare current listings.', area: 'Compare simple hotels and guesthouses in ' + town + ' using current listings and reviews.' },
+                { tier: 'Mid', price: genericRate ? ('Your plan estimate: ₹' + Math.round(genericRate).toLocaleString('en-IN') + ' / room / night') : 'No trip-specific room estimate — compare current listings.', area: 'Compare standard hotels and homestays in ' + town + '; check location and transport access.' },
+                { tier: 'Comfort', price: genericRate ? ('Your plan estimate: ₹' + Math.round(genericRate).toLocaleString('en-IN') + ' / room / night') : 'No trip-specific room estimate — compare current listings.', area: 'Compare higher-comfort stays in ' + town + '; confirm facilities and cancellation terms.' }
+            ];
+            const tiersHtml = tiers.map(t =>
+                '<div class="stay-tier"><strong>' + escapeHtml(t.tier) + '</strong><span class="stay-price">' + escapeHtml(t.price) + '</span><p>' + escapeHtml(t.area) + '</p></div>'
+            ).join('');
+            return '<aside class="stay-card"><h4>Stay tonight · ' + escapeHtml(town) + (nightsLabel ? ' · ' + escapeHtml(nightsLabel) : '') + '</h4>' +
+                '<div class="stay-tiers">' + tiersHtml + '</div>' +
+                '<a class="stay-book-btn" href="' + staySearchUrl(searchTown) + '" target="_blank" rel="noopener">Check stays in ' + escapeHtml(searchTown) + ' on Booking.com ↗</a>' +
+                '<small class="stay-note">Prices above are indicative per room, per night — check the live price on the booking page. Stay links open Booking.com search. Prices are indicative.</small></aside>';
+        }
+window.renderReadyTripLinks=function(targetId){const el=document.getElementById(targetId);if(!el)return;el.innerHTML=Object.keys(window.READY_CIRCUITS).map(id=>{const c=window.READY_CIRCUITS[id];return '<a class="trip-place-result ready-trip-card" href="trip-'+id+'.html"><span><strong>'+escapeHtml(c.cardTitle||c.title)+'</strong><small>'+escapeHtml(c.cardBlurb||'Timed day-by-day route, stays and travel notes.')+'</small></span><span class="trip-place-result-mark">View plan →</span></a>';}).join('');};
+window.renderCircuitMarkup=function(c,id){const days=c.days.map((d,i)=>'<section class="trip-day"><h2>Day '+(i+1)+' · '+escapeHtml(d.title)+'</h2><p>Overnight base: '+escapeHtml(d.base)+'</p><ol>'+d.stops.map(x=>x.drive?'<li class="circuit-drive">'+escapeHtml(x.drive)+'</li>':'<li><strong>'+escapeHtml(x.time)+' · '+escapeHtml(x.name)+'</strong><br>'+escapeHtml(x.detail)+'</li>').join('')+'</ol>'+(d.food?'<p><strong>Food:</strong> '+escapeHtml(d.food)+'</p>':'')+(d.cost?'<p><strong>Estimated cost:</strong> '+escapeHtml(d.cost)+'</p>':'')+(d.stay?stayCardHtml(d.stay,d.stayLabel,d.base):'')+'</section>').join('');const route=c.route||('https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent('Mysuru, Karnataka, India')+'&destination='+encodeURIComponent('Madikeri, Karnataka, India')+'&waypoints='+encodeURIComponent('Srirangapatna, Karnataka, India|Bylakuppe, Karnataka, India|Dubare Elephant Camp, Karnataka, India')+'&travelmode=driving');const custom='<p><a class="circuit-customise-btn" href="planner.html?circuit='+encodeURIComponent(id)+'">✎ Customise this trip</a></p>';return '<h1>'+escapeHtml(c.title)+'</h1><section class="trip-summary"><p>'+escapeHtml(c.summary)+'</p><p>'+escapeHtml(c.assumptions)+'</p></section>'+custom+days+'<p class="trip-total">'+escapeHtml(c.total)+'</p>'+custom+'<p><a class="trip-map-link" href="'+escapeHtml(route)+'" target="_blank" rel="noopener">Open the '+escapeHtml(c.title)+' route in Google Maps ↗</a></p>';};
