@@ -1464,10 +1464,13 @@
 
     <div class="modal planner-modal" id="tripPlannerModal" role="dialog" aria-modal="true" aria-labelledby="tripPlannerTitle" tabindex="-1">
         <div class="modal-content planner-content">
+            <div class="planner-head">
             <button class="close-btn" type="button" aria-label="Close trip planner" onclick="closeTripPlanner()">&times;</button>
             <p class="planner-kicker">YOUR KARNATAKA JOURNEY</p>
             <h2 id="tripPlannerTitle">Build your trip</h2>
             <p class="planner-intro">Plan your Karnataka journey day by day — pick a ready-made trip, or build your own in four quick steps.</p>
+            </div>
+            <div class="planner-scroll" id="plannerScroll">
             <section class="planner-section ready-trip-section trip-paths-section" id="tripPathsSection" aria-labelledby="tripPathsTitle">
                 <div class="planner-section-heading">
                     <span class="planner-step">✦</span>
@@ -1521,6 +1524,12 @@
                         <button type="button" class="wizard-chip" data-pace="balanced" onclick="wizardSetPace('balanced')">Balanced</button>
                         <button type="button" class="wizard-chip" data-pace="packed" onclick="wizardSetPace('packed')">Packed · see more places</button>
                     </div>
+                    <p class="wizard-label">How do you want to spend?</p>
+                    <div class="wizard-chips" role="group" aria-label="Spending style">
+                        <button type="button" class="wizard-chip" data-budget="budget" onclick="wizardSetBudgetStyle('budget')">Budget</button>
+                        <button type="button" class="wizard-chip" data-budget="balanced" onclick="wizardSetBudgetStyle('balanced')">Balanced</button>
+                        <button type="button" class="wizard-chip" data-budget="comfortable" onclick="wizardSetBudgetStyle('comfortable')">Comfortable</button>
+                    </div>
                 </section>
 
                 <section class="planner-section wizard-step" id="wizardStep2" aria-labelledby="wizardStep2Title" hidden>
@@ -1542,26 +1551,17 @@
                         <input id="tripDistrictSearch" type="search" placeholder="Try Hampi, Mysore Palace, Jog Falls..." autocomplete="off" oninput="wizardSearch()" aria-label="Search famous places in Karnataka">
                     </div>
                     <div class="wizard-place-grid" id="wizardPlaceCards" role="group" aria-label="Places to choose from"></div>
-                    <div class="wizard-tray" id="wizardTray">
-                        <div class="wizard-tray-chips" id="wizardTrayChips"></div>
-                        <p class="wizard-tray-meta"><strong id="wizardTrayCount">Your places (0)</strong> · <span id="wizardTrayFit">Add at least 1 place to continue</span></p>
-                    </div>
                 </section>
-
-                <div class="wizard-nav" id="wizardNav">
-                    <button type="button" class="planner-secondary wizard-back" id="wizardBackBtn" onclick="wizardBack()">← Back</button>
-                    <button type="button" class="planner-primary wizard-next" id="wizardNextBtn" onclick="wizardNext()"><span id="wizardNextLabel">Next →</span></button>
-                </div>
             </div>
             <div id="wizardStep4" hidden>
             <div class="wizard-budget-bar" id="wizardBudgetBar" hidden>
-                <span class="wizard-budget-label">Budget style</span>
-                <div class="wizard-chips" role="group" aria-label="Budget style">
+                <span class="wizard-budget-label">Spending style — tap to change</span>
+                <div class="wizard-chips" role="group" aria-label="Spending style">
                     <button type="button" class="wizard-chip" data-budget="budget" onclick="wizardSetBudgetStyle('budget')">Budget</button>
-                    <button type="button" class="wizard-chip" data-budget="comfort" onclick="wizardSetBudgetStyle('comfort')">Comfort</button>
-                    <button type="button" class="wizard-chip" data-budget="premium" onclick="wizardSetBudgetStyle('premium')">Premium</button>
+                    <button type="button" class="wizard-chip" data-budget="balanced" onclick="wizardSetBudgetStyle('balanced')">Balanced</button>
+                    <button type="button" class="wizard-chip" data-budget="comfortable" onclick="wizardSetBudgetStyle('comfortable')">Comfortable</button>
                 </div>
-                <button type="button" class="wizard-change-budget" onclick="wizardOpenMoreOptions()">Change budget — fine-tune the rates ↓</button>
+                <button type="button" class="wizard-change-budget" onclick="wizardOpenMoreOptions()">Fine-tune the rates ↓</button>
             </div>
             <div id="tripPlanOutput" class="trip-plan-output" aria-live="polite"></div>
             <details class="planner-cost-inputs wizard-more-options" id="tripMoreOptions" hidden>
@@ -1576,13 +1576,24 @@
                 </div>
                 <p class="wizard-more-actions"><button type="button" class="planner-secondary" onclick="copyTripPlan()">Copy itinerary</button></p>
             </details>
-            <div class="planner-actions wizard-actions" id="plannerActions" hidden>
-                <button type="button" class="planner-primary wizard-save" onclick="saveTripOnDevice()"><span>Save trip</span></button>
-                <button type="button" class="planner-secondary" onclick="exportTripPdf()">Share / Export PDF</button>
-                <button type="button" class="planner-secondary" id="wizardEditPlacesBtn" onclick="wizardEditPlaces()">✎ Edit places</button>
-            </div>
             </div>
             <p class="planner-disclaimer">Times are suggestions — check opening hours before you go.</p>
+            </div>
+            <div class="planner-foot" id="plannerFoot">
+                <div class="wizard-tray" id="wizardTray" hidden>
+                    <div class="wizard-tray-chips" id="wizardTrayChips"></div>
+                    <p class="wizard-tray-meta"><strong id="wizardTrayCount">Your places (0)</strong> · <span id="wizardTrayFit">Add at least 1 place to continue</span></p>
+                </div>
+                <div class="wizard-nav" id="wizardNav">
+                    <button type="button" class="planner-secondary wizard-back" id="wizardBackBtn" onclick="wizardBack()">← Back</button>
+                    <button type="button" class="planner-primary wizard-next" id="wizardNextBtn" onclick="wizardNext()"><span id="wizardNextLabel">Next →</span></button>
+                </div>
+                <div class="planner-actions wizard-actions" id="plannerActions" hidden>
+                    <button type="button" class="planner-primary wizard-save" onclick="saveTripOnDevice()"><span>Save trip</span></button>
+                    <button type="button" class="planner-secondary" onclick="exportTripPdf()">Share / Export PDF</button>
+                    <button type="button" class="planner-secondary" id="wizardEditPlacesBtn" onclick="wizardEditPlaces()">✎ Edit places</button>
+                </div>
+            </div>
         </div>
     </div>
 
@@ -1620,7 +1631,17 @@
         @media (max-width: 520px) { .destination-reach-options { grid-template-columns: minmax(0, 1fr); } }
             /* Premium trip-planner refresh */
         #tripPlannerModal { padding:1.25rem; background:rgba(25,18,16,.68); backdrop-filter:blur(8px); }
-        #tripPlannerModal .planner-content { width:min(100%,900px); max-height:min(92vh,980px); overflow-y:auto; overscroll-behavior:contain; margin:2vh auto; padding:clamp(1.15rem,3vw,2.4rem); border:1px solid #eadfd1; border-radius:24px; background:#fffdf9; box-shadow:0 28px 90px rgba(30,18,12,.32); }
+        #tripPlannerModal .planner-content { width:min(100%,900px); max-height:min(92vh,980px); display:flex; flex-direction:column; overflow:hidden; overscroll-behavior:contain; margin:2vh auto; padding:clamp(1.15rem,3vw,2.4rem); border:1px solid #eadfd1; border-radius:24px; background:#fffdf9; box-shadow:0 28px 90px rgba(30,18,12,.32); }
+        /* Flex-column dialog: fixed head, ONE scrolling content area, and the
+           wizard bars (Step 3 tray, nav, Step 4 actions) as a footer in normal
+           flow. The bars are never positioned over the scroll area, so it is
+           geometrically impossible for them to cover content. */
+        #tripPlannerModal .planner-head { flex:0 0 auto; }
+        #tripPlannerModal .planner-scroll { flex:1 1 auto; min-height:0; overflow-y:auto; overscroll-behavior:contain; scroll-padding-bottom:1rem; }
+        #tripPlannerModal .planner-foot { flex:0 0 auto; display:flex; flex-direction:column; gap:.7rem; margin-top:1rem; }
+        #tripPlannerModal .planner-foot[hidden] { display:none; }
+        #tripPlannerModal .planner-foot > [hidden] { display:none !important; }
+        #tripPlannerModal .planner-foot .planner-primary { position:static; box-shadow:none; }
         #tripPlannerModal .close-btn { position:sticky; top:0; float:right; z-index:3; width:40px; height:40px; border:1px solid #eadfd1; border-radius:50%; background:#fff; color:#5b2b24; font-size:1.5rem; box-shadow:0 4px 14px #2b160f12; }
         #tripPlannerModal .planner-kicker { color:#9a6a2f; font-size:.7rem; letter-spacing:.19em; }
         #tripPlannerModal #tripPlannerTitle { margin:.2rem 0 .55rem; color:#4f211d; font-size:clamp(2rem,5vw,2.8rem); letter-spacing:-.035em; }
@@ -1743,23 +1764,19 @@
         #tripPlannerModal .wizard-place-card { display:flex; align-items:center; gap:.7rem; width:100%; min-width:0; padding:.6rem .7rem; border:1px solid #e9dfd4; border-radius:13px; background:#fff; color:#4f211d; font:inherit; text-align:left; cursor:pointer; touch-action:manipulation; }
         #tripPlannerModal .wizard-place-card img { flex:0 0 58px; width:58px; height:58px; border-radius:10px; object-fit:cover; background:#f1e8dc; }
         #tripPlannerModal .wizard-place-card .wizard-place-text { flex:1 1 auto; min-width:0; }
-        #tripPlannerModal .wizard-place-card strong { display:block; font-size:.9rem; line-height:1.35; overflow-wrap:normal; word-break:normal; hyphens:none; }
+        #tripPlannerModal .wizard-place-card strong { display:block; font-size:.9rem; line-height:1.35; overflow-wrap:break-word; word-break:normal; hyphens:none; }
         #tripPlannerModal .wizard-place-card small { display:block; margin-top:.15rem; color:#81736a; font-size:.76rem; }
         #tripPlannerModal .wizard-place-card .wizard-place-mark { flex:0 0 auto; color:#8a5a25; font-size:.8rem; font-weight:750; white-space:nowrap; }
         #tripPlannerModal .wizard-place-card.is-selected { border-color:#a8783e; background:#fbf2e5; }
-        #tripPlannerModal .wizard-tray { position:sticky; bottom:.35rem; z-index:2; margin-top:.9rem; padding:.7rem .8rem; border:1px solid #e4c69d; border-radius:13px; background:#fffdf7; box-shadow:0 -4px 18px rgba(90,50,20,.08); }
-        /* Sticky bars (tray on Step 3, actions on Step 4) must never cover
-           content: the scrollable dialog keeps bottom padding at least as
-           tall as the bars, plus the device safe-area inset. */
-        #tripPlannerModal .planner-content { padding-bottom:calc(6.5rem + env(safe-area-inset-bottom)); scroll-padding-bottom:calc(6.5rem + env(safe-area-inset-bottom)); }
-        #tripPlannerModal #wizardStep3 { padding-bottom:1.25rem; }
-        #tripPlannerModal #wizardStep4 { padding-bottom:.5rem; }
+        #tripPlannerModal .wizard-tray { position:static; margin-top:0; padding:.7rem .8rem; border:1px solid #e4c69d; border-radius:13px; background:#fffdf7; box-shadow:0 -4px 18px rgba(90,50,20,.08); }
+        #tripPlannerModal #wizardStep3 { padding-bottom:.25rem; }
+        #tripPlannerModal #wizardStep4 { padding-bottom:.25rem; }
         #tripPlannerModal .wizard-tray-chips { display:flex; flex-wrap:wrap; gap:.45rem; }
         #tripPlannerModal .wizard-tray-chips:empty { display:none; }
         #tripPlannerModal .wizard-tray-chip { display:inline-flex; align-items:center; gap:.45rem; padding:.42rem .5rem .42rem .8rem; border:1px solid #e4c69d; border-radius:999px; background:#fbf0df; color:#6b3927; font-size:.84rem; font-weight:650; }
         #tripPlannerModal .wizard-tray-chip button { display:grid; place-items:center; width:24px; height:24px; border:0; border-radius:50%; background:#7f2925; color:#fff; font-size:.85rem; line-height:1; cursor:pointer; }
         #tripPlannerModal .wizard-tray-meta { margin:.5rem 0 0; color:#57443b; font-size:.85rem; }
-        #tripPlannerModal .wizard-nav { display:flex; gap:.7rem; margin-top:1rem; }
+        #tripPlannerModal .wizard-nav { display:flex; gap:.7rem; margin-top:0; }
         #tripPlannerModal .wizard-nav .wizard-back { flex:0 0 auto; }
         #tripPlannerModal .wizard-nav .wizard-next { flex:1 1 auto; margin:0; }
         #tripPlannerModal .wizard-next[disabled] { opacity:.45; cursor:not-allowed; transform:none; }
@@ -1768,7 +1785,7 @@
         #tripPlannerModal .wizard-change-budget { border:0; background:none; color:#7b382c; font:inherit; font-size:.86rem; font-weight:750; text-decoration:underline; text-underline-offset:3px; cursor:pointer; padding:.4rem .2rem; }
         #tripPlannerModal .wizard-more-options { margin-top:1rem; }
         #tripPlannerModal .wizard-more-actions { margin:0 1.1rem 1.1rem; }
-        #tripPlannerModal .wizard-actions { position:sticky; bottom:.35rem; z-index:3; display:flex; gap:.6rem; flex-wrap:wrap; margin-top:1.1rem; padding:.7rem; border:1px solid #eadfd1; border-radius:14px; background:#fffdf9; box-shadow:0 -6px 22px rgba(90,50,20,.10); }
+        #tripPlannerModal .wizard-actions { position:static; display:flex; gap:.6rem; flex-wrap:wrap; margin-top:0; padding:.7rem; border:1px solid #eadfd1; border-radius:14px; background:#fffdf9; box-shadow:0 -6px 22px rgba(90,50,20,.10); }
         #tripPlannerModal .wizard-actions[hidden] { display:none; }
         #tripPlannerModal .wizard-actions .wizard-save { flex:1 1 160px; margin:0; }
         #tripPlannerModal .wizard-route-chips { display:flex; flex-wrap:wrap; align-items:center; gap:.35rem; margin:.55rem 0; }
@@ -1801,13 +1818,16 @@
         #tripPlannerModal .wizard-didntfit h4 { margin:0 0 .35rem; color:#7c2d22; font:700 1.02rem/1.3 Georgia,serif; }
         #tripPlannerModal .wizard-didntfit p { margin:0 0 .7rem; color:#6d4a41; font-size:.9rem; line-height:1.55; }
         #tripPlannerModal .wizard-didntfit .wizard-didntfit-actions { display:flex; gap:.6rem; flex-wrap:wrap; }
+        #tripPlannerModal .wizard-spare-note { margin:.9rem 0 0; padding:.7rem .9rem; border:1px dashed #d8c6a8; border-radius:13px; background:#fffdf7; color:#6d5a41; font-size:.9rem; line-height:1.55; }
         @media(max-width:600px) {
             #tripPlannerModal .wizard-place-grid { grid-template-columns:1fr; }
             #tripPlannerModal .wizard-nav .wizard-next { position:static; box-shadow:none; }
-            #tripPlannerModal .wizard-actions { bottom:.4rem; }
         }
         @media print {
             #wizardBudgetBar, #tripMoreOptions, #wizardChrome, #wizardNav { display:none !important; }
+            #tripPlannerModal .planner-content { display:block; max-height:none; overflow:visible; }
+            #tripPlannerModal .planner-scroll { overflow:visible; }
+            #tripPlannerModal .planner-foot { display:none !important; }
             #tripPlannerModal .wizard-day-body[hidden] { display:block !important; }
         }
 </style>
@@ -2274,6 +2294,7 @@
             let key = String(name).toLowerCase()
                 .replace(/\s*\([^)]*\)\s*/g, ' ')
                 .split(',')[0]
+                .replace(/&/g, ' ')
                 .replace(/\bviewpoint\b/g, '')
                 .replace(/\s+/g, ' ')
                 .trim();
@@ -2352,10 +2373,12 @@
             Pilgrimage: ['temple', 'shrine', 'matha', 'pilgrim', 'monastery', 'mosque', 'church', 'sacred', 'darshan', 'dargah', 'gurudwara'],
             Food: ['market', 'food', 'coffee', 'dosa', 'meal', 'cuisine', 'sweet', 'spice']
         };
+        // ONE spending-style label set, used identically in Step 1 ("How do
+        // you want to spend?") and on the Step 4 plan ("Spending style").
         const WIZARD_BUDGET_STYLES = {
             budget: { label: 'Budget', roomRate: 1200, foodRate: 400, localRate: 700, intercityRate: 1500 },
-            comfort: { label: 'Comfort', roomRate: 2500, foodRate: 600, localRate: 1000, intercityRate: 3000 },
-            premium: { label: 'Premium', roomRate: 6000, foodRate: 1200, localRate: 2500, intercityRate: 6000 }
+            balanced: { label: 'Balanced', roomRate: 2500, foodRate: 600, localRate: 1000, intercityRate: 3000 },
+            comfortable: { label: 'Comfortable', roomRate: 6000, foodRate: 1200, localRate: 2500, intercityRate: 6000 }
         };
         const WIZARD_PACE_CAPACITY = { relaxed: 2, balanced: 3, packed: 4 };
         const WIZARD_BASE_TOWNS = {
@@ -2377,6 +2400,7 @@
             const known = {
                 'bengaluru': [12.9716, 77.5946], 'bangalore': [12.9716, 77.5946],
                 'mysuru': [12.2958, 76.6394], 'mysore': [12.2958, 76.6394],
+                'madikeri': [12.4244, 75.7382], 'coorg': [12.4244, 75.7382],
                 'mangaluru': [12.9141, 74.8560], 'mangalore': [12.9141, 74.8560],
                 'hubballi': [15.3647, 75.1240], 'hubli': [15.3647, 75.1240],
                 'belagavi': [15.8497, 74.4977], 'belgaum': [15.8497, 74.4977],
@@ -2388,13 +2412,21 @@
         }
         const wizard = {
             step: 1, start: 'Bengaluru', date: '', flexible: true, days: 3, travellers: 2,
-            pace: 'balanced', budgetStyle: 'comfort', interests: [], surprise: false,
-            places: new Map(), planActive: false, planDirty: true, circuitView: false, initialised: false
+            pace: 'balanced', budgetStyle: 'balanced', interests: [], surprise: false,
+            places: new Map(), planActive: false, planDirty: true, circuitView: false, initialised: false,
+            circuitPacking: null
         };
         // Any change to the Step 1–3 inputs marks the plan dirty. The plan is
         // only ever shown on Step 4, and entering Step 4 always regenerates it
         // fresh from the current state — a stale plan can never be displayed.
         function wizardMarkPlanDirty() { wizard.planDirty = true; }
+        // The wizard bars live in the dialog footer (normal flow, never over
+        // the scroll area). The footer itself hides when every bar is hidden.
+        function syncPlannerFoot() {
+            const foot = document.getElementById('plannerFoot');
+            if (!foot) return;
+            foot.hidden = ![...foot.children].some(el => !el.hidden);
+        }
         function wizardRefreshPlanIfVisible() {
             if (wizard.step === 4 && wizard.planActive && !wizard.circuitView) generateTripPlan();
         }
@@ -2479,6 +2511,9 @@
             if (step4Panel) step4Panel.hidden = !(wizard.step === 4 || wizard.circuitView);
             const nav = document.getElementById('wizardNav');
             if (nav) nav.hidden = wizard.step === 4;
+            const tray = document.getElementById('wizardTray');
+            if (tray) tray.hidden = wizard.step !== 3;
+            syncPlannerFoot();
             const back = document.getElementById('wizardBackBtn');
             if (back) back.style.visibility = wizard.step === 1 ? 'hidden' : 'visible';
             const next = document.getElementById('wizardNextBtn');
@@ -2550,17 +2585,20 @@
         }
         function wizardSetStart(city) {
             wizard.start = city;
+            wizard.circuitPacking = null;
             wizardMarkPlanDirty();
             wizardRender();
         }
         function wizardCustomStart() {
             const input = document.getElementById('tripStart');
             wizard.start = (input.value || '').trim() || 'Bengaluru';
+            wizard.circuitPacking = null;
             wizardMarkPlanDirty();
             wizardRender();
         }
         function wizardSetDays(n) {
             wizard.days = Math.max(1, Math.min(10, n));
+            wizard.circuitPacking = null;
             wizardMarkPlanDirty();
             wizardRender();
         }
@@ -2699,9 +2737,12 @@
                 // The fit hint and the plan generator share ONE fit function
                 // (buildWizardDays, which sequences inter-city drives and
                 // travel days), so the hint can never promise a fit the plan
-                // then fails to deliver.
-                const assessment = buildWizardDays(places, wizard.days);
-                const totalEntries = buildWizardDays(places, 99).totalEntries;
+                // then fails to deliver. An unchanged Customise selection is
+                // assessed by its circuit packing instead, which fits by
+                // construction.
+                const packingNow = matchCircuitPacking(places);
+                const assessment = packingNow ? { dropped: [] } : buildWizardDays(places, wizard.days);
+                const totalEntries = packingNow ? wizard.days : buildWizardDays(places, 99).totalEntries;
                 if (assessment.dropped.length) fit.textContent = 'That\'s a lot for ' + wizard.days + ' days — some places may not fit';
                 else if (totalEntries >= wizard.days) fit.textContent = 'About right for ' + wizard.days + ' days';
                 else if (totalEntries >= Math.ceil(wizard.days / 2)) fit.textContent = 'About right for ' + wizard.days + ' days — with breathing room';
@@ -2713,6 +2754,7 @@
             if (!place) return;
             if (wizard.places.has(key)) wizard.places.delete(key);
             else wizard.places.set(key, place);
+            wizard.circuitPacking = null;
             wizardMarkPlanDirty();
             if (!wizard.places.size && wizard.planActive) {
                 // Clearing every place clears the plan — no stale itineraries.
@@ -2816,7 +2858,10 @@
                 }
                 wizard.surprise = !!state.surprise && !wizard.interests.length;
                 if (state.date && !state.flexible) { wizard.date = String(state.date); wizard.flexible = false; }
-                wizardApplyBudgetStyle(WIZARD_BUDGET_STYLES[state.budgetStyle] ? state.budgetStyle : 'comfort', false);
+                // Older saves used the previous tier keys (comfort/premium).
+                const migratedStyle = { comfort: 'balanced', premium: 'comfortable' }[state.budgetStyle] || state.budgetStyle;
+                wizardApplyBudgetStyle(WIZARD_BUDGET_STYLES[migratedStyle] ? migratedStyle : 'balanced', false);
+                wizard.circuitPacking = null;
                 const setRate = (id, value) => { const el = document.getElementById(id); if (el && value !== undefined && value !== null && value !== '') el.value = value; };
                 setRate('tripRooms', state.rooms); setRate('tripRoomRate', state.roomRate);
                 setRate('tripFoodRate', state.foodRate); setRate('tripLocalRate', state.localRate);
@@ -3000,8 +3045,100 @@
                 if (i < limit) dayUnits.push(entry);
                 else dropped.push(...entry.places);
             });
+            // A dedicated travel day is only worth taking when at least one
+            // sightseeing day at that destination still follows inside the
+            // trip. If the drive would land on the final day, the destination
+            // does not fit at all: cancel the drive (the day stays free, the
+            // trip ends at the last fitted base) and its places stay in
+            // Didn't fit — never send the traveller on a long drive to a
+            // place they then never visit.
+            dayUnits.forEach((entry, i) => {
+                if (entry && entry.type === 'travel') {
+                    const followed = dayUnits.slice(i + 1).some(u => u && u.type === 'sight' && u.district.id === entry.district.id);
+                    if (!followed) dayUnits[i] = null;
+                }
+            });
             while (dayUnits.length < limit) dayUnits.push(null);
             return { dayUnits, dropped, orderedDistricts: ordered, totalEntries: entries.length };
+        }
+        // ---- Ready-made circuit packing (Customise) ----
+        // When a selection comes from "Customise this trip", the circuit's
+        // own curated day grouping is stored in wizard.circuitPacking. While
+        // the selection, start and day count still match the circuit exactly,
+        // the plan is packed from that grouping (so Customise reproduces the
+        // ready-made trip faithfully); any edit to places, days or start
+        // clears the packing and the normal generator takes over.
+        function circuitBaseTown(base) {
+            const text = String(base || '');
+            if (/madikeri/i.test(text)) return { town: 'Madikeri', stayKey: 'madikeri' };
+            if (/mysuru|mysore/i.test(text)) return { town: 'Mysuru', stayKey: 'mysuru' };
+            return { town: text.split('(')[0].trim() || text, stayKey: '' };
+        }
+        function matchCircuitStop(stopName, options, wantedDistricts) {
+            const key = tripPlaceKey(stopName);
+            const matches = options.filter(o => tripKeysMatch(tripPlaceKey(o.name), key));
+            if (!matches.length) return null;
+            matches.sort((a, b) =>
+                (wantedDistricts.includes(b.districtId) ? 1 : 0) - (wantedDistricts.includes(a.districtId) ? 1 : 0) ||
+                (tripPlaceKey(a.name) === key ? 0 : 1) - (tripPlaceKey(b.name) === key ? 0 : 1));
+            return matches[0];
+        }
+        function buildCircuitPacking(circuit) {
+            const options = getTripPlaceOptions();
+            const wantedDistricts = (circuit.form && Array.isArray(circuit.form.districts)) ? circuit.form.districts : [];
+            const dayList = [];
+            let total = 0;
+            (circuit.days || []).forEach(day => {
+                const placeKeys = [];
+                (day.stops || []).forEach(stop => {
+                    if (!stop.name || stop.drive) return;
+                    const pick = matchCircuitStop(stop.name, options, wantedDistricts);
+                    if (pick && !placeKeys.includes(pick.key)) placeKeys.push(pick.key);
+                });
+                total += placeKeys.length;
+                const base = circuitBaseTown(day.base);
+                dayList.push({ town: base.town, stayKey: base.stayKey, placeKeys });
+            });
+            if (!total) return null;
+            return {
+                start: (circuit.form && circuit.form.start) || '',
+                dayCount: (circuit.form && circuit.form.days) || dayList.length,
+                dayList
+            };
+        }
+        function matchCircuitPacking(selected) {
+            const packing = wizard.circuitPacking;
+            if (!packing) return null;
+            if (wizard.start !== packing.start || wizard.days !== packing.dayCount) return null;
+            const wanted = new Set();
+            packing.dayList.forEach(d => d.placeKeys.forEach(k => wanted.add(k)));
+            if (wanted.size !== selected.length) return null;
+            return selected.every(p => wanted.has(p.key)) ? packing : null;
+        }
+        function buildPackingDays(packing) {
+            const dayUnits = [];
+            let prevBase = { town: wizard.start, coords: tripStartCoords(wizard.start) };
+            packing.dayList.forEach(day => {
+                const places = day.placeKeys.map(getTripPlaceByKey).filter(Boolean);
+                if (!places.length) { dayUnits.push(null); return; }
+                const district = districts.find(d => d.id === places[places.length - 1].districtId) ||
+                    districts.find(d => d.id === places[0].districtId);
+                const unit = {
+                    type: 'sight', district, entryIndex: -1, places,
+                    packingBase: { town: day.town, stayKey: day.stayKey }
+                };
+                const destCoords = tripStartCoords(day.town) || (district ? tripDistrictCenters[district.id] : null);
+                if (day.town !== prevBase.town) {
+                    const leg = wizardDriveLeg(prevBase.coords, destCoords);
+                    if (leg && leg.driveMin >= 45) {
+                        unit.travel = { fromLabel: prevBase.town, km: leg.km, driveMin: leg.driveMin, departMin: WIZARD_DEPART_MIN, arriveMin: WIZARD_DEPART_MIN + leg.driveMin };
+                    }
+                }
+                if (destCoords) prevBase = { town: day.town, coords: destCoords };
+                dayUnits.push(unit);
+            });
+            while (dayUnits.length < wizard.days) dayUnits.push(null);
+            return { dayUnits: dayUnits.slice(0, wizard.days), dropped: [] };
         }
         function wizardFmtTime(mins) {
             let h = Math.floor(mins / 60); const m = mins % 60;
@@ -3061,9 +3198,15 @@
                 if (budgetBar) budgetBar.hidden = true;
                 if (moreOptions) moreOptions.hidden = true;
                 wizard.planActive = false;
+                syncPlannerFoot();
                 return;
             }
-            const { dayUnits, dropped, orderedDistricts } = buildWizardDays(selected);
+            // An unchanged Customise selection is packed from the circuit's
+            // own curated day grouping; anything else uses the normal
+            // generator.
+            const packing = matchCircuitPacking(selected);
+            const built = packing ? buildPackingDays(packing) : buildWizardDays(selected);
+            const { dayUnits, dropped } = built;
             const days = wizard.days;
             const rates = {
                 travellers: wizard.travellers,
@@ -3087,7 +3230,7 @@
             // Overnight town per day + stay-card runs (first day of each run).
             const dayTowns = [];
             dayUnits.forEach((unit, i) => {
-                dayTowns.push(unit ? wizardBaseTown(unit.district.id) : (dayTowns[i - 1] || { town: wizard.start, stayKey: '' }));
+                dayTowns.push(unit ? (unit.packingBase || wizardBaseTown(unit.district.id)) : (dayTowns[i - 1] || { town: wizard.start, stayKey: '' }));
             });
             const stayByDay = {};
             let runStart = 0;
@@ -3110,9 +3253,13 @@
                 const d = new Date(startDate); d.setDate(d.getDate() + i);
                 return ' · ' + wizardFormatDate(d);
             };
+            // The route pill is built ONLY from the days actually in the
+            // plan — a destination that fell into Didn't fit (or was never
+            // reached) never appears in the route.
             const routeTowns = [];
-            orderedDistricts.forEach(d => {
-                const town = wizardBaseTown(d.id).town;
+            dayUnits.forEach((unit, i) => {
+                if (!unit) return;
+                const town = dayTowns[i].town;
                 if (routeTowns[routeTowns.length - 1] !== town) routeTowns.push(town);
             });
             const routeChips = [wizard.start].concat(routeTowns).filter((t, i, arr) => i === 0 || t !== arr[i - 1])
@@ -3136,10 +3283,14 @@
                 '<span class="wizard-stop-meta">🚗 Drive to ' + escapeHtml(town) + ' · ≈' + t.km + ' km · ' + wizardFmtDur(t.driveMin) + ' · arrive ≈ ' + wizardFmtTime(t.arriveMin) + '</span></span></li>';
             let prevCoords = tripStartCoords(wizard.start);
             let prevLabel = wizard.start;
+            const lastUnitIdx = dayUnits.reduce((acc, u, i) => (u ? i : acc), -1);
+            const spareDays = [];
+            dayUnits.forEach((u, i) => { if (!u) spareDays.push(i); });
             const daysHtml = dayUnits.map((unit, i) => {
-                const isLast = i === days - 1;
+                if (!unit) return ''; // spare days get one slim note, not an empty card
+                const isLast = i === lastUnitIdx;
                 let html = '';
-                if (unit) {
+                {
                     const coords = tripDistrictCenters[unit.district.id];
                     // Units carrying a sequenced drive show it inside their
                     // timeline instead of as a detached row above the card.
@@ -3149,13 +3300,16 @@
                 const town = dayTowns[i].town;
                 const chip = isLast ? '🏁 Trip ends in ' + town : '🌙 Stay in ' + town;
                 let body = '';
-                if (!unit) {
-                    body = '<p class="wizard-day-line">No places scheduled for this day. Add more places in Step 3, or keep the day slow for local exploring and rest.</p>';
-                } else if (unit.type === 'travel') {
+                if (unit.type === 'travel') {
                     const t = unit.travel;
+                    // "Sightseeing starts tomorrow" may only be promised when
+                    // a sightseeing day at this destination actually follows.
+                    const sightFollows = dayUnits.slice(i + 1).some(u => u && u.type === 'sight' && u.district.id === unit.district.id);
                     body += '<ol class="wizard-timeline">' + travelLegRow(t, town) +
                         '<li class="wizard-gap-row">🛬 Arrive in ' + escapeHtml(town) + ' ≈ ' + wizardFmtTime(t.arriveMin) + ' · rest of the day at leisure</li></ol>';
-                    body += '<p class="wizard-day-line">🚗 <strong>Travel day:</strong> this drive takes most of the day, so sightseeing in ' + escapeHtml(town) + ' starts tomorrow — settle in, rest and explore near your stay this evening.</p>';
+                    body += sightFollows
+                        ? '<p class="wizard-day-line">🚗 <strong>Travel day:</strong> this drive takes most of the day, so sightseeing in ' + escapeHtml(town) + ' starts tomorrow — settle in, rest and explore near your stay this evening.</p>'
+                        : '<p class="wizard-day-line">🚗 <strong>Travel day:</strong> this drive takes most of the day — rest and explore near your stay in ' + escapeHtml(town) + ' this evening.</p>';
                     body += transportLine(unit.district);
                     if (stayByDay[i]) body += stayCardHtml(stayByDay[i].key, stayByDay[i].label);
                 } else {
@@ -3210,14 +3364,26 @@
             const dateMeta = startDate && !isNaN(startDate)
                 ? wizardFormatDate(startDate) + ' – ' + (() => { const e = new Date(startDate); e.setDate(e.getDate() + days - 1); return wizardFormatDate(e); })()
                 : 'Flexible dates';
+            const spareNote = spareDays.length
+                ? '<p class="wizard-spare-note">🗓️ ' +
+                    (spareDays.length === 1
+                        ? 'Day ' + (spareDays[0] + 1) + ' is free'
+                        : 'Days ' + spareDays.map(i => i + 1).join(', ') + ' are free') +
+                    ' — no places scheduled. ≈ ' + money(spareDays.reduce((s, i) => s + dayPerPerson[i], 0)) +
+                    ' per person is still budgeted for food, local travel' + (spareDays.some(i => i < days - 1) ? ' and stay' : '') +
+                    ' on ' + (spareDays.length === 1 ? 'that day' : 'those days') +
+                    '. Add a place in Step 3, or shorten the trip.</p>'
+                : '';
             output.innerHTML = '<h3>Your ' + days + '-day Karnataka trip</h3>' +
                 '<div class="wizard-route-chips">' + routeChips + '</div>' +
                 '<p class="wizard-day-line">' + escapeHtml(dateMeta) + ' · ' + rates.travellers + (rates.travellers === 1 ? ' traveller' : ' travellers') +
                 ' · ' + escapeHtml(wizard.pace.charAt(0).toUpperCase() + wizard.pace.slice(1)) + ' pace · ' + escapeHtml(WIZARD_BUDGET_STYLES[wizard.budgetStyle].label) + ' style</p>' +
                 '<div class="wizard-cost-strip"><strong>≈ ' + money(perPerson) + ' per person</strong><span>estimated · ' + money(totalCost) + ' total for ' + rates.travellers + (rates.travellers === 1 ? ' traveller' : ' travellers') + ', using your rates under More options</span></div>' +
-                daysHtml + didntFit;
-            window.tripRoadRoutePoints = [wizard.start].concat(orderedDistricts.map(d => d.name + ' district centre, Karnataka'));
-            window.tripRoadRouteDistrictIds = orderedDistricts.map(d => d.id);
+                daysHtml + spareNote + didntFit;
+            const visitedDistrictIds = [];
+            dayUnits.forEach(u => { if (u && !visitedDistrictIds.includes(u.district.id)) visitedDistrictIds.push(u.district.id); });
+            window.tripRoadRoutePoints = [wizard.start].concat(visitedDistrictIds.map(id => { const d = districts.find(x => x.id === id); return (d ? d.name : id) + ' district centre, Karnataka'; }));
+            window.tripRoadRouteDistrictIds = visitedDistrictIds;
             wizard.planActive = true;
             wizard.planDirty = false;
             wizard.step = 4;
@@ -3348,23 +3514,24 @@
             if (form.start) wizard.start = form.start;
             if (form.days) wizard.days = Math.max(1, Math.min(10, Number(form.days) || wizard.days));
             wizard.places.clear();
-            const options = getTripPlaceOptions();
-            const wantedDistricts = Array.isArray(form.districts) ? form.districts : [];
-            (circuit.days || []).forEach(day => (day.stops || []).forEach(stop => {
-                if (!stop.name) return;
-                const key = tripPlaceKey(stop.name);
-                const matches = options.filter(o => tripKeysMatch(tripPlaceKey(o.name), key));
-                if (!matches.length) return;
-                matches.sort((a, b) =>
-                    (wantedDistricts.includes(b.districtId) ? 1 : 0) - (wantedDistricts.includes(a.districtId) ? 1 : 0) ||
-                    (tripPlaceKey(a.name) === key ? 0 : 1) - (tripPlaceKey(b.name) === key ? 0 : 1)
-                );
-                const pick = matches[0];
-                if (!wizard.places.has(pick.key)) wizard.places.set(pick.key, pick);
-            }));
-            if (!wizard.places.size && wantedDistricts.length) {
-                options.filter(o => wantedDistricts.includes(o.districtId) && o.entryIndex === 0)
+            // Select exactly the places the circuit's curated days use, in
+            // circuit order, and keep the day grouping as the packing so an
+            // unchanged Customise reproduces the ready-made trip.
+            const packing = buildCircuitPacking(circuit);
+            wizard.circuitPacking = packing;
+            if (packing) {
+                packing.start = wizard.start;
+                packing.dayCount = wizard.days;
+                packing.dayList.forEach(d => d.placeKeys.forEach(key => {
+                    const place = getTripPlaceByKey(key);
+                    if (place && !wizard.places.has(place.key)) wizard.places.set(place.key, place);
+                }));
+            }
+            if (!wizard.places.size) {
+                const wantedDistricts = Array.isArray(form.districts) ? form.districts : [];
+                getTripPlaceOptions().filter(o => wantedDistricts.includes(o.districtId) && o.entryIndex === 0)
                     .forEach(o => wizard.places.set(o.key, o));
+                wizard.circuitPacking = null;
             }
             window.tripRoadRoutePoints = form.start ? [form.start] : [];
             window.tripRoadRouteDistrictIds = [...new Set([...wizard.places.values()].map(p => p.districtId))];
@@ -3418,6 +3585,7 @@
                 customiseBtn +
                 '<p><a class="trip-map-link" href="' + route + '" target="_blank" rel="noopener">Open the Mysuru–Coorg route in Google Maps ↗</a></p>';
             if (actions) actions.hidden = false;
+            syncPlannerFoot();
             scrollToPlannerEl(output);
         }
         function escapeHtml(value) {
