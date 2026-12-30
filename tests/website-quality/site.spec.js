@@ -105,7 +105,8 @@ test('layout does not overflow horizontally', async ({ page }) => {
   expect(dimensions.document,`horizontal overflow: viewport=${dimensions.viewport}px, document=${dimensions.document}px, body=${dimensions.body}px`).toBeLessThanOrEqual(dimensions.viewport+1);
 });
 
-test('homepage images load with bounded concurrency and useful alternative text', async ({ page }, testInfo) => {\n  test.setTimeout(180_000);
+test('homepage images load with bounded concurrency and useful alternative text', async ({ page }, testInfo) => {
+  test.setTimeout(180_000);
   test.skip(testInfo.project.name !== 'desktop-1280', 'external image requests are checked once to avoid duplicate Wikimedia traffic');
   await page.route('**/*', route => route.request().resourceType() === 'image' ? route.abort() : route.continue());
   await page.goto('./',{waitUntil:'domcontentloaded'});
@@ -122,7 +123,8 @@ test('homepage images load with bounded concurrency and useful alternative text'
   if(report.rateLimited.length) console.warn('Wikimedia rate-limited after sequential retries; deferred rather than reported as broken:',report.rateLimited);
 });
 
-test('district hero and gallery images in data.js resolve with bounded retry/backoff', async ({ page }, testInfo) => {\n  test.setTimeout(180_000);
+test('district hero and gallery images in data.js resolve with bounded retry/backoff', async ({ page }, testInfo) => {
+  test.setTimeout(180_000);
   test.skip(testInfo.project.name !== 'desktop-1280', 'district image URLs are checked once to avoid duplicate Wikimedia traffic');
   const raw=fs.readFileSync(path.resolve(__dirname,'../../data.js'),'utf8');
   const json=raw.replace(/^\s*const\s+districts\s*=\s*/,'').replace(/;\s*$/,'');
