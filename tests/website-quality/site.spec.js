@@ -161,7 +161,7 @@ test('internal links across the site resolve in the checked-out tree', async ({ 
   expect(linkReport, JSON.stringify(linkReport, null, 2)).toEqual({ placeholders: [], internal404s: [] });
 });
 
-test('modal share links are real destinations and district cards open', async ({ page }) => {
+test('modal share links, district card and modal chrome work', async ({ page }, testInfo) => {
   await page.goto('./',{waitUntil:'domcontentloaded'});
   const card=page.locator('#district-bagalkote');
   await expect(card).toBeVisible();
@@ -169,6 +169,24 @@ test('modal share links are real destinations and district cards open', async ({
   await expect(page.locator('#detailsModal')).toBeVisible();
   await expect(page.locator('#modalShareWa')).toHaveAttribute('href',/^https:\/\/wa\.me\//);
   await expect(page.locator('#modalShareFb')).toHaveAttribute('href',/^https:\/\/www\.facebook\.com\/sharer\//);
+  if (testInfo.project.name === 'mobile-390') {
+    const bottomHit = await page.evaluate(() => {
+      const modal = document.getElementById('detailsModal');
+      const nav = document.getElementById('bottomNav');
+      const hit = document.elementFromPoint(Math.floor(innerWidth / 2), innerHeight - 14);
+      return {
+        insideModal: !!modal && (modal === hit || modal.contains(hit)),
+        insideBottomNav: !!nav && (nav === hit || nav.contains(hit)),
+        hit: hit ? hit.tagName + (hit.id ? '#' + hit.id : '') : null
+      };
+    });
+    expect(bottomHit.insideModal, JSON.stringify(bottomHit)).toBe(true);
+    expect(bottomHit.insideBottomNav, JSON.stringify(bottomHit)).toBe(false);
+    const modalContent = page.locator('#detailsModal .modal-content');
+    await modalContent.evaluate(el => { el.scrollTop = el.scrollHeight; });
+    await expect(page.locator('#detailsModal .modal-head')).toBeVisible();
+    await expect(page.locator('#detailsModal .destination-tab-nav')).toBeVisible();
+  }
 });
 
 test('desktop Build your own trip CTA opens the planner', async ({ page }, testInfo) => {
