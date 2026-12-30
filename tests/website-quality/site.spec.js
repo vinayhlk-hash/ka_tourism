@@ -31,6 +31,13 @@ async function plannerOverlapReport(page) {
       const a=rect(steps[i]),b=rect(steps[j]);
       if(overlaps(a,b)) issues.push({kind:'step-step',a:steps[i].id,b:steps[j].id,aRect:a,bRect:b});
     }
+    const controls=steps.flatMap(step=>[...step.querySelectorAll('input,select,textarea,button,a')].filter(visible));
+    for(let i=0;i<controls.length;i++) for(let j=i+1;j<controls.length;j++) {
+      const aEl=controls[i],bEl=controls[j];
+      if(aEl.contains(bEl)||bEl.contains(aEl)) continue;
+      const a=rect(aEl),b=rect(bEl);
+      if(overlaps(a,b)) issues.push({kind:'control-control-overlap',a:aEl.outerHTML.slice(0,180),b:bEl.outerHTML.slice(0,180),aRect:a,bRect:b});
+    }
     const scroll=document.querySelector('#plannerScroll'),foot=document.querySelector('#plannerFoot');
     if(visible(scroll)&&visible(foot)){const a=rect(scroll),b=rect(foot);if(overlaps(a,b))issues.push({kind:'footer-over-scroll-content',aRect:a,bRect:b});}
     const cards=[...document.querySelectorAll('#tripPlanOutput .trip-day,#tripPlanOutput .stay-card,#tripPlanOutput .stay-tier')].filter(visible);
