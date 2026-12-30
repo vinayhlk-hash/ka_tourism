@@ -1870,13 +1870,13 @@
             if (summary) summary.textContent = `Showing ${filtered.length} of ${districts.length} district guides · Search by district, attraction, region or local food.`;
 
             grid.innerHTML = filtered.map(item => `
-                <article class="card district-photo-card" id="district-${item.id}" role="button" tabindex="0" aria-labelledby="district-card-title-${item.id}" onclick="openModal('${item.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openModal('${item.id}')}">
+                <article class="card district-photo-card" id="district-${item.id}" role="button" tabindex="0" onclick="openModal('${item.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openModal('${item.id}')}">
                     <div class="district-photo-wrap">
                         <img src="${item.image}" alt="${item.spot}" class="card-img" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('image-unavailable')">
                         <span class="district-photo-placeholder" aria-hidden="true">${item.spot}</span>
                     </div>
                     <div class="card-body">
-                        <div class="card-title" id="district-card-title-${item.id}">${item.spot}</div>
+                        <div class="card-title">${item.spot}</div>
                         <p class="card-desc">${item.shortDesc}</p>
                     </div>
                 </article>
