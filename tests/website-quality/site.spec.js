@@ -152,8 +152,19 @@ test('planner steps and action bars never overlap content at 390px', async ({ pa
   await expect(page.locator('#wizardStep4')).toBeVisible();
   await expect(page.locator('#tripPlanOutput')).not.toBeEmpty();
   snapshots.push(await plannerOverlapReport(page));
-  const issues=snapshots.flat();
-  expect(issues,JSON.stringify(issues,null,2)).toEqual([]);
+  await page.goto('./trip-mysuru-coorg.html', { waitUntil: 'domcontentloaded' });
+  await expect(page.locator('.trip-actionbar')).toBeVisible();
+  const tripIssues = await page.evaluate(() => {
+    const bar = document.querySelector('.trip-actionbar');
+    const heading = document.querySelector('.trip-day h2');
+    if (!bar || !heading) return [{ kind: 'missing-trip-actionbar-or-day-heading' }];
+    const a = bar.getBoundingClientRect(), b = heading.getBoundingClientRect();
+    const overlap = Math.min(a.right, b.right) - Math.max(a.left, b.left) > 1 &&
+      Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 1;
+    return overlap ? [{ kind: 'trip-actionbar-covering-day-heading', bar: {top:a.top,bottom:a.bottom,left:a.left,right:a.right}, heading: {top:b.top,bottom:b.bottom,left:b.left,right:b.right} }] : [];
+  });
+  const issues = [...snapshots.flat(), ...tripIssues];
+  expect(issues, JSON.stringify(issues, null, 2)).toEqual([]);
 });
 
 test('homepage meets automated accessibility checks', async ({ page }) => {
