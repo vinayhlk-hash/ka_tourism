@@ -200,6 +200,7 @@ test('selected-place tray caps its height and Clear all appears at five places',
   await page.goto('./planner.html', { waitUntil: 'domcontentloaded' });
   await page.locator('#wizardNextBtn').click();
   await expect(page.locator('#wizardStep2')).toBeVisible();
+  await page.locator('#wizardNextBtn').click(); // trigger the empty-interest validation hint
   const hint = page.locator('#wizardInterestHint');
   await expect(hint).toContainText('Pick at least one interest');
   const hintOutsideNav = await hint.evaluate(el => !el.closest('.wizard-nav'));
