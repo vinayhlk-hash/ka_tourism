@@ -13,7 +13,7 @@ Run an evidence-based quality review of a website before and after changes. Prio
 
 1. Responsive UI at 360px, 390px, 430px, and 1280px desktop.
 2. Navigation, links, forms, buttons, filters, menus, and primary user journeys included in the configured Playwright tests.
-3. Browser console errors, uncaught exceptions, failed requests, and broken images on tested routes.
+3. Uncaught page errors and broken images on the homepage and district gallery images loaded by the configured checks.
 4. Accessibility: semantic controls, labels, keyboard access, contrast, and axe-core WCAG checks on the configured homepage audit.
 5. Performance, SEO, and best practices using Lighthouse CI against the local checked-out site.
 6. Screenshot and trace capture on test failure for diagnosis; no approved visual-regression baseline is currently implemented.
@@ -51,7 +51,7 @@ The current Playwright suite covers the homepage at 360px, 390px, 430px, and 128
 5. Test desktop at 1280px to detect regressions.
 6. Exercise the configured user journeys, not just page loading. Use realistic inputs and assert visible outcomes.
 7. Run axe-core and Lighthouse. Report violations and scores with the actual run date and URL.
-8. Inspect console errors, failed network requests, broken images, empty links, and dead-end interactions on the routes actually tested.
+8. Inspect uncaught page errors, broken images, empty or placeholder links, internal-link responses, and the configured district/planner journeys.
 9. Classify each finding as Critical, High, Medium, or Low. Include page/route, viewport, reproducible steps, expected result, actual result, evidence, and suggested fix.
 10. Re-run the affected checks and the regression suite after any fix.
 11. Produce a final report with PASS / FAIL / NOT TESTED for every area. Clearly disclose untested routes and external-service limitations.
