@@ -13,7 +13,7 @@ Run an evidence-based quality review of a website before and after changes. Prio
 
 1. Responsive UI at 360px, 390px, 430px, 540px, and 1280px desktop.
 2. Navigation, links, forms, buttons, filters, menus, and primary user journeys included in the configured Playwright tests.
-3. Uncaught page errors and broken images on the homepage and district gallery images loaded by the configured checks.
+3. Uncaught page errors and broken images on the homepage images loaded by the configured checks.
 4. Accessibility: semantic controls, labels, keyboard access, contrast, and axe-core WCAG checks on the configured homepage audit.
 5. Performance, SEO, and best practices using Lighthouse CI against the local checked-out site.
 6. Screenshot and trace capture on test failure for diagnosis; no approved visual-regression baseline is currently implemented.

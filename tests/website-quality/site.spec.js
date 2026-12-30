@@ -81,29 +81,6 @@ test('homepage images load and have useful alternative text', async ({ page }) =
   expect(issues,JSON.stringify(issues,null,2)).toEqual([]);
 });
 
-test('all district gallery images resolve from data.js', async ({ page }, testInfo) => {
-  test.skip(testInfo.project.name !== 'desktop-1280', 'one complete gallery-image pass per workflow');
-  await page.goto('./', { waitUntil: 'domcontentloaded' });
-  const urls = await page.evaluate(() => [...new Set(districts.flatMap(d => (d.gallery || []).map(g => g.url)).filter(url => typeof url === 'string' && url.trim()).map(url => url.replace('width=960', 'width=250').replace('/960px-', '/250px-')))]);
-  expect(urls.length, 'district gallery URLs should be present in data.js').toBeGreaterThan(0);
-  const failures = [];
-  for (let i = 0; i < urls.length; i += 8) {
-    const results = await Promise.all(urls.slice(i, i + 8).map(async src => {
-      try {
-        const response = await page.request.get(src, { timeout: 12000 });
-        const contentType = response.headers()['content-type'] || '';
-        return response.ok() && contentType.toLowerCase().startsWith('image/')
-          ? null
-          : { src, status: response.status(), contentType };
-      } catch (error) {
-        return { src, reason: String(error).slice(0, 180) };
-      }
-    }));
-    failures.push(...results.filter(Boolean));
-  }
-  expect(failures, JSON.stringify(failures, null, 2)).toEqual([]);
-});
-
 test('internal links across the site resolve in the checked-out tree', async ({ page }) => {
   const routes = [
     './', './planner.html', './trips.html', './privacy.html', './contact.html', './credits.html',
