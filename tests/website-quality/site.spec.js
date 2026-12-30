@@ -41,7 +41,9 @@ async function plannerOverlapReport(page) {
     const scroll=document.querySelector('#plannerScroll'),foot=document.querySelector('#plannerFoot');
     if(visible(scroll)&&visible(foot)){const a=rect(scroll),b=rect(foot);if(overlaps(a,b))issues.push({kind:'footer-over-scroll-content',aRect:a,bRect:b});}
     const cards=[...document.querySelectorAll('#tripPlanOutput .trip-day,#tripPlanOutput .stay-card,#tripPlanOutput .stay-tier')].filter(visible);
-    const bars=['#wizardNav','#wizardTray','#plannerActions','#wizardBudgetBar'].map(s=>document.querySelector(s)).filter(visible);
+    // Footer controls are checked against the scroll viewport above; only
+    // the in-flow budget bar is compared directly with plan cards here.
+    const bars=['#wizardBudgetBar'].map(s=>document.querySelector(s)).filter(visible);
     for(const bar of bars) for(const card of cards) {
       if(bar===card||bar.contains(card)||card.contains(bar)) continue;
       const br=rect(bar),cr=rect(card);
