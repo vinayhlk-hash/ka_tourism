@@ -9,36 +9,44 @@ async function inspectImageUrlsSequentially(request, urls) {
   const unique = [...new Set(urls.filter(Boolean))];
   const broken = [];
   const rateLimited = [];
-  for (const url of unique) {
-    let finished = false;
-    let lastStatus = null;
-    let lastError = null;
-    for (let attempt = 0; attempt < 3; attempt++) {
-      try {
-        const response = await request.get(url, { timeout: 30000, maxRedirects: 8 });
-        lastStatus = response.status();
-        if (lastStatus === 429 || lastStatus >= 500) {
-          if (attempt < 2) {
-            await delay(lastStatus === 429 ? [1500, 4000][attempt] : [1000, 2500][attempt]);
-            continue;
+  let nextIndex = 0;
+  // Small bounded pool: avoid a 211-request serial queue while keeping
+  // Wikimedia traffic controlled. Each worker retries its own URL serially.
+  async function worker() {
+    while (true) {
+      const index = nextIndex++;
+      if (index >= unique.length) return;
+      const url = unique[index];
+      let finished = false;
+      let lastStatus = null;
+      let lastError = null;
+      for (let attempt = 0; attempt < 3; attempt++) {
+        try {
+          const response = await request.get(url, { timeout: 30000, maxRedirects: 8 });
+          lastStatus = response.status();
+          if (lastStatus === 429 || lastStatus >= 500) {
+            if (attempt < 2) {
+              await delay(lastStatus === 429 ? [1500, 4000][attempt] : [1000, 2500][attempt]);
+              continue;
+            }
+            if (lastStatus === 429) rateLimited.push({ url, status: lastStatus, attempts: 3 });
+            else broken.push({ url, status: lastStatus, attempts: 3 });
+            finished = true;
+            break;
           }
-          if (lastStatus === 429) rateLimited.push({ url, status: lastStatus, attempts: 3 });
-          else broken.push({ url, status: lastStatus, attempts: 3 });
+          if (!response.ok()) broken.push({ url, status: lastStatus });
           finished = true;
           break;
+        } catch (error) {
+          lastError = error.message;
+          if (attempt < 2) await delay([1000, 2500][attempt]);
         }
-        if (!response.ok()) broken.push({ url, status: lastStatus });
-        finished = true;
-        break;
-      } catch (error) {
-        lastError = error.message;
-        if (attempt < 2) await delay([1000, 2500][attempt]);
       }
+      if (!finished && lastError) broken.push({ url, error: lastError, attempts: 3 });
+      await delay(400);
     }
-    if (!finished && lastError) broken.push({ url, error: lastError, attempts: 3 });
-    // Wikimedia is deliberately polled one URL at a time with a gap between requests.
-    await delay(400);
   }
+  await Promise.all(Array.from({ length: Math.min(3, unique.length) }, () => worker()));
   return { checked: unique.length, broken, rateLimited };
 }
 
@@ -97,7 +105,7 @@ test('layout does not overflow horizontally', async ({ page }) => {
   expect(dimensions.document,`horizontal overflow: viewport=${dimensions.viewport}px, document=${dimensions.document}px, body=${dimensions.body}px`).toBeLessThanOrEqual(dimensions.viewport+1);
 });
 
-test('homepage images load sequentially and have useful alternative text', async ({ page }, testInfo) => {
+test('homepage images load with bounded concurrency and useful alternative text', async ({ page }, testInfo) => {\n  test.setTimeout(180_000);
   test.skip(testInfo.project.name !== 'desktop-1280', 'external image requests are checked once to avoid duplicate Wikimedia traffic');
   await page.route('**/*', route => route.request().resourceType() === 'image' ? route.abort() : route.continue());
   await page.goto('./',{waitUntil:'domcontentloaded'});
@@ -114,7 +122,7 @@ test('homepage images load sequentially and have useful alternative text', async
   if(report.rateLimited.length) console.warn('Wikimedia rate-limited after sequential retries; deferred rather than reported as broken:',report.rateLimited);
 });
 
-test('district hero and gallery images in data.js resolve with sequential retry/backoff', async ({ page }, testInfo) => {
+test('district hero and gallery images in data.js resolve with bounded retry/backoff', async ({ page }, testInfo) => {\n  test.setTimeout(180_000);
   test.skip(testInfo.project.name !== 'desktop-1280', 'district image URLs are checked once to avoid duplicate Wikimedia traffic');
   const raw=fs.readFileSync(path.resolve(__dirname,'../../data.js'),'utf8');
   const json=raw.replace(/^\s*const\s+districts\s*=\s*/,'').replace(/;\s*$/,'');
