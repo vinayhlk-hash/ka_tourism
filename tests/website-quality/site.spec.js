@@ -72,8 +72,36 @@ test('layout does not overflow horizontally', async ({ page }) => {
 test('homepage images load and have useful alternative text', async ({ page }) => {
   await page.goto('./',{waitUntil:'domcontentloaded'});
   await settleImages(page);
-  const issues=await page.locator('img').evaluateAll(images=>images.filter(img=>!img.complete||img.naturalWidth===0||!img.hasAttribute('alt')||!img.getAttribute('alt').trim()).map(img=>({src:img.currentSrc||img.src,missingAlt:!img.hasAttribute('alt')||!img.getAttribute('alt').trim(),failed:img.complete&&img.naturalWidth===0})));
+  const issues=await page.locator('img').evaluateAll(images=>images.filter(img=>{
+    const source=(img.currentSrc||img.getAttribute('src')||'').trim();
+    return !!source&&(!img.complete||img.naturalWidth===0||!img.hasAttribute('alt')||!img.getAttribute('alt').trim());
+  }).map(img=>({src:img.currentSrc||img.src,missingAlt:!img.hasAttribute('alt')||!img.getAttribute('alt').trim(),failed:img.complete&&img.naturalWidth===0})));
   expect(issues,JSON.stringify(issues,null,2)).toEqual([]);
+});
+
+test('all district gallery images resolve from data.js', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'desktop-1280', 'one complete gallery-image pass per workflow');
+  await page.goto('./', { waitUntil: 'domcontentloaded' });
+  const urls = await page.evaluate(() => [...new Set(districts.flatMap(d => (d.gallery || []).map(g => g.url)).filter(url => typeof url === 'string' && url.trim()))]);
+  expect(urls.length, 'district gallery URLs should be present in data.js').toBeGreaterThan(0);
+  const failures = await page.evaluate(async sources => {
+    const failures = [];
+    const load = src => new Promise(resolve => {
+      const img = new Image();
+      let done = false;
+      const finish = result => { if (done) return; done = true; clearTimeout(timer); resolve(result); };
+      const timer = setTimeout(() => finish({ src, reason: 'timeout' }), 12000);
+      img.onload = () => finish(null);
+      img.onerror = () => finish({ src, reason: 'load-error' });
+      img.src = src;
+    });
+    for (let i = 0; i < sources.length; i += 12) {
+      const results = await Promise.all(sources.slice(i, i + 12).map(load));
+      failures.push(...results.filter(Boolean));
+    }
+    return failures;
+  }, urls);
+  expect(failures, JSON.stringify(failures, null, 2)).toEqual([]);
 });
 
 test('internal links across the site resolve in the checked-out tree', async ({ page }) => {
@@ -101,6 +129,28 @@ test('internal links across the site resolve in the checked-out tree', async ({ 
       url.hash = '';
       if (!checked.has(url.toString())) checked.set(url.toString(), { route, href });
     }
+  }
+  // Inspect dynamically populated district-modal links as well as static page anchors.
+  await page.goto('./', { waitUntil: 'domcontentloaded' });
+  const modalLinks = await page.evaluate(() => {
+    const ids = [...document.querySelectorAll('#districtGrid .district-photo-card')].map(card => card.id.replace(/^district-/, ''));
+    const found = [];
+    for (const id of ids) {
+      try { openModal(id); } catch (error) { found.push({ route: 'district:' + id, href: '', label: 'openModal error: ' + error.message }); continue; }
+      for (const a of document.querySelectorAll('#detailsModal a[href]')) {
+        found.push({ route: 'district:' + id, href: a.getAttribute('href'), label: (a.innerText || a.getAttribute('aria-label') || '').trim() });
+      }
+    }
+    return found;
+  });
+  for (const link of modalLinks) {
+    const href = (link.href || '').trim();
+    if (!href || href === '#') { placeholders.push(link); continue; }
+    if (/^(mailto:|tel:|javascript:|data:)/i.test(href)) continue;
+    const url = new URL(href, page.url());
+    if (url.origin !== new URL(page.url()).origin) continue;
+    url.hash = '';
+    if (!checked.has(url.toString())) checked.set(url.toString(), link);
   }
   await Promise.all([...checked.entries()].map(async ([target, source]) => {
     const response = await page.request.get(target);
