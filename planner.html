@@ -233,6 +233,10 @@
 .planner-shell .wizard-tray-chip button{flex:0 0 36px}
 .planner-shell .wizard-tray-meta{display:flex;align-items:center;flex-wrap:wrap;gap:.25rem .4rem}
 .planner-shell .wizard-clear-all{min-height:32px;padding:.25rem .55rem;border:0;background:transparent;color:#7b382c;font:inherit;font-weight:750;text-decoration:underline}
+.planner-shell .wizard-handoff-note{display:flex;align-items:center;gap:.5rem;margin:.25rem 0 .6rem;padding:.5rem .7rem;border-left:3px solid #a8783e;background:#fbf2e5;color:#6b3927;font-size:.8rem;line-height:1.35}
+.planner-shell .wizard-handoff-note[hidden]{display:none!important}
+.planner-shell .wizard-handoff-message{flex:1 1 auto;min-width:0}
+.planner-shell .wizard-handoff-dismiss{flex:0 0 auto;min-height:32px;padding:.25rem .5rem;border:1px solid #d8c6a8;border-radius:8px;background:#fff;color:#7b382c;font:inherit;font-weight:700}
 .planner-shell .wizard-next[disabled]{background:#e8e2da!important;background-image:none!important;box-shadow:none!important;color:#8a7a6d!important;opacity:1!important;cursor:not-allowed}
 .planner-page footer nav a{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:.35rem .45rem}
 @media(max-width:560px){
@@ -240,7 +244,7 @@
  .planner-shell .planner-content{box-sizing:border-box;width:100%;max-width:100%;padding:1rem .85rem calc(1.2rem + env(safe-area-inset-bottom))}
  .planner-shell .planner-scroll{scroll-padding-bottom:120px}
  .planner-shell .planner-field input,.planner-shell .planner-field select{min-height:48px;padding:.55rem .85rem}
- .planner-shell .wizard-tray-chips{max-height:88px;overflow-y:auto;overscroll-behavior:contain;padding:2px 2px 4px}
+ .planner-shell .wizard-tray-chips{box-sizing:border-box;max-height:88px;overflow-y:auto;overscroll-behavior:contain;padding:2px 2px 4px}
  .planner-shell .wizard-budget-bar{min-height:48px;max-height:48px;flex-wrap:nowrap;justify-content:center;gap:.35rem;margin-top:.7rem;padding:.3rem .5rem;overflow:hidden}
  .planner-shell .wizard-budget-label{display:none}
  .planner-shell .wizard-budget-bar .wizard-chips{flex-wrap:nowrap;justify-content:center;gap:.35rem}
@@ -339,6 +343,7 @@
                         <span class="planner-step">3</span>
                         <div><h3 id="wizardStep3Title">Pick your places</h3><p>Tap a place to add just that place. Popular picks near your start are shown first — or search for a name.</p></div>
                     </div>
+                    <div class="wizard-handoff-note" id="wizardHandoffBanner" hidden><span class="wizard-handoff-message" id="wizardHandoffMessage"></span><button type="button" class="wizard-handoff-dismiss" onclick="dismissWizardHandoff()">Dismiss</button></div>
                     <div class="planner-district-tools">
                         <input id="tripDistrictSearch" type="search" placeholder="Try Hampi, Mysore Palace, Jog Falls..." autocomplete="off" oninput="wizardSearch()" aria-label="Search famous places in Karnataka">
                     </div>
@@ -375,7 +380,7 @@
             <div class="planner-foot" id="plannerFoot">
                 <div class="wizard-tray" id="wizardTray" hidden>
                     <div class="wizard-tray-chips" id="wizardTrayChips"></div>
-                    <p class="wizard-tray-meta"><strong id="wizardTrayCount">Your places (0)</strong> · <span id="wizardTrayFit">Add at least 1 place to continue</span></p>
+                    <p class="wizard-tray-meta"><strong id="wizardTrayCount">Your places (0)</strong> · <span id="wizardTrayFit">Add at least 1 place to continue</span> <button type="button" class="wizard-clear-all" id="wizardClearAllBtn" onclick="wizardClearAllPlaces()" hidden>Clear all</button></p>
                 </div>
                 <div class="wizard-nav" id="wizardNav">
                     <button type="button" class="planner-secondary wizard-back" id="wizardBackBtn" onclick="wizardBack()">← Back</button>
@@ -870,6 +875,8 @@ function tripPlaceKey(name) {
                 '<span class="wizard-tray-chip">' + escapeHtml(p.name) + '<button type="button" aria-label="Remove ' + escapeHtml(p.name) + '" data-remove-key="' + escapeHtml(p.key) + '">×</button></span>'
             ).join('');
             count.textContent = 'Your places (' + places.length + ')';
+            const clearAll = document.getElementById('wizardClearAllBtn');
+            if (clearAll) clearAll.hidden = places.length < 5;
             if (!places.length) fit.textContent = 'Add at least 1 place to continue';
             else {
                 // Assess exactly the same packing/build used by generateTripPlan.
@@ -1657,11 +1664,15 @@ function tripPlaceKey(name) {
 
 
 
+function dismissWizardHandoff(){const banner=document.getElementById('wizardHandoffBanner');if(banner)banner.hidden=true;}
 wizardInit();
 restoreSavedTripOnDevice();
 const circuitId=new URLSearchParams(location.search).get('circuit');
 if(circuitId&&READY_CIRCUITS[circuitId]){
  applyCircuitForm(READY_CIRCUITS[circuitId]);
+ const handoffBanner=document.getElementById('wizardHandoffBanner');
+ const handoffMessage=document.getElementById('wizardHandoffMessage');
+ if(handoffBanner&&handoffMessage){handoffMessage.textContent='Loaded from the '+READY_CIRCUITS[circuitId].title+' ready-made trip — steps 1–2 are pre-filled; tap Back to change them.';handoffBanner.hidden=false;}
  wizard.circuitView=false;
  wizard.step=3;
  wizardGoToStep(3);
