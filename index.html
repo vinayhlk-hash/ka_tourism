@@ -1343,7 +1343,8 @@
         }
 
     
-/* v15 district popup phone layout */
+/* v15 district popup phone layout — mobile only */
+@media(max-width:540px){
 .modal-content{position:relative}
 .modal-head{position:sticky;top:0;z-index:6;background:#fff;padding:0 56px .25rem 0}
 .modal-head .close-btn{position:absolute;top:0;right:0;z-index:7;display:grid;place-items:center;width:40px;height:40px;float:none;border:1px solid #e8dfd3;border-radius:50%;background:#fff;color:#5b2b24}
@@ -1356,7 +1357,7 @@
 .gallery-strip .strip-thumb img{width:100%;height:84px;object-fit:cover;border-radius:8px}
 .gallery-strip .caption-chip{position:static;display:block;max-width:100%;margin-top:4px;padding:2px 3px;border-radius:0;background:transparent;color:#62564f;font-size:.68rem;line-height:1.25;white-space:normal;overflow:visible;text-overflow:clip}
 .share-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.45rem .9rem}
-@media(max-width:540px){
+
  .modal{padding:0}
  .modal-content{width:100%;max-width:none;height:100dvh;max-height:100dvh;margin:0;padding:1rem 1rem calc(1rem + env(safe-area-inset-bottom));border-radius:0;box-sizing:border-box}
  .modal-head{padding-right:56px;padding-top:2px}
@@ -1367,6 +1368,7 @@
  .gallery-strip .strip-thumb{flex-basis:calc((100% - 1rem)/2.5)}
  .gallery-strip .strip-thumb img{height:82px}
  .share-btn{min-height:40px}
+
 }
 </style>
     <!-- Load content dataset file -->
@@ -1526,7 +1528,7 @@
         <p>Explore Karnataka · Trip planner &amp; guides to 31 districts · One State, Many Worlds</p>
         <div class="share-row">
             <span class="share-label">Share this site</span>
-            <a class="share-btn share-wa" href="https://wa.me/?text=Explore%20Karnataka%20%E2%80%94%20One%20State.%20Many%20Worlds.%20https%3A//vinayhlk-hash.github.io/ka_tourism/" target="_blank" rel="noopener">WhatsApp</a>
+            <a class="share-btn share-wa" href="#" target="_blank" rel="noopener">WhatsApp</a>
             <a class="share-btn share-fb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fvinayhlk-hash.github.io%2Fka_tourism%2F" target="_blank" rel="noopener">Facebook</a>
         </div>
         <p style="margin:12px 0 0;font-size:.88rem">Prices, timings and opening hours can change - please check before you travel.</p>
@@ -1870,7 +1872,7 @@
             if (summary) summary.textContent = `Showing ${filtered.length} of ${districts.length} district guides · Search by district, attraction, region or local food.`;
 
             grid.innerHTML = filtered.map(item => `
-                <article class="card district-photo-card" id="district-${item.id}" role="button" tabindex="0" onclick="openModal('${item.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openModal('${item.id}')}">
+                <article class="card district-photo-card" id="district-${item.id}" role="button" tabindex="0" aria-label="Explore ${item.name}: ${item.spot}" onclick="openModal('${item.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openModal('${item.id}')}">
                     <div class="district-photo-wrap">
                         <img src="${item.image}" alt="${item.spot}" class="card-img" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('image-unavailable')">
                         <span class="district-photo-placeholder" aria-hidden="true">${item.spot}</span>
