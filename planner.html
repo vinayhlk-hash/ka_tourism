@@ -913,6 +913,23 @@ function tripPlaceKey(name) {
             }
             wizardRender();
         }
+        function wizardClearAllPlaces() {
+            wizard.places.clear();
+            wizard.circuitPacking = null;
+            wizardMarkPlanDirty();
+            if (wizard.planActive) {
+                const output = document.getElementById('tripPlanOutput');
+                if (output) output.innerHTML = '';
+                const actions = document.getElementById('plannerActions');
+                if (actions) actions.hidden = true;
+                const budgetBar = document.getElementById('wizardBudgetBar');
+                if (budgetBar) budgetBar.hidden = true;
+                const more = document.getElementById('tripMoreOptions');
+                if (more) more.hidden = true;
+                wizard.planActive = false;
+            }
+            wizardRender();
+        }
         function wizardEditPlaces() {
             wizardGoToStep(3);
         }
