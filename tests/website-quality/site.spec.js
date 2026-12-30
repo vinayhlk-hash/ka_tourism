@@ -161,7 +161,7 @@ test('modal share links, district card and modal chrome work', async ({ page }, 
     expect(bottomHit.insideBottomNav, JSON.stringify(bottomHit)).toBe(false);
     const modalContent = page.locator('#detailsModal .modal-content');
     await modalContent.evaluate(el => { el.scrollTop = el.scrollHeight; });
-    await expect(page.locator('#detailsModal .modal-head')).toBeVisible();
+    await expect(page.locator('#detailsModal #modalTitle')).toBeVisible();
     await expect(page.locator('#detailsModal .destination-tab-nav')).toBeVisible();
   }
 });
@@ -200,7 +200,7 @@ test('selected-place tray caps its height and Clear all appears at five places',
   await page.goto('./planner.html', { waitUntil: 'domcontentloaded' });
   await page.locator('#wizardNextBtn').click();
   await expect(page.locator('#wizardStep2')).toBeVisible();
-  const hint = page.locator('#step2NextHint');
+  const hint = page.locator('#wizardInterestHint');
   await expect(hint).toContainText('Pick at least one interest');
   const hintOutsideNav = await hint.evaluate(el => !el.closest('.wizard-nav'));
   expect(hintOutsideNav).toBe(true);
