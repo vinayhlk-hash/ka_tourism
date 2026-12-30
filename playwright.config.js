@@ -16,6 +16,7 @@ module.exports = defineConfig({
     { name: 'mobile-360', use: { ...devices['iPhone 13'], viewport: { width: 360, height: 800 }, isMobile: true, hasTouch: true } },
     { name: 'mobile-390', use: { ...devices['iPhone 13'], viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true } },
     { name: 'mobile-430', use: { ...devices['iPhone 13'], viewport: { width: 430, height: 932 }, isMobile: true, hasTouch: true } },
+    { name: 'wide-mobile-540', use: { ...devices['iPhone 13'], viewport: { width: 540, height: 960 }, isMobile: true, hasTouch: true } },
     { name: 'desktop-1280', use: { ...devices['Desktop Chrome'], viewport: { width: 1280, height: 900 } } }
   ]
 });

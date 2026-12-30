@@ -11,7 +11,7 @@ Run an evidence-based quality review of a website before and after changes. Prio
 
 ## Scope
 
-1. Responsive UI at 360px, 390px, 430px, and 1280px desktop.
+1. Responsive UI at 360px, 390px, 430px, 540px, and 1280px desktop.
 2. Navigation, links, forms, buttons, filters, menus, and primary user journeys included in the configured Playwright tests.
 3. Uncaught page errors and broken images on the homepage and district gallery images loaded by the configured checks.
 4. Accessibility: semantic controls, labels, keyboard access, contrast, and axe-core WCAG checks on the configured homepage audit.
@@ -40,14 +40,14 @@ The local server listens on http://127.0.0.1:4173/. Set BASE_URL only when inten
 
     BASE_URL=http://127.0.0.1:4173/ npm run test:ui
 
-The current Playwright suite covers the homepage at 360px, 390px, 430px, and 1280px; district-card and mobile Plan Trip interactions; internal homepage links; and planner overlap checks at 390px. It is not a comprehensive audit of every district, attraction, trip, and planner route.
+The current Playwright suite covers the homepage at 360px, 390px, 430px, 540px, and 1280px; district-card and mobile Plan Trip interactions; internal homepage links; and planner overlap checks at 390px. It is not a comprehensive audit of every district, attraction, trip, and planner route.
 
 ## Audit procedure
 
 1. Identify the deployed URL, repository, default branch, build/deploy process, and critical user journeys.
 2. Inspect project structure and existing test scripts before adding dependencies or changing configuration.
 3. Run baseline tests before editing. Save screenshots and record failing checks.
-4. Test configured mobile widths at 360px, 390px, and 430px. Inspect horizontal overflow, clipped controls, text wrapping, navigation, cards, maps, dialogs, forms, and sticky/fixed elements.
+4. Test configured mobile widths at 360px, 390px, 430px, and 540px. Inspect horizontal overflow, clipped controls, text wrapping, navigation, cards, maps, dialogs, forms, and sticky/fixed elements.
 5. Test desktop at 1280px to detect regressions.
 6. Exercise the configured user journeys, not just page loading. Use realistic inputs and assert visible outcomes.
 7. Run axe-core and Lighthouse. Report violations and scores with the actual run date and URL.
