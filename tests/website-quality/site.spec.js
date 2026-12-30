@@ -2,7 +2,7 @@ const { test, expect } = require('@playwright/test');
 const AxeBuilder = require('@axe-core/playwright').default;
 
 async function settleImages(page) {
-  await page.waitForLoadState('networkidle').catch(() => {});
+  await page.waitForLoadState('networkidle', { timeout: 8000 }).catch(() => {});
   await page.locator('img').evaluateAll(async images => {
     images.forEach(img => { img.loading = 'eager'; });
     await Promise.all(images.map(img => new Promise(resolve => {
@@ -84,10 +84,10 @@ test('internal links across the site resolve in the checked-out tree', async ({ 
     './trip-bengaluru-nandi-lepakshi.html', './trip-mysuru-bandipur.html',
     './trip-hassan-heritage.html', './trip-bidar-kalaburagi.html'
   ];
-  const checked = new Set(), failures = [], placeholders = [];
+  const checked = new Map(), failures = [], placeholders = [];
   for (const route of routes) {
     await page.goto(route, { waitUntil: 'domcontentloaded' });
-    await page.waitForLoadState('networkidle').catch(() => {});
+    const pageUrl = page.url();
     const links = await page.locator('a[href]').evaluateAll(anchors => anchors.map(a => ({
       href: a.getAttribute('href'),
       label: (a.innerText || a.getAttribute('aria-label') || '').trim()
@@ -96,15 +96,16 @@ test('internal links across the site resolve in the checked-out tree', async ({ 
       const href = (link.href || '').trim();
       if (!href || href === '#') { placeholders.push({ route, label: link.label, href }); continue; }
       if (/^(mailto:|tel:|javascript:|data:)/i.test(href)) continue;
-      const url = new URL(href, page.url());
-      if (url.origin !== new URL(page.url()).origin) continue;
+      const url = new URL(href, pageUrl);
+      if (url.origin !== new URL(pageUrl).origin) continue;
       url.hash = '';
-      if (checked.has(url.toString())) continue;
-      checked.add(url.toString());
-      const response = await page.request.get(url.toString());
-      if (!response.ok()) failures.push({ route, href, status: response.status() });
+      if (!checked.has(url.toString())) checked.set(url.toString(), { route, href });
     }
   }
+  await Promise.all([...checked.entries()].map(async ([target, source]) => {
+    const response = await page.request.get(target);
+    if (!response.ok()) failures.push({ ...source, status: response.status() });
+  }));
   expect(placeholders, JSON.stringify(placeholders, null, 2)).toEqual([]);
   expect(failures, JSON.stringify(failures, null, 2)).toEqual([]);
 });
