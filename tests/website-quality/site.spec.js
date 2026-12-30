@@ -10,43 +10,51 @@ async function inspectImageUrlsSequentially(request, urls) {
   const broken = [];
   const rateLimited = [];
   let nextIndex = 0;
-  // Small bounded pool: avoid a 211-request serial queue while keeping
-  // Wikimedia traffic controlled. Each worker retries its own URL serially.
+  // Check every distinct URL with a bounded pool; HEAD avoids downloading image bodies.
+  // A GET fallback handles servers that do not implement HEAD.
+  async function checkUrl(url) {
+    let lastStatus = null;
+    let lastError = null;
+    for (let attempt = 0; attempt < 3; attempt++) {
+      try {
+        let response = await request.head(url, { timeout: 10000, maxRedirects: 8 });
+        if (response.status() === 405 || response.status() === 501) {
+          response = await request.get(url, { timeout: 10000, maxRedirects: 8 });
+        }
+        lastStatus = response.status();
+        if (lastStatus === 429) {
+          if (attempt < 2) {
+            await delay([250, 500][attempt]);
+            continue;
+          }
+          rateLimited.push({ url, status: lastStatus, attempts: 3 });
+          return;
+        }
+        if (lastStatus >= 500) {
+          if (attempt < 2) {
+            await delay([250, 500][attempt]);
+            continue;
+          }
+          broken.push({ url, status: lastStatus, attempts: 3 });
+          return;
+        }
+        if (!response.ok()) broken.push({ url, status: lastStatus });
+        return;
+      } catch (error) {
+        lastError = error.message;
+        if (attempt < 2) await delay([250, 500][attempt]);
+      }
+    }
+    if (lastError) broken.push({ url, error: lastError, attempts: 3 });
+  }
   async function worker() {
     while (true) {
       const index = nextIndex++;
       if (index >= unique.length) return;
-      const url = unique[index];
-      let finished = false;
-      let lastStatus = null;
-      let lastError = null;
-      for (let attempt = 0; attempt < 3; attempt++) {
-        try {
-          const response = await request.get(url, { timeout: 30000, maxRedirects: 8 });
-          lastStatus = response.status();
-          if (lastStatus === 429 || lastStatus >= 500) {
-            if (attempt < 2) {
-              await delay(lastStatus === 429 ? [1500, 4000][attempt] : [1000, 2500][attempt]);
-              continue;
-            }
-            if (lastStatus === 429) rateLimited.push({ url, status: lastStatus, attempts: 3 });
-            else broken.push({ url, status: lastStatus, attempts: 3 });
-            finished = true;
-            break;
-          }
-          if (!response.ok()) broken.push({ url, status: lastStatus });
-          finished = true;
-          break;
-        } catch (error) {
-          lastError = error.message;
-          if (attempt < 2) await delay([1000, 2500][attempt]);
-        }
-      }
-      if (!finished && lastError) broken.push({ url, error: lastError, attempts: 3 });
-      await delay(400);
+      await checkUrl(unique[index]);
     }
   }
-  await Promise.all(Array.from({ length: Math.min(3, unique.length) }, () => worker()));
+  await Promise.all(Array.from({ length: Math.min(12, unique.length) }, () => worker()));
   return { checked: unique.length, broken, rateLimited };
 }
 
@@ -105,36 +113,40 @@ test('layout does not overflow horizontally', async ({ page }) => {
   expect(dimensions.document,`horizontal overflow: viewport=${dimensions.viewport}px, document=${dimensions.document}px, body=${dimensions.body}px`).toBeLessThanOrEqual(dimensions.viewport+1);
 });
 
-test('homepage images load with bounded concurrency and useful alternative text', async ({ page }, testInfo) => {
-  test.setTimeout(180_000);
-  test.skip(testInfo.project.name !== 'desktop-1280', 'external image requests are checked once to avoid duplicate Wikimedia traffic');
-  await page.route('**/*', route => route.request().resourceType() === 'image' ? route.abort() : route.continue());
-  await page.goto('./',{waitUntil:'domcontentloaded'});
-  await page.waitForLoadState('networkidle', { timeout: 8000 }).catch(() => {});
-  const images=await page.locator('img').evaluateAll(nodes=>nodes.map(img=>({
-    source:(img.getAttribute('src')||img.getAttribute('data-src')||'').trim(),
-    missingAlt:!img.hasAttribute('alt')||!img.getAttribute('alt').trim()
-  })).filter(img=>img.source));
-  const missingAlt=images.filter(img=>img.missingAlt);
-  const urls=images.map(img=>new URL(img.source,page.url()).href).filter(url=>!url.startsWith('data:'));
-  const report=await inspectImageUrlsSequentially(page.request,urls);
-  const issues={missingAlt,broken:report.broken,rateLimitedDeferred:report.rateLimited,checked:report.checked};
-  expect({missingAlt,broken:report.broken},JSON.stringify(issues,null,2)).toEqual({missingAlt:[],broken:[]});
-  if(report.rateLimited.length) console.warn('Wikimedia rate-limited after sequential retries; deferred rather than reported as broken:',report.rateLimited);
-});
+test.describe('image URL audits', () => {
+  test.describe.configure({ retries: 0 });
 
-test('district hero and gallery images in data.js resolve with bounded retry/backoff', async ({ page }, testInfo) => {
-  test.setTimeout(180_000);
-  test.skip(testInfo.project.name !== 'desktop-1280', 'district image URLs are checked once to avoid duplicate Wikimedia traffic');
-  const raw=fs.readFileSync(path.resolve(__dirname,'../../data.js'),'utf8');
-  const json=raw.replace(/^\s*const\s+districts\s*=\s*/,'').replace(/;\s*$/,'');
-  const districts=JSON.parse(json);
-  const urls=districts.flatMap(d=>[d.image,...(Array.isArray(d.gallery)?d.gallery.map(item=>item.url):[])]);
-  const report=await inspectImageUrlsSequentially(page.request,urls);
-  expect(report.broken,JSON.stringify(report,null,2)).toEqual([]);
-  if(report.rateLimited.length) console.warn('Wikimedia rate-limited after sequential retries; deferred rather than reported as broken:',report.rateLimited);
-});
+  test('homepage images load with bounded concurrency and useful alternative text', async ({ page }, testInfo) => {
+    test.setTimeout(120_000);
+    test.skip(testInfo.project.name !== 'desktop-1280', 'external image requests are checked once to avoid duplicate Wikimedia traffic');
+    await page.route('**/*', route => route.request().resourceType() === 'image' ? route.abort() : route.continue());
+    await page.goto('./',{waitUntil:'domcontentloaded'});
+    await page.waitForLoadState('networkidle', { timeout: 8000 }).catch(() => {});
+    const images=await page.locator('img').evaluateAll(nodes=>nodes.map(img=>({
+      source:(img.getAttribute('src')||img.getAttribute('data-src')||'').trim(),
+      missingAlt:!img.hasAttribute('alt')||!img.getAttribute('alt').trim()
+    })).filter(img=>img.source));
+    const missingAlt=images.filter(img=>img.missingAlt);
+    const urls=images.map(img=>new URL(img.source,page.url()).href).filter(url=>!url.startsWith('data:'));
+    const report=await inspectImageUrlsSequentially(page.request,urls);
+    const issues={missingAlt,broken:report.broken,rateLimitedDeferred:report.rateLimited,checked:report.checked};
+    expect({missingAlt,broken:report.broken},JSON.stringify(issues,null,2)).toEqual({missingAlt:[],broken:[]});
+    if(report.rateLimited.length) console.warn('Wikimedia rate-limited after sequential retries; deferred rather than reported as broken:',report.rateLimited);
+  });
 
+  test('district hero and gallery images in data.js resolve with bounded retry/backoff', async ({ page }, testInfo) => {
+    test.setTimeout(180_000);
+    test.skip(testInfo.project.name !== 'desktop-1280', 'district image URLs are checked once to avoid duplicate Wikimedia traffic');
+    const raw=fs.readFileSync(path.resolve(__dirname,'../../data.js'),'utf8');
+    const json=raw.replace(/^\s*const\s+districts\s*=\s*/,'').replace(/;\s*$/,'');
+    const districts=JSON.parse(json);
+    const urls=districts.flatMap(d=>[d.image,...(Array.isArray(d.gallery)?d.gallery.map(item=>item.url):[])]);
+    const report=await inspectImageUrlsSequentially(page.request,urls);
+    expect(report.broken,JSON.stringify(report,null,2)).toEqual([]);
+    if(report.rateLimited.length) console.warn('Wikimedia rate-limited after sequential retries; deferred rather than reported as broken:',report.rateLimited);
+  });
+
+});
 test('internal links across the site resolve in the checked-out tree', async ({ page }) => {
   const routes = [
     './', './planner.html', './trips.html', './privacy.html', './contact.html', './credits.html',
