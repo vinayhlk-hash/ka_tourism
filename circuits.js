@@ -828,22 +828,20 @@ const STAY_AFFILIATE_ID = '';
 window.renderReadyTripLinks=function(targetId){const el=document.getElementById(targetId);if(!el)return;el.style.cssText='display:grid;grid-template-columns:minmax(0,1fr);gap:12px;width:100%;min-width:0;';el.innerHTML=Object.keys(window.READY_CIRCUITS).map(id=>{const c=window.READY_CIRCUITS[id];return '<a class="trip-place-result ready-trip-card" href="trip-'+id+'.html" style="display:flex!important;align-items:center;justify-content:space-between;gap:12px;width:100%;min-width:0;box-sizing:border-box;margin:0;padding:14px 15px;border:1px solid #e9dfd4;border-radius:14px;background:#fff;color:#4f211d;text-decoration:none!important;text-align:left;white-space:normal;overflow-wrap:anywhere;box-shadow:0 2px 7px rgba(67,39,25,.06);"><span style="display:block;flex:1 1 auto;min-width:0;text-decoration:none;"><strong style="display:block;color:#54251f;font-size:16px;line-height:1.35;text-decoration:none;overflow-wrap:anywhere;">'+escapeHtml(c.cardTitle||c.title)+'</strong><small style="display:block;margin-top:5px;color:#74675f;font-size:13px;line-height:1.45;text-decoration:none;overflow-wrap:anywhere;">'+escapeHtml(c.cardBlurb||'Timed day-by-day route, stays and travel notes.')+'</small></span><span class="trip-place-result-mark" style="display:block;flex:0 0 auto;max-width:84px;color:#8a4b20;font-size:13px;font-weight:750;line-height:1.3;text-align:right;text-decoration:none;white-space:normal;">View plan →</span></a>';}).join('');};
 function tripSummaryHtml(c){
     const summary=String(c.summary||'');
-    const factMatches=[...summary.matchAll(/(?:^| · )(Start|Bases?|Best season):\s*/g)];
-    const facts=[]; let context=summary;
-    if(factMatches.length){
-        for(let i=0;i<factMatches.length;i++){
-            const m=factMatches[i], start=m.index+(m[0].startsWith(' · ')?3:0)+m[0].length-(m[0].startsWith(' · ')?3:0);
-            const end=i+1<factMatches.length?factMatches[i+1].index:summary.length;
-            let value=summary.slice(start,end).trim().replace(/^·\s*/,'').replace(/\s*·\s*$/,'');
-            if(i===factMatches.length-1){
+    const facts=[], context=[];
+    summary.split(' · ').forEach(part=>{
+        const m=part.match(/^(Start|Bases?|Best season):\s*(.*)$/);
+        if(m){
+            let value=m[2].trim();
+            if(m[1]==='Best season'){
                 const tail=value.search(/\.\s+[A-Z]/);
-                if(tail>=0){context=value.slice(tail+2).trim();value=value.slice(0,tail+1).trim();} else context='';
+                if(tail>=0){context.push(value.slice(tail+2).trim());value=value.slice(0,tail+1).trim();}
             }
             facts.push({label:m[1],value});
-        }
-    }
+        } else if(part.trim()) context.push(part.trim());
+    });
     const factHtml=facts.length?'<dl class="trip-summary-facts">'+facts.map(f=>'<div><dt>'+escapeHtml(f.label)+'</dt><dd>'+escapeHtml(f.value)+'</dd></div>').join('')+'</dl>':'<p>'+escapeHtml(summary)+'</p>';
-    const contextHtml=context?'<p class="trip-summary-context">'+escapeHtml(context)+'</p>':'';
+    const contextHtml=context.length?'<p class="trip-summary-context">'+escapeHtml(context.join(' · '))+'</p>':'';
     const lines=String(c.assumptions||'').match(/[^.!?]+[.!?]+(?:\s+|$)|[^.!?]+$/g)||[];
     const notes=lines.map(x=>x.trim()).filter(Boolean);
     const notesHtml=notes.length?'<section class="trip-cost-details" aria-label="Good to know"><h3>Good to know</h3><ul>'+notes.map(x=>'<li>'+escapeHtml(x)+'</li>').join('')+'</ul></section>':'';
