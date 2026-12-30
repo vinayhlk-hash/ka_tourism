@@ -118,7 +118,7 @@ test('desktop Build your own trip CTA opens the planner', async ({ page }, testI
   const link = page.locator('.trip-path-build');
   await expect(link).toBeVisible();
   await link.click();
-  await expect(page).toHaveURL(/\\/planner\\.html$/);
+  await expect(page).toHaveURL(/planner\.html$/);
   await expect(page.locator('#tripPlannerTitle')).toBeVisible();
 });
 
