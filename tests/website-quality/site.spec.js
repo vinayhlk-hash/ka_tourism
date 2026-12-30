@@ -209,6 +209,40 @@ test('bottom navigation Plan Trip opens the planner on mobile', async ({ page },
   await expect(page.locator('#tripPlannerTitle')).toBeVisible();
 });
 
+test('ready-made trip handoff notice is contextual and dismissible', async ({ page }) => {
+  await page.goto('./planner.html?circuit=mysuru-coorg', { waitUntil: 'domcontentloaded' });
+  const banner = page.locator('#wizardHandoffBanner');
+  await expect(banner).toBeVisible();
+  await expect(page.locator('#wizardHandoffMessage')).toContainText('Mysuru–Coorg');
+  await banner.locator('.wizard-handoff-dismiss').click();
+  await expect(banner).toBeHidden();
+});
+
+test('selected-place tray caps its height and Clear all appears at five places', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'mobile-390', 'selected-place tray sizing is checked at 390px');
+  await page.goto('./planner.html', { waitUntil: 'domcontentloaded' });
+  await page.locator('#wizardNextBtn').click();
+  await expect(page.locator('#wizardStep2')).toBeVisible();
+  const hint = page.locator('#step2NextHint');
+  await expect(hint).toContainText('Pick at least one interest');
+  const hintOutsideNav = await hint.evaluate(el => !el.closest('.wizard-nav'));
+  expect(hintOutsideNav).toBe(true);
+  await page.locator('#wizardInterestGrid button').first().click();
+  await page.locator('#wizardNextBtn').click();
+  await expect(page.locator('#wizardStep3')).toBeVisible();
+  const places = page.locator('#wizardPlaceCards button');
+  await expect(places).toHaveCount(await places.count());
+  for (let i = 0; i < 5; i++) await places.nth(i).click();
+  const tray = page.locator('#wizardTray');
+  await expect(tray).toBeVisible();
+  await expect(page.locator('#wizardClearAllBtn')).toBeVisible();
+  const trayHeight = await page.locator('#wizardTrayChips').evaluate(el => el.getBoundingClientRect().height);
+  expect(trayHeight).toBeLessThanOrEqual(90);
+  await page.locator('#wizardClearAllBtn').click();
+  await expect(page.locator('#wizardTrayCount')).toContainText('Your places (0)');
+  await expect(page.locator('#wizardClearAllBtn')).toBeHidden();
+});
+
 test('planner steps and action bars never overlap content at 390px', async ({ page },testInfo) => {
   test.skip(testInfo.project.name!=='mobile-390','measured overlap audit is specifically 390px');
   await page.goto('./planner.html',{waitUntil:'domcontentloaded'});
