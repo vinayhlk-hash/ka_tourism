@@ -1,0 +1,52 @@
+name: Website quality audit
+
+on:
+  pull_request:
+    branches:
+      - main
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  browser-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Check out the exact PR or main tree
+        uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install pinned dependencies
+        run: npm ci
+      - name: Install Chromium and WebKit
+        run: npx playwright install --with-deps chromium webkit
+      - name: Serve the checked-out tree locally
+        run: |
+          node scripts/serve.js > /tmp/ka-tourism-server.log 2>&1 &
+          echo $! > /tmp/ka-tourism-server.pid
+          node -e "const url='http://127.0.0.1:4173/'; let n=0; const poll=async()=>{try{const r=await fetch(url);if(r.ok)process.exit(0);throw Error('HTTP '+r.status)}catch(e){if(++n>=30){console.error(e);process.exit(1)}setTimeout(poll,1000)}};poll()"
+      - name: Run responsive, functional and accessibility checks
+        env:
+          BASE_URL: http://127.0.0.1:4173/
+        run: npm run test:ui
+      - name: Run Lighthouse against the same checked-out tree
+        run: npm run audit:lighthouse
+      - name: Upload browser report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: website-quality-playwright-report
+          path: |
+            playwright-report/
+            test-results/
+            /tmp/ka-tourism-server.log
+          if-no-files-found: ignore
+          retention-days: 14

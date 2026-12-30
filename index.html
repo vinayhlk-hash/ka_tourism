@@ -1595,8 +1595,8 @@
             </section>
             <div class="share-row">
                 <span class="share-label">Share this place</span>
-                <a id="modalShareWa" class="share-btn share-wa" href="#" target="_blank" rel="noopener">WhatsApp</a>
-                <a id="modalShareFb" class="share-btn share-fb" href="#" target="_blank" rel="noopener">Facebook</a>
+                <a id="modalShareWa" class="share-btn share-wa" href="https://wa.me/?text=Explore%20Karnataka%20%E2%80%94%20One%20State.%20Many%20Worlds.%20https%3A//vinayhlk-hash.github.io/ka_tourism/" target="_blank" rel="noopener">WhatsApp</a>
+                <a id="modalShareFb" class="share-btn share-fb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fvinayhlk-hash.github.io%2Fka_tourism%2F" target="_blank" rel="noopener">Facebook</a>
             </div>
         </div>
     </div>
@@ -1872,7 +1872,7 @@
             if (summary) summary.textContent = `Showing ${filtered.length} of ${districts.length} district guides · Search by district, attraction, region or local food.`;
 
             grid.innerHTML = filtered.map(item => `
-                <article class="card district-photo-card" id="district-${item.id}" role="button" tabindex="0" aria-label="Explore ${item.name}: ${item.spot}" onclick="openModal('${item.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openModal('${item.id}')}">
+                <article class="card district-photo-card" id="district-${item.id}" role="button" tabindex="0" aria-label="Explore ${item.spot}. ${item.shortDesc}" onclick="openModal('${item.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openModal('${item.id}')}">
                     <div class="district-photo-wrap">
                         <img src="${item.image}" alt="${item.spot}" class="card-img" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('image-unavailable')">
                         <span class="district-photo-placeholder" aria-hidden="true">${item.spot}</span>
