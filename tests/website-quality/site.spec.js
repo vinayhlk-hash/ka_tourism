@@ -231,7 +231,7 @@ test('selected-place tray caps its height and Clear all appears at five places',
   await page.locator('#wizardNextBtn').click();
   await expect(page.locator('#wizardStep3')).toBeVisible();
   const places = page.locator('#wizardPlaceCards button');
-  await expect(places).toHaveCount(await places.count());
+  expect(await places.count()).toBeGreaterThanOrEqual(5);
   for (let i = 0; i < 5; i++) await places.nth(i).click();
   const tray = page.locator('#wizardTray');
   await expect(tray).toBeVisible();
