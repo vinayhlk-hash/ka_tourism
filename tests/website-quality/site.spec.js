@@ -159,8 +159,8 @@ test('internal links across the site resolve in the checked-out tree', async ({ 
     const response = await page.request.get(target);
     if (!response.ok()) failures.push({ ...source, status: response.status() });
   }));
-  expect(placeholders, JSON.stringify(placeholders, null, 2)).toEqual([]);
-  expect(failures, JSON.stringify(failures, null, 2)).toEqual([]);
+  const linkReport = { placeholders, internal404s: failures };
+  expect(linkReport, JSON.stringify(linkReport, null, 2)).toEqual({ placeholders: [], internal404s: [] });
 });
 
 test('modal share links are real destinations and district cards open', async ({ page }) => {
