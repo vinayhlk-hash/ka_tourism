@@ -65,7 +65,7 @@ The current Playwright suite covers the homepage at 360px, 390px, 430px, and 128
 - Do not invent fees, opening hours, availability, ratings, or factual travel information.
 - Do not weaken or delete tests merely to obtain a green result. Explain flaky or environment-dependent tests.
 - Keep secrets out of logs, screenshots, test fixtures, and reports.
-- Treat third-party scripts and external network failures separately from first-party defects.
+- Do not attribute a third-party resource failure to first-party code without evidence.
 
 ## Report template
 
