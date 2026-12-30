@@ -1,7 +1,7 @@
 {
   "ci": {
     "collect": {
-      "url": ["https://vinayhlk-hash.github.io/ka_tourism/"],
+      "url": ["http://127.0.0.1:4173/"],
       "numberOfRuns": 2
     },
     "assert": {
@@ -12,8 +12,6 @@
         "categories:seo": ["warn", { "minScore": 0.85 }]
       }
     },
-    "upload": {
-      "target": "temporary-public-storage"
-    }
+    "upload": { "target": "temporary-public-storage" }
   }
 }

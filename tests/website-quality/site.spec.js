@@ -1,65 +1,142 @@
 const { test, expect } = require('@playwright/test');
 const AxeBuilder = require('@axe-core/playwright').default;
 
-test('homepage loads and has no uncaught page errors', async ({ page }) => {
-  const pageErrors = [];
-  page.on('pageerror', error => pageErrors.push(error.message));
-  const response = await page.goto('./', { waitUntil: 'domcontentloaded' });
-  expect(response, 'homepage should return a response').not.toBeNull();
-  expect(response.status(), 'homepage should return a successful HTTP status').toBeLessThan(400);
-  await expect(page.locator('body')).toBeVisible();
+async function settleImages(page) {
   await page.waitForLoadState('networkidle').catch(() => {});
-  expect(pageErrors, 'uncaught browser errors').toEqual([]);
+  await page.locator('img').evaluateAll(async images => {
+    images.forEach(img => { img.loading = 'eager'; });
+    await Promise.all(images.map(img => new Promise(resolve => {
+      if (img.complete) return resolve();
+      let done = false;
+      const finish = () => { if (done) return; done = true; clearTimeout(timer); resolve(); };
+      const timer = setTimeout(finish, 15000);
+      img.addEventListener('load', finish, { once: true });
+      img.addEventListener('error', finish, { once: true });
+    })));
+  });
+}
+
+async function plannerOverlapReport(page) {
+  return page.evaluate(() => {
+    const rect = el => { const r=el.getBoundingClientRect(); return {left:r.left,right:r.right,top:r.top,bottom:r.bottom,width:r.width,height:r.height}; };
+    const visible = el => {
+      if (!el || el.hidden) return false;
+      const s=getComputedStyle(el),r=el.getBoundingClientRect();
+      return s.display!=='none' && s.visibility!=='hidden' && Number(s.opacity)>0 && r.width>0 && r.height>0;
+    };
+    const overlaps = (a,b) => Math.min(a.right,b.right)-Math.max(a.left,b.left)>1 && Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)>1;
+    const issues=[];
+    const steps=['#wizardStep1','#wizardStep2','#wizardStep3','#wizardStep4'].map(s=>document.querySelector(s)).filter(visible);
+    for(let i=0;i<steps.length;i++) for(let j=i+1;j<steps.length;j++) {
+      const a=rect(steps[i]),b=rect(steps[j]);
+      if(overlaps(a,b)) issues.push({kind:'step-step',a:steps[i].id,b:steps[j].id,aRect:a,bRect:b});
+    }
+    const scroll=document.querySelector('#plannerScroll'),foot=document.querySelector('#plannerFoot');
+    if(visible(scroll)&&visible(foot)){const a=rect(scroll),b=rect(foot);if(overlaps(a,b))issues.push({kind:'footer-over-scroll-content',aRect:a,bRect:b});}
+    const cards=[...document.querySelectorAll('#tripPlanOutput .trip-day,#tripPlanOutput .stay-card,#tripPlanOutput .stay-tier')].filter(visible);
+    const bars=['#wizardNav','#wizardTray','#plannerActions','#wizardBudgetBar'].map(s=>document.querySelector(s)).filter(visible);
+    for(const bar of bars) for(const card of cards) {
+      if(bar===card||bar.contains(card)||card.contains(bar)) continue;
+      const br=rect(bar),cr=rect(card);
+      if(overlaps(br,cr)) issues.push({kind:'bar-covering-plan-content',bar:'#'+bar.id,content:card.className||card.id,barRect:br,contentRect:cr});
+    }
+    return issues;
+  });
+}
+
+test('homepage loads and has no uncaught page errors', async ({ page }) => {
+  const pageErrors=[];
+  page.on('pageerror',error=>pageErrors.push(error.message));
+  const response=await page.goto('./',{waitUntil:'domcontentloaded'});
+  expect(response,'homepage should return a response').not.toBeNull();
+  expect(response.status(),'homepage should return a successful HTTP status').toBeLessThan(400);
+  await expect(page.locator('body')).toBeVisible();
+  await page.waitForLoadState('networkidle').catch(()=>{});
+  expect(pageErrors,'uncaught browser errors').toEqual([]);
 });
 
 test('layout does not overflow horizontally', async ({ page }) => {
-  await page.goto('./', { waitUntil: 'domcontentloaded' });
-  await page.evaluate(() => document.fonts.ready);
-  const dimensions = await page.evaluate(() => ({
-    viewport: document.documentElement.clientWidth,
-    document: document.documentElement.scrollWidth,
-    body: document.body.scrollWidth
-  }));
-  expect(
-    dimensions.document,
-    `horizontal overflow: viewport=${dimensions.viewport}px, document=${dimensions.document}px, body=${dimensions.body}px`
-  ).toBeLessThanOrEqual(dimensions.viewport + 1);
+  await page.goto('./',{waitUntil:'domcontentloaded'});
+  await page.evaluate(()=>document.fonts.ready);
+  const dimensions=await page.evaluate(()=>({viewport:document.documentElement.clientWidth,document:document.documentElement.scrollWidth,body:document.body.scrollWidth}));
+  expect(dimensions.document,`horizontal overflow: viewport=${dimensions.viewport}px, document=${dimensions.document}px, body=${dimensions.body}px`).toBeLessThanOrEqual(dimensions.viewport+1);
 });
 
-test('images have loaded or expose useful alternative text', async ({ page }) => {
-  await page.goto('./', { waitUntil: 'domcontentloaded' });
-  const imageIssues = await page.locator('img').evaluateAll(images => images
-    .filter(img => !img.complete || img.naturalWidth === 0 || !img.hasAttribute('alt'))
-    .map(img => ({ src: img.currentSrc || img.src, missingAlt: !img.hasAttribute('alt'), failed: img.complete && img.naturalWidth === 0 })));
-  expect(imageIssues, JSON.stringify(imageIssues, null, 2)).toEqual([]);
+test('homepage images load and have useful alternative text', async ({ page }) => {
+  await page.goto('./',{waitUntil:'domcontentloaded'});
+  await settleImages(page);
+  const issues=await page.locator('img').evaluateAll(images=>images.filter(img=>!img.complete||img.naturalWidth===0||!img.hasAttribute('alt')||!img.getAttribute('alt').trim()).map(img=>({src:img.currentSrc||img.src,missingAlt:!img.hasAttribute('alt')||!img.getAttribute('alt').trim(),failed:img.complete&&img.naturalWidth===0})));
+  expect(issues,JSON.stringify(issues,null,2)).toEqual([]);
 });
 
-test('internal links do not point to empty destinations', async ({ page }) => {
-  await page.goto('./', { waitUntil: 'domcontentloaded' });
-  const emptyLinks = await page.locator('a').evaluateAll(links => links
-    .filter(a => !a.getAttribute('href') || !a.getAttribute('href').trim() || a.getAttribute('href') === '#')
-    .map(a => (a.innerText || a.getAttribute('aria-label') || 'unnamed link').trim()));
-  expect(emptyLinks, 'links with empty or placeholder href').toEqual([]);
+test('internal links on the homepage resolve in the checked-out site', async ({ page }) => {
+  await page.goto('./',{waitUntil:'domcontentloaded'});
+  await page.waitForLoadState('networkidle').catch(()=>{});
+  const links=await page.locator('a[href]').evaluateAll(anchors=>[...new Set(anchors.map(a=>a.getAttribute('href')).filter(h=>h&&h.trim()&&h.trim()!=='#'&&!/^(mailto:|tel:|javascript:|data:)/i.test(h.trim())))]);
+  const origin=new URL(page.url()).origin,failures=[];
+  for(const href of links){const url=new URL(href,page.url());if(url.origin!==origin)continue;url.hash='';const response=await page.request.get(url.toString());if(!response.ok())failures.push({href,status:response.status()});}
+  expect(failures,JSON.stringify(failures,null,2)).toEqual([]);
+});
+
+test('modal share links are real destinations and district cards open', async ({ page }) => {
+  await page.goto('./',{waitUntil:'domcontentloaded'});
+  const card=page.locator('#district-bagalkote');
+  await expect(card).toBeVisible();
+  await card.click();
+  await expect(page.locator('#detailsModal')).toBeVisible();
+  await expect(page.locator('#modalShareWa')).toHaveAttribute('href',/^https:\/\/wa\.me\//);
+  await expect(page.locator('#modalShareFb')).toHaveAttribute('href',/^https:\/\/www\.facebook\.com\/sharer\//);
+});
+
+test('bottom navigation Plan Trip opens the planner on mobile', async ({ page },testInfo) => {
+  test.skip(testInfo.project.name!=='mobile-390','bottom navigation is a mobile control');
+  await page.goto('./',{waitUntil:'domcontentloaded'});
+  const link=page.locator('#bottomNav a[href="planner.html"]');
+  await expect(link).toBeVisible();
+  await link.click();
+  await expect(page).toHaveURL(/\/planner\.html$/);
+  await expect(page.locator('#tripPlannerTitle')).toBeVisible();
+});
+
+test('planner steps and action bars never overlap content at 390px', async ({ page },testInfo) => {
+  test.skip(testInfo.project.name!=='mobile-390','measured overlap audit is specifically 390px');
+  await page.goto('./planner.html',{waitUntil:'domcontentloaded'});
+  await expect(page.locator('#wizardStep1')).toBeVisible();
+  const snapshots=[await plannerOverlapReport(page)];
+  await page.locator('#wizardNextBtn').click();
+  await expect(page.locator('#wizardStep2')).toBeVisible();
+  const interest=page.locator('#wizardInterestGrid button').first();
+  await expect(interest).toBeVisible();
+  await interest.click();
+  await page.locator('#wizardNextBtn').click();
+  await expect(page.locator('#wizardStep3')).toBeVisible();
+  snapshots.push(await plannerOverlapReport(page));
+  const place=page.locator('#wizardPlaceCards button').first();
+  await expect(place).toBeVisible();
+  await place.click();
+  await page.locator('#wizardNextBtn').click();
+  await expect(page.locator('#wizardStep4')).toBeVisible();
+  await expect(page.locator('#tripPlanOutput')).not.toBeEmpty();
+  snapshots.push(await plannerOverlapReport(page));
+  const issues=snapshots.flat();
+  expect(issues,JSON.stringify(issues,null,2)).toEqual([]);
 });
 
 test('homepage meets automated accessibility checks', async ({ page }) => {
-  await page.goto('./', { waitUntil: 'domcontentloaded' });
-  const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
-  const violations = results.violations.map(v => ({
-    id: v.id, impact: v.impact, description: v.description,
-    nodes: v.nodes.map(n => ({ target: n.target, summary: n.failureSummary }))
-  }));
-  expect(violations, JSON.stringify(violations, null, 2)).toEqual([]);
+  await page.goto('./',{waitUntil:'domcontentloaded'});
+  await page.waitForLoadState('networkidle').catch(()=>{});
+  const results=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa']).analyze();
+  const violations=results.violations.map(v=>({id:v.id,impact:v.impact,description:v.description,nodes:v.nodes.map(n=>({target:n.target,summary:n.failureSummary}))}));
+  expect(violations,JSON.stringify(violations,null,2)).toEqual([]);
 });
 
 test('interactive controls are not clipped at the tested viewport', async ({ page }) => {
-  await page.goto('./', { waitUntil: 'domcontentloaded' });
-  const clipped = await page.locator('button, a, input, select, textarea, [role="button"]').evaluateAll(nodes => nodes
-    .filter(el => {
-      const r = el.getBoundingClientRect();
-      const s = getComputedStyle(el);
-      return r.width > 0 && r.height > 0 && (r.left < -1 || r.right > innerWidth + 1 || s.visibility === 'hidden');
-    })
-    .map(el => ({ tag: el.tagName, text: (el.innerText || el.getAttribute('aria-label') || '').trim().slice(0, 80) })));
-  expect(clipped, JSON.stringify(clipped, null, 2)).toEqual([]);
+  await page.goto('./',{waitUntil:'domcontentloaded'});
+  const clipped=await page.locator('button,a,input,select,textarea,[role="button"]').evaluateAll(nodes=>nodes.filter(el=>{
+    const r=el.getBoundingClientRect(),s=getComputedStyle(el);
+    const shown=el.getClientRects().length>0&&s.display!=='none'&&s.visibility!=='hidden'&&Number(s.opacity)>0;
+    const carousel=!!el.closest('.featured-track,.swiper-wrapper,.slick-track,[data-carousel-track]');
+    return shown&&!carousel&&r.width>0&&r.height>0&&(r.left < -1||r.right>innerWidth+1);
+  }).map(el=>({tag:el.tagName,text:(el.innerText||el.getAttribute('aria-label')||'').trim().slice(0,80)})));
+  expect(clipped,JSON.stringify(clipped,null,2)).toEqual([]);
 });

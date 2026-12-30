@@ -1,6 +1,6 @@
 ---
 name: website-quality-auditor
-description: Audit a web project for responsive UI, browser functionality, accessibility, broken links, images, performance, SEO, and visual regressions. Use for static sites and GitHub-hosted web apps.
+description: Audit a web project for responsive UI, browser functionality, accessibility, broken links, images, performance, and SEO. Use for static sites and GitHub-hosted web apps.
 ---
 
 # Website Quality Auditor
@@ -11,54 +11,50 @@ Run an evidence-based quality review of a website before and after changes. Prio
 
 ## Scope
 
-1. Responsive UI at 360px, 390px, 430px, tablet, and desktop widths.
-2. Navigation, links, forms, buttons, filters, menus, and primary user journeys.
-3. Browser console errors, uncaught exceptions, failed requests, and broken images.
-4. Accessibility: semantic controls, labels, keyboard access, contrast, and axe-core WCAG checks.
-5. Performance, SEO, and best practices using Lighthouse.
-6. Visual regression using saved screenshots and an approved baseline when available.
-7. Regression protection for existing features and business-critical links.
+1. Responsive UI at 360px, 390px, 430px, and 1280px desktop.
+2. Navigation, links, forms, buttons, filters, menus, and primary user journeys included in the configured Playwright tests.
+3. Browser console errors, uncaught exceptions, failed requests, and broken images on tested routes.
+4. Accessibility: semantic controls, labels, keyboard access, contrast, and axe-core WCAG checks on the configured homepage audit.
+5. Performance, SEO, and best practices using Lighthouse CI against the local checked-out site.
+6. Screenshot and trace capture on test failure for diagnosis; no approved visual-regression baseline is currently implemented.
+7. Regression protection for existing features and business-critical links covered by explicit tests.
 
 ## Tools
 
-- Playwright: browser automation, viewport coverage, screenshots, interactions, and link checks.
-- axe-core via @axe-core/playwright: automated accessibility findings.
+- Playwright: browser automation, configured viewport coverage, screenshots, interactions, and link checks.
+- axe-core via @axe-core/playwright: automated WCAG findings.
 - Lighthouse CI: performance, accessibility, SEO, and best-practice scoring.
-- GitHub Actions: repeatable PR and main-branch execution.
+- GitHub Actions: repeatable PR and main-branch execution against the exact checked-out tree.
 
 Automated tools cannot judge every visual or usability issue. A human/AI visual review must inspect screenshots and evaluate hierarchy, tap-target comfort, readability, content density, sticky elements, and whether tasks can be completed comfortably on a phone.
 
 ## Run in this repository
 
-```bash
-npm install
-npx playwright install --with-deps chromium
-npm run test:ui
-npm run audit:lighthouse
-```
+    npm ci
+    npx playwright install --with-deps chromium webkit
+    node scripts/serve.js
+    npm run test:ui
+    npm run audit:lighthouse
 
-Set `BASE_URL` to test a preview deployment:
+The local server listens on http://127.0.0.1:4173/. Set BASE_URL only when intentionally testing another local preview:
 
-```bash
-BASE_URL=https://your-preview.example/ npm run test:ui
-```
+    BASE_URL=http://127.0.0.1:4173/ npm run test:ui
 
-The current Playwright suite targets the published Karnataka Tourism homepage at 360px, 390px, 430px, and 1280px. Expand coverage to district, attraction, trip, and planner routes before treating the whole site as comprehensively audited.
+The current Playwright suite covers the homepage at 360px, 390px, 430px, and 1280px; district-card and mobile Plan Trip interactions; internal homepage links; and planner overlap checks at 390px. It is not a comprehensive audit of every district, attraction, trip, and planner route.
 
 ## Audit procedure
 
 1. Identify the deployed URL, repository, default branch, build/deploy process, and critical user journeys.
 2. Inspect project structure and existing test scripts before adding dependencies or changing configuration.
 3. Run baseline tests before editing. Save screenshots and record failing checks.
-4. Test mobile-first at 360px, 390px, and 430px. Inspect horizontal overflow, clipped controls, text wrapping, navigation, cards, maps, dialogs, forms, and sticky/fixed elements.
-5. Test desktop at 1280px or wider to detect regressions.
-6. Exercise important user journeys, not just page loading. Use realistic inputs and assert visible outcomes.
+4. Test configured mobile widths at 360px, 390px, and 430px. Inspect horizontal overflow, clipped controls, text wrapping, navigation, cards, maps, dialogs, forms, and sticky/fixed elements.
+5. Test desktop at 1280px to detect regressions.
+6. Exercise the configured user journeys, not just page loading. Use realistic inputs and assert visible outcomes.
 7. Run axe-core and Lighthouse. Report violations and scores with the actual run date and URL.
-8. Inspect console errors, failed network requests, broken images, empty links, and dead-end interactions.
-9. Compare screenshots against an approved baseline if one exists. Do not invent a baseline or treat a different viewport as a valid comparison.
-10. Classify each finding as Critical, High, Medium, or Low. Include page/route, viewport, reproducible steps, expected result, actual result, evidence, and suggested fix.
-11. Re-run the affected checks and the regression suite after any fix.
-12. Produce a final report with PASS / FAIL / NOT TESTED for every area. Clearly disclose untested routes and external-service limitations.
+8. Inspect console errors, failed network requests, broken images, empty links, and dead-end interactions on the routes actually tested.
+9. Classify each finding as Critical, High, Medium, or Low. Include page/route, viewport, reproducible steps, expected result, actual result, evidence, and suggested fix.
+10. Re-run the affected checks and the regression suite after any fix.
+11. Produce a final report with PASS / FAIL / NOT TESTED for every area. Clearly disclose untested routes and external-service limitations.
 
 ## Safety and change controls
 
@@ -73,7 +69,7 @@ The current Playwright suite targets the published Karnataka Tourism homepage at
 
 ## Report template
 
-- Project / deployed URL / commit:
+- Project / tested URL / commit:
 - Date and tested browsers:
 - Viewports:
 - Overall verdict:
