@@ -86,23 +86,21 @@ test('all district gallery images resolve from data.js', async ({ page }, testIn
   await page.goto('./', { waitUntil: 'domcontentloaded' });
   const urls = await page.evaluate(() => [...new Set(districts.flatMap(d => (d.gallery || []).map(g => g.url)).filter(url => typeof url === 'string' && url.trim()).map(url => url.replace('width=960', 'width=250').replace('/960px-', '/250px-')))]);
   expect(urls.length, 'district gallery URLs should be present in data.js').toBeGreaterThan(0);
-  const failures = await page.evaluate(async sources => {
-    const failures = [];
-    const load = src => new Promise(resolve => {
-      const img = new Image();
-      let done = false;
-      const finish = result => { if (done) return; done = true; clearTimeout(timer); resolve(result); };
-      const timer = setTimeout(() => finish({ src, reason: 'timeout' }), 12000);
-      img.onload = () => finish(null);
-      img.onerror = () => finish({ src, reason: 'load-error' });
-      img.src = src;
-    });
-    for (let i = 0; i < sources.length; i += 12) {
-      const results = await Promise.all(sources.slice(i, i + 12).map(load));
-      failures.push(...results.filter(Boolean));
-    }
-    return failures;
-  }, urls);
+  const failures = [];
+  for (let i = 0; i < urls.length; i += 8) {
+    const results = await Promise.all(urls.slice(i, i + 8).map(async src => {
+      try {
+        const response = await page.request.get(src, { timeout: 12000 });
+        const contentType = response.headers()['content-type'] || '';
+        return response.ok() && contentType.toLowerCase().startsWith('image/')
+          ? null
+          : { src, status: response.status(), contentType };
+      } catch (error) {
+        return { src, reason: String(error).slice(0, 180) };
+      }
+    }));
+    failures.push(...results.filter(Boolean));
+  }
   expect(failures, JSON.stringify(failures, null, 2)).toEqual([]);
 });
 
