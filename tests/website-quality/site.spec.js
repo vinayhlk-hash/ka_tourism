@@ -117,7 +117,7 @@ test('homepage images load sequentially and have useful alternative text', async
 test('district hero and gallery images in data.js resolve with sequential retry/backoff', async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== 'desktop-1280', 'district image URLs are checked once to avoid duplicate Wikimedia traffic');
   const raw=fs.readFileSync(path.resolve(__dirname,'../../data.js'),'utf8');
-  const json=raw.replace(/^\\s*const\\s+districts\\s*=\\s*/,'').replace(/;\\s*$/,'');
+  const json=raw.replace(/^\s*const\s+districts\s*=\s*/,'').replace(/;\s*$/,'');
   const districts=JSON.parse(json);
   const urls=districts.flatMap(d=>[d.image,...(Array.isArray(d.gallery)?d.gallery.map(item=>item.url):[])]);
   const report=await inspectImageUrlsSequentially(page.request,urls);
