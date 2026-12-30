@@ -69,13 +69,37 @@ test('homepage images load and have useful alternative text', async ({ page }) =
   expect(issues,JSON.stringify(issues,null,2)).toEqual([]);
 });
 
-test('internal links on the homepage resolve in the checked-out site', async ({ page }) => {
-  await page.goto('./',{waitUntil:'domcontentloaded'});
-  await page.waitForLoadState('networkidle').catch(()=>{});
-  const links=await page.locator('a[href]').evaluateAll(anchors=>[...new Set(anchors.map(a=>a.getAttribute('href')).filter(h=>h&&h.trim()&&h.trim()!=='#'&&!/^(mailto:|tel:|javascript:|data:)/i.test(h.trim())))]);
-  const origin=new URL(page.url()).origin,failures=[];
-  for(const href of links){const url=new URL(href,page.url());if(url.origin!==origin)continue;url.hash='';const response=await page.request.get(url.toString());if(!response.ok())failures.push({href,status:response.status()});}
-  expect(failures,JSON.stringify(failures,null,2)).toEqual([]);
+test('internal links across the site resolve in the checked-out tree', async ({ page }) => {
+  const routes = [
+    './', './planner.html', './trips.html', './privacy.html', './contact.html', './credits.html',
+    './trip-mysuru-coorg.html', './trip-hampi-badami-pattadakal.html',
+    './trip-coastal-karnataka.html', './trip-malnad-chikkamagaluru-jog.html',
+    './trip-bengaluru-nandi-lepakshi.html', './trip-mysuru-bandipur.html',
+    './trip-hassan-heritage.html', './trip-bidar-kalaburagi.html'
+  ];
+  const checked = new Set(), failures = [], placeholders = [];
+  for (const route of routes) {
+    await page.goto(route, { waitUntil: 'domcontentloaded' });
+    await page.waitForLoadState('networkidle').catch(() => {});
+    const links = await page.locator('a[href]').evaluateAll(anchors => anchors.map(a => ({
+      href: a.getAttribute('href'),
+      label: (a.innerText || a.getAttribute('aria-label') || '').trim()
+    })));
+    for (const link of links) {
+      const href = (link.href || '').trim();
+      if (!href || href === '#') { placeholders.push({ route, label: link.label, href }); continue; }
+      if (/^(mailto:|tel:|javascript:|data:)/i.test(href)) continue;
+      const url = new URL(href, page.url());
+      if (url.origin !== new URL(page.url()).origin) continue;
+      url.hash = '';
+      if (checked.has(url.toString())) continue;
+      checked.add(url.toString());
+      const response = await page.request.get(url.toString());
+      if (!response.ok()) failures.push({ route, href, status: response.status() });
+    }
+  }
+  expect(placeholders, JSON.stringify(placeholders, null, 2)).toEqual([]);
+  expect(failures, JSON.stringify(failures, null, 2)).toEqual([]);
 });
 
 test('modal share links are real destinations and district cards open', async ({ page }) => {
@@ -86,6 +110,16 @@ test('modal share links are real destinations and district cards open', async ({
   await expect(page.locator('#detailsModal')).toBeVisible();
   await expect(page.locator('#modalShareWa')).toHaveAttribute('href',/^https:\/\/wa\.me\//);
   await expect(page.locator('#modalShareFb')).toHaveAttribute('href',/^https:\/\/www\.facebook\.com\/sharer\//);
+});
+
+test('desktop Build your own trip CTA opens the planner', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'desktop-1280', 'desktop hero CTA check');
+  await page.goto('./', { waitUntil: 'domcontentloaded' });
+  const link = page.locator('.trip-path-build');
+  await expect(link).toBeVisible();
+  await link.click();
+  await expect(page).toHaveURL(/\\/planner\\.html$/);
+  await expect(page.locator('#tripPlannerTitle')).toBeVisible();
 });
 
 test('bottom navigation Plan Trip opens the planner on mobile', async ({ page },testInfo) => {
