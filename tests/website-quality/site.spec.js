@@ -58,7 +58,7 @@ test('homepage loads and has no uncaught page errors', async ({ page }) => {
   expect(response,'homepage should return a response').not.toBeNull();
   expect(response.status(),'homepage should return a successful HTTP status').toBeLessThan(400);
   await expect(page.locator('body')).toBeVisible();
-  await page.waitForLoadState('networkidle').catch(()=>{});
+  await page.waitForLoadState('networkidle', { timeout: 8000 }).catch(() => {});
   expect(pageErrors,'uncaught browser errors').toEqual([]);
 });
 
@@ -177,7 +177,7 @@ test('planner steps and action bars never overlap content at 390px', async ({ pa
 
 test('homepage meets automated accessibility checks', async ({ page }) => {
   await page.goto('./',{waitUntil:'domcontentloaded'});
-  await page.waitForLoadState('networkidle').catch(()=>{});
+  await page.waitForLoadState('networkidle', { timeout: 8000 }).catch(() => {});
   const results=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa']).analyze();
   const violations=results.violations.map(v=>({id:v.id,impact:v.impact,description:v.description,nodes:v.nodes.map(n=>({target:n.target,summary:n.failureSummary}))}));
   expect(violations,JSON.stringify(violations,null,2)).toEqual([]);
