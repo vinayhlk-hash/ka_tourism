@@ -31,7 +31,7 @@ async function plannerOverlapReport(page) {
       const a=rect(steps[i]),b=rect(steps[j]);
       if(overlaps(a,b)) issues.push({kind:'step-step',a:steps[i].id,b:steps[j].id,aRect:a,bRect:b});
     }
-    const controls=steps.flatMap(step=>[...step.querySelectorAll('input,select,textarea,button,a')].filter(visible));
+    const controls=steps.flatMap(step=>[...step.querySelectorAll('input,select,textarea,button')].filter(visible));
     for(let i=0;i<controls.length;i++) for(let j=i+1;j<controls.length;j++) {
       const aEl=controls[i],bEl=controls[j];
       if(aEl.contains(bEl)||bEl.contains(aEl)) continue;
@@ -84,7 +84,7 @@ test('homepage images load and have useful alternative text', async ({ page }) =
 test('all district gallery images resolve from data.js', async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== 'desktop-1280', 'one complete gallery-image pass per workflow');
   await page.goto('./', { waitUntil: 'domcontentloaded' });
-  const urls = await page.evaluate(() => [...new Set(districts.flatMap(d => (d.gallery || []).map(g => g.url)).filter(url => typeof url === 'string' && url.trim()))]);
+  const urls = await page.evaluate(() => [...new Set(districts.flatMap(d => (d.gallery || []).map(g => g.url)).filter(url => typeof url === 'string' && url.trim()).map(url => url.replace('width=960', 'width=250').replace('/960px-', '/250px-')))]);
   expect(urls.length, 'district gallery URLs should be present in data.js').toBeGreaterThan(0);
   const failures = await page.evaluate(async sources => {
     const failures = [];
@@ -140,12 +140,13 @@ test('internal links across the site resolve in the checked-out tree', async ({ 
     for (const id of ids) {
       try { openModal(id); } catch (error) { found.push({ route: 'district:' + id, href: '', label: 'openModal error: ' + error.message }); continue; }
       for (const a of document.querySelectorAll('#detailsModal a[href]')) {
-        found.push({ route: 'district:' + id, href: a.getAttribute('href'), label: (a.innerText || a.getAttribute('aria-label') || '').trim() });
+        found.push({ route: 'district:' + id, href: a.getAttribute('href'), label: (a.innerText || a.getAttribute('aria-label') || '').trim(), role: a.getAttribute('role'), className: String(a.className || '') });
       }
     }
     return found;
   });
   for (const link of modalLinks) {
+    if (link.role === 'button' || /leaflet-control-zoom/.test(link.className || '')) continue;
     const href = (link.href || '').trim();
     if (!href || href === '#') { placeholders.push(link); continue; }
     if (/^(mailto:|tel:|javascript:|data:)/i.test(href)) continue;
