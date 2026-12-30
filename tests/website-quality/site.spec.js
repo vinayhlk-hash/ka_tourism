@@ -1,19 +1,45 @@
 const { test, expect } = require('@playwright/test');
 const AxeBuilder = require('@axe-core/playwright').default;
+const fs = require('node:fs');
+const path = require('node:path');
 
-async function settleImages(page) {
-  await page.waitForLoadState('networkidle', { timeout: 8000 }).catch(() => {});
-  await page.locator('img').evaluateAll(async images => {
-    images.forEach(img => { img.loading = 'eager'; });
-    await Promise.all(images.map(img => new Promise(resolve => {
-      if (img.complete) return resolve();
-      let done = false;
-      const finish = () => { if (done) return; done = true; clearTimeout(timer); resolve(); };
-      const timer = setTimeout(finish, 15000);
-      img.addEventListener('load', finish, { once: true });
-      img.addEventListener('error', finish, { once: true });
-    })));
-  });
+const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
+
+async function inspectImageUrlsSequentially(request, urls) {
+  const unique = [...new Set(urls.filter(Boolean))];
+  const broken = [];
+  const rateLimited = [];
+  for (const url of unique) {
+    let finished = false;
+    let lastStatus = null;
+    let lastError = null;
+    for (let attempt = 0; attempt < 3; attempt++) {
+      try {
+        const response = await request.get(url, { timeout: 30000, maxRedirects: 8 });
+        lastStatus = response.status();
+        if (lastStatus === 429 || lastStatus >= 500) {
+          if (attempt < 2) {
+            await delay(lastStatus === 429 ? [1500, 4000][attempt] : [1000, 2500][attempt]);
+            continue;
+          }
+          if (lastStatus === 429) rateLimited.push({ url, status: lastStatus, attempts: 3 });
+          else broken.push({ url, status: lastStatus, attempts: 3 });
+          finished = true;
+          break;
+        }
+        if (!response.ok()) broken.push({ url, status: lastStatus });
+        finished = true;
+        break;
+      } catch (error) {
+        lastError = error.message;
+        if (attempt < 2) await delay([1000, 2500][attempt]);
+      }
+    }
+    if (!finished && lastError) broken.push({ url, error: lastError, attempts: 3 });
+    // Wikimedia is deliberately polled one URL at a time with a gap between requests.
+    await delay(400);
+  }
+  return { checked: unique.length, broken, rateLimited };
 }
 
 async function plannerOverlapReport(page) {
@@ -71,14 +97,32 @@ test('layout does not overflow horizontally', async ({ page }) => {
   expect(dimensions.document,`horizontal overflow: viewport=${dimensions.viewport}px, document=${dimensions.document}px, body=${dimensions.body}px`).toBeLessThanOrEqual(dimensions.viewport+1);
 });
 
-test('homepage images load and have useful alternative text', async ({ page }) => {
+test('homepage images load sequentially and have useful alternative text', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'desktop-1280', 'external image requests are checked once to avoid duplicate Wikimedia traffic');
+  await page.route('**/*', route => route.request().resourceType() === 'image' ? route.abort() : route.continue());
   await page.goto('./',{waitUntil:'domcontentloaded'});
-  await settleImages(page);
-  const issues=await page.locator('img').evaluateAll(images=>images.filter(img=>{
-    const source=(img.currentSrc||img.getAttribute('src')||'').trim();
-    return !!source&&(!img.complete||img.naturalWidth===0||!img.hasAttribute('alt')||!img.getAttribute('alt').trim());
-  }).map(img=>({src:img.currentSrc||img.src,missingAlt:!img.hasAttribute('alt')||!img.getAttribute('alt').trim(),failed:img.complete&&img.naturalWidth===0})));
-  expect(issues,JSON.stringify(issues,null,2)).toEqual([]);
+  await page.waitForLoadState('networkidle', { timeout: 8000 }).catch(() => {});
+  const images=await page.locator('img').evaluateAll(nodes=>nodes.map(img=>({
+    source:(img.getAttribute('src')||img.getAttribute('data-src')||'').trim(),
+    missingAlt:!img.hasAttribute('alt')||!img.getAttribute('alt').trim()
+  })).filter(img=>img.source));
+  const missingAlt=images.filter(img=>img.missingAlt);
+  const urls=images.map(img=>new URL(img.source,page.url()).href).filter(url=>!url.startsWith('data:'));
+  const report=await inspectImageUrlsSequentially(page.request,urls);
+  const issues={missingAlt,broken:report.broken,rateLimitedDeferred:report.rateLimited,checked:report.checked};
+  expect({missingAlt,broken:report.broken},JSON.stringify(issues,null,2)).toEqual({missingAlt:[],broken:[]});
+  if(report.rateLimited.length) console.warn('Wikimedia rate-limited after sequential retries; deferred rather than reported as broken:',report.rateLimited);
+});
+
+test('district hero and gallery images in data.js resolve with sequential retry/backoff', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'desktop-1280', 'district image URLs are checked once to avoid duplicate Wikimedia traffic');
+  const raw=fs.readFileSync(path.resolve(__dirname,'../../data.js'),'utf8');
+  const json=raw.replace(/^\\s*const\\s+districts\\s*=\\s*/,'').replace(/;\\s*$/,'');
+  const districts=JSON.parse(json);
+  const urls=districts.flatMap(d=>[d.image,...(Array.isArray(d.gallery)?d.gallery.map(item=>item.url):[])]);
+  const report=await inspectImageUrlsSequentially(page.request,urls);
+  expect(report.broken,JSON.stringify(report,null,2)).toEqual([]);
+  if(report.rateLimited.length) console.warn('Wikimedia rate-limited after sequential retries; deferred rather than reported as broken:',report.rateLimited);
 });
 
 test('internal links across the site resolve in the checked-out tree', async ({ page }) => {
