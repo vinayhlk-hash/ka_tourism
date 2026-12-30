@@ -834,7 +834,7 @@ function tripSummaryHtml(c){
         for(let i=0;i<factMatches.length;i++){
             const m=factMatches[i], start=m.index+(m[0].startsWith(' · ')?3:0)+m[0].length-(m[0].startsWith(' · ')?3:0);
             const end=i+1<factMatches.length?factMatches[i+1].index:summary.length;
-            let value=summary.slice(start,end).trim().replace(/^·\s*/,'');
+            let value=summary.slice(start,end).trim().replace(/^·\s*/,'').replace(/\s*·\s*$/,'');
             if(i===factMatches.length-1){
                 const tail=value.search(/\.\s+[A-Z]/);
                 if(tail>=0){context=value.slice(tail+2).trim();value=value.slice(0,tail+1).trim();} else context='';
